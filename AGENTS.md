@@ -30,3 +30,6 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo /usr/local/bin/vps up techlib
 
 ## 5. Multi-Agent Rules
 - Follow guardrails `G-01`–`G-08`; never commit `catalog/.DS_Store` or restricted private docs; see `tenunan-dev/leaseweb-vps` for Postgres & DR.
+## Multi-Agent Handoff Protocol
+- **On Start:** Read this file + `docs/CURRENT-ARCHITECTURE.md` (ignore `docs/archive/`), run `git status` and `git log -n 5 --oneline`, and verify baseline tests (plus `vps status` if touching VPS infra) before editing.
+- **Before Finishing:** (1) run tests & verify live health if deployed, (2) update `AGENTS.md` / `docs/CURRENT-ARCHITECTURE.md` **in place** if architecture, env var names, scopes, or commands changed (never create dated `HANDOFF-*.md` files), (3) sync `tenunan-dev/leaseweb-vps` if compose/Caddy/tunnel/backup configs changed, (4) stage only your task files (never secrets or unrelated WIP), commit with a clear message, and `git push`, and (5) end with a 3-line summary: **Done + Commit SHA (deployed or local-only)**, **Verified**, **Next/Open**.
