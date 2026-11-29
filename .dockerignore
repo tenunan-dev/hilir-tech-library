@@ -2,4 +2,12 @@
 .venv
 build
 **/__pycache__
+**/node_modules
+deploy/edge
+deploy/frontend
+deploy/backend
+deploy/cloudflare
 corpus/_inbox
+research
+.mimosa
+.work
