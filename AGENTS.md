@@ -27,12 +27,8 @@
   from an older checkout. To prove which one happened: `ssh -i ~/.ssh/agent_dsh agent@15.235.248.33
   'sudo vps status; grep techlib /var/log/vps-deploy.log | tail -2'` — container uptimes, and the last
   `id=… digest=…` line is the image actually running.
-- VPS: both containers run at `/srv/hilir/techlib` on 15.235.248.33 behind Caddy + tunnel. VPS
-  operations follow the owner's playbook (`~/VibeProject/VPS Control/operations/AGENT-PLAYBOOK.md`):
-  connect only with the `~/.ssh/agent_dsh` key; sudo is allowlisted to `vps *` only; after every
-  change run `sudo vps status` + `sudo vps health` (must print `mygis 303, techlib-origin 403,
-  tlea-origin 403`) and report digest + gate + rollback; mygis ships as a Mac build →
-  `docker save | ssh 'gunzip | sudo vps load'` → `sudo vps up mygis`, never `vps deploy mygis`.
+- **Leaseweb VPS migration (`2026-11-29`):** Consolidated into a **single container** (`techlib-app-1`) on `leaseweb-vps` (`100.125.84.102`, `/srv/hilir/techlib`) serving both `techlib-ui` and `techlib-api` aliases on `hilir-edge` behind loopback Caddy (`127.0.0.1:8080`) and Cloudflare Tunnel `hilir-leaseweb` (cutting RAM & model load in half). Ship via `docker save | gzip -1 | ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'gunzip | sudo /usr/local/bin/vps load'` + `sudo /usr/local/bin/vps up techlib`.
+- VPS: legacy OVH (`15.235.248.33`) is kept untouched only as fallback until decommissioned. On Leaseweb, operations follow `Leaseweb-VPS/ai_agent_infrastructure_context_leaseweb_vps.md`: connect only with `~/.ssh/agent_dsh` (`agent@100.125.84.102`); sudo is allowlisted to `/usr/local/bin/vps *`.
 - The dead `LibraryApi` Durable Object and the sk-/ACCESS-binding design are deleted; the
   stale tests were replaced by `deploy/backend/tests/machine-gate.test.ts`.
 - Do not touch auth internals, DNS, or application content without an explicit owner ask.

@@ -2,6 +2,11 @@
 
 Living document. Update it at the end of every working session (newest entry on top in the log).
 
+## 2026-11-29: Migrated to Leaseweb VPS (`hilir-leaseweb`) as consolidated single container
+
+- Consolidated `techlib-ui` + `techlib-api` into a single `techlib-app-1` container (`127.0.0.1:5000/hilir-techlib:latest`) at `/srv/hilir/techlib` on `leaseweb-vps` (`100.125.84.102`), serving both aliases on `hilir-edge` behind loopback Caddy (`127.0.0.1:8080`) and Cloudflare Tunnel `hilir-leaseweb`.
+- Verified `techlib-origin.hilir.app / -> 403` locally and `https://techlib.hilir.app -> 303` publicly. OVH (`15.235.248.33`) remains untouched for instant rollback until decommissioned.
+
 ## Handover (2026-11-06): start here
 
 **The estate was rebuilt and is live.** Three Cloudflare Workers (`techlib-edge`, frontend UI

@@ -10,7 +10,7 @@ and must not be followed. Auth rules: `docs/AUTH.md`; estate record: `hilir-acce
 |---|---|---|---|
 | Edge Worker | `og-tech-library-ui`? no — `techlib-edge` (deploy/edge) | `techlib.hilir.app` (UI + sign-in via Access, PKCE client `techlib`) | session cookies; forwards the bearer inward |
 | API Worker | `og-tech-library-api` (deploy/backend) | `techlib-api.hilir.app` — **the MCP + REST door** | `machineGate`: Access JWT (aud = registered origins) or person key (RFC 7662, client `techlib-api` `afRPzPMPgvTxROtxPODjFLeKCkbKJxEz`) |
-| API + UI containers | VPS `15.235.248.33`, compose `/srv/hilir/techlib` (images `ghcr.io/tenunan-dev/hilir-tech-library-{api,ui}:latest`, public) | only via the Workers + Caddy (`techlib-origin.hilir.app`, `ORIGIN_TOKEN`) | container re-verifies the bearer (PyJWT, EdDSA) and reads roles from Neon |
+| Consolidated container | **Leaseweb VPS `100.125.84.102`** (`leaseweb-vps`), `/srv/hilir/techlib` (`techlib-app-1`, image `127.0.0.1:5000/hilir-techlib:latest`, aliases `techlib-ui` + `techlib-api` on `hilir-edge`) | only via Workers + loopback Caddy (`techlib-origin.hilir.app`, `ORIGIN_TOKEN`) via Tunnel `hilir-leaseweb` | container re-verifies the bearer (PyJWT, EdDSA) and reads roles from Neon |
 | Access | `access.hilir.app` (sibling repo) | — | identity + keys |
 
 Header between Worker and container: `x-origin-token` (Caddy gate). The containers read
