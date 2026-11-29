@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import library  # noqa: E402
 
-KEEP = ("agent", "catalog", "schema", "taxonomy.yaml", "requirements-agent.txt")
+KEEP = ("agent", "catalog", "schema", "taxonomy.yaml", "requirements-agent.txt", "vendor")
 
 
 def export(target):

@@ -22,7 +22,8 @@ COPY --from=export /public/agent/technologies.py agent/technologies.py
 COPY --from=export /public/agent/vendors.py agent/vendors.py
 COPY --from=export /public/agent/equipment.py agent/equipment.py
 COPY --from=export /public/agent/embed.py agent/embed.py
-RUN pip install --no-cache-dir -r requirements-agent.txt "psycopg[binary]>=3.1" \
+COPY --from=export /public/vendor vendor/
+RUN pip install --no-cache-dir ./vendor/hilir_auth-0.1.0-py3-none-any.whl -r requirements-agent.txt "psycopg[binary]>=3.1" \
  && python agent/library.py build \
  && OMP_NUM_THREADS=4 python agent/embed.py
 
@@ -36,6 +37,6 @@ COPY --from=export /public .
 COPY --from=index /root/.cache /root/.cache
 ENV PORT=8000
 EXPOSE 8000
-RUN pip install --no-cache-dir -r requirements-agent.txt "psycopg[binary]>=3.1"
+RUN pip install --no-cache-dir ./vendor/hilir_auth-0.1.0-py3-none-any.whl -r requirements-agent.txt "psycopg[binary]>=3.1"
 # LIBRARY_API_KEY must be set at run time (a secret), never baked into the image.
 CMD ["python", "agent/server.py", "--http"]

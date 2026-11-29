@@ -13,7 +13,7 @@ WORKDIR /app
 COPY --from=export /public .
 # The fallback index builds in seconds (no embed step); the fastembed model warms once so
 # /search and /database/search embed queries locally with exact parity to the index's model.
-RUN pip install --no-cache-dir -r requirements-agent.txt "psycopg[binary]>=3.1" \
+RUN pip install --no-cache-dir ./vendor/hilir_auth-0.1.0-py3-none-any.whl -r requirements-agent.txt "psycopg[binary]>=3.1" \
  && python agent/library.py build \
  && OMP_NUM_THREADS=4 python -c "import sys; sys.path.insert(0, 'agent'); import embed; from fastembed import TextEmbedding; TextEmbedding(model_name=embed.DEFAULT_MODEL)"
 ENV PORT=8000
