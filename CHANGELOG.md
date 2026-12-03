@@ -14,7 +14,8 @@ decisions in [docs/DECISIONS.md](docs/DECISIONS.md); superseded documentation is
 lists that had missed WWT. The graph silently dropped every edge whose endpoint did not exist, so
 **100 `in_sector` edges** (36 cards, 27 sources, 37 register entries) were missing and the sector
 filter could not select WWT at all. Both now read `library.taxonomy_axes()` from `taxonomy.yaml`;
-the graph gains `sector:WWT` (**10,365 nodes, 36,020 edges**, up 100 edges) and the UI gains the
+the graph reclassifies the existing `region:WWT` node as `sector:WWT` and adds the missing **100
+`in_sector` edges** (node total stays **10,365**, edges **35,920 → 36,020**), and the UI gains the
 WWT tile, colour and filter. A regression test now requires every taxonomy code to have a node and
 every card/source/register tag to resolve.
 
