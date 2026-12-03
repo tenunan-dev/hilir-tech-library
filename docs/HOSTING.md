@@ -1,6 +1,6 @@
 # Hosting the Technology Library
 
-*CURRENT STATE — 2026-11-06. This section is authoritative; everything below it is historical
+*CURRENT STATE — 2026-12-03. This section is authoritative; everything below it is historical
 (pre-rebuild design: old access.hilir.app, sk-/library keys, Service Binding, container login)
 and must not be followed. Auth rules: `docs/AUTH.md`; estate record: `hilir-access/docs/STATUS.md`.*
 
