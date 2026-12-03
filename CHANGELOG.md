@@ -37,8 +37,14 @@ image to `agent@100.125.84.102` instead of two ghcr images to the retired OVH ho
 
 Verified: `tools/build.py` 2,375 records valid; graph build 10,365 nodes / 36,020 edges with 100
 WWT `in_sector` edges; `pytest -q tests` **3,777 passed, 28 skipped**; frontend `npx tsc --noEmit`
-clean; `deploy/local-images.sh --dry-run` prints the single-image flow. Code and docs only in this
-entry — no production deploy was performed.
+clean; `deploy/local-images.sh --dry-run` prints the single-image flow.
+
+**Deployed 2026-12-03:** UI Worker `og-tech-library-ui` version `fe44f43f-0651-49ae-b589-d08a90655ca1`
+(the retired `DATABASE_URL` and `USER_STORE_URL` secrets deleted from that Worker), container image
+`6deedc3e1292` (`sha256:6deedc3e1292…`) on `techlib-app-1`. Live checks: `/` 303, `/health` 200,
+PRM 200, unauthenticated `POST /mcp` 401. The graph fix is in the deployed code, but the 100 WWT
+edges reach `og` only on the next data publish (`tools/load_postgres.py` needs the owner DSN), which
+was not run here.
 
 
 ## [2026.11.26.4] — 2026-11-26 — A specification belongs to the record that read it; a keyword-only fallback says so
