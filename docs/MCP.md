@@ -228,7 +228,7 @@ lives.
 ### Data layer
 
 **`library_stats()`** — counts (sources, documents, chunks, technologies, vendors, equipment,
-projects, vectors), Neon first, baked index as fallback. It also says **which** backend answered and
+projects, vectors), Postgres first, baked index as fallback. It also says **which** backend answered and
 whether that backend can search semantically: `backend` (`"neon"` or `"sqlite-fallback"`),
 `semantic_search` (false ⇒ keyword-only ranking), and on the fallback a `note` plus
 `fallback_reason`. A `vectors: 0` is therefore never left for the reader to interpret — the 2026-11-26
@@ -306,4 +306,4 @@ The OpenAPI document is at `GET /api/openapi.json`.
 | `database not configured` from `sql_query` | No `DATABASE_URL`; the other tools still work on the baked SQLite index. |
 | A brand is not a vendor record | It may be an alias of a parent — `get_vendor` on the parent, or `list_vendors(query=brand)`. |
 | A project exists but a card has no reference plant | Cards link by `project_id`; a project can exist without being cited yet. |
-| Results disagree with the website | The site and the tools both read Neon; a publish lands in both. If they differ, check `library_stats()` and `/api/version` for drift. |
+| Results disagree with the website | The site and the tools both read Postgres; a publish lands in both. If they differ, check `library_stats()` and `/api/version` for drift. |

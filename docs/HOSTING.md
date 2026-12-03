@@ -8,9 +8,9 @@ and must not be followed. Auth rules: `docs/AUTH.md`; estate record: `hilir-acce
 
 | Piece | Where | Public route | Notes |
 |---|---|---|---|
-| Edge Worker | `og-tech-library-ui`? no — `techlib-edge` (deploy/edge) | `techlib.hilir.app` (UI + sign-in via Access, PKCE client `techlib`) | session cookies; forwards the bearer inward |
+| Edge Worker | `og-tech-library-ui` (`deploy/frontend`) | `techlib.hilir.app` (UI + sign-in via Access, PKCE client `techlib`) | session cookies; forwards the bearer inward. `techlib-edge` (`deploy/edge`) is **reference only, not deployed** (verified 2026-11-20) |
 | API Worker | `og-tech-library-api` (deploy/backend) | `techlib-api.hilir.app` — **the MCP + REST door** | `machineGate`: Access JWT (aud = registered origins) or person key (RFC 7662, client `techlib-api` `afRPzPMPgvTxROtxPODjFLeKCkbKJxEz`) |
-| Consolidated container | **Leaseweb VPS `100.125.84.102`** (`leaseweb-vps`), `/srv/hilir/techlib` (`techlib-app-1`, image `127.0.0.1:5000/hilir-techlib:latest`, aliases `techlib-ui` + `techlib-api` on `hilir-edge`) | only via Workers + loopback Caddy (`techlib-origin.hilir.app`, `ORIGIN_TOKEN`) via Tunnel `hilir-leaseweb` | container re-verifies the bearer (PyJWT, EdDSA) and reads roles from Neon |
+| Consolidated container | **Leaseweb VPS `100.125.84.102`** (`leaseweb-vps`), `/srv/hilir/techlib` (`techlib-app-1`, image `127.0.0.1:5000/hilir-techlib:latest`, aliases `techlib-ui` + `techlib-api` on `hilir-edge`) | only via Workers + loopback Caddy (`techlib-origin.hilir.app`, `ORIGIN_TOKEN`) via Tunnel `hilir-leaseweb` | container re-verifies the bearer (PyJWT, EdDSA) and reads roles from `library.account` on `hilir-postgres-1` |
 | Access | `access.hilir.app` (sibling repo) | — | identity + keys |
 
 Header between Worker and container: `x-origin-token` (Caddy gate). The containers read
@@ -45,40 +45,39 @@ cd ".../hilir-tech-library/deploy/frontend" && npx wrangler deploy
 cd ".../hilir-tech-library/deploy/backend"  && npx wrangler deploy
 ```
 
-Containers (**Mac build → VPS load**, 2026-11-16). GitHub is repo storage only — its Actions quota
-is exhausted, so the `images` workflow no longer builds and ghcr is out of the deploy path. The two
-images are built here for `linux/amd64` with the ghcr tags the VPS compose already references, then
-streamed in and activated from local images:
+Containers (**workstation build → VPS load**, 2026-11-16; one image since 2026-11-29). GitHub is
+repo storage only — its Actions quota is exhausted, so the `images` workflow no longer builds and
+ghcr is out of the deploy path. The consolidated image is built here for `linux/amd64` with the tag
+the VPS compose references, then streamed in and activated from the local image:
 
 ```bash
 deploy/local-images.sh            # build → docker save | gzip | ssh 'gunzip | sudo vps load' → sudo vps up techlib → gate
 ```
 
 The emulated arm64→amd64 build is slow (15-30 min cold) but costs nothing; the VPS must never build
-these itself (4 GB — both images bake the corpus and warm the fastembed model). Read the script's
-header for `--build-only` / `--ship-only` / `--dry-run`. Activate with `sudo vps up techlib`, never
-`sudo vps deploy techlib`: `deploy` pulls `:latest` from ghcr and would overwrite what was loaded.
+it (4 GB — the image bakes the corpus and warms the fastembed model). Read the script's header for
+`--build-only` / `--ship-only` / `--dry-run`. Activate with `sudo vps up techlib`, never
+`sudo vps deploy techlib`: `deploy` pulls `:latest` from a registry and would overwrite what was loaded.
 
 **VPS operations follow the owner's agent playbook**
 (`~/VibeProject/VPS Control/operations/AGENT-PLAYBOOK.md`): agents connect with
-`ssh -i ~/.ssh/agent_dsh agent@15.235.248.33`, and the only sudo verb on the box is `vps *` —
-`sudo vps up techlib` syntax-checks compose, records a rollback point, runs `up -d --wait` behind a
-120 s health gate and auto-rolls back on failure:
+`ssh -i ~/.ssh/agent_dsh agent@100.125.84.102` (Leaseweb; the OVH box `15.235.248.33` is retained
+for rollback), and the only sudo verb on the box is `vps *` —
 
 ```bash
-deploy/local-images.sh                     # build both, load both, `sudo vps up techlib`, gate
-ssh -i ~/.ssh/agent_dsh agent@15.235.248.33 "sudo vps status && sudo vps health"
+deploy/local-images.sh                     # build, load, `sudo vps up techlib`, gate
+ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 "sudo vps status && sudo vps health"
 ```
 
-**EXPECT** both containers Up, and the health gate line
-`mygis 303, techlib-origin 403, tlea-origin 403` — then report the pulled digest (from
-`/var/log/vps-deploy.log`), the gate line and the rollback command (playbook §4). The
-pre-playbook path (raw `docker compose pull` over the `mygis_deploy` key) is superseded: agents
-are not in the docker group and sudo is allowlisted to `vps *`.
+**EXPECT** `techlib-app-1` and `hilir-postgres-1` Up (healthy), then report the pulled digest (from
+`/var/log/vps-deploy.log`) and the rollback command (playbook §4). The pre-playbook path (raw
+`docker compose pull` over the `mygis_deploy` key) is superseded: agents are not in the docker group
+and sudo is allowlisted to `vps *`.
 
 Data changes need none of this: `tools/build.py` → `agent/library.py build` →
-`agent/embed.py --incremental` → `tools/load_postgres.py` publishes to both containers over Neon in
-minutes, with no deploy. The three publish paths and their gates: [DEVELOPMENT.md](DEVELOPMENT.md) §5.
+`agent/embed.py --incremental` → `tools/load_postgres.py` publishes to the container over
+`hilir-postgres-1` in minutes, with no deploy. The three publish paths and their gates:
+[DEVELOPMENT.md](DEVELOPMENT.md) §5.
 
 Tests for the API door: `cd deploy/backend && npm test` (runs
 `deploy/backend/tests/machine-gate.test.ts` — the RFC 9728/6750 challenge shape, the
@@ -166,23 +165,22 @@ npx wrangler tail                # live logs
 
 ### Split deployment (decision #34, live since 2026-10-31)
 
-The frontend/backend split keeps the web UI and the API in sync through Neon: data publishes need
-no deploy, code deploys touch only one slim image (no embed step in either Dockerfile — embeddings
-happen only in the publish pipeline). Owner-confirmed domains 2026-10-31 (P0.3): the web UI stays
-at `https://techlib.hilir.app`, the API at `https://techlib-api.hilir.app` — **MCP endpoint:
-`https://techlib-api.hilir.app/mcp`** (P2.5 re-point target).
+The frontend/backend split keeps the web UI and the API in sync through `hilir-postgres-1`: data
+publishes need no deploy, and both Workers proxy to the same consolidated container (no embed step
+in the image — embeddings happen only in the publish pipeline). Owner-confirmed domains 2026-10-31
+(P0.3): the web UI stays at `https://techlib.hilir.app`, the API at
+`https://techlib-api.hilir.app` — **MCP endpoint: `https://techlib-api.hilir.app/mcp`** (P2.5
+re-point target).
 
 - `deploy/frontend/` — Worker `og-tech-library-ui` on `techlib.hilir.app`: session-cookie auth
   only, forwards UI paths plus key-held `/api/stats`, `/api/version` and `/api/openapi.json`;
-  container from `deploy/docker/Dockerfile.frontend` (SQLite fallback index built in-image, no
-  embed; fastembed warms only for runtime query embedding). The `API_ORIGIN` var points the UI's
-  footer links at the API origin (`LIBRARY_API_PUBLIC_URL` in the container).
-- `deploy/backend/` — Worker `og-tech-library-api` on `techlib-api.hilir.app`: API-key edge check
-  for `/api`, OAuth for `/mcp` (resource `https://techlib-api.hilir.app/mcp`); container from
-  `deploy/docker/Dockerfile.backend` (`LIBRARY_WEB=off` — no UI routes there; search runs on Neon
-  `hybrid_search` with the local query embedder). `/__embed` was retired (P3.1, owner call): both
-  containers embed locally, nothing called the edge service.
-- **Graceful degradation (R5):** every page reads Neon first and falls back to the built index
+  proxies to the consolidated container (`deploy/docker/Dockerfile.frontend`). The `API_ORIGIN`
+  var points the UI's footer links at the API origin (`LIBRARY_API_PUBLIC_URL` in the container).
+- `deploy/backend/` — Worker `og-tech-library-api` on `techlib-api.hilir.app`: Access JWT / estate
+  key gate for `/mcp` and `/api/*`; proxies to the same consolidated container, which runs the
+  full `agent/server.py --http` surface (UI + API). `/__embed` was retired (P3.1, owner call):
+  both Workers' traffic lands on a container that embeds locally.
+- **Graceful degradation (R5):** every page reads Postgres first and falls back to the built index
   automatically; when the configured database is unreachable, pages show a notice that the data
   may be stale (and `/api/version` reports `layer: sqlite-fallback`).
 - **Domain ownership (checked 2026-11-02 via the Cloudflare workers/domains API):**

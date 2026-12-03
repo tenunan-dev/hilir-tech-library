@@ -6,7 +6,7 @@ Single source of truth for any AI coding agent or engineer taking over **`hilir-
 - **Purpose:** O&G Technologies Library — searchable catalog, equipment/vendor specs, and vector RAG (Web UI + REST + MCP).
 - **Live URLs:** `https://techlib.hilir.app` (Web UI) · `https://techlib-api.hilir.app` (REST/MCP)
 - **GitHub Repo:** `tenunan-dev/hilir-tech-library` (branch `phase4-auth`)
-- **Runtime Host:** Hybrid — Cloudflare Workers (`techlib-edge`, `og-tech-library-ui`, `og-tech-library-api`) → `techlib-origin.hilir.app` (`X-Origin-Token`) → **consolidated single container** `techlib-app-1` on Leaseweb (`100.125.84.102`) → self-hosted `hilir-postgres-1` (`pgvector/pg18`, `techlib` DB).
+- **Runtime Host:** Hybrid — two live Cloudflare Workers (`og-tech-library-ui`, `og-tech-library-api`; `techlib-edge` is reference-only) → `techlib-origin.hilir.app` (`X-Origin-Token`) → **consolidated single container** `techlib-app-1` on Leaseweb (`100.125.84.102`) → self-hosted `hilir-postgres-1` (`pgvector/pg18`, `techlib` DB).
 
 ## 2. Current Architecture
 - **Consolidated Container (`techlib-app-1`):** Built from `deploy/docker/Dockerfile.frontend` (`127.0.0.1:5000/hilir-techlib:latest`) with `LIBRARY_WEB=on`, serving both `techlib-ui` and `techlib-api` Docker aliases on `hilir-edge`.

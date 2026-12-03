@@ -21,16 +21,16 @@
                                       ├─ agent/api.py   REST API under /api
                                       ├─ agent/web.py   HTML interface (hilir Access sign-in)
                                       ├─ agent/auth.py  bearer verifier (JWT via JWKS, estate key via RFC 7662)
-                                      └─ agent/pg.py ──▶ Neon Postgres, schema og (read-only role og_mcp_read)
-                                                                     ▲
-                                   tools/load_postgres.py ──────────┘ (full reload from the same files, owner DSN)
+                                      └─ agent/pg.py ──▶ Postgres schema og on hilir-postgres-1
+                                                                     ▲ (read-only role og_mcp_read)
+                                   tools/load_postgres.py ──────────┘ (full reload from the same files, loader DSN)
 ```
 
 Everything is plain files in git except `build/`, which is rebuilt locally, and schema `library`
-on Neon (accounts and events), which is the only data that lives only in the database.
+on `hilir-postgres-1` (accounts and events), which is the only data that lives only in the database.
 
-In production the `server.py --http` process runs **inside a container on the VPS**, and two
-Cloudflare Workers sit in front of it (see [Hosting](#hosting-deployedge-deployfrontend-deploybackend-deploydocker)).
+In production the `server.py --http` process runs **inside one consolidated container on the VPS**,
+and two Cloudflare Workers sit in front of it (see [Hosting](#hosting-deployedge-deployfrontend-deploybackend-deploydocker)).
 
 
 ## Components
@@ -88,12 +88,12 @@ Two curated layers that describe *who* and *with what*, both schema-validated:
 - **Vendors** (`schema/vendor.schema.json`, `agent/vendors.py`): one record per supplier, OEM,
   licensor, EPC, packager, operator or service firm — country, roles (enum), products, the
   technology card ids it supplies, and the pages the record was written from. Indexed as
-  `kind = "vendor"`, served from Neon, and linked in the graph (`vendor:` nodes, `supplies` and
+  `kind = "vendor"`, served from Postgres, and linked in the graph (`vendor:` nodes, `supplies` and
   `alias_of` edges).
 - **Equipment** (`schema/equipment.schema.json`, `agent/equipment.py`): one record per equipment
   class — specification ranges (each with unit, basis and source; a cost needs a dollar year),
   the vendor model lines of the directory vendors that supply the class, the cards that use it,
-  applications, sources and recorded gaps. Indexed as `kind = "equipment"`, served from Neon
+  applications, sources and recorded gaps. Indexed as `kind = "equipment"`, served from Postgres
   (`og.equipment`), linked in the graph (`equipment:` nodes, `supplies_equipment` and
   `uses_equipment` edges).
 
@@ -212,7 +212,7 @@ admin-gated.
 
 ### Postgres layer (`db/`, `agent/graph.py`, `tools/load_postgres.py`, `agent/pg.py`)
 
-An optional second home for the data: schema `og` on Neon with pgvector embeddings, full-text
+An optional second home for the data: schema `og` on `hilir-postgres-1` with pgvector embeddings, full-text
 search and a property graph (`node`/`edge`) that links sources, documents, cards, register
 entries, organisations and gaps; every edge is a recorded fact or a named matching rule with its
 evidence in `props`. `tools/load_postgres.py` replaces every table in one transaction (pipeline
@@ -220,7 +220,7 @@ mode over the WAN), open-licence text only by default. The server, the REST API'
 the web UI read it through `agent/pg.py` as role `og_mcp_read` — SELECT-only grants plus forced
 read-only transactions plus a single-statement guard. Details in [POSTGRES.md](POSTGRES.md).
 
-**Neon is the live read layer (decision #34):** every web page, `library_stats` and every MCP
+**Postgres is the live read layer (decision #34):** every web page, `library_stats` and every MCP
 `get_*`/`list_*` tool reads it first and falls back to the baked SQLite index automatically (a page
 shows a notice when the fallback answered), so MCP and REST report the same numbers and a publish
 reaches every surface without a deploy. `og.vendor.record` and `og.equipment.record` hold the full
@@ -234,22 +234,23 @@ Publish pipeline: `tools/build.py` → `agent/library.py build` → `agent/embed
 
 ### Hosting (`deploy/edge`, `deploy/frontend`, `deploy/backend`, `deploy/docker`)
 
-Three Cloudflare Workers and two containers (topology, secrets and the publish procedure:
+Two Cloudflare Workers and one consolidated container (topology, secrets and the publish procedure:
 [HOSTING.md](HOSTING.md)).
 
 | Piece | Hostname | Does |
 | --- | --- | --- |
-| `techlib-edge` (`deploy/edge`) | both | dispatches UI paths vs API paths; owns the PKCE client and the cookie flow |
 | frontend Worker (`deploy/frontend`) | `techlib.hilir.app` | `/login`, `/auth/callback`, `/logout`, token refresh; forwards the bearer inward |
 | backend Worker (`deploy/backend`) | `techlib-api.hilir.app` | the MCP + REST door: `machineGate` verifies an Access JWT (aud = a registered origin) or a person's estate key before anything crosses the tunnel; re-attaches `x-api-key` as `Authorization: Bearer` |
-| UI container | via Caddy only | `agent/web.py` (all library pages, `/admin`) |
-| API container | via Caddy only | `agent/server.py --http` → `/mcp` + `/api/*` |
+| consolidated container (`techlib-app-1`) | via Caddy only | `agent/web.py` (all library pages, `/admin`) plus `agent/server.py --http` (`/mcp`, `/api/*`) on the same process |
 
-Both containers are slim (no embed step; the index builds in-image, embeddings come from the publish
-pipeline), read Neon live, and re-verify the bearer themselves (`agent/auth.py`) before answering.
-`x-origin-token` gates Caddy. The containers read `DATABASE_URL`/`USER_STORE_URL` from their own
+`deploy/edge/` is **reference only, not deployed** (verified 2026-11-20); its `wrangler.jsonc` has no
+routes block and a plain deploy would claim both custom domains. `deploy/cloudflare/` is the retired
+pre-split single Worker, kept for rollback only.
+
+The container is slim (no embed step; the index builds in-image, embeddings come from the publish
+pipeline), reads `hilir-postgres-1` live, and re-verifies the bearer itself (`agent/auth.py`) before
+answering. `x-origin-token` gates Caddy. It reads `DATABASE_URL`/`USER_STORE_URL` from its own
 compose env — the former per-request `x-user-store-dsn` header was retired 2026-11-07.
-`deploy/cloudflare/` is the retired pre-split single Worker, kept for rollback only.
 
 
 ### Automation (`.github/workflows/`)

@@ -131,8 +131,9 @@ The read-only role and its grants survive reloads, so `--grant-readonly` is not 
 ## 6. Finishing a session
 
 1. `python tools/build.py && python -m pytest -q tests` pass.
-2. Update [STATUS.md](STATUS.md) (counts and a log entry) and, for new rules or owner decisions,
-   [DECISIONS.md](DECISIONS.md); add a [CHANGELOG.md](../CHANGELOG.md) entry for the release.
+2. Update [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md) (counts/map) and, for new rules or owner decisions,
+   [DECISIONS.md](DECISIONS.md); add a [CHANGELOG.md](../CHANGELOG.md) entry for the release. Session history is
+   archived at [STATUS.md](archive/2026-11-29/STATUS.md).
 3. Commit the records with the regenerated files, then push. The full checklist (including archive
    discipline and the Worker tests) is [DEVELOPMENT.md](DEVELOPMENT.md) §10.
 

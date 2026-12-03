@@ -3,9 +3,42 @@
 All notable releases of the library. Versions are calendar-based — `YYYY.MM.DD`, with a `.2`,
 `.3`… suffix when a day ships more than one release; a version is cut when a working session
 lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com/). Session
-detail lives in [docs/STATUS.md](docs/STATUS.md), owner decisions in
-[docs/DECISIONS.md](docs/DECISIONS.md); superseded documentation is archived under
+detail lives in [docs/archive/2026-11-29/STATUS.md](docs/archive/2026-11-29/STATUS.md), owner
+decisions in [docs/DECISIONS.md](docs/DECISIONS.md); superseded documentation is archived under
 [docs/archive/](docs/archive/) (see its README) and never deleted.
+
+
+## [2026.12.03] — 2026-12-03 — WWT joins the graph, the retired DSN stops crossing the UI hop, and the runbook matches the one-container estate
+
+**Taxonomy is single-sourced.** `agent/graph.py` and `agent/web.py` carried hand-maintained code
+lists that had missed WWT. The graph silently dropped every edge whose endpoint did not exist, so
+**100 `in_sector` edges** (36 cards, 27 sources, 37 register entries) were missing and the sector
+filter could not select WWT at all. Both now read `library.taxonomy_axes()` from `taxonomy.yaml`;
+the graph gains `sector:WWT` (**10,365 nodes, 36,020 edges**, up 100 edges) and the UI gains the
+WWT tile, colour and filter. A regression test now requires every taxonomy code to have a node and
+every card/source/register tag to resolve.
+
+**Retired DSN removed from the UI Worker.** `deploy/frontend` still set `x-user-store-dsn` on every
+request even though the container has read `USER_STORE_URL` from its own environment since
+2026-11-07 (and the backend Worker already strips it). The header and the Worker's unused
+`USER_STORE_URL`/`DATABASE_URL` bindings are gone; a static test pins the contract.
+
+**Newest catalog layers reachable.** `/products`, `/drawings` and `/materials` existed but were
+absent from the nav and the search-kind filter. They are now linked from the header and home page,
+their search results render, and the Postgres search path enriches the same three kinds instead of
+dropping them.
+
+**Docs and deploy script reconciled with production.** `docs/DEVELOPMENT.md`, `HOSTING.md`,
+`ARCHITECTURE.md`, `AUTH.md`, `POSTGRES.md` and `README.md` now describe the live estate: two
+Workers (`og-tech-library-ui` + `og-tech-library-api`; `deploy/edge` is reference-only), one
+consolidated `techlib-app-1`, self-hosted `hilir-postgres-1`, current record counts and the archived
+STATUS path. `deploy/local-images.sh` builds and ships the single `127.0.0.1:5000/hilir-techlib`
+image to `agent@100.125.84.102` instead of two ghcr images to the retired OVH host.
+
+Verified: `tools/build.py` 2,375 records valid; graph build 10,365 nodes / 36,020 edges with 100
+WWT `in_sector` edges; `pytest -q tests` **3,777 passed, 28 skipped**; frontend `npx tsc --noEmit`
+clean; `deploy/local-images.sh --dry-run` prints the single-image flow. Code and docs only in this
+entry — no production deploy was performed.
 
 
 ## [2026.11.26.4] — 2026-11-26 — A specification belongs to the record that read it; a keyword-only fallback says so

@@ -21,14 +21,14 @@ browser ──/login──▶ techlib-edge ──303──▶ https://access.hil
               verify locally (jose, EdDSA, iss + aud) ──▶ Authorization: Bearer … ──▶ container
                                                                                       │
                                                                    agent/auth.py verifies again
-                                                                   + userinfo email + Neon row = role
+                                                                   + userinfo email + library.account row = role
 ```
 
 ## Where the code lives
 
 | File | Job |
 |---|---|
-| `deploy/edge/src/index.ts` | one Worker, both hostnames; dispatches UI vs API handlers |
+| `deploy/edge/src/index.ts` | reference-only consolidation Worker (not deployed); would dispatch UI vs API on both hostnames |
 | `deploy/frontend/src/index.ts` | UI: `/login`, `/auth/callback`, `/logout`, token resolve/refresh, forwards the bearer |
 | `deploy/backend/src/index.ts` | API/MCP gate: verifies the bearer (jose) before anything crosses the tunnel |
 | `agent/auth.py` | container-side verifier (`PyJWT` + `PyJWKClient`, EdDSA), userinfo identity cache |
@@ -45,7 +45,7 @@ browser ──/login──▶ techlib-edge ──303──▶ https://access.hil
 | `APP_ORIGIN` | edge var | `https://techlib.hilir.app` — also the token's `aud` |
 | `AUDIENCE` | API worker var | comma list: `https://techlib.hilir.app,https://techlib-api.hilir.app` (registered **resource origins**, never a client name) |
 | `REQUIRED_SCOPE` | API worker var | `catalog:read` |
-| `USER_STORE_URL` | edge var → header | Neon DSN; roles live in `library.account` |
+| `USER_STORE_URL` | container env (VPS `.env`) | Postgres DSN for schema `library` on `hilir-postgres-1`; roles live in `library.account` |
 | `HILIR_AUDIENCE` | container env | comma list, same two origins (PyJWT accepts a list; default in `agent/auth.py`) |
 | `HILIR_CLIENT_ID` / `HILIR_CLIENT_SECRET` | container env (VPS `.env`) | the **techlib-api** client — used ONLY to introspect a person's opaque key at `POST /api/v2-introspect` (RFC 7662); without them keys fail closed |
 

@@ -2,7 +2,7 @@
 
 A curated catalog of public sources on oil, gas, petrochemical and energy technologies, built so AI agents can find, cite and read them.
 
-It holds **2,369 catalog sources** across 10 sectors (the eight energy sectors, IDC — data centres, and WWT — wastewater and water reuse) and 8 engineering disciplines, weighted toward Asia Pacific and Southeast Asia; a licence-tagged corpus of **253 collected documents** (one per source url — 207 open, 46 full-text-restricted); **402 technology cards** covering the 417-entry technology register; a **vendor directory of 1,342 records**; an **equipment catalog of 505 equipment classes** (including gas-fired boiler types and their components); and a **project catalog of 1,116 named projects and operating plants** (owners, contractors, capacities, milestones), a **product catalog of 361 vendor product lines with printed specifications**, and **345 citable process drawings (PFD/P&ID/schematics)**. A search index, a Postgres layer, an MCP server, a REST API and a web interface expose all of it to agents and people.
+It holds **2,375 catalog sources** across 10 sectors (the eight energy sectors, IDC — data centres, and WWT — wastewater and water reuse) and 8 engineering disciplines, weighted toward Asia Pacific and Southeast Asia; a licence-tagged corpus of **253 collected documents** (one per source url — 207 open, 46 full-text-restricted); **402 technology cards** covering the 417-entry technology register; a **vendor directory of 1,342 records**; an **equipment catalog of 533 equipment classes** (including gas-fired boiler types and their components); a **project catalog of 1,116 named projects and operating plants** (owners, contractors, capacities, milestones), a **product catalog of 458 vendor product lines with printed specifications**, **345 citable process drawings (PFD/P&ID/schematics)** and **249 engineering material records** with sourced properties. A search index, a Postgres layer, an MCP server, a REST API and a web interface expose all of it to agents and people.
 
 ## Documentation
 
@@ -12,21 +12,21 @@ It holds **2,369 catalog sources** across 10 sectors (the eight energy sectors, 
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Picking up development: environment, gates, publish pipeline, verification, where each kind of change goes |
 | [docs/AUTH.md](docs/AUTH.md) | **Auth is load-bearing.** The hilir Access model, where the code lives, what never to reintroduce |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Using the library: files, MCP server, REST, web UI, licence handling |
-| [docs/MCP.md](docs/MCP.md) | **Agent routing guide to the 26 MCP tools** — which tool answers which question, the four rules, worked answers, and the REST mirror |
+| [docs/MCP.md](docs/MCP.md) | **Agent routing guide to the 32 MCP tools** — which tool answers which question, the four rules, worked answers, and the REST mirror |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the parts fit together |
 | [docs/MAINTAINER_MANUAL.md](docs/MAINTAINER_MANUAL.md) | Adding sources, verifying terms, collecting, refreshing |
 | [docs/HOSTING.md](docs/HOSTING.md) | Topology, publishing, and the post-deploy verification (current-state section at the top) |
-| [docs/STATUS.md](docs/STATUS.md) | Current numbers, open items and the session log |
+| [docs/CURRENT-ARCHITECTURE.md](docs/CURRENT-ARCHITECTURE.md) | The current estate map; session history is archived at [docs/archive/2026-11-29/STATUS.md](docs/archive/2026-11-29/STATUS.md) |
 | [CHANGELOG.md](CHANGELOG.md) | What shipped in each release |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Owner decisions and the rules they set |
-| [docs/POSTGRES.md](docs/POSTGRES.md) | The Postgres/Neon layer: vectors, knowledge graph, read-only access |
+| [docs/POSTGRES.md](docs/POSTGRES.md) | The Postgres/vector/graph layer: vectors, knowledge graph, read-only access |
 | [docs/DATAVERSE.md](docs/DATAVERSE.md) | Exporting to Power Platform tables |
 
 ## Layout
 
 | Path | What it holds |
 | --- | --- |
-| `taxonomy.yaml` | Sector codes (UPS, MID, GAS, REF, PCH, PWR, H2, CCS), discipline codes (PRC, ROT, INS, MAT, HSE, DIG), sub-topics and regions |
+| `taxonomy.yaml` | Sector codes (UPS, MID, GAS, REF, PCH, PWR, H2, CCS, IDC, WWT), discipline codes (PRC, ROT, ELE, CIV, INS, MAT, HSE, DIG), sub-topics and regions |
 | `schema/` | JSON Schemas for sources, technology cards, vendors and equipment classes |
 | `catalog/sources/<id>.json` | One record per source; this is the source of truth |
 | `catalog/catalog.jsonl` | Generated: all records, one per line, for loaders and embedding pipelines |
@@ -42,12 +42,12 @@ It holds **2,369 catalog sources** across 10 sectors (the eight energy sectors, 
 | `collectors/` | Licence-aware collectors (see `collectors/README.md`) |
 | `agent/` | Search index, MCP server, REST API and web interface (see `agent/README.md`) |
 | `db/` | Postgres schema (`schema.sql`), admin layer (`library.sql`) and the read-only role (`readonly.sql`) |
-| `deploy/edge/` · `deploy/frontend/` · `deploy/backend/` | The three Workers: sign-in/edge, UI, and the API/MCP door |
-| `deploy/docker/` | The two container images (UI and API), built on the owner's Mac and streamed to the VPS by `deploy/local-images.sh` |
+| `deploy/frontend/` · `deploy/backend/` | The two live Workers: UI/sign-in, and the API/MCP door (`deploy/edge/` is reference-only, not deployed) |
+| `deploy/docker/` | The consolidated container image (`Dockerfile.frontend`), built on the owner's workstation and streamed to the VPS by `deploy/local-images.sh` |
 | `deploy/cloudflare/` | **Retired** pre-split single Worker, kept for rollback only (see docs/HOSTING.md) |
 | `tools/check_links.py` | Checks every catalog url and writes `catalog/index/link-check.md` |
 | `tools/build.py` | Validates every record and regenerates the generated files |
-| `tools/load_postgres.py` | Reloads the Neon Postgres layer from the same files |
+| `tools/load_postgres.py` | Reloads the `hilir-postgres-1` Postgres layer from the same files |
 | `tools/seed/*.psv`, `tools/seed_to_json.py` | The one-time seed lists the records were created from |
 
 ## Reuse levels
@@ -94,8 +94,8 @@ Terms findings are recorded as labels — e.g. terms-forbid-copying sites carry 
 
 ## Roadmap
 
-1. **Catalog (done):** taxonomy, schema, 2,369 records, generated indexes.
+1. **Catalog (done):** taxonomy, schema, 2,375 records, generated indexes.
 2. **Verification and corpus (ongoing):** records verified against live terms; collectors in `collectors/` (RSS, arXiv, OSTI, manual inbox) write licence-tagged Markdown into `corpus/<id>/`. See `collectors/README.md`.
 3. **Agent access (done):** SQLite FTS5 keyword index with optional embeddings, an MCP server with 32 tools, a REST API and an HTML interface, hosted at techlib.hilir.app / techlib-api.hilir.app behind hilir Access (open-licence text only).
-4. **Postgres layer (done):** pgvector, full-text search and a knowledge graph on Neon, reloaded from the files by `tools/load_postgres.py` and queried read-only by agents (`sql_query`) and the web console as role `og_mcp_read`. See [docs/POSTGRES.md](docs/POSTGRES.md).
+4. **Postgres layer (done):** pgvector, full-text search and a knowledge graph on self-hosted `hilir-postgres-1`, reloaded from the files by `tools/load_postgres.py` and queried read-only by agents (`sql_query`) and the web console as role `og_mcp_read`. See [docs/POSTGRES.md](docs/POSTGRES.md).
 5. **Vendors and equipment (ongoing):** 864 vendor records and 326 equipment classes, 216 product lines, 182 process drawings and 87 engineering materials (boilers including gas-fired fire-tube, water-tube, condensing hot-water and gas-conversion CFB types, their components — burners, drums, economisers, superheaters, deaerators, safety valves, fans, emissions control — plus compressors, pumps, turbines, data-centre electrical and ten wastewater classes); the next families arrive on the owner's word (decision #33).

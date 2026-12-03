@@ -1,6 +1,13 @@
 # Postgres, vectors and the knowledge graph
 
-An optional second home for the library: one Postgres database (works on Neon) that holds the catalog, the
+> **Current state (2026-12-03):** the live database is self-hosted **`hilir-postgres-1`**
+> (`pgvector/pgvector:pg18`, database `techlib`) on Leaseweb `100.125.84.102`, not Neon. The
+> container reads it through `DATABASE_URL` (role `og_mcp_read`, SELECT-only); `USER_STORE_URL`
+> (role `library_app`) reads and writes schema `library`. Neon is **retired** — the Neon sections
+> below are kept as history. Character-for-character the schema and loader are unchanged; only the
+> host moved (decision record: `AGENTS.md` §1–2).
+
+An optional second home for the library: one Postgres database that holds the catalog, the
 corpus passages, the technology cards, embeddings for semantic search (pgvector) and a graph that links every
 entry to the others. The files in the repository stay the master copy; the database is rebuilt from them.
 
@@ -79,10 +86,16 @@ Every node id is `<kind>:<key>`: `source:netl`, `document:corpus/...md`, `techno
 | `from_source` | document, source | document front matter |
 | `cites` | technology, source | the card's `sources[].source_id` |
 | `cites_document` | technology, document | a card source URL that equals a collected document's URL |
-| `supplied_by` | technology, org | the card's `suppliers` |
+| `supplied_by` | technology, product or material to org/vendor | the card's `suppliers`; a product's manufacturer; a material's suppliers |
 | `supplies` | vendor, technology | the vendor record's `technologies` list |
 | `supplies_equipment` | equipment, vendor | the equipment record's `vendors` |
 | `uses_equipment` | technology, equipment | the equipment record's `technologies` |
+| `used_in` | material, equipment | the material record's `equipment` |
+| `depicts` | drawing, equipment or technology | the drawing record's `equipment` / `technologies` |
+| `documents` | product, equipment | the product record's `equipment` |
+| `uses_technology` | project, technology | the project record's `technologies` |
+| `built_by`, `offtaker_of` | project, vendor | the project's owners/contractors and offtakers (`vendor_id`) |
+| `has_source` | org, source | a card supplier that names a catalogued `source_id` |
 | `alias_of` | org, vendor | a card supplier name matching a vendor record's name or aliases |
 | `realised_by` | register entry, technology | the register name matches a card name or alias |
 | `example_supplier` | register entry, org | the register's examples column; not verified |
@@ -104,10 +117,10 @@ psql "$DATABASE_URL" -f db/schema.sql    # once; idempotent (IF NOT EXISTS / OR 
 python tools/load_postgres.py
 ```
 
-Against Neon, load with the **unpooled** owner connection string; the pooled read-only DSN is for the
+Against the self-hosted instance, load with the **loader** DSN; the read-only DSN is for the
 server afterwards (see the next section). The load replaces every table in one transaction and runs
-inside a psycopg pipeline, which batches the round trips over the WAN: it finishes in about half a
-minute, where per-row round trips took 13+ minutes and the connection usually died first.
+inside a psycopg pipeline, which batches the round trips: it finishes in about half a minute, where
+per-row round trips took 13+ minutes and the connection usually died first.
 The schema itself is applied once with `psql -f db/schema.sql` (idempotent — safe to re-run); the
 loader only truncates and refills. Rules the load keeps:
 
@@ -129,11 +142,10 @@ python tools/load_postgres.py --grant-readonly   # binds the password, prints th
 
 The role and its grants (including `GRANT CONNECT`, resolved server-side by the DO block) come from
 db/readonly.sql; `--grant-readonly` binds only the password (through psycopg's `%s` quoting, so no
-secret is in the file, the repository or shell history). It is idempotent. The printed **pooled**
-read-only DSN is the one the server uses:
-keep it at `~/.config/hilir-tech-library/db-readonly.url` (mode 600, never in the repo) and set it as
-the Cloudflare secret (`tr -d '\n' < ~/.config/hilir-tech-library/db-readonly.url | npx wrangler secret
-put DATABASE_URL`, see docs/HOSTING.md).
+secret is in the file, the repository or shell history). It is idempotent. The printed read-only DSN
+is the one the server uses: keep it at `~/.config/hilir-tech-library/db-readonly.url` (mode 600,
+never in the repo) and put it in the container env as `DATABASE_URL` in
+`/srv/hilir/techlib/.env` (see docs/HOSTING.md).
 
 Three layers protect the database:
 
@@ -147,10 +159,11 @@ Who uses the role: the MCP tools `sql_query`, `db_catalog` and `graph_neighbors`
 `database not configured` when `DATABASE_URL` is unset), and the web pages under `/database` — row
 counts, the SQL console, hybrid search and the graph browser.
 
-The Neon project holding the data: `patient-dew-83888795`, branch `production`, region
-`ap-southeast-1` (Singapore).
+The live database is `hilir-postgres-1` (`pgvector/pgvector:pg18`, database `techlib`) on the
+Leaseweb VPS; the container's `DATABASE_URL` and `USER_STORE_URL` come from `/srv/hilir/techlib/.env`.
+The old Neon project `patient-dew-83888795` is retired.
 
-## Neon
+## Neon (historical — retired 2026-11-29)
 
 Done, 2026-10-26: project `patient-dew-83888795` (branch `production`, region `ap-southeast-1` —
 Singapore), Postgres 18.6. `db/schema.sql` creates the pgvector and pg_trgm extensions. Loaded:

@@ -10,7 +10,8 @@ Read in this order before you change anything:
 2. This file — environment, gates, publish.
 3. [AUTH.md](AUTH.md) — **before** touching sign-in, tokens, keys or sign-out.
 4. The document for your task (see the routing table in §3).
-5. [STATUS.md](STATUS.md) — what is done, what is open, what the last session did.
+5. [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md) — the compact current map; session history is in
+   [STATUS.md](archive/2026-11-29/STATUS.md) (archived 2026-11-29) and [CHANGELOG.md](../CHANGELOG.md).
 
 Repository: `tenunan-dev/hilir-tech-library` (private). Working branch at the time of writing:
 `phase4-auth`; `main` is the default branch. Never amend or force-push a commit you did not write —
@@ -25,9 +26,9 @@ concurrent sessions share this tree (see §8).
 | Catalog, cards, vendors, equipment | JSON files under `catalog/` | `tools/build.py`, `agent/library.py build` |
 | Corpus | Markdown with JSON front matter under `corpus/` | same |
 | Search index | `build/library.db` (generated, not committed) | `agent/library.py`, MCP, REST, web |
-| Postgres layer | schema `og` on Neon (rebuilt from the files) | `agent/pg.py` → MCP tools, REST, web pages |
-| Admin layer | schema `library` on Neon (`library.account`) | `agent/web.py` `/admin` |
-| Estate | three Cloudflare Workers + two containers on the VPS | browsers and machine clients |
+| Postgres layer | schema `og` on `hilir-postgres-1` (rebuilt from the files) | `agent/pg.py` → MCP tools, REST, web pages |
+| Admin layer | schema `library` on `hilir-postgres-1` (`library.account`) | `agent/web.py` `/admin` |
+| Estate | two Cloudflare Workers + one consolidated container on the Leaseweb VPS | browsers and machine clients |
 
 Files are the master copy. The database is disposable: `tools/load_postgres.py` truncates and
 reloads it from the files in one transaction. The only data that lives **only** in Postgres is
@@ -47,7 +48,7 @@ python3 -m venv .venv
 
 - **Always call `.venv/bin/python -m pytest`**, not a bare `pytest` — a stale shim on the owner's
   Mac shadows it.
-- `requirements-postgres.txt` is only needed for the Neon loader and the Postgres tests.
+- `requirements-postgres.txt` is only needed for the Postgres loader and the Postgres tests.
 
 Node side (only for the Workers and container images):
 
@@ -72,11 +73,11 @@ Worker secrets set with `wrangler secret put`. If you need one you do not have, 
 | Search / ranking | `agent/library.py`, `agent/embed.py` | rebuild index, tests |
 | MCP tool | `agent/server.py` (+ the module it calls) | tests, then the publish cycle if it needs data |
 | REST route | `agent/api.py` | tests |
-| Web page | `agent/web.py` | tests (render parity if it reads Neon) |
-| Postgres schema or loader | `db/schema.sql`, `tools/load_postgres.py`, `agent/graph.py` | schema pre-flight, tests, Neon reload |
+| Web page | `agent/web.py` | tests (render parity if it reads Postgres) |
+| Postgres schema or loader | `db/schema.sql`, `tools/load_postgres.py`, `agent/graph.py` | schema pre-flight, tests, Postgres reload |
 | **Auth, tokens, cookies, sign-out** | `deploy/edge`, `deploy/frontend`, `deploy/backend`, `agent/auth.py`, `agent/server.py` | read [AUTH.md](AUTH.md) first; **owner ask required**; run the auth verification |
 | Container images | `deploy/docker/Dockerfile.frontend`, `Dockerfile.backend` | `deploy/local-images.sh` — Mac build → `vps load` → `sudo vps up techlib` |
-| Docs | `docs/`, `README.md`, `AGENTS.md`, `CLAUDE.md` | update `STATUS.md`, `CHANGELOG.md`, archive superseded versions |
+| Docs | `docs/`, `README.md`, `AGENTS.md`, `CLAUDE.md` | update `CURRENT-ARCHITECTURE.md`, `CHANGELOG.md`, archive superseded versions |
 
 **Never hand-edit generated files:** `catalog/catalog.jsonl`, `catalog/index/*`,
 `catalog/vendors.jsonl`, `catalog/equipment.jsonl`, `catalog/technologies.jsonl`, `build/*`.
@@ -98,7 +99,7 @@ What the tests protect, so you know when a failure is your fault:
 | `test_technologies.py` | card rules, register coverage, every corpus doc has a summary |
 | `test_vendors.py`, `test_equipment.py` | record shape, enum values, source links |
 | `test_graph.py` | graph builds, ≤40% of cards without a catalogued citation |
-| `test_pg.py`, `test_render_parity.py` | Neon layer; parity suite needs `TEST_DATABASE_URL` (scratch DB only) |
+| `test_pg.py`, `test_render_parity.py` | Postgres layer; parity suite needs `TEST_DATABASE_URL` (scratch DB only) |
 | `test_server_http.py`, `test_api.py`, `test_web.py` | MCP/REST/web surfaces |
 | `deploy/backend/tests/machine-gate.test.ts` | the API door: JWT audience, estate key, header re-attachment |
 
@@ -110,7 +111,7 @@ Data changes and code changes publish differently. Decide which one you have.
 
 ### 5a. Data only (cards, corpus, vendors, equipment, sources) — no deploy
 
-From the repository root, with `DATABASE_URL` exported as the **owner (unpooled)** DSN:
+From the repository root, with `DATABASE_URL` exported as the **loader** DSN:
 
 ```bash
 python tools/build.py
@@ -119,24 +120,23 @@ python agent/embed.py --incremental          # vectors cached by (kind, ref) + t
 python tools/load_postgres.py --embeddings sqlite
 ```
 
-Expect a few minutes, not a deploy. Both containers read Neon live, so the change is visible on the
-UI and the API as soon as the load commits. This is the normal path and the reason the split
-exists (decision #34). Verify with a search on both doors **and a row count** — `/api/version` alone
-does not prove the data landed.
+Expect a few minutes, not a deploy. The container reads `hilir-postgres-1` live, so the change is
+visible on the UI and the API as soon as the load commits. This is the normal path and the reason
+the database exists (decision #34). Verify with a search on both doors **and a row count** —
+`/api/version` alone does not prove the data landed.
 
-**Never add `--include-restricted` for the shared Neon.** The flag is for a database nobody else can
-read (decision 24); the hosted layer serves open-licence text only. A load with the flag put 46
+**Never add `--include-restricted` for the shared database.** The flag is for a database nobody else
+can read (decision 24); the hosted layer serves open-licence text only. A load with the flag put 46
 restricted documents and 13,192 chunks into the shared database on 2026-11-26.
 
 **A data publish has no rollback artefact.** The loader truncates and refills in one transaction:
 there is no image tag and no snapshot to revert to, and the load is destructive by design. Recovery is
-re-running it from an older checkout — take a `pg_dump` or a Neon branch first when the publish is
-risky.
+re-running it from an older checkout — take a `pg_dump` first when the publish is risky.
 
-**Prove whether the runtime actually moved** (a data publish must leave the containers alone):
+**Prove whether the runtime actually moved** (a data publish must leave the container alone):
 
 ```bash
-ssh -i ~/.ssh/agent_dsh agent@15.235.248.33 'sudo vps status; grep techlib /var/log/vps-deploy.log | tail -2'
+ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo vps status; grep techlib /var/log/vps-deploy.log | tail -2'
 ```
 
 `vps status` gives the container uptimes; the deploy log is world-readable and records `id=… digest=…`
@@ -147,7 +147,6 @@ per ship, so a data publish adds no line and the last line names the image actua
 ### 5b. Code only (Python agent, Worker) — deploy the changed piece
 
 ```bash
-cd deploy/edge     && npx wrangler deploy
 cd deploy/frontend && npx wrangler deploy
 cd deploy/backend  && npx wrangler deploy
 ```
@@ -155,17 +154,23 @@ cd deploy/backend  && npx wrangler deploy
 Deploy only the Worker you changed. A Worker deploy takes seconds and does **not** rebuild the
 container image.
 
+**Never deploy `deploy/edge`.** It is reference-only and not live (verified 2026-11-20); its
+`wrangler.jsonc` claims both custom domains, so a plain deploy would re-point them away from the
+live `og-tech-library-ui` + `og-tech-library-api` pair. Read that file's header if consolidation is
+ever finished deliberately.
+
 ### 5c. Container code (anything under `agent/`, `deploy/docker/`, `catalog` baked into the image)
 
 ```bash
-deploy/local-images.sh            # build both for linux/amd64 → load both → sudo vps up techlib → gate
+deploy/local-images.sh            # build one image for linux/amd64 → load → sudo vps up techlib → gate
 ```
 
-The script builds with the ghcr tags the VPS compose already references, streams both images in one
+The script builds `deploy/docker/Dockerfile.frontend` with the tag `/srv/hilir/techlib` references
+(`127.0.0.1:5000/hilir-techlib:latest`), streams it in one
 `docker save | gzip | ssh 'gunzip | sudo vps load'`, then activates with `sudo vps up techlib`
-(health-gated, auto-rollback, digest logged). **Never `sudo vps deploy techlib` after it** — that
-pulls `:latest` from ghcr and overwrites what was just loaded. `--build-only`, `--ship-only` and
-`--dry-run` are documented in its header.
+(health-gated, digest logged). **Never `sudo vps deploy techlib` after it** — that pulls `:latest`
+from a registry and overwrites what was just loaded. `--build-only`, `--ship-only` and `--dry-run`
+are documented in its header.
 
 **Rollback is banked by the script.** Before each build it tags the current `:latest` as
 `:rollback` and includes that tag in the same archive, so after a ship the box holds `:latest` (new)
@@ -174,20 +179,19 @@ and the agent cannot `docker tag` on the box (sudo is `vps *` only), which is wh
 Revert:
 
 ```bash
-# from this Mac
-docker tag ghcr.io/tenunan-dev/hilir-tech-library-api:rollback ghcr.io/tenunan-dev/hilir-tech-library-api:latest
-docker tag ghcr.io/tenunan-dev/hilir-tech-library-ui:rollback  ghcr.io/tenunan-dev/hilir-tech-library-ui:latest
+# from this workstation
+docker tag 127.0.0.1:5000/hilir-techlib:rollback 127.0.0.1:5000/hilir-techlib:latest
 deploy/local-images.sh --ship-only
 # or on the box, as the owner
-sudo docker tag <ref>:rollback <ref>:latest && sudo vps up techlib
+sudo docker tag 127.0.0.1:5000/hilir-techlib:rollback 127.0.0.1:5000/hilir-techlib:latest && sudo vps up techlib
 ```
 
 GitHub is repo storage only (decision #39): no workflow builds or ships, so nothing here waits on a
-push. The emulated build is quick — the two Dockerfiles share identical final stages, so the second
-image reuses the first one's layers; expect a few minutes, not tens.
+push. The emulated build is one image (the split-era `Dockerfile.backend` is not built); expect a few
+minutes on a warm cache, not tens.
 
-Expect both containers `Up (healthy)`. Keep traffic low for a minute after the swap: a single-instance
-container needs the old instance to sleep and cycle.
+Expect `techlib-app-1` and `hilir-postgres-1` both `Up (healthy)`. Keep traffic low for a minute
+after the swap: a single-instance container needs the old instance to sleep and cycle.
 
 ## 6. Verification after a deploy — the 60-second check
 
@@ -234,8 +238,8 @@ Report the HTTP status codes you actually saw. "Deployed" is not "verified".
 | `pytest: command not found` or the wrong interpreter | Use `.venv/bin/python -m pytest` |
 | `wrangler` says "Login failed with code: 1" | A stale certificate: `security delete-internet-password -s registry.cloudflare.com`, then retry |
 | Generated files look stale (tests fail, `git diff` shows churn) | You changed records but did not run `tools/build.py`; run it and commit the output. Nothing catches this for you now — the push-time `validate` workflow is manual-only (decision #39) |
-| `/api/version` numbers do not match the repo | The Neon reload did not run, or it ran before `tools/build.py`; rerun §5a in order |
-| Web page shows the "fallback index" notice | Neon unreachable from the container; check `DATABASE_URL` on the Worker and the Neon project state |
+| `/api/version` numbers do not match the repo | The Postgres reload did not run, or it ran before `tools/build.py`; rerun §5a in order |
+| Web page shows the "fallback index" notice | `hilir-postgres-1` unreachable from the container; check `DATABASE_URL` in `/srv/hilir/techlib/.env` and the database health |
 | Search returns no chunks for a source you just collected | `agent/library.py build` was not rerun, or the document lacks a `summary` (tests fail) |
 | Card rejected by `build.py` | Name/alias must match a register entry; `sector` must be in the enum; a `source_id` must exist; a USD cost needs a `year` |
 | `load_postgres.py` fails mid-schema | A SQL comment containing `;` breaks the statement splitter; keep comments out of statement bodies |
@@ -245,8 +249,10 @@ Report the HTTP status codes you actually saw. "Deployed" is not "verified".
 Anyone picking this up has only the files. Do all of these:
 
 1. `tools/build.py` and `pytest` green; Worker tests green if you touched TypeScript.
-2. [STATUS.md](STATUS.md): update the counts, add a log entry at the top in the established format
-   (Did / Verified / Failed / Next) — including the exact error text of anything that failed.
+2. [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md): update the map and counts; session history lives in
+   [STATUS.md](archive/2026-11-29/STATUS.md) — add new dated entries there only if the archive convention is
+   deliberately reopened. Newest entry on top in the established format (Did / Verified / Failed / Next) —
+   including the exact error text of anything that failed.
 3. [CHANGELOG.md](../CHANGELOG.md): an entry under today's version (`YYYY.MM.DD`, or `.N` if the
    day already has a release).
 4. [DECISIONS.md](DECISIONS.md): a new numbered row for any owner decision or new rule (never edit
@@ -257,7 +263,8 @@ Anyone picking this up has only the files. Do all of these:
 
 ## 11. Where to start right now
 
-Open items live in [STATUS.md](STATUS.md) under "Handover" and "Open items". The standing main
+Open items live in the archived [STATUS.md](archive/2026-11-29/STATUS.md) under "Handover" and "Open items", and
+in the `Next/Open` line of the latest `AGENTS.md` handoff. The standing main
 effort is source discovery ([SOURCE_DISCOVERY_PLAN.md](SOURCE_DISCOVERY_PLAN.md), decision #30);
 equipment families beyond the first eight wait on the owner (decision #33). Owner-only items are
 marked as such — do not guess at them; ask.

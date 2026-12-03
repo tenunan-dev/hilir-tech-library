@@ -151,7 +151,7 @@ Always cite the `url`. Records marked `unverified` have not had their terms chec
 
 ## 3. What is in it
 
-See `catalog/index/README.md` for current numbers and [STATUS.md](STATUS.md) for what has been collected. The corpus currently holds metadata and abstracts from OSTI and arXiv; most catalog sources are reference links.
+See `catalog/index/README.md` for current numbers and [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md) for the live map; session history is in the archived [STATUS.md](archive/2026-11-29/STATUS.md). The corpus currently holds metadata and abstracts from OSTI and arXiv; most catalog sources are reference links.
 
 ## 4. Keeping your copy current
 
