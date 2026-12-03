@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "agent"))
 sys.path.insert(0, str(ROOT / "tools"))
 import graph  # noqa: E402
+import library  # noqa: E402
 import technologies  # noqa: E402
 
 
@@ -26,6 +27,40 @@ def test_every_edge_joins_known_nodes(built):
     assert len(ids) == len(nodes)
     assert all(e["src"] in ids and e["dst"] in ids for e in edges)
     assert len({(e["src"], e["dst"], e["rel"]) for e in edges}) == len(edges)
+
+
+def test_every_taxonomy_code_has_its_node(built):
+    """A sector added to taxonomy.yaml must get a node: WWT was missing from a hardcoded set
+    and its 100 in_sector edges were silently dropped (2026-12-03)."""
+    ids = {n["id"] for n in built[0]}
+    sectors, disciplines, regions = library.taxonomy_axes()
+    assert {f"sector:{c}" for c in sectors} <= ids
+    assert {f"discipline:{c}" for c in disciplines} <= ids
+    assert {f"region:{c}" for c in regions} <= ids
+
+
+def test_every_card_source_and_register_tag_resolves(built):
+    ids = {n["id"] for n in built[0]}
+    edges = {(e["src"], e["dst"], e["rel"]) for e in built[1]}
+    missing = []
+    for card in technologies.load_cards():
+        src, dst = f"technology:{card['id']}", graph.code_node(card["sector"])
+        if (src, dst, "in_sector") not in edges:
+            missing.append((src, dst))
+    for rec in library.load_records():
+        for code in rec.get("sectors", []):
+            if f"sector:{code}" not in ids:
+                missing.append((f"source:{rec['id']}", f"sector:{code}"))
+        for code in rec.get("disciplines", []):
+            if f"discipline:{code}" not in ids:
+                missing.append((f"source:{rec['id']}", f"discipline:{code}"))
+        for code in rec.get("regions", []):
+            if f"region:{code}" not in ids:
+                missing.append((f"source:{rec['id']}", f"region:{code}"))
+    for entry in technologies.load_register(cards=technologies.load_cards()):
+        if f"sector:{entry['code']}" not in ids and f"discipline:{entry['code']}" not in ids:
+            missing.append((graph.register_id(entry), entry["code"]))
+    assert not missing, missing
 
 
 def test_every_card_and_register_entry_is_linked(built):

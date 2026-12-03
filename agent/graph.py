@@ -68,12 +68,16 @@ class Graph:
             self.edges.setdefault((src, dst, rel), {"src": src, "dst": dst, "rel": rel, "weight": weight, "props": props})
 
 
-SECTOR_CODES = {"UPS", "MID", "GAS", "REF", "PCH", "PWR", "H2", "CCS", "IDC"}
+SECTOR_CODES, DISCIPLINE_CODES, REGION_CODES = library.taxonomy_axes()
 
 
 def code_node(code):
-    """Node id of a sector or cross-cutting discipline code."""
-    return f"{'sector' if code in SECTOR_CODES else 'discipline'}:{code}"
+    """Node id of a sector, cross-cutting discipline or region code."""
+    if code in SECTOR_CODES:
+        return f"sector:{code}"
+    if code in DISCIPLINE_CODES:
+        return f"discipline:{code}"
+    return f"region:{code}"
 
 
 def build_graph(root=None, corpus=None):
@@ -94,9 +98,8 @@ def build_graph(root=None, corpus=None):
                url=v.get("url", ""), products=v.get("products", []))
 
     for code, name in labels.items():
-        kind = "sector" if code in SECTOR_CODES else (
-            "discipline" if code in {"PRC", "ROT", "ELE", "CIV", "INS", "MAT", "HSE", "DIG"} else "region")
-        g.node(f"{kind}:{code}", kind, name)
+        node_id = code_node(code)
+        g.node(node_id, node_id.split(":", 1)[0], name)
     for code, name in library.COUNTRIES.items():
         g.node(f"country:{code}", "country", name.rsplit(" ", 1)[0] if code in ("GB", "US") else name)
 

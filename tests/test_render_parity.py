@@ -138,6 +138,27 @@ def test_equipment_parity(monkeypatch):
 
 
 @needs_db
+def test_products_parity(monkeypatch):
+    sqlite_html, neon_html, _ = _render(monkeypatch, "/products")
+    ids = lambda html: set(re.findall(r'<h3>[^<]+ <span class="muted small">([a-z0-9-]+)</span>', html))  # noqa: E731
+    assert ids(sqlite_html) == ids(neon_html), "the same product ids render from both layers"
+
+
+@needs_db
+def test_drawings_parity(monkeypatch):
+    sqlite_html, neon_html, _ = _render(monkeypatch, "/drawings")
+    urls = lambda html: set(re.findall(r'<h3><a href="([^"]+)" target="_blank"', html))  # noqa: E731
+    assert urls(sqlite_html) == urls(neon_html), "the same drawing URLs render from both layers"
+
+
+@needs_db
+def test_materials_parity(monkeypatch):
+    sqlite_html, neon_html, _ = _render(monkeypatch, "/materials")
+    ids = lambda html: set(re.findall(r'<h3>[^<]+ <span class="muted small">([a-z0-9-]+)</span>', html))  # noqa: E731
+    assert ids(sqlite_html) == ids(neon_html), "the same material ids render from both layers"
+
+
+@needs_db
 def test_register_parity(monkeypatch):
     sqlite_html, neon_html, _ = _render(monkeypatch, "/register")
     count = lambda html: int(re.search(r"(\d+) register entries", html).group(1))  # noqa: E731

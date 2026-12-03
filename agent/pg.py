@@ -853,6 +853,9 @@ def search_vector_count() -> int:
                             + (SELECT count(*) FROM vendor WHERE embedding IS NOT NULL)
                             + (SELECT count(*) FROM equipment WHERE embedding IS NOT NULL)
                             + (SELECT count(*) FROM project WHERE embedding IS NOT NULL)
+                            + (SELECT count(*) FROM product WHERE embedding IS NOT NULL)
+                            + (SELECT count(*) FROM drawing WHERE embedding IS NOT NULL)
+                            + (SELECT count(*) FROM material WHERE embedding IS NOT NULL)
                             + (SELECT count(*) FROM source WHERE embedding IS NOT NULL)""")
         return cur.fetchone()[0]
 
@@ -897,7 +900,8 @@ def search_library(q: str, kind: str = "all", sector: str | None = None, limit: 
     """library.search equivalent from Neon: hybrid_search ranking (with the same filters), then
     one enrichment query per kind so rows carry the fields the web page and REST render
     (licence, snippet, roles, ...)."""
-    kinds = ("source", "chunk", "technology", "vendor", "equipment", "project") if kind == "all" else (kind,)
+    kinds = ("source", "chunk", "technology", "vendor", "equipment", "project", "product", "drawing", "material") \
+        if kind == "all" else (kind,)
     hits = hybrid_search(q, min(max(1, int(limit)), 50), qvec, sector, discipline, region, reuse_level,
                           None if kind == "all" else kind)
     by_kind = {}
@@ -960,6 +964,47 @@ def search_library(q: str, kind: str = "all", sector: str | None = None, limit: 
                            "hint": "Call get_project for capacities, capex, owners, milestones and sources."}
                     row.update(project_records.summary(_jsonb(rec)))
                     row["title"] = h["title"]
+                    out.append(row)
+        if "product" in by_kind:
+            import products as product_records
+            cur.execute("SELECT id, name, record FROM product WHERE id = ANY(%s)", (by_kind["product"],))
+            by_id = {r[0]: r for r in cur.fetchall()}
+            for h in hits:
+                if h["kind"] == "product" and h["ref"] in by_id:
+                    _, name, rec = by_id[h["ref"]]
+                    row = {"kind": "product", "ref": h["ref"], "title": name, "score": round(h["score"], 4),
+                           "licence": "Library's own curated product record; cite the sources listed in the record",
+                           "reuse_level": "full-text-open", "permitted_use": "any",
+                           "hint": "Call get_product for every printed parameter with its exact basis and OEM datasheet URL."}
+                    row.update(product_records.summary(_jsonb(rec)))
+                    row["title"] = name
+                    out.append(row)
+        if "drawing" in by_kind:
+            import drawings as drawing_records
+            cur.execute("SELECT id, title, licence, reuse_level, record FROM drawing WHERE id = ANY(%s)", (by_kind["drawing"],))
+            by_id = {r[0]: r for r in cur.fetchall()}
+            for h in hits:
+                if h["kind"] == "drawing" and h["ref"] in by_id:
+                    _, title, licence, reuse, rec = by_id[h["ref"]]
+                    row = {"kind": "drawing", "ref": h["ref"], "title": title, "score": round(h["score"], 4),
+                           "licence": licence, "reuse_level": reuse or "catalog-only", "permitted_use": "unstated",
+                           "hint": "Call get_drawing for the diagram's scope and where it is published."}
+                    row.update(drawing_records.summary(_jsonb(rec)))
+                    row["title"] = title
+                    out.append(row)
+        if "material" in by_kind:
+            import materials as material_records
+            cur.execute("SELECT id, name, record FROM material WHERE id = ANY(%s)", (by_kind["material"],))
+            by_id = {r[0]: r for r in cur.fetchall()}
+            for h in hits:
+                if h["kind"] == "material" and h["ref"] in by_id:
+                    _, name, rec = by_id[h["ref"]]
+                    row = {"kind": "material", "ref": h["ref"], "title": name, "score": round(h["score"], 4),
+                           "licence": "Library's own curated material record; cite the sources listed in the record",
+                           "reuse_level": "full-text-open", "permitted_use": "any",
+                           "hint": "Call get_material for the property values, basis and sources."}
+                    row.update(material_records.summary(_jsonb(rec)))
+                    row["title"] = name
                     out.append(row)
         if "source" in by_kind:
             cur.execute("SELECT id, url, licence, reuse_level, permitted_use, record->'sectors', record->'regions', record->'disciplines' FROM source WHERE id = ANY(%s)", (by_kind["source"],))

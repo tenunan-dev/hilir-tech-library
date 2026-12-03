@@ -203,6 +203,16 @@ def doc_sectors(title, body, inherited):
     return list(inherited) if len(inherited) <= 2 else found
 
 
+def taxonomy_axes():
+    """(sectors, disciplines, regions) code lists, in taxonomy.yaml order.
+
+    The single source for the graph and the web filters, so adding a sector cannot leave an
+    older hardcoded copy behind (WWT was missing from two of them until 2026-12-03).
+    """
+    tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
+    return list(tax["sectors"]), list(tax["disciplines"]), list(tax.get("regions") or {})
+
+
 def taxonomy_labels():
     tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
     labels = {code: info["name"] for code, info in {**tax["sectors"], **tax["disciplines"]}.items()}

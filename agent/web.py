@@ -50,12 +50,16 @@ import vendors as vendor_records
 
 # keep in sync with the edge: deploy/frontend/src/index.ts (UI_PREFIXES)
 PREFIXES = ("/search", "/technologies", "/compare", "/export", "/database", "/glossary", "/standards", "/vendors", "/equipment", "/projects", "/products", "/drawings", "/materials", "/register", "/sources", "/documents", "/gaps", "/admin", "/account")
-SECTOR_SELECT = ["UPS", "MID", "GAS", "REF", "PCH", "PWR", "H2", "CCS", "IDC", "PRC", "ROT", "ELE", "CIV", "INS", "MAT", "HSE", "DIG"]
+SECTORS, DISCIPLINES, REGIONS = library.taxonomy_axes()
+SECTOR_SELECT = list(SECTORS)
+DISCIPLINE_SELECT = list(DISCIPLINES)
+REGION_SELECT = list(REGIONS)
 MATURITIES = ["commercial", "demonstration", "pilot", "lab"]
 REUSE_LEVELS = ["full-text-open", "full-text-restricted", "summary-only", "catalog-only"]
 GAP_FIELDS = ["trl", "performance", "costs", "reference_plants", "suppliers", "status", "process", "other", "card"]
 SECTOR_COLORS = {"UPS": "#8a6d3b", "MID": "#5e8f5e", "GAS": "#b0703a", "REF": "#7d6ba8", "PCH": "#4f8fa8",
-                 "PWR": "#c8963e", "H2": "#3e8fc8", "CCS": "#5aa08a"}
+                 "PWR": "#c8963e", "H2": "#3e8fc8", "CCS": "#5aa08a", "IDC": "#9a86c8",
+                 "WWT": "#4aa3a8"}
 COLOR_FALLBACK = "#5a6b7b"
 # Categorized navigation: two dropdown groups in the header (pure <details>, no JS) plus the
 # account area rendered by _page. Keep hrefs in step with the routes below.
@@ -63,6 +67,9 @@ NAV_GROUPS = (
     ("Library", (("Technologies", "/technologies"), ("Compare", "/compare"), ("Register", "/register"),
                  ("Vendors", "/vendors"),
                  ("Equipment", "/equipment"),
+                 ("Products", "/products"),
+                 ("Drawings", "/drawings"),
+                 ("Materials", "/materials"),
                  ("Projects", "/projects"),
                  ("Sources", "/sources"), ("Documents", "/documents"), ("Standards", "/standards"),
             ("Glossary", "/glossary"), ("Gaps", "/gaps"))),
@@ -75,7 +82,7 @@ DATABASE_TABS = (("Overview", "/database"), ("SQL console", "/database/sql"), ("
                  ("Network", "/database/graph"), ("Atlas", "/database/map"), ("API reference", "/database/api"))
 HOME_SECTORS = (("UPS", "upstream"), ("MID", "midstream"), ("GAS", "gas processing & LNG"), ("REF", "refining"),
                 ("PCH", "petrochemicals"), ("PWR", "power"), ("H2", "hydrogen"), ("CCS", "carbon capture"),
-                ("IDC", "data centres"))
+                ("IDC", "data centres"), ("WWT", "wastewater & water reuse"))
 RELS = ["published_by", "in_sector", "covers_discipline", "in_region", "in_country", "from_source", "cites",
         "cites_document", "supplied_by", "realised_by", "example_supplier", "alternative_to", "mentions",
         "has_gap", "look_in", "supplies", "supplies_equipment", "uses_equipment", "alias_of", "similar_to"]
@@ -1175,13 +1182,14 @@ def _bad_request(message) -> HTMLResponse:
 
 
 SECTOR_OPTIONS = [("", "any sector")] + [(c, c) for c in SECTOR_SELECT]
-DISCIPLINE_SELECT = ["PRC", "ROT", "ELE", "CIV", "INS", "MAT", "HSE", "DIG"]
 DISCIPLINE_OPTIONS = [("", "any discipline")] + [(c, c) for c in DISCIPLINE_SELECT]
-REGION_SELECT = ["global", "apac", "sea", "me", "eu", "na", "latam", "af"]
 REGION_OPTIONS = [("", "any region")] + [(c, c) for c in REGION_SELECT]
+# The register and source filters accept either axis ("code" is a sector or a discipline tag).
+CODE_OPTIONS = [("", "any sector or discipline")] + [(c, c) for c in SECTOR_SELECT + DISCIPLINE_SELECT]
 MATURITY_OPTIONS = [("", "any maturity")] + [(m, m) for m in MATURITIES]
 KIND_OPTIONS = [("all", "all"), ("source", "source"), ("chunk", "chunk"), ("technology", "technology"),
-                ("vendor", "vendor"), ("equipment", "equipment")]
+                ("vendor", "vendor"), ("equipment", "equipment"), ("project", "project"),
+                ("product", "product"), ("drawing", "drawing"), ("material", "material")]
 REUSE_OPTIONS = [("", "any reuse level")] + [(r, r) for r in REUSE_LEVELS]
 FIELD_OPTIONS = [("", "any field")] + [(f, f) for f in GAP_FIELDS]
 CARD_STATE_OPTIONS = [("", "any card state"), ("no", "no card"), ("yes", "with card")]
@@ -1202,7 +1210,8 @@ def routes(tools) -> list:
         library_rows = "".join(f'<a class="arow" href="{href}"><span class="t">{esc(label)}</span>'
                                f'<span class="sp"></span><span class="arr">→</span></a>' for label, href in (
             ("Technologies", "/technologies"), ("Compare", "/compare"), ("Register", "/register"),
-            ("Vendors", "/vendors"), ("Equipment", "/equipment"), ("Projects", "/projects"),
+            ("Vendors", "/vendors"), ("Equipment", "/equipment"), ("Products", "/products"),
+            ("Drawings", "/drawings"), ("Materials", "/materials"), ("Projects", "/projects"),
             ("Sources", "/sources"), ("Documents", "/documents"), ("Standards", "/standards"),
             ("Glossary", "/glossary"), ("Gaps", "/gaps")))
         database_rows = "".join(f'<a class="arow" href="{href}"><span class="t">{esc(label)}</span>'
@@ -1245,11 +1254,14 @@ def routes(tools) -> list:
             note = "" if semantic else ' <span class="muted small">vectors appear once the index is embedded</span>'
             sections = []
             for title, want in (("Technologies", "technology"), ("Vendors", "vendor"), ("Equipment", "equipment"),
-                                ("Sources", "source"), ("Passages", "chunk")):
+                                ("Projects", "project"), ("Products", "product"), ("Drawings", "drawing"),
+                                ("Materials", "material"), ("Sources", "source"), ("Passages", "chunk")):
                 hits = [r for r in results if r.get("kind") == want]
                 if hits:
                     render = _tech_row if want == "technology" else _vendor_row if want == "vendor" else \
-                        _equipment_row if want == "equipment" else \
+                        _equipment_row if want == "equipment" else _project_row if want == "project" else \
+                        _product_row if want == "product" else _drawing_row if want == "drawing" else \
+                        _material_row if want == "material" else \
                         _source_row if want == "source" else _chunk_row
                     sections.append(_section(title, '<ul class="hits">' + "".join(render(r) for r in hits) + "</ul>"))
             body += [_section("", f"<p>{mode}{note}</p>")]
@@ -1807,7 +1819,7 @@ def routes(tools) -> list:
             f"<td>{_maturity_badge(e.get('maturity'))}</td><td>{esc(e.get('examples'))}</td></tr>"
             for e in entries)
         body = ('<section class="card"><form class="filters" method="get" action="/register">'
-                + _select("code", SECTOR_OPTIONS, code) + _select("maturity", MATURITY_OPTIONS, maturity)
+                + _select("code", CODE_OPTIONS, code) + _select("maturity", MATURITY_OPTIONS, maturity)
                 + _select("card", CARD_STATE_OPTIONS, card_state)
                 + f' <input type="search" name="q" value="{esc(query)}" placeholder="name, area or examples" size="18">'
                 + ' <button type="submit">Filter</button></form>'
@@ -1833,7 +1845,7 @@ def routes(tools) -> list:
             f"<td>{_badge(i.get('reuse_level'))}</td><td>{esc(i.get('quality_tier'))}</td>"
             f'<td>{esc(i.get("docs")) if i.get("docs") else "&mdash;"}</td></tr>' for i in items)
         body = ('<section class="card"><form class="filters" method="get" action="/sources">'
-                + _select("code", SECTOR_OPTIONS, code) + _select("reuse_level", REUSE_OPTIONS, reuse)
+                + _select("code", CODE_OPTIONS, code) + _select("reuse_level", REUSE_OPTIONS, reuse)
                 + _select("docs", DOCS_OPTIONS, docs_state)
                 + f' <input type="text" name="region" value="{esc(region)}" placeholder="region, e.g. sea" size="12">'
                 + ' <button type="submit">Filter</button></form>'
@@ -2424,6 +2436,55 @@ def _equipment_row(hit) -> str:
         out.append(f'<br><span class="muted small">Vendors: {esc(", ".join(hit["vendors"]))}</span>')
     if hit.get("hint"):
         out.append(f'<br><span class="muted small">{esc(hit["hint"])}</span>')
+    out.append("</li>")
+    return "".join(out)
+
+
+def _project_row(hit) -> str:
+    ref = hit.get("ref") or ""
+    name = hit.get("name") or hit.get("title") or ref
+    href = f"/projects?q={urllib.parse.quote(name, safe='')}"
+    out = [f'<li><a href="{href}">{esc(name)}</a> ', _pill(hit.get("status"))]
+    if hit.get("country"):
+        out.append(f' <span class="muted">{esc(hit["country"])}</span>')
+    if hit.get("location"):
+        out.append(f' <span class="muted small">{esc(hit["location"])}</span>')
+    out.append("</li>")
+    return "".join(out)
+
+
+def _product_row(hit) -> str:
+    ref = hit.get("ref") or ""
+    href = f"/products?id={urllib.parse.quote(ref, safe='')}"
+    out = [f'<li><a href="{href}">{esc(hit.get("name") or hit.get("title") or ref)}</a> ',
+           f'<span class="muted">{esc(hit.get("manufacturer") or "")}</span> ',
+           _pill(hit.get("product_type"))]
+    if hit.get("spec_metrics"):
+        out.append(f'<br><span class="muted small">Specs: {esc(", ".join(hit["spec_metrics"]))}</span>')
+    out.append("</li>")
+    return "".join(out)
+
+
+def _drawing_row(hit) -> str:
+    ref = hit.get("ref") or ""
+    title = hit.get("title") or hit.get("name") or ref
+    url = hit.get("url") or ""
+    label = (f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(title)} ↗</a>'
+             if url.startswith("http") else f'<span>{esc(title)}</span>')
+    out = [f"<li>{label} ", _pill(hit.get("diagram_type"))]
+    if hit.get("publisher"):
+        out.append(f' <span class="muted">{esc(hit["publisher"])}</span>')
+    out.append("</li>")
+    return "".join(out)
+
+
+def _material_row(hit) -> str:
+    ref = hit.get("ref") or ""
+    href = f"/materials?id={urllib.parse.quote(ref, safe='')}"
+    out = [f'<li><a href="{href}">{esc(hit.get("name") or hit.get("title") or ref)}</a> ',
+           _pill(hit.get("material_category"))]
+    if hit.get("applications"):
+        out.append(f'<br><span class="muted small">Applications: {esc(", ".join(hit["applications"]))}</span>')
     out.append("</li>")
     return "".join(out)
 

@@ -9,6 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "agent")
 starlette_testclient = pytest.importorskip("starlette.testclient")
 server = pytest.importorskip("server")
 import userstore  # noqa: E402
+import library  # noqa: E402
 import web  # noqa: E402
 
 ADMIN_TOKEN = "ad." + "p" * 40 + "." + "s" * 40   # three segments, matched by the stub verifier
@@ -62,6 +63,14 @@ def admin(c):
     return c
 
 
+def test_filters_cover_every_taxonomy_code():
+    sectors, disciplines, regions = library.taxonomy_axes()
+    assert set(web.SECTOR_SELECT) == set(sectors)
+    assert set(web.DISCIPLINE_SELECT) == set(disciplines)
+    assert set(web.REGION_SELECT) == set(regions)
+    assert set(web.CODE_OPTIONS[1:]) >= {(c, c) for c in sectors + disciplines}
+
+
 def test_home_gates_the_site(c):
     r = c.get("/", follow_redirects=False)
     assert r.status_code == 303 and r.headers["location"].startswith("/login?next=")
@@ -69,11 +78,17 @@ def test_home_gates_the_site(c):
 
 def test_pages_answer_with_a_bearer(c):
     admin(c)
-    for path in ("/", "/technologies", "/vendors", "/register", "/sources", "/gaps", "/account"):
+    for path in ("/", "/technologies", "/vendors", "/register", "/sources", "/gaps", "/account",
+                 "/products", "/drawings", "/materials", "/projects"):
         assert c.get(path).status_code == 200, path
     search = c.get("/search", params={"q": "hydrogen"})
     assert search.status_code == 200 and ("/technologies/" in search.text or "/documents?path=" in search.text
                                           or "/sources/" in search.text)
+    for path in ("/products", "/drawings", "/materials"):
+        assert f'href="{path}"' in c.get("/").text, f"{path} is not linked from the home page"
+    assert 'value="product"' in c.get("/search").text
+    assert 'value="drawing"' in c.get("/search").text
+    assert 'value="material"' in c.get("/search").text
 
 
 def test_documents_index_and_restricted_viewer(c):
