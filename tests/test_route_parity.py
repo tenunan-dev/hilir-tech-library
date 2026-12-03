@@ -36,3 +36,16 @@ def test_every_gated_page_route_is_covered():
     for route in routes:
         covered = route == "/" or route.startswith(web_prefixes)
         assert covered, f"{route} is not covered by any PREFIXES entry — a live 404 is waiting"
+
+
+def test_ui_worker_does_not_forward_the_account_store_dsn():
+    text = (ROOT / "deploy" / "frontend" / "src" / "index.ts").read_text()
+    assert 'headers.set("x-user-store-dsn"' not in text
+    assert "USER_STORE_URL" not in text, (
+        "the UI Worker must not carry the account-store DSN: the container reads it "
+        "from its own env (the per-request header was retired 2026-11-07)")
+
+
+def test_backend_worker_still_strips_the_retired_header():
+    text = (ROOT / "deploy" / "backend" / "src" / "index.ts").read_text()
+    assert 'headers.delete("x-user-store-dsn")' in text

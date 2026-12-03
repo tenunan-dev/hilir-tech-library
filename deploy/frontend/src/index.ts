@@ -46,8 +46,6 @@ const isUi = (p: string) => p === "/" || UI_PREFIXES.some((x) => p.startsWith(x)
 const TOKEN_HELD = ["/api/stats", "/api/version"];
 
 interface Env {
-  DATABASE_URL?: string;
-  USER_STORE_URL?: string;
   LIBRARY_ORIGIN: string; // https://techlib-origin.hilir.app
   ORIGIN_TOKEN: string; // shared origin secret Caddy requires
   HILIR_ISSUER: string; // https://access.hilir.app/api/auth
@@ -72,11 +70,12 @@ function oidcConfig(env: Env): OidcConfig {
 
 // --- container hop ------------------------------------------------------------
 
-function dsnHeaders(request: Request, env: Env): Headers {
+function forwardHeaders(request: Request): Headers {
+  // The account-store DSN lives in the container's own environment. The
+  // former per-request x-user-store-dsn header was retired 2026-11-07 (it put
+  // a credential-bearing DSN on every hop); never forward it from the client.
   const headers = new Headers(request.headers);
-  // The account-store DSN rides every request; the Worker secret is authoritative
-  // so container instances never hold a stale copy.
-  headers.set("x-user-store-dsn", env.USER_STORE_URL ?? "");
+  headers.delete("x-user-store-dsn");
   return headers;
 }
 
@@ -86,7 +85,7 @@ async function toContainer(
   token?: string | null,
   _email?: string | null,
 ): Promise<Response> {
-  const headers = dsnHeaders(request, env);
+  const headers = forwardHeaders(request);
   headers.set("x-origin-token", env.ORIGIN_TOKEN);
   if (token) {
     // Replaces anything the browser sent: the edge decides the identity.
