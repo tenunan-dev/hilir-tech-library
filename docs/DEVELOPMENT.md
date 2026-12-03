@@ -76,7 +76,7 @@ Worker secrets set with `wrangler secret put`. If you need one you do not have, 
 | Web page | `agent/web.py` | tests (render parity if it reads Postgres) |
 | Postgres schema or loader | `db/schema.sql`, `tools/load_postgres.py`, `agent/graph.py` | schema pre-flight, tests, Postgres reload |
 | **Auth, tokens, cookies, sign-out** | `deploy/edge`, `deploy/frontend`, `deploy/backend`, `agent/auth.py`, `agent/server.py` | read [AUTH.md](AUTH.md) first; **owner ask required**; run the auth verification |
-| Container images | `deploy/docker/Dockerfile.frontend`, `Dockerfile.backend` | `deploy/local-images.sh` — Mac build → `vps load` → `sudo vps up techlib` |
+| Container images | `deploy/docker/Dockerfile.frontend`, `Dockerfile.backend` | `deploy/local-images.sh` — workstation build → `vps load` → `sudo vps up techlib` |
 | Docs | `docs/`, `README.md`, `AGENTS.md`, `CLAUDE.md` | update `CURRENT-ARCHITECTURE.md`, `CHANGELOG.md`, archive superseded versions |
 
 **Never hand-edit generated files:** `catalog/catalog.jsonl`, `catalog/index/*`,
@@ -111,7 +111,9 @@ Data changes and code changes publish differently. Decide which one you have.
 
 ### 5a. Data only (cards, corpus, vendors, equipment, sources) — no deploy
 
-From the repository root, with `DATABASE_URL` exported as the **loader** DSN:
+From the repository root, with `DATABASE_URL` exported as the **loader** DSN. On the mini-pc WSL
+workstation, read it transiently from the VPS vault with the `deploy` key (`ssh leaseweb-vps`); never
+write the DSN to a file or a commit.
 
 ```bash
 python tools/build.py

@@ -115,7 +115,7 @@ Content changes reach the hosted copy **without a deploy**: both containers read
 python tools/build.py
 python agent/library.py build
 python agent/embed.py --incremental          # only changed rows embed; a full embed is ~12 min
-export DATABASE_URL='<unpooled owner DSN>'   # from .env.local on the Mac; never committed
+export DATABASE_URL='<owner/loader DSN>'   # from the VPS vault via the deploy key; never committed
 python tools/load_postgres.py --embeddings sqlite --include-restricted
 python tools/export_dataverse.py --out <dir> # only when the Power Platform tables are wanted
 ```

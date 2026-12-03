@@ -125,7 +125,7 @@ The schema itself is applied once with `psql -f db/schema.sql` (idempotent — s
 loader only truncates and refills. Rules the load keeps:
 
 - Only text with an open licence (`reuse_level: full-text-open`) is loaded. Restricted documents get a metadata row and no passages, because a hosted database may be read by others. `--include-restricted` is for a database that nobody else can reach.
-- Embeddings come from the local index `build/library.db` when it has them — run `python agent/library.py build && python agent/embed.py` **before** the load (on the Mac, where fastembed is installed). `--embeddings fastembed` computes them during the load instead. Without either, the database still works with keyword search and the graph; load again once embeddings exist.
+- Embeddings come from the local index `build/library.db` when it has them — run `python agent/library.py build && python agent/embed.py` **before** the load (on the mini-pc WSL workstation, where fastembed is installed). `--embeddings fastembed` computes them during the load instead. Without either, the database still works with keyword search and the graph; load again once embeddings exist.
 - No secrets in the repository: the connection string stays in `DATABASE_URL` or a password manager.
 
 ## Read-only access for the MCP server and the web UI
@@ -177,7 +177,7 @@ What was done once (repeat only for a new project):
 3. `pip install -r requirements-postgres.txt`, then load with `DATABASE_URL_UNPOOLED` (see *Load it* above).
 4. `OG_READONLY_PASSWORD=... python tools/load_postgres.py --grant-readonly` against the owner DSN; keep the printed pooled read-only DSN at `~/.config/hilir-tech-library/db-readonly.url` and as the Cloudflare secret `DATABASE_URL`.
 
-Refresh after cards or documents change (on the Mac, where fastembed is installed):
+Refresh after cards or documents change (on the mini-pc WSL workstation, where fastembed is installed):
 
 ```
 git pull
