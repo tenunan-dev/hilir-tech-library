@@ -113,6 +113,17 @@ What the tests protect, so you know when a failure is your fault:
 | `test_server_http.py`, `test_api.py`, `test_web.py` | MCP/REST/web surfaces |
 | `deploy/backend/tests/machine-gate.test.ts` | the API door: JWT audience, estate key, header re-attachment |
 
+The parity suite truncates and reloads whatever `TEST_DATABASE_URL` points at, so never point it
+at production. A throwaway container is enough:
+
+```bash
+docker run -d --name tl-parity -e POSTGRES_PASSWORD=parity -p 127.0.0.1:55432:5432 pgvector/pgvector:pg18
+docker exec -i tl-parity psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f - < db/schema.sql
+TEST_DATABASE_URL=postgresql://postgres:parity@127.0.0.1:55432/postgres \
+  .venv/bin/python -m pytest -q tests/test_render_parity.py
+docker rm -f tl-parity
+```
+
 Commit the records and the regenerated files together. See §10 for the session-close checklist.
 
 ## 5. The publish pipeline

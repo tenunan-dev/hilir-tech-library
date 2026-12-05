@@ -21,6 +21,36 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "agent")
 
 needs_db = pytest.mark.skipif(not os.environ.get("TEST_DATABASE_URL"), reason="set TEST_DATABASE_URL to a scratch Postgres with pgvector")
 
+TOKEN = "st." + "p" * 40 + "." + "s" * 40  # three segments, accepted by the stub verifier
+HEADERS = {"authorization": f"Bearer {TOKEN}"}
+
+
+class _StubAuth:
+    """verify/identity for exactly TOKEN — the gate's contract, without the provider."""
+
+    def verify(self, token):
+        return {"sub": "user-1", "email": "admin@example.com", "scopes": ["catalog:read"]} \
+            if token == TOKEN else None
+
+    def identity(self, token):
+        return {"email": "admin@example.com", "name": "Parity"} if token == TOKEN else None
+
+
+@pytest.fixture(autouse=True)
+def stub_verifier(monkeypatch):
+    """The pages are behind the hilir bearer gate and the account store (web.py). Stub both,
+    the way tests/test_web.py does, so the render is exercised without a provider or database."""
+    import server, web, userstore
+    stub = _StubAuth()
+    monkeypatch.setattr(server, "hilir_auth", stub)
+    monkeypatch.setattr(web, "hilir_auth", stub)
+    monkeypatch.setattr(userstore, "accounts", lambda: {
+        "admin@example.com": {"email": "admin@example.com", "name": "Parity", "hash": "", "role": "admin"}})
+    monkeypatch.setattr(userstore, "configured", lambda: True)
+    monkeypatch.setattr(userstore, "record", lambda *a, **k: None)
+    monkeypatch.setattr(userstore, "analytics", lambda: {"days": [], "top": [], "events_total": 0})
+    return stub
+
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
 TAG = re.compile(r"<[^>]+>")
@@ -73,12 +103,12 @@ def _render(monkeypatch, path):
     key = "p" * 32
     monkeypatch.delenv("DATABASE_URL", raising=False)
     with TestClient(server.http_app(key)) as c:
-        sqlite_html = c.get(path, headers={"x-api-key": key}).text
+        sqlite_html = c.get(path, headers=HEADERS).text
     sqlite_stats = library.stats(library.connect(REPO / "build" / "parity-scratch.db"))
 
     monkeypatch.setenv("DATABASE_URL", os.environ["TEST_DATABASE_URL"])
     with TestClient(server.http_app(key)) as side:
-        live_html = side.get(path, headers={"x-api-key": key}).text
+        live_html = side.get(path, headers=HEADERS).text
     monkeypatch.delenv("DATABASE_URL", raising=False)
     return sqlite_html, live_html, sqlite_stats
 
@@ -225,13 +255,10 @@ def test_search_ranks_the_answer_first_on_both_layers(monkeypatch):
     assert library.search("KS-1 solvent", kind="technology", limit=3, db=db)[0]["ref"] == "ccs-amine-post-combustion"
 
     monkeypatch.setenv("DATABASE_URL", os.environ["TEST_DATABASE_URL"])
-    try:
-        pg_refs = [h["ref"] for h in pg.search_library("carbon capture amine", limit=3)]
-        # a bare product code is a qualifier: the record that carries it leads, on both layers
-        pg_ks1 = [h["ref"] for h in pg.search_library("KS-1 solvent", kind="technology", limit=3)]
-        pg_mdea = [h["ref"] for h in pg.search_library("MDEA", kind="technology", limit=3)]
-    finally:
-        monkeypatch.delenv("DATABASE_URL", raising=False)
+    pg_refs = [h["ref"] for h in pg.search_library("carbon capture amine", limit=3)]
+    # a bare product code is a qualifier: the record that carries it leads, on both layers
+    pg_ks1 = [h["ref"] for h in pg.search_library("KS-1 solvent", kind="technology", limit=3)]
+    pg_mdea = [h["ref"] for h in pg.search_library("MDEA", kind="technology", limit=3)]
     assert pg_refs[0] == "ccs-amine-post-combustion"
     assert pg_ks1[0] == "ccs-amine-post-combustion"
     assert pg_mdea[0] == "gas-amine-agr"
@@ -251,10 +278,16 @@ def test_search_ranks_the_answer_first_on_both_layers(monkeypatch):
 def test_search_parity(monkeypatch):
     """Search content parity: same kinds surface for shared queries (rank order may differ)."""
     sqlite_html, live_html, _ = _render(monkeypatch, "/search?q=boiler")
-    kinds = lambda html: set(re.findall(r'<span class="badge"[^>]*>(semantic|keyword only)</span>', html)) or {"x"}  # noqa: E731
+    assert "Technologies" in sqlite_html and "Technologies" in live_html, \
+        "both layers surface the Technologies section"
+    assert "Sources" in sqlite_html and "Sources" in live_html, \
+        "both layers surface the Sources section"
+    # kind-scoped search agrees on the vendor ids (the global top-k ranks kinds differently
+    # by engine, so the vendor arm is asked for directly)
+    sqlite_html, live_html, _ = _render(monkeypatch, "/search?q=boiler&kind=vendor")
     refs = lambda html: set(re.findall(r'href="/vendors\?id=([a-z0-9-]+)"', html))  # noqa: E731
-    assert "Equipment" in sqlite_html and "Equipment" in live_html, "both layers surface the Equipment section"
     assert refs(sqlite_html) and refs(live_html), "both layers find boiler vendors"
+    assert refs(sqlite_html) & refs(live_html), "the same boiler vendors overlap across layers"
     # kind-scoped search agrees on the source ids
     sqlite_html, live_html, _ = _render(monkeypatch, "/search?q=storage&kind=source")
     srcs = lambda html: set(re.findall(r'href="/sources/([a-z0-9-]+)"', html))  # noqa: E731
