@@ -98,7 +98,7 @@ Write a generator in `collectors/adapters.py` that yields `(title, url, body_mar
 
 ## 4. Refresh and link checks
 
-- `.github/workflows/refresh.yml` runs weekly (collection) and monthly (adds the link check). Trigger it by hand from the Actions tab.
+- `.github/workflows/refresh.yml` is manual-only (decision #39). Trigger it by hand from the Actions tab, or run the commands in its header locally.
 - `python tools/check_links.py` writes `catalog/index/link-check.md`. A failing link is a prompt to re-check the record (many sites block bots); a redirect usually means the record's `url` should be updated through a verification log entry.
 
 ## 5. Search index and MCP server
@@ -132,8 +132,8 @@ The read-only role and its grants survive reloads, so `--grant-readonly` is not 
 
 1. `python tools/build.py && python -m pytest -q tests` pass.
 2. Update [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md) (counts/map) and, for new rules or owner decisions,
-   [DECISIONS.md](DECISIONS.md); add a [CHANGELOG.md](../CHANGELOG.md) entry for the release. Session history is
-   archived at [STATUS.md](archive/2026-11-29/STATUS.md).
+   [DECISIONS.md](DECISIONS.md); add a [CHANGELOG.md](../CHANGELOG.md) entry for the release. Detailed
+   session history lives in git history.
 3. Commit the records with the regenerated files, then push. The full checklist (including archive
    discipline and the Worker tests) is [DEVELOPMENT.md](DEVELOPMENT.md) §10.
 
@@ -149,14 +149,14 @@ print(r.status_code, r.headers.get("Content-Type")); print(r.text[:800])
 EOF
 ```
 
-Make the smallest fix that works, add or update an offline test with a fixture copied from the real response, and note the fix in STATUS.md.
+Make the smallest fix that works, add or update an offline test with a fixture copied from the real response, and note the fix in CHANGELOG.md.
 
 | Problem | Cause and fix |
 | --- | --- |
 | `403` on every request | The host blocks the collector or the network proxy blocks the host. Record the block and move on — standard tooling only, no workarounds. Content you can reach in your own browser comes in through the manual inbox |
 | `robots.txt disallows` | Recorded as a block (decision #29: robots preferences no longer gate agent acquisition). The collector code still honours robots.txt — use the manual inbox for content you want, or ask the owner to change the collector |
 | JSONDecodeError from an API | It returned XML or HTML; send an `Accept` header through `fetch(url, headers=...)` |
-| `403` with an "Access Denied" HTML page (Akamai, Cloudflare), even for robots.txt | CDN bot protection for our user agent. Same rule as any block: record it, no workaround; use the manual inbox for specific items, and note it in STATUS.md |
+| `403` with an "Access Denied" HTML page (Akamai, Cloudflare), even for robots.txt | CDN bot protection for our user agent. Same rule as any block: record it in the source record's `notes` with evidence, no workaround; use the manual inbox for specific items |
 | XML `ParseError` on a feed | The feed URL returned HTML (an error or login page). Print the body and fix `feeds` in the record |
 | Nothing written, no error | Empty bodies are skipped: the text extractor found no article in the page. Inspect the HTML; the site may need its own adapter or the manual inbox |
 | Most collected documents off topic | The source query is too broad (see "Tuning the arXiv search"). Do not commit; narrow the query and rerun |

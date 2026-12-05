@@ -198,7 +198,6 @@ and the do-not-reintroduce list: [AUTH.md](AUTH.md).
 
 | File | Job |
 | --- | --- |
-| `deploy/edge/src/index.ts` | one Worker, both hostnames; UI vs API dispatch |
 | `deploy/frontend/src/index.ts` | `/login`, `/auth/callback`, `/logout`, token resolve/refresh, forwards the bearer |
 | `deploy/backend/src/index.ts` | `machineGate` — verifies the bearer before anything crosses the tunnel |
 | `agent/auth.py` | container verifier: JWT via `PyJWT` + `PyJWKClient` (EdDSA), opaque key via RFC 7662; userinfo identity cache |
@@ -232,7 +231,7 @@ Publish pipeline: `tools/build.py` → `agent/library.py build` → `agent/embed
 (vectors cached by (kind, ref) + text hash, so only changed rows embed) →
 `tools/load_postgres.py` (one transaction) — data changes go live on both readers with no deploy.
 
-### Hosting (`deploy/edge`, `deploy/frontend`, `deploy/backend`, `deploy/docker`)
+### Hosting (`deploy/frontend`, `deploy/backend`, `deploy/docker`)
 
 Two Cloudflare Workers and one consolidated container (topology, secrets and the publish procedure:
 [HOSTING.md](HOSTING.md)).
@@ -242,9 +241,6 @@ Two Cloudflare Workers and one consolidated container (topology, secrets and the
 | frontend Worker (`deploy/frontend`) | `techlib.hilir.app` | `/login`, `/auth/callback`, `/logout`, token refresh; forwards the bearer inward |
 | backend Worker (`deploy/backend`) | `techlib-api.hilir.app` | the MCP + REST door: `machineGate` verifies an Access JWT (aud = a registered origin) or a person's estate key before anything crosses the tunnel; re-attaches `x-api-key` as `Authorization: Bearer` |
 | consolidated container (`techlib-app-1`) | via Caddy only | `agent/web.py` (all library pages, `/admin`) plus `agent/server.py --http` (`/mcp`, `/api/*`) on the same process |
-
-`deploy/edge/` is **reference only, not deployed** (verified 2026-11-20); its `wrangler.jsonc` has no
-routes block and a plain deploy would claim both custom domains.
 
 The container is slim (no embed step; the index builds in-image, embeddings come from the publish
 pipeline), reads `hilir-postgres-1` live, and re-verifies the bearer itself (`agent/auth.py`) before
@@ -262,11 +258,10 @@ exhausted. The recipes are kept so they remain readable and runnable by hand.
 - `refresh.yml`: collects new arXiv and OSTI records, optionally `tools/check_links.py`, commits as
   github-actions[bot]. The crons are gone; run it by hand, or run the same commands locally (they are
   listed in the file header). Manual only.
-- `images.yml`: SUPERSEDED as the deploy path — the consolidated image (`deploy/docker/
-  Dockerfile.frontend`) now builds on the owner's Mac for `linux/amd64` and ships to the VPS with
-  `deploy/local-images.sh` (`docker save | gzip | ssh 'gunzip | sudo vps load'` →
-  `sudo vps up techlib`), so ghcr is not in the path. The file is kept as the reference recipe. The
-  4 GB VPS still never builds it.
+- The superseded `images.yml` registry workflow was removed. The live path is
+  `deploy/local-images.sh`: the consolidated image (`deploy/docker/Dockerfile.frontend`) builds on
+  the owner's Mac for `linux/amd64` and ships to the VPS (`docker save | gzip | ssh 'gunzip | sudo
+  vps load'` → `sudo vps up techlib`), so ghcr is not in the path. The 4 GB VPS never builds it.
 
 ## Design choices
 

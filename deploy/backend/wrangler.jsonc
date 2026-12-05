@@ -4,8 +4,6 @@
   // folder: npx wrangler deploy. The container it fronts is shipped with deploy/local-images.sh.
   // /__embed was retired 2026-10-31 (P3.1): the container embeds queries locally, so the
   // edge service had no callers left; the AI binding went with it.
-  // NOTE: deploy/edge is REFERENCE ONLY (its routes block was removed 2026-11-20 — it claims
-  // this worker's domain and is not live); see that file before any consolidation deploy.
   "name": "og-tech-library-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-01",

@@ -3,9 +3,7 @@
 All notable releases of the library. Versions are calendar-based — `YYYY.MM.DD`, with a `.2`,
 `.3`… suffix when a day ships more than one release; a version is cut when a working session
 lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com/). Session
-detail lives in [docs/archive/2026-11-29/STATUS.md](docs/archive/2026-11-29/STATUS.md), owner
-decisions in [docs/DECISIONS.md](docs/DECISIONS.md); superseded documentation is archived under
-[docs/archive/](docs/archive/) (see its README) and never deleted.
+detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
 ## [2026.12.05] — 2026-12-05 — the last Neon residue leaves the tree

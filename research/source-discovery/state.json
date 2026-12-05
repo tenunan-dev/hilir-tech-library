@@ -29,7 +29,7 @@
    "name": "Vendor categories: optional schema field + backfill all vendors",
    "status": "done",
    "runs": 1,
-   "note": "categories enum added to schema (12 values) + presence test; tools/categorise_vendors.py rule-based backfill wrote all 390 records (distribution: equipment-oem 389, plant-epc 32, process-licensor 32, operator 28, materials-supplier 26, offshore-epc 25, oilfield-service 16, power-rental 6, shipyard 6, fabrication 5, utility 4, engineering-consultancy 4); gates green (808 passed). Follow-up A4b: flash refinement sweep of multi-category + fallback-heavy records"
+   "note": "categories enum added to schema (12 values) + presence test; the rule-based backfill wrote all 390 records (distribution: equipment-oem 389, plant-epc 32, process-licensor 32, operator 28, materials-supplier 26, offshore-epc 25, oilfield-service 16, power-rental 6, shipyard 6, fabrication 5, utility 4, engineering-consultancy 4); gates green (808 passed). Follow-up A4b: flash refinement sweep of multi-category + fallback-heavy records"
   },
   {
    "id": "A5",
@@ -100,7 +100,7 @@
  "parked_owner": [
   "Gas Turbine World handbook purchase (manual extracts)",
   "Nelson-Farrar / IHS PEP / Wood Mackenzie subscriptions",
-  "18 bot-walled terms pages + PetroWiki/OnePetro (human browsing, docs/HUMAN_ACTION_KIV.md)",
+  "18 bot-walled terms pages + PetroWiki/OnePetro (human browsing)",
   "iRecruit-style future inbox drops (continuous)",
   "Auto-deploy secret, Dataverse import, LIBRARY_USERS, claude.ai connector, Copilot Studio"
  ]

@@ -1,10 +1,10 @@
 # ROADMAP — the one combined plan
 
-**Status: ACTIVE 2026-11-07.** This is the library's single plan. Everything new — content
+**Status: ACTIVE 2026-11-07.** This is the library's single plan. Done entries keep the counts
+at the time they were recorded; current counts are in `catalog/index/README.md`. Everything new — content
 expansion, fills, layers, features and the standing discovery effort — sequences through here so
 the batches align: one register, one evidence standard, one publish path, one documentation pass.
-Supersedes the standalone docs/DISCIPLINE_EXPANSION_PLAN.md (archived verbatim under
-`docs/archive/2026-11-07_DISCIPLINE_EXPANSION_PLAN_v1.md`, decision #38).
+Supersedes the standalone discipline plan (decision #38; retired, with its history in git).
 
 Alignment rules (apply to every item below):
 
@@ -43,7 +43,7 @@ tests 884 passed. Tracking tables for the 27 cards live in the archived plan; re
 | 2.1a | Discipline vendor round into `catalog/vendors/` | **done 2026-11-07, extended 2026-11-11 and 2026-11-16** (15 added 2026-11-07; 21 more 2026-11-11: Anvil/ASC, BK Vibro, Carboline, Carpenter & Paterson, CCC, Chromalox, Aker Solutions, DEHN, Eurecat, Heerema, Hempel, Honeywell Analytics, IBM, IFS, KROHNE, Lisega, MSA Safety, Nalco Water, Nidec, Seatrium, WEG; **12 WWT vendors 2026-11-16**: Gradiant, Kemira, Modern Water, Oasys Water, Mitsubishi Chemical Aqua Solutions, Frames Group, CETCO, Aqua-Aerobic Systems, Hydro International, GHD, Headworks BIO, Primozone — 511 total, WWT queue empty). **The queue itself was the defect**: `name_key` matched exact normalised names only, so 19 registered vendors (Bauer vs BAUER Maschinen, Flottweg vs Flottweg SE, nVent vs nVent Electric) were reported missing; word-boundary prefix matching either way now applies and the queue fell 56 → 34 names. **IDC cohort 2026-11-16: 15 records** (17 names; Legrand covers Raritan, Server Technology and Starline as aliases) — 526 total, **IDC queue empty**. **ELE 2026-11-16: queue empty** — Hyundai Electric was already registered under its full name and needed an alias, not a record; GSO and TNB added as operator/utility records; 528 total. Remaining: 1 CIV (CIDB, a statutory body), 1 HSE (Flare Ventures, likely a mis-extraction of Fluenta), plus the 4 unfetched vendors Dräger/Furse/Kiewit/LS Cable |
 | 2.1b | Discipline round 2 cards on the owner's word: PIP (piping), HVAC, telecom/naval architecture, plus deepening PRC/MAT/HSE/DIG | proposed |
 | 2.1c | Equipment classes for the discipline layer (switchgear, transformers, e-houses) — decision #33 pattern | owner gate |
-| 2.1d | Neon publish cycle + deploy so batch 1 shows live | **done 2026-11-07** (Neon 326 cards/12,625 vectors; containers rebuilt via CI images + VPS compose; live checks green) |
+| 2.1d | Postgres publish cycle + deploy so batch 1 shows live | **done 2026-11-07**; the publish path is now the self-hosted database (decision #46) |
 
 ### 2.2 Fill thin spots (no new pages needed)
 
@@ -78,14 +78,13 @@ tests 884 passed. Tracking tables for the 27 cards live in the archived plan; re
 Recommended order for the next sessions, each a self-contained batch (build → tests → docs →
 commit; Postgres publish + deploy bundled when the owner says go):
 
-1. **Publish batch 1** (2.1d) — get the 27 discipline cards + web changes live.
-2. **Quick wins** — 3.1 compare, 3.3 charts, 3.5 playground, 3.4 filters, 3.2 export.
-3. **Vendor round** (2.1a) — aligns with the card supplier lists batch 1 introduced.
-4. **Fills** (2.2b reference plants, then 2.2a costs staged by sector) — every new card from any
+1. **Quick wins** — 3.1 compare, 3.3 charts, 3.5 playground, 3.4 filters, 3.2 export.
+2. **Vendor round** (2.1a) — aligns with the card supplier lists the discipline batch introduced.
+3. **Fills** (2.2b reference plants, then 2.2a costs staged by sector) — every new card from any
    track joins the same fill backlog, so costs/reference-plant sweeps cover discipline cards too.
-5. **Layers** (2.3b glossary → 2.3a standards registry) — glossary seeds cheaply from the now
-   larger alias pool; standards registry builds on the IEC links batch 1 started.
-6. **Round 2 disciplines** (2.1b) and remaining sectors (2.2c) on the owner's word.
+4. **Layers** (2.3b glossary → 2.3a standards registry) — glossary seeds cheaply from the now
+   larger alias pool; standards registry builds on the IEC links already collected.
+5. **Round 2 disciplines** (2.1b) and remaining sectors (2.2c) on the owner's word.
 
 ## 5. Where things live
 
@@ -95,5 +94,5 @@ commit; Postgres publish + deploy bundled when the owner says go):
 | Source discovery execution | docs/SOURCE_DISCOVERY_PLAN.md (decision #30) |
 | Equipment layer rules | decision #33 |
 | Publish/runbook | docs/DEVELOPMENT.md |
-| Card tracking (batch 1) | docs/archive/2026-11-07_DISCIPLINE_EXPANSION_PLAN_v1.md |
+| Card tracking (batch 1) | `catalog/index/gaps.md` (open gaps) |
 | Decisions | docs/DECISIONS.md |

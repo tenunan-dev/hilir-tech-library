@@ -16,7 +16,7 @@ python tools/export_dataverse.py --include-restricted  # personal environment on
 | `documents.csv` | one per corpus document | Metadata for every document; `body` only where `text_included` is `yes` |
 | `taxonomy.csv` | one per code | Sector, discipline and region codes with names and sub-topics |
 | `technologies.csv` | one per technology card | Maturity, TRL, suppliers, process steps, equipment, costs with basis, Mermaid block diagram, sources |
-| `technology_register.csv` | one per register entry | All 299 register technologies: area, maturity, examples, and the card id where a card exists |
+| `technology_register.csv` | one per register entry | All 417 register technologies: area, maturity, examples, and the card id where a card exists |
 | `gaps.csv` | one per missing input | What a card lacks, why (reason_code), where to get it, next action, blocker |
 
 By default only open-licence documents carry text. Restricted documents (private reference copies) get a row with title, url and licence but no text, because a Dataverse environment is usually readable by colleagues. Use `--include-restricted` only in an environment no one else can read.

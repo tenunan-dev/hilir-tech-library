@@ -3,9 +3,8 @@
 > **Current state (2026-12-03):** the live database is self-hosted **`hilir-postgres-1`**
 > (`pgvector/pgvector:pg18`, database `techlib`) on Leaseweb `100.125.84.102`, not Neon. The
 > container reads it through `DATABASE_URL` (role `og_mcp_read`, SELECT-only); `USER_STORE_URL`
-> (role `library_app`) reads and writes schema `library`. Neon is **retired** — the Neon sections
-> below are kept as history. Character-for-character the schema and loader are unchanged; only the
-> host moved (decision record: `AGENTS.md` §1–2).
+> (role `library_app`) reads and writes schema `library`. Neon is **retired** (decisions #46–#47).
+> Character-for-character the schema and loader are unchanged; only the host moved.
 
 An optional second home for the library: one Postgres database that holds the catalog, the
 corpus passages, the technology cards, embeddings for semantic search (pgvector) and a graph that links every
@@ -161,31 +160,7 @@ counts, the SQL console, hybrid search and the graph browser.
 
 The live database is `hilir-postgres-1` (`pgvector/pgvector:pg18`, database `techlib`) on the
 Leaseweb VPS; the container's `DATABASE_URL` and `USER_STORE_URL` come from `/srv/hilir/techlib/.env`.
-The old Neon project `patient-dew-83888795` is retired.
-
-## Neon (historical — retired 2026-11-29)
-
-Done, 2026-10-26: project `patient-dew-83888795` (branch `production`, region `ap-southeast-1` —
-Singapore), Postgres 18.6. `db/schema.sql` creates the pgvector and pg_trgm extensions. Loaded:
-348 sources, 168 documents (133 with text; restricted ones are metadata-only rows), 9,835 chunks,
-293 cards, 300 register entries, 3,093 nodes and 8,982 edges.
-
-What was done once (repeat only for a new project):
-
-1. Create the project at neon.tech, region Singapore; copy both owner connection strings from the dashboard (pooled and unpooled, `sslmode=require`).
-2. Store them in `.env.local` (gitignored): `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (for loads).
-3. `pip install -r requirements-postgres.txt`, then load with `DATABASE_URL_UNPOOLED` (see *Load it* above).
-4. `OG_READONLY_PASSWORD=... python tools/load_postgres.py --grant-readonly` against the owner DSN; keep the printed pooled read-only DSN at `~/.config/hilir-tech-library/db-readonly.url` and as the Cloudflare secret `DATABASE_URL`.
-
-Refresh after cards or documents change (on the mini-pc WSL workstation, where fastembed is installed):
-
-```
-git pull
-python tools/build.py
-python agent/library.py build
-python agent/embed.py                     # skip for a keyword-only refresh
-DATABASE_URL="$DATABASE_URL_UNPOOLED" python tools/load_postgres.py
-```
+Neon is retired (decision #46).
 
 ## Example queries
 

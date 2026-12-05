@@ -13,7 +13,7 @@ locally** (EdDSA via the issuer's JWKS). There is no library key, no container
 login form, no password anywhere in this repo, and no per-request call to Access.
 
 ```
-browser ──/login──▶ techlib-edge ──303──▶ https://access.hilir.app/api/auth/oauth2/authorize
+browser ──/login──▶ frontend Worker ──303──▶ https://access.hilir.app/api/auth/oauth2/authorize
                        │                        (PKCE + state + resource=https://techlib.hilir.app)
                        │◀── /auth/callback?code=… ──┘
                        │  exchanges the code (client_secret_basic) → access/refresh/id_token cookies
@@ -28,7 +28,6 @@ browser ──/login──▶ techlib-edge ──303──▶ https://access.hil
 
 | File | Job |
 |---|---|
-| `deploy/edge/src/index.ts` | reference-only consolidation Worker (not deployed); would dispatch UI vs API on both hostnames |
 | `deploy/frontend/src/index.ts` | UI: `/login`, `/auth/callback`, `/logout`, token resolve/refresh, forwards the bearer |
 | `deploy/backend/src/index.ts` | API/MCP gate: verifies the bearer (jose) before anything crosses the tunnel |
 | `agent/auth.py` | container-side verifier (`PyJWT` + `PyJWKClient`, EdDSA), userinfo identity cache |

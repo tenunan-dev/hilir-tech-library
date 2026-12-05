@@ -5,14 +5,14 @@ Single source of truth for any AI coding agent or engineer taking over **`hilir-
 ## 1. Overview & Live Deployment
 - **Purpose:** O&G Technologies Library — searchable catalog, equipment/vendor specs, and vector RAG (Web UI + REST + MCP).
 - **Live URLs:** `https://techlib.hilir.app` (Web UI) · `https://techlib-api.hilir.app` (REST/MCP)
-- **GitHub Repo:** `tenunan-dev/hilir-tech-library` (branch `phase4-auth`)
-- **Runtime Host:** Hybrid — two live Cloudflare Workers (`og-tech-library-ui`, `og-tech-library-api`; `techlib-edge` is reference-only) → `techlib-origin.hilir.app` (`X-Origin-Token`) → **consolidated single container** `techlib-app-1` on Leaseweb (`100.125.84.102`) → self-hosted `hilir-postgres-1` (`pgvector/pg18`, `techlib` DB).
+- **GitHub Repo:** `tenunan-dev/hilir-tech-library` (branch `main`)
+- **Runtime Host:** Hybrid — two live Cloudflare Workers (`og-tech-library-ui`, `og-tech-library-api`) → `techlib-origin.hilir.app` (`X-Origin-Token`) → **consolidated single container** `techlib-app-1` on Leaseweb (`100.125.84.102`) → self-hosted `hilir-postgres-1` (`pgvector/pg18`, `techlib` DB).
 
 ## 2. Current Architecture
 - **Consolidated Container (`techlib-app-1`):** Built from `deploy/docker/Dockerfile.frontend` (`127.0.0.1:5000/hilir-techlib:latest`) with `LIBRARY_WEB=on`, serving both `techlib-ui` and `techlib-api` Docker aliases on `hilir-edge`.
 - **Auth (`agent/auth.py`):** Delegates JWT/JWKS (multi-audience `techlib.hilir.app,techlib-api.hilir.app`) and RFC 7662 introspection to vendored `hilir_auth` wheel (`vendor/hilir_auth-0.1.0-py3-none-any.whl`, exported via `agent/export_public.py`).
 - **Database (`hilir-postgres-1`, `techlib`):** `og` schema (`og_mcp_read` `SELECT`-only) + `library` schema (`library_app` RW for accounts/roles); Neon is **retired**.
-- **Archived Docs:** `docs/archive/` (dated snapshots; ignore when reading current state).
+- **History:** superseded plans and session logs live in git history; the working tree holds current documentation only.
 
 ## 3. Auth & Scope Contract
 - **User/Agent Scope:** `catalog:read` (in `PERSON_SCOPES`).
@@ -32,5 +32,5 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo /usr/local/bin/vps up techlib
 ## 5. Multi-Agent Rules
 - Follow guardrails `G-01`–`G-08`; never commit `catalog/.DS_Store` or restricted private docs; see `tenunan-dev/leaseweb-vps` for Postgres & DR.
 ## Multi-Agent Handoff Protocol
-- **On Start:** Read this file + `docs/CURRENT-ARCHITECTURE.md` (ignore `docs/archive/`), run `git status` and `git log -n 5 --oneline`, and verify baseline tests (plus `vps status` if touching VPS infra) before editing.
+- **On Start:** Read this file + `docs/CURRENT-ARCHITECTURE.md`, run `git status` and `git log -n 5 --oneline`, and verify baseline tests (plus `vps status` if touching VPS infra) before editing.
 - **Before Finishing:** (1) run tests & verify live health if deployed, (2) update `AGENTS.md` / `docs/CURRENT-ARCHITECTURE.md` **in place** if architecture, env var names, scopes, or commands changed (never create dated `HANDOFF-*.md` files), (3) sync `tenunan-dev/leaseweb-vps` if compose/Caddy/tunnel/backup configs changed, (4) stage only your task files (never secrets or unrelated WIP), commit with a clear message, and `git push`, and (5) end with a 3-line summary: **Done + Commit SHA (deployed or local-only)**, **Verified**, **Next/Open**.

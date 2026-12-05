@@ -10,11 +10,11 @@ Read in this order before you change anything:
 2. This file — environment, gates, publish.
 3. [AUTH.md](AUTH.md) — **before** touching sign-in, tokens, keys or sign-out.
 4. The document for your task (see the routing table in §3).
-5. [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md) — the compact current map; session history is in
-   [STATUS.md](archive/2026-11-29/STATUS.md) (archived 2026-11-29) and [CHANGELOG.md](../CHANGELOG.md).
+5. [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md) — the compact current map; release history is in
+   [CHANGELOG.md](../CHANGELOG.md).
 
-Repository: `tenunan-dev/hilir-tech-library` (private). Working branch at the time of writing:
-`phase4-auth`; `main` is the default branch. Never amend or force-push a commit you did not write —
+Repository: `tenunan-dev/hilir-tech-library` (private). `main` is the only branch. Never amend or
+force-push a commit you did not write —
 concurrent sessions share this tree (see §8).
 
 ---
@@ -61,7 +61,7 @@ python3 -m venv .venv
 Node side (only for the Workers and container images):
 
 ```bash
-cd deploy/backend && npm install    # same in deploy/edge and deploy/frontend
+cd deploy/backend && npm install    # same in deploy/frontend
 npx tsc --noEmit                    # typecheck (backend has this script)
 npm test                            # backend only: node --test tests/*.test.ts
 ```
@@ -85,9 +85,9 @@ secrets are set with `wrangler secret put`, and local-only copies live under
 | REST route | `agent/api.py` | tests |
 | Web page | `agent/web.py` | tests (render parity if it reads Postgres) |
 | Postgres schema or loader | `db/schema.sql`, `tools/load_postgres.py`, `agent/graph.py` | schema pre-flight, tests, Postgres reload |
-| **Auth, tokens, cookies, sign-out** | `deploy/edge`, `deploy/frontend`, `deploy/backend`, `agent/auth.py`, `agent/server.py` | read [AUTH.md](AUTH.md) first; **owner ask required**; run the auth verification |
+| **Auth, tokens, cookies, sign-out** | `deploy/frontend`, `deploy/backend`, `agent/auth.py`, `agent/server.py` | read [AUTH.md](AUTH.md) first; **owner ask required**; run the auth verification |
 | Container image | `deploy/docker/Dockerfile.frontend` | `deploy/local-images.sh` — workstation build → `vps load` → `sudo vps up techlib` |
-| Docs | `docs/`, `README.md`, `AGENTS.md`, `CLAUDE.md` | update `CURRENT-ARCHITECTURE.md`, `CHANGELOG.md`, archive superseded versions |
+| Docs | `docs/`, `README.md`, `AGENTS.md`, `CLAUDE.md` | update `CURRENT-ARCHITECTURE.md` and `CHANGELOG.md`; delete superseded material (git history is the archive) |
 
 **Never hand-edit generated files:** `catalog/catalog.jsonl`, `catalog/index/*`,
 `catalog/vendors.jsonl`, `catalog/equipment.jsonl`, `catalog/technologies.jsonl`, `build/*`.
@@ -176,11 +176,6 @@ cd deploy/backend  && npx wrangler deploy
 
 Deploy only the Worker you changed. A Worker deploy takes seconds and does **not** rebuild the
 container image.
-
-**Never deploy `deploy/edge`.** It is reference-only and not live (verified 2026-11-20); its
-`wrangler.jsonc` claims both custom domains, so a plain deploy would re-point them away from the
-live `og-tech-library-ui` + `og-tech-library-api` pair. Read that file's header if consolidation is
-ever finished deliberately.
 
 ### 5c. Container code (anything under `agent/`, `deploy/docker/`, `catalog` baked into the image)
 
@@ -271,22 +266,20 @@ Report the HTTP status codes you actually saw. "Deployed" is not "verified".
 Anyone picking this up has only the files. Do all of these:
 
 1. `tools/build.py` and `pytest` green; Worker tests green if you touched TypeScript.
-2. [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md): update the map and counts; session history lives in
-   [STATUS.md](archive/2026-11-29/STATUS.md) — add new dated entries there only if the archive convention is
-   deliberately reopened. Newest entry on top in the established format (Did / Verified / Failed / Next) —
-   including the exact error text of anything that failed.
+2. [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md): update the map and counts. The [CHANGELOG.md](../CHANGELOG.md)
+   carries the release entry; detailed session history lives in git history.
 3. [CHANGELOG.md](../CHANGELOG.md): an entry under today's version (`YYYY.MM.DD`, or `.N` if the
    day already has a release).
 4. [DECISIONS.md](DECISIONS.md): a new numbered row for any owner decision or new rule (never edit
    a past decision; supersede it).
-5. Superseded documents: copy to `docs/archive/` under its filename convention and link the copy
-   from the living document — do not delete.
+5. Superseded documents: delete them. Git history is the archive; do not keep dead copies in the
+   working tree.
 6. Commit the records with the regenerated files, and push.
 
 ## 11. Where to start right now
 
-Open items live in the archived [STATUS.md](archive/2026-11-29/STATUS.md) under "Handover" and "Open items", and
-in the `Next/Open` line of the latest `AGENTS.md` handoff. The standing main
+Open items live in [ROADMAP.md](ROADMAP.md) and in the `Next/Open` line of the latest `AGENTS.md`
+handoff. The standing main
 effort is source discovery ([SOURCE_DISCOVERY_PLAN.md](SOURCE_DISCOVERY_PLAN.md), decision #30);
 equipment families beyond the first eight wait on the owner (decision #33). Owner-only items are
 marked as such — do not guess at them; ask.

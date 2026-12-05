@@ -3,7 +3,7 @@
 # Leaseweb VPS, and recreate the stack from the loaded image.
 #
 # Why not CI: GitHub is repo storage only (owner decision, 2026-11-16) — its Actions quota is
-# exhausted, so `images.yml` no longer runs and ghcr.io is out of the deploy path. This is the
+# exhausted, so no workflow builds images and ghcr.io is out of the deploy path. This is the
 # mygis runbook (AGENT-PLAYBOOK §3) applied to techlib: build here, `vps load`, `vps up`.
 #
 # The live stack is ONE container (`techlib-app-1`) built from `deploy/docker/Dockerfile.frontend`

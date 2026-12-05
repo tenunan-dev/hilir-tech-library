@@ -60,8 +60,7 @@ Prefer appending over editing; edit a row only to change `status`/`registered_as
    (search-verified facts must say so in the record's sources note). Known gotchas:
    uspeglobal.com and gasturbineworld.com reject plain WebFetch (reader works);
    sinopecgroup.com connect-times out from this Mac (search-verify); MDPI/OSTI/NREL/PNNL
-   domains are blocked from this Mac — use the mirrors in [LOGIN_REQUIRED.md](LOGIN_REQUIRED.md)
-   and `docs/HUMAN_ACTION_KIV.md` routes instead.
+   domains are blocked from this Mac — use a compliant mirror or the manual inbox route instead.
 2. **Schema facts.** Source record required fields: `id, name, url, source_type, sectors,
    disciplines, publisher_org, regions, access, licence, reuse_level, quality_tier,
    verification, last_verified`. Enums — source_type: standards-body | licensor |
@@ -162,10 +161,9 @@ Done = no `queued` rows remain. Fail = a fetch that fails the whole ladder → r
    operator, materials-supplier, oilfield-service, power-rental, engineering-consultancy,
    fabrication, utility`.
 2. Extend `tests/test_vendors.py`: categories, when present, must be within the enum.
-3. Rule-based backfill script `tools/categorise_vendors.py`: map roles+products+description
-   keywords to categories (e.g. epc + "refinery/petrochemical/LNG plant" → plant-epc;
+3. The rule-based backfill has been applied to every vendor record; edit `categories`
+   directly for corrections (e.g. epc + "refinery/petrochemical/LNG plant" → plant-epc;
    oem + "shipyard/LNG carrier/FPSO hull" → shipyard; rental + "power" → power-rental).
-   Writes `categories` into every vendor JSON that has none.
 4. Flash sweep (§4) to review/fix wrong rule assignments (all 390 records, 3 batches).
 5. Gates; commit.
 Done = every vendor record carries valid categories; tests green.
@@ -282,7 +280,7 @@ the stamps match the local build; the counts and any deploy id are in the state 
   flash sweep). STANDING RULE: a vendor
   record always carries the card's short form as an alias alongside the legal name
   (the IHI/Drax/Yokogawa/Blue-Planet class of mismatch).
-- Coverage queue: EMPTY — every named supplier on all 299 cards is in
+- Coverage queue: EMPTY — every named supplier on every card is in
   the directory. build.py and agent/web.py _coverage_queue (keep in sync) split
   '/'-compounds and classify leftovers: nameable names → queue, descriptive phrases →
   "Card notes" section (owner decision #31). New cards may re-populate the queue.
@@ -313,11 +311,8 @@ the stamps match the local build; the counts and any deploy id are in the state 
 ## 9. Parked: owner-only (never taken by agents)
 
 Purchases and subscriptions (Gas Turbine World handbook, Nelson-Farrar, IHS PEP, Wood
-Mackenzie); human-browser items in `docs/HUMAN_ACTION_KIV.md` (18 bot-walled terms pages,
-PetroWiki/OnePetro); the equipment-index decision (taken 2026-10-30, decision #33 — no longer
-parked); future inbox drops (continuous);
-infra owner items (auto-deploy Cloudflare token, Dataverse import, LIBRARY_USERS first
-account, claude.ai connector, Copilot Studio connect).
+Mackenzie); human-browser terms pages and PetroWiki/OnePetro; future inbox drops
+(continuous); infra owner items (Dataverse import, Copilot Studio connect).
 
 ## 10. Session log
 

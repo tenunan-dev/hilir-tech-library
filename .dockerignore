@@ -3,7 +3,6 @@
 build
 **/__pycache__
 **/node_modules
-deploy/edge
 deploy/frontend
 deploy/backend
 corpus/_inbox

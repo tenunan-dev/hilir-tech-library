@@ -1,15 +1,14 @@
 # Hosting the Technology Library
 
-*CURRENT STATE — 2026-12-03. This section is authoritative. Pre-Phase-4 hosting history
-(old access.hilir.app, sk-/library keys, Service Binding, container login) lives in
-`docs/archive/2026-12-06/HOSTING-historical.md` and must not be followed. Auth rules:
-`docs/AUTH.md`; estate record: `hilir-access/docs/STATUS.md`.*
+*CURRENT STATE — 2026-12-03. This section is authoritative. Superseded pre-Phase-4 hosting
+material is in git history and must not be followed. Auth rules: `docs/AUTH.md`; estate record:
+`hilir-access/docs/STATUS.md`.*
 
 ## Topology (post Phase 4 + container-on-VPS)
 
 | Piece | Where | Public route | Notes |
 |---|---|---|---|
-| Edge Worker | `og-tech-library-ui` (`deploy/frontend`) | `techlib.hilir.app` (UI + sign-in via Access, PKCE client `techlib`) | session cookies; forwards the bearer inward. `techlib-edge` (`deploy/edge`) is **reference only, not deployed** (verified 2026-11-20) |
+| UI Worker | `og-tech-library-ui` (`deploy/frontend`) | `techlib.hilir.app` (UI + sign-in via Access, PKCE client `techlib`) | session cookies; forwards the bearer inward |
 | API Worker | `og-tech-library-api` (deploy/backend) | `techlib-api.hilir.app` — **the MCP + REST door** | `machineGate`: Access JWT (aud = registered origins) or person key (RFC 7662, client `techlib-api` `afRPzPMPgvTxROtxPODjFLeKCkbKJxEz`) |
 | Consolidated container | **Leaseweb VPS `100.125.84.102`** (`leaseweb-vps`), `/srv/hilir/techlib` (`techlib-app-1`, image `127.0.0.1:5000/hilir-techlib:latest`, aliases `techlib-ui` + `techlib-api` on `hilir-edge`) | only via Workers + loopback Caddy (`techlib-origin.hilir.app`, `ORIGIN_TOKEN`) via Tunnel `hilir-leaseweb` | container re-verifies the bearer (PyJWT, EdDSA) and reads roles from `library.account` on `hilir-postgres-1` |
 | Access | `access.hilir.app` (sibling repo) | — | identity + keys |
@@ -36,10 +35,7 @@ Automate API-Key shape).
 
 Workers (from this laptop). **The live pair is `deploy/frontend` (`og-tech-library-ui`,
 `techlib.hilir.app`) + `deploy/backend` (`og-tech-library-api`, `techlib-api.hilir.app`) —
-verified live 2026-11-20.** `deploy/edge` is REFERENCE ONLY: its `routes` block was removed
-(so it can no longer claim both custom domains in an accidental deploy) and its `AUDIENCE`
-var was corrected to the two-origin comma list. Do not deploy it unless you are deliberately
-finishing the Phase-4 consolidation — see the note in its config.
+verified live 2026-11-20.**
 
 ```bash
 cd ".../hilir-tech-library/deploy/frontend" && npx wrangler deploy
@@ -100,5 +96,4 @@ Secrets on the Workers: `ORIGIN_TOKEN`, `DATABASE_URL`, `USER_STORE_URL` (fronte
 `HILIR_CLIENT_ID/HILIR_CLIENT_SECRET` from `/srv/hilir/techlib/.env` (owner-written) for its
 own key introspection.
 
-Historical hosting notes (pre-Phase 4, including the retired Cloudflare Worker path):
-[archive/2026-12-06/HOSTING-historical.md](archive/2026-12-06/HOSTING-historical.md).
+Superseded hosting notes are in git history.
