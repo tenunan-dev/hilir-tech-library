@@ -12,7 +12,7 @@ Single source of truth for any AI coding agent or engineer taking over **`hilir-
 - **Consolidated Container (`techlib-app-1`):** Built from `deploy/docker/Dockerfile.frontend` (`127.0.0.1:5000/hilir-techlib:latest`) with `LIBRARY_WEB=on`, serving both `techlib-ui` and `techlib-api` Docker aliases on `hilir-edge`.
 - **Auth (`agent/auth.py`):** Delegates JWT/JWKS (multi-audience `techlib.hilir.app,techlib-api.hilir.app`) and RFC 7662 introspection to vendored `hilir_auth` wheel (`vendor/hilir_auth-0.1.0-py3-none-any.whl`, exported via `agent/export_public.py`).
 - **Database (`hilir-postgres-1`, `techlib`):** `og` schema (`og_mcp_read` `SELECT`-only) + `library` schema (`library_app` RW for accounts/roles); Neon is **retired**.
-- **Archived Docs:** `docs/archive/2026-11-29/`.
+- **Archived Docs:** `docs/archive/` (dated snapshots; ignore when reading current state).
 
 ## 3. Auth & Scope Contract
 - **User/Agent Scope:** `catalog:read` (in `PERSON_SCOPES`).
