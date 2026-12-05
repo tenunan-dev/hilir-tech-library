@@ -3,10 +3,10 @@
 # for linux/amd64 and streamed straight into the VPS: see deploy/local-images.sh.
 #
 # This file is kept, manual-trigger only, as the reference recipe (it is the one place that shows
-# both Dockerfiles + the platform/cache flags). Running it pushes to ghcr.io and spends quota —
+# the Dockerfile + the platform/cache flags). Running it pushes to ghcr.io and spends quota —
 # do not, unless the owner explicitly asks for a registry build again.
 #
-# The 4 GB VPS must never build these: both images bake the corpus and warm the fastembed model.
+# The 4 GB VPS must never build it: the image bakes the corpus and warms the fastembed model.
 name: images
 
 on:
@@ -25,8 +25,6 @@ jobs:
         include:
           - image: ghcr.io/tenunan-dev/hilir-tech-library-ui
             dockerfile: deploy/docker/Dockerfile.frontend
-          - image: ghcr.io/tenunan-dev/hilir-tech-library-api
-            dockerfile: deploy/docker/Dockerfile.backend
     steps:
       - uses: actions/checkout@v4
 

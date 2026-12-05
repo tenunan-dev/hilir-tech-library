@@ -86,7 +86,7 @@ secrets are set with `wrangler secret put`, and local-only copies live under
 | Web page | `agent/web.py` | tests (render parity if it reads Postgres) |
 | Postgres schema or loader | `db/schema.sql`, `tools/load_postgres.py`, `agent/graph.py` | schema pre-flight, tests, Postgres reload |
 | **Auth, tokens, cookies, sign-out** | `deploy/edge`, `deploy/frontend`, `deploy/backend`, `agent/auth.py`, `agent/server.py` | read [AUTH.md](AUTH.md) first; **owner ask required**; run the auth verification |
-| Container images | `deploy/docker/Dockerfile.frontend`, `Dockerfile.backend` | `deploy/local-images.sh` — workstation build → `vps load` → `sudo vps up techlib` |
+| Container image | `deploy/docker/Dockerfile.frontend` | `deploy/local-images.sh` — workstation build → `vps load` → `sudo vps up techlib` |
 | Docs | `docs/`, `README.md`, `AGENTS.md`, `CLAUDE.md` | update `CURRENT-ARCHITECTURE.md`, `CHANGELOG.md`, archive superseded versions |
 
 **Never hand-edit generated files:** `catalog/catalog.jsonl`, `catalog/index/*`,
@@ -210,8 +210,7 @@ sudo docker tag 127.0.0.1:5000/hilir-techlib:rollback 127.0.0.1:5000/hilir-techl
 ```
 
 GitHub is repo storage only (decision #39): no workflow builds or ships, so nothing here waits on a
-push. The emulated build is one image (the split-era `Dockerfile.backend` is not built); expect a few
-minutes on a warm cache, not tens.
+push. The emulated build is one image; expect a few minutes on a warm cache, not tens.
 
 Expect `techlib-app-1` and `hilir-postgres-1` both `Up (healthy)`. Keep traffic low for a minute
 after the swap: a single-instance container needs the old instance to sleep and cycle.

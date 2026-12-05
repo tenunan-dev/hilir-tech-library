@@ -6,7 +6,6 @@ build
 deploy/edge
 deploy/frontend
 deploy/backend
-deploy/cloudflare
 corpus/_inbox
 research
 .mimosa

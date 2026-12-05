@@ -95,9 +95,9 @@ Prefer appending over editing; edit a row only to change `status`/`registered_as
    bot-blocked → browser/manual inbox; blocked domains → compliant mirrors. Never guess
    content that was not fetched.
 7. **Every new corpus document needs a hand-written `summary`** in its front matter.
-8. Mimosa commit/push warnings about `deploy/cloudflare/src/index.ts` (SSRF),
-   `agent/library.py` search (SQL injection), `tools/load_postgres.py` (SQL) are
-   ADJUDICATED FALSE POSITIVES in warn mode — proceed; report any NEW finding to the owner.
+8. Mimosa commit/push warnings about `agent/library.py` search (SQL injection) and
+   `tools/load_postgres.py` (SQL) are ADJUDICATED FALSE POSITIVES in warn mode — proceed;
+   report any NEW finding to the owner.
 
 ## 4. Worker contract (flash-max subagents)
 

@@ -244,8 +244,7 @@ Two Cloudflare Workers and one consolidated container (topology, secrets and the
 | consolidated container (`techlib-app-1`) | via Caddy only | `agent/web.py` (all library pages, `/admin`) plus `agent/server.py --http` (`/mcp`, `/api/*`) on the same process |
 
 `deploy/edge/` is **reference only, not deployed** (verified 2026-11-20); its `wrangler.jsonc` has no
-routes block and a plain deploy would claim both custom domains. `deploy/cloudflare/` is the retired
-pre-split single Worker, kept for rollback only.
+routes block and a plain deploy would claim both custom domains.
 
 The container is slim (no embed step; the index builds in-image, embeddings come from the publish
 pipeline), reads `hilir-postgres-1` live, and re-verifies the bearer itself (`agent/auth.py`) before
@@ -263,11 +262,11 @@ exhausted. The recipes are kept so they remain readable and runnable by hand.
 - `refresh.yml`: collects new arXiv and OSTI records, optionally `tools/check_links.py`, commits as
   github-actions[bot]. The crons are gone; run it by hand, or run the same commands locally (they are
   listed in the file header). Manual only.
-- `images.yml`: SUPERSEDED as the deploy path — the two container images (`deploy/docker/
-  Dockerfile.frontend`, `Dockerfile.backend`) now build on the owner's Mac for `linux/amd64` and ship
-  to the VPS with `deploy/local-images.sh` (`docker save | gzip | ssh 'gunzip | sudo vps load'` →
+- `images.yml`: SUPERSEDED as the deploy path — the consolidated image (`deploy/docker/
+  Dockerfile.frontend`) now builds on the owner's Mac for `linux/amd64` and ships to the VPS with
+  `deploy/local-images.sh` (`docker save | gzip | ssh 'gunzip | sudo vps load'` →
   `sudo vps up techlib`), so ghcr is not in the path. The file is kept as the reference recipe. The
-  4 GB VPS still never builds these.
+  4 GB VPS still never builds it.
 
 ## Design choices
 

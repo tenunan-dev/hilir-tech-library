@@ -1135,8 +1135,8 @@ def _db_first(live, sqlite):
 
 def _query_vector(tools, query):
     """Query embedding for the Postgres search: the server module's helper (local fastembed — the
-    split containers warm the model cache — else the retired edge service), then the direct
-    fallbacks for checkouts without it. None keeps the search keyword-only."""
+    container warms the model cache — then the direct fallbacks for checkouts without it). None
+    keeps the search keyword-only."""
     helper = getattr(tools, "_query_vector", None)
     if helper is not None:
         try:

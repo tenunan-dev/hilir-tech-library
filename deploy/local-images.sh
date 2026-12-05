@@ -8,7 +8,7 @@
 #
 # The live stack is ONE container (`techlib-app-1`) built from `deploy/docker/Dockerfile.frontend`
 # and tagged `127.0.0.1:5000/hilir-techlib:latest`, exactly what `/srv/hilir/techlib` references.
-# `Dockerfile.backend` is the retired split-era artifact and is not built here.
+# There is no separate backend image: the one container serves both aliases.
 #
 # Usage:
 #   deploy/local-images.sh                 # build, ship, activate, gate

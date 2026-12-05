@@ -1,7 +1,7 @@
 // Backend Worker of the split deployment (decision #34): MCP + REST at techlib-api.hilir.app,
-// served by a container built from deploy/docker/Dockerfile.backend (LIBRARY_WEB=off — no UI on
-// this domain). Owner-confirmed domain 2026-10-31 (P0.3); /__embed retired the same day (P3.1) —
-// both split containers embed queries locally, so the edge service had no callers left.
+// served by the consolidated container (`deploy/docker/Dockerfile.frontend`, LIBRARY_WEB=on) over
+// the tunnel — this Worker is the door, not the app. Owner-confirmed domain 2026-10-31 (P0.3);
+// /__embed retired the same day (P3.1) — the container embeds queries locally.
 //
 // Two credentials, one gate (docs/AUTH.md):
 // - an hilir Access access token (Authorization: Bearer) — verified locally with jose

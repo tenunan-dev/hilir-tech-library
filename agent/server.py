@@ -245,8 +245,8 @@ def _mark_search_mode(rows: list[dict]) -> list[dict]:
 
 
 def _query_vector(query: str):
-    """Query embedding without the SQLite index's model row (the split containers keep no
-    embeddings): local fastembed with the default model, else the edge /__embed service."""
+    """Query embedding without the SQLite index's model row (the container keeps no
+    embeddings): local fastembed with the default model, else the retired edge /__embed service."""
     try:
         import embed as embed_module
         model = embed_module._model(embed_module.DEFAULT_MODEL)
