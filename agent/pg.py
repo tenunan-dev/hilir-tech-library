@@ -8,8 +8,8 @@
 
 The DSN comes from $DATABASE_URL and must be the read-only role's DSN (og_mcp_read, see db/readonly.sql and
 `python tools/load_postgres.py --grant-readonly`), never the owner DSN. psycopg is imported lazily inside the
-connect helper, so importing this module works even without psycopg installed. Behind Neon's transaction-mode
-pooler no session state survives, so every call runs in its own transaction: conn.read_only makes psycopg
+connect helper, so importing this module works even without psycopg installed. No session state is assumed
+(the DSN may sit behind a transaction-mode pooler), so every call runs in its own transaction: conn.read_only makes psycopg
 begin it READ ONLY, and the transaction starts with SET LOCAL statement_timeout and SET LOCAL search_path —
 transaction-scoped, the only SET form that pooling cannot lose.
 
@@ -285,7 +285,7 @@ def counts() -> dict:
 
 
 # ---------------------------------------------------------------- catalog reads for the web UI
-# Decision #34 Phase 1: the web pages read Neon first (single source of truth) and fall back to
+# Decision #34 Phase 1: the web pages read Postgres first (single source of truth) and fall back to
 # the SQLite index in web.py. These helpers return rows shaped like their library.py /
 # vendors.py / equipment.py counterparts so a handler renders identically from either source.
 
@@ -295,7 +295,7 @@ def _jsonb(value):
 
 
 def library_stats() -> dict:
-    """library.stats() equivalent from live counts; no embedding_model key (Neon does not store it)."""
+    """library.stats() equivalent from live counts; no embedding_model key (Postgres does not store it)."""
 
     def work(cur):
         cur.execute("SELECT count(*) FROM source")
@@ -897,7 +897,7 @@ def drift_stamp() -> dict:
 def search_library(q: str, kind: str = "all", sector: str | None = None, limit: int = 10, qvec=None,
                    discipline: str | None = None, region: str | None = None,
                    reuse_level: str | None = None) -> list[dict]:
-    """library.search equivalent from Neon: hybrid_search ranking (with the same filters), then
+    """library.search equivalent from Postgres: hybrid_search ranking (with the same filters), then
     one enrichment query per kind so rows carry the fields the web page and REST render
     (licence, snippet, roles, ...)."""
     kinds = ("source", "chunk", "technology", "vendor", "equipment", "project", "product", "drawing", "material") \
@@ -1162,7 +1162,7 @@ def readonly_dsn(owner_dsn: str, user: str = "og_mcp_read", password: str = "") 
 
 
 def _unpooled_dsn(dsn: str) -> str:
-    """Neon's <host>-pooler hosts give transaction mode; the same DSN without -pooler gives session mode."""
+    """A <host>-pooler host gives transaction mode; the same DSN without -pooler gives session mode."""
     parts = urllib.parse.urlsplit(dsn)
     host = parts.hostname or ""
     if "-pooler" not in host:

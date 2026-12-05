@@ -78,15 +78,15 @@ def _render(monkeypatch, path):
 
     monkeypatch.setenv("DATABASE_URL", os.environ["TEST_DATABASE_URL"])
     with TestClient(server.http_app(key)) as side:
-        neon_html = side.get(path, headers={"x-api-key": key}).text
+        live_html = side.get(path, headers={"x-api-key": key}).text
     monkeypatch.delenv("DATABASE_URL", raising=False)
-    return sqlite_html, neon_html, sqlite_stats
+    return sqlite_html, live_html, sqlite_stats
 
 
 @needs_db
 def test_home_parity(monkeypatch):
     import library
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/")
     # both pages carry the same stat labels with the same numbers (chunks aligned since the
     # loader chunks with the summary prefix, matching library.build)
     import pg
@@ -100,80 +100,80 @@ def test_home_parity(monkeypatch):
 
 @needs_db
 def test_technologies_parity(monkeypatch):
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/technologies")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/technologies")
     ids = lambda html: set(re.findall(r'href="/technologies/([a-z0-9-]+)"', html))  # noqa: E731
-    assert ids(sqlite_html) == ids(neon_html), "the same card ids render from both layers"
+    assert ids(sqlite_html) == ids(live_html), "the same card ids render from both layers"
 
 
 @needs_db
 def test_technology_page_parity(monkeypatch):
     import json
     card = json.loads((REPO / "catalog" / "technologies" / "ccs-amine-post-combustion.json").read_text())
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/technologies/ccs-amine-post-combustion")
-    assert card["name"] in sqlite_html and card["name"] in neon_html
-    assert "Principle" in sqlite_html and "Principle" in neon_html
+    sqlite_html, live_html, _ = _render(monkeypatch, "/technologies/ccs-amine-post-combustion")
+    assert card["name"] in sqlite_html and card["name"] in live_html
+    assert "Principle" in sqlite_html and "Principle" in live_html
     # the sources table renders the same catalog ids on both sides
     srcs = lambda html: set(re.findall(r'href="/sources/([a-z0-9-]+)"', html))  # noqa: E731
-    assert srcs(sqlite_html) == srcs(neon_html)
+    assert srcs(sqlite_html) == srcs(live_html)
 
 
 @needs_db
 def test_vendors_parity(monkeypatch):
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/vendors")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/vendors")
     assert re.search(r"(\d+) vendor records", sqlite_html).group(1) == \
-        re.search(r"(\d+) vendor records", neon_html).group(1)
-    assert ('Coverage queue' in sqlite_html) == ('Coverage queue' in neon_html)
+        re.search(r"(\d+) vendor records", live_html).group(1)
+    assert ('Coverage queue' in sqlite_html) == ('Coverage queue' in live_html)
 
 
 @needs_db
 def test_equipment_parity(monkeypatch):
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/equipment")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/equipment")
     ids = lambda html: set(re.findall(r'<h3>[^<]+ <span class="muted small">([a-z0-9-]+)</span>', html))  # noqa: E731
-    assert ids(sqlite_html) == ids(neon_html), "the same equipment ids render from both layers"
+    assert ids(sqlite_html) == ids(live_html), "the same equipment ids render from both layers"
     # detail panel: the boiler-hrsg specifications, model lines and sources render from both
-    assert ">boiler-hrsg<" in neon_html, "the hrsg record renders"
-    after = neon_html.split(">boiler-hrsg<", 1)[1]
+    assert ">boiler-hrsg<" in live_html, "the hrsg record renders"
+    after = live_html.split(">boiler-hrsg<", 1)[1]
     for marker in ("Vendor model lines", "Sources", "Specification"):
-        assert marker in after, f"equipment detail section {marker} missing on the Neon render"
+        assert marker in after, f"equipment detail section {marker} missing on the live render"
 
 
 @needs_db
 def test_products_parity(monkeypatch):
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/products")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/products")
     ids = lambda html: set(re.findall(r'<h3>[^<]+ <span class="muted small">([a-z0-9-]+)</span>', html))  # noqa: E731
-    assert ids(sqlite_html) == ids(neon_html), "the same product ids render from both layers"
+    assert ids(sqlite_html) == ids(live_html), "the same product ids render from both layers"
 
 
 @needs_db
 def test_drawings_parity(monkeypatch):
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/drawings")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/drawings")
     urls = lambda html: set(re.findall(r'<h3><a href="([^"]+)" target="_blank"', html))  # noqa: E731
-    assert urls(sqlite_html) == urls(neon_html), "the same drawing URLs render from both layers"
+    assert urls(sqlite_html) == urls(live_html), "the same drawing URLs render from both layers"
 
 
 @needs_db
 def test_materials_parity(monkeypatch):
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/materials")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/materials")
     ids = lambda html: set(re.findall(r'<h3>[^<]+ <span class="muted small">([a-z0-9-]+)</span>', html))  # noqa: E731
-    assert ids(sqlite_html) == ids(neon_html), "the same material ids render from both layers"
+    assert ids(sqlite_html) == ids(live_html), "the same material ids render from both layers"
 
 
 @needs_db
 def test_register_parity(monkeypatch):
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/register")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/register")
     count = lambda html: int(re.search(r"(\d+) register entries", html).group(1))  # noqa: E731
-    assert count(sqlite_html) == count(neon_html), "the same register entry count renders"
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/register?code=CCS")
-    assert count(sqlite_html) == count(neon_html), "the same filtered register count renders"
+    assert count(sqlite_html) == count(live_html), "the same register entry count renders"
+    sqlite_html, live_html, _ = _render(monkeypatch, "/register?code=CCS")
+    assert count(sqlite_html) == count(live_html), "the same filtered register count renders"
 
 
 @needs_db
 def test_sources_parity(monkeypatch):
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/sources")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/sources")
     rows = lambda html: set(re.findall(r'href="/sources/([a-z0-9-]+)"', html))  # noqa: E731
-    assert rows(sqlite_html) == rows(neon_html), "the same source ids render from both layers"
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/sources?code=CCS&reuse_level=full-text-open")
-    assert rows(sqlite_html) == rows(neon_html), "filters agree across the layers"
+    assert rows(sqlite_html) == rows(live_html), "the same source ids render from both layers"
+    sqlite_html, live_html, _ = _render(monkeypatch, "/sources?code=CCS&reuse_level=full-text-open")
+    assert rows(sqlite_html) == rows(live_html), "filters agree across the layers"
 
 
 @needs_db
@@ -181,9 +181,9 @@ def test_source_page_documents_parity(monkeypatch):
     import library
     db = library.connect(REPO / "build" / "parity-scratch.db")
     sid = db.execute("SELECT source_id FROM docs GROUP BY source_id ORDER BY count(*) DESC LIMIT 1").fetchone()[0]
-    sqlite_html, neon_html, _ = _render(monkeypatch, f"/sources/{sid}")
+    sqlite_html, live_html, _ = _render(monkeypatch, f"/sources/{sid}")
     docs = lambda html: set(re.findall(r'path=([^&"]+)', html))  # urllib quote tokens  # noqa: E731
-    assert len(docs(sqlite_html)) == len(docs(neon_html)), "the same document list renders"
+    assert len(docs(sqlite_html)) == len(docs(live_html)), "the same document list renders"
 
 
 @needs_db
@@ -194,16 +194,16 @@ def test_document_text_parity(monkeypatch):
     db = library.connect(REPO / "build" / "parity-scratch.db")
     row = db.execute("SELECT path FROM docs WHERE meta LIKE '%full-text-open%' LIMIT 1").fetchone()
     path = row["path"]
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/documents?path=" + urllib.parse.quote(path, safe=""))
+    sqlite_html, live_html, _ = _render(monkeypatch, "/documents?path=" + urllib.parse.quote(path, safe=""))
     text = lambda html: re.search(r'<pre class="doc">(.*?)</pre>', html, re.S).group(1)  # noqa: E731
-    assert text(sqlite_html) == text(neon_html), "document text renders identically from both layers"
+    assert text(sqlite_html) == text(live_html), "document text renders identically from both layers"
 
 
 @needs_db
 def test_gaps_parity(monkeypatch):
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/gaps?sector=CCS")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/gaps?sector=CCS")
     count = lambda html: int(re.search(r"(\d+) gaps", html).group(1))  # noqa: E731
-    assert count(sqlite_html) == count(neon_html), "the same gap count renders per sector"
+    assert count(sqlite_html) == count(live_html), "the same gap count renders per sector"
 
 
 @needs_db
@@ -250,12 +250,12 @@ def test_search_ranks_the_answer_first_on_both_layers(monkeypatch):
 @needs_db
 def test_search_parity(monkeypatch):
     """Search content parity: same kinds surface for shared queries (rank order may differ)."""
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/search?q=boiler")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/search?q=boiler")
     kinds = lambda html: set(re.findall(r'<span class="badge"[^>]*>(semantic|keyword only)</span>', html)) or {"x"}  # noqa: E731
     refs = lambda html: set(re.findall(r'href="/vendors\?id=([a-z0-9-]+)"', html))  # noqa: E731
-    assert "Equipment" in sqlite_html and "Equipment" in neon_html, "both layers surface the Equipment section"
-    assert refs(sqlite_html) and refs(neon_html), "both layers find boiler vendors"
+    assert "Equipment" in sqlite_html and "Equipment" in live_html, "both layers surface the Equipment section"
+    assert refs(sqlite_html) and refs(live_html), "both layers find boiler vendors"
     # kind-scoped search agrees on the source ids
-    sqlite_html, neon_html, _ = _render(monkeypatch, "/search?q=storage&kind=source")
+    sqlite_html, live_html, _ = _render(monkeypatch, "/search?q=storage&kind=source")
     srcs = lambda html: set(re.findall(r'href="/sources/([a-z0-9-]+)"', html))  # noqa: E731
-    assert srcs(sqlite_html) & srcs(neon_html), "kind-scoped source search overlaps across layers"
+    assert srcs(sqlite_html) & srcs(live_html), "kind-scoped source search overlaps across layers"

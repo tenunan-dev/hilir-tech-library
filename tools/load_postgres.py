@@ -1,4 +1,4 @@
-"""Load the library into Postgres (pgvector) with a knowledge graph, for Neon or any Postgres 15+.
+"""Load the library into Postgres (pgvector) with a knowledge graph, for any Postgres 15+.
 
     pip install -r requirements-postgres.txt
     export DATABASE_URL='postgresql://user:password@host/dbname?sslmode=require'   # never commit this
@@ -365,7 +365,7 @@ def main(argv=None):
             print("No embeddings: build them with `python agent/embed.py` or install fastembed. Loading without vectors.", file=sys.stderr)
     with psycopg.connect(args.dsn) as conn:
         # pipeline mode: the chunk/node/edge executemany batches go in one flight, which matters
-        # over the WAN to Neon (per-row round trips cost the full RTT each, and the long silent
+        # over a WAN link (per-row round trips cost the full RTT each, and the long silent
         # stretch gets the connection dropped before the transaction ever commits)
         with conn.pipeline():
             result = load(conn, data, nodes, edges, vectors, term_df(library.DB_PATH))

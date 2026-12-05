@@ -260,11 +260,12 @@ Preconditions: 2+ content blocks landed since last publish; Docker running
 python tools/build.py
 python agent/library.py build
 OMP_NUM_THREADS=4 python agent/embed.py --incremental   # only changed rows embed
-export DATABASE_URL=$(grep '^DATABASE_URL_UNPOOLED' .env.local | cut -d= -f2- | tr -d '"')
+# export DATABASE_URL as the loader DSN — read it transiently from the VPS vault with the
+# `deploy` key (`ssh leaseweb-vps`); never write it to a file or a commit (DEVELOPMENT.md §5a)
 python tools/load_postgres.py --embeddings sqlite --include-restricted
 ```
 
-That is the whole content publish — no deploy: both containers read Neon live (decision #34).
+That is the whole content publish — no deploy: the container reads Postgres live (decision #34).
 Deploy only for code: `npx wrangler deploy` in the changed Worker, or the CI `images` workflow plus
 a VPS pull for container code ([DEVELOPMENT.md](DEVELOPMENT.md) §5).
 

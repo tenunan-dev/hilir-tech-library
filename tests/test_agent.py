@@ -371,8 +371,8 @@ def test_sector_filter_uses_document_tags(db):
     assert library.search("electrolyzer", kind="chunk", sector="H2", db=db)
 
 
-def test_mcp_library_stats_prefers_neon(monkeypatch):
-    """Decision #34: the MCP tool must agree with REST /api/stats — Neon first, baked index only
+def test_mcp_library_stats_prefers_postgres(monkeypatch):
+    """Decision #34: the MCP tool must agree with REST /api/stats — Postgres first, baked index only
     as the fallback (the slim image bakes no embeddings, so its vector count would read 0)."""
     import pg
     server = pytest.importorskip("server")
@@ -380,7 +380,7 @@ def test_mcp_library_stats_prefers_neon(monkeypatch):
     monkeypatch.setattr(pg, "library_stats", lambda: {"sources": 399, "vectors": 12586})
     monkeypatch.setattr(pg, "has_vectors", lambda: True)
     assert server.library_stats() == {"sources": 399, "vectors": 12586,
-                                      "backend": "neon", "semantic_search": True}
+                                      "backend": "postgres", "semantic_search": True}
     monkeypatch.setattr(pg, "configured", lambda: False)
     monkeypatch.setattr(library, "stats", lambda db=None: {"sources": 1})
     monkeypatch.setattr(server, "db", lambda: None)
@@ -391,7 +391,7 @@ def test_mcp_library_stats_prefers_neon(monkeypatch):
 def test_mcp_library_stats_explains_a_zero_vector_fallback(monkeypatch):
     """Finding F4 (2026-11-26): a client saw `vectors: 0` from the baked index and read the
     keyword-only search as "the library holds nothing". The reply now says which backend answered,
-    that search is keyword-only, and why Neon did not."""
+    that search is keyword-only, and why Postgres did not."""
     import pg
     server = pytest.importorskip("server")
     monkeypatch.setattr(pg, "configured", lambda: True)
@@ -420,13 +420,13 @@ def test_mcp_search_marks_a_keyword_only_index(monkeypatch):
     assert server._mark_search_mode([]) == []
 
 
-def test_mcp_get_tools_read_neon_first_and_fall_back(monkeypatch):
-    """The get_* tools prefer Neon (live layer) and drop to the baked index when it errors."""
+def test_mcp_get_tools_read_postgres_first_and_fall_back(monkeypatch):
+    """The get_* tools prefer Postgres (live layer) and drop to the baked index when it errors."""
     import pg
     server = pytest.importorskip("server")
     monkeypatch.setattr(pg, "configured", lambda: True)
-    monkeypatch.setattr(pg, "vendor_row", lambda vid: {"id": vid, "name": "Neon Vendor"})
-    assert server.get_vendor("acme") == {"id": "acme", "name": "Neon Vendor"}
+    monkeypatch.setattr(pg, "vendor_row", lambda vid: {"id": vid, "name": "Live Vendor"})
+    assert server.get_vendor("acme") == {"id": "acme", "name": "Live Vendor"}
     monkeypatch.setattr(pg, "tech_card", lambda tid: {"id": tid, "name": "N", "process_steps": []})
     card = server.get_technology("t1")
     assert card["block_diagram_mermaid"].startswith("flowchart LR")
@@ -452,7 +452,7 @@ def test_mcp_list_gaps_forwards_filters(monkeypatch):
 
 
 def test_mcp_search_forwards_all_filters(monkeypatch):
-    """discipline/region/reuse_level reach the Neon search instead of silently dropping."""
+    """discipline/region/reuse_level reach the Postgres search instead of silently dropping."""
     import pg
     server = pytest.importorskip("server")
     seen = {}

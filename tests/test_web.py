@@ -1,5 +1,5 @@
 """Web interface: the hilir bearer gate and role resolution, each page answering from the built
-index, in-process. The verifier and the account store are stubbed — no Neon, no real JWKS."""
+index, in-process. The verifier and the account store are stubbed — no database, no real JWKS."""
 import pathlib
 import sys
 
@@ -44,7 +44,7 @@ def stub_auth_and_store(monkeypatch):
     monkeypatch.setattr(web, "hilir_auth", stub)
     monkeypatch.setattr(userstore, "accounts", lambda: dict(ACCOUNTS))
     monkeypatch.setattr(userstore, "configured", lambda: True)
-    # never touch a real Neon connection from page renders
+    # never touch a real database connection from page renders
     monkeypatch.setattr(userstore, "record", lambda *a, **k: None)
     monkeypatch.setattr(userstore, "analytics",
                         lambda: {"days": [], "top": [], "events_total": 0})
@@ -204,7 +204,7 @@ def test_is_web_path():
     assert not any(web.is_web_path(p) for p in ("/api/stats", "/mcp", "/api", "/login", "/logout", "/technologiesx"))
 
 
-def test_neon_down_shows_fallback_notice(c, monkeypatch):
+def test_database_down_shows_fallback_notice(c, monkeypatch):
     """R5: when the configured database is unreachable, pages say so instead of failing silently
     (the SQLite fallback still renders, and the notice tells the reader it may be stale)."""
     def boom(*a, **k):

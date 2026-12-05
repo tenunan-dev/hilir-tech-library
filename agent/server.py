@@ -128,7 +128,7 @@ def db():
     return _db
 
 
-# The last Neon failure a tool swallowed on its way to the baked index. Reported by
+# The last Postgres failure a tool swallowed on its way to the baked index. Reported by
 # library_stats (finding F4, 2026-11-26: a client saw `vectors: 0` with no explanation and read
 # the keyword-only result as "the library has nothing"), never raised.
 _FALLBACK = {"reason": None}
@@ -154,8 +154,8 @@ def _semantic_backend() -> bool:
         return False
 
 
-def _with_neon(pg_call, fallback):
-    """Decision #34: Neon is the live data layer — a publish shows up in the tools without a
+def _with_db(pg_call, fallback):
+    """Decision #34: Postgres is the live data layer — a publish shows up in the tools without a
     deploy. The baked SQLite index is the automatic fallback (no database configured, or the
     database unreachable); the reason is kept for library_stats so a degraded answer is never
     silent."""
@@ -206,7 +206,7 @@ def search(query: str, kind: str = "all", sector: str | None = None, discipline:
     is literal keywords for that call, not the usual concept-aware hybrid; library_stats() says
     which backend answered and why.
     """
-    # Decision #34: with a database configured, search runs on Neon (single source of truth —
+    # Decision #34: with a database configured, search runs on Postgres (single source of truth —
     # a publish shows up here without a deploy); the SQLite index is the fallback. All filters
     # are honoured on both paths, and passages of full-text-restricted documents never surface
     # from either.
@@ -268,8 +268,8 @@ def get_source(source_id: str) -> dict | None:
     """Full catalog record for one source, with the list of its collected documents: url, publisher,
     licence, reuse_level, permitted_use, verification state, sectors/disciplines/regions and notes.
     Returns null for an unknown id."""
-    return _with_neon(lambda: pg.source_row(source_id),
-                      lambda: library.get_source(source_id, db(), EXCLUDE_RESTRICTED))
+    return _with_db(lambda: pg.source_row(source_id),
+                    lambda: library.get_source(source_id, db(), EXCLUDE_RESTRICTED))
 
 
 @server.tool()
@@ -285,8 +285,8 @@ def get_document(path: str, offset: int = 0, limit: int = 20000) -> dict | None:
     offset/limit page through the text in characters (default limit 20,000, hard cap 100,000);
     the response carries total_chars, so call again with offset += limit until you have the
     part you need — the corpus holds documents over 2M characters."""
-    return _with_neon(lambda: pg.document_row(path, offset, limit),
-                      lambda: library.get_document(path, db(), EXCLUDE_RESTRICTED, offset, limit))
+    return _with_db(lambda: pg.document_row(path, offset, limit),
+                    lambda: library.get_document(path, db(), EXCLUDE_RESTRICTED, offset, limit))
 
 
 @server.tool()
@@ -297,8 +297,8 @@ def list_documents(source_id: str | None = None, sector: str | None = None, limi
     (the metadata is). A source url appears once: the corpus stores one document per source, so a
     row is a distinct document rather than a copy. source_id narrows to one catalog source (the id
     get_source gives); sector narrows to a taxonomy code. Rows are capped at 500."""
-    return _with_neon(lambda: pg.document_rows(source_id, sector, limit),
-                      lambda: library.list_documents(source_id, sector, limit, db(), EXCLUDE_RESTRICTED))
+    return _with_db(lambda: pg.document_rows(source_id, sector, limit),
+                    lambda: library.list_documents(source_id, sector, limit, db(), EXCLUDE_RESTRICTED))
 
 
 @server.tool()
@@ -309,21 +309,21 @@ def list_by_tag(code: str | None = None, region: str | None = None, reuse_level:
     source (title, publisher, url, licence, reuse_level). The right tool for "what sources do we
     hold on X" — cheaper than search when you want the inventory rather than passages; use search
     for text."""
-    return _with_neon(lambda: pg.source_rows(code, region, reuse_level, source_type),
-                      lambda: library.list_by_tag(code, region, reuse_level, source_type, db()))
+    return _with_db(lambda: pg.source_rows(code, region, reuse_level, source_type),
+                    lambda: library.list_by_tag(code, region, reuse_level, source_type, db()))
 
 
 @server.tool()
 def get_technology(technology_id: str) -> dict | None:
     """One technology card: principle, process steps with equipment, block flow diagram (Mermaid),
     key equipment, performance and cost figures with their basis and source, suppliers, reference plants."""
-    def neon():
+    def live():
         card = pg.tech_card(technology_id)
         if card is not None:
             card["block_diagram_mermaid"] = technologies.mermaid(card)
             card["licence"] = library.TECHNOLOGY_LICENCE
         return card
-    return _with_neon(neon, lambda: library.get_technology(technology_id, db()))
+    return _with_db(live, lambda: library.get_technology(technology_id, db()))
 
 
 @server.tool()
@@ -334,8 +334,8 @@ def compare_technologies(sector: str | None = None, maturity: str | None = None,
     technology_ids: compare these named cards side by side in the order given (e.g.
     ["ccs-amine-post-combustion", "ccs-polymeric-membrane"]) — when given, the filters do not
     apply; unknown ids are skipped."""
-    return _with_neon(lambda: technologies.compare(pg.tech_cards(), sector, maturity, application, technology_ids),
-                      lambda: library.compare_technologies(sector, maturity, application, db(), technology_ids))
+    return _with_db(lambda: technologies.compare(pg.tech_cards(), sector, maturity, application, technology_ids),
+                    lambda: library.compare_technologies(sector, maturity, application, db(), technology_ids))
 
 
 @server.tool()
@@ -353,8 +353,8 @@ def find_figures(kind: str = "both", sector: str | None = None, technology_id: s
     figure for that question — check list_gaps rather than estimating."""
     if kind not in ("cost", "performance", "both"):
         raise ValueError('kind must be "cost", "performance" or "both"')
-    return _with_neon(lambda: pg.figure_rows(kind, sector, technology_id, query, unit, limit),
-                      lambda: library.find_figures(kind, sector, technology_id, query, unit, limit, db()))
+    return _with_db(lambda: pg.figure_rows(kind, sector, technology_id, query, unit, limit),
+                    lambda: library.find_figures(kind, sector, technology_id, query, unit, limit, db()))
 
 
 @server.tool()
@@ -365,15 +365,15 @@ def list_vendors(role: str | None = None, sector: str | None = None, query: str 
     name, products and description. A brand named on a card may be an alias of a parent company
     (Veolia carries ADI Systems; Schneider Electric owns Motivair) — match on aliases too, and
     prefer get_vendor on the parent."""
-    return _with_neon(lambda: pg.vendor_rows(role, sector, query),
-                      lambda: library.list_vendors(role, sector, query, db()))
+    return _with_db(lambda: pg.vendor_rows(role, sector, query),
+                    lambda: library.list_vendors(role, sector, query, db()))
 
 
 @server.tool()
 def get_vendor(vendor_id: str) -> dict | None:
     """One vendor record: country, roles, products, the technology cards it supplies, and the sources behind it."""
-    return _with_neon(lambda: pg.vendor_row(vendor_id),
-                      lambda: library.get_vendor(vendor_id, db()))
+    return _with_db(lambda: pg.vendor_row(vendor_id),
+                    lambda: library.get_vendor(vendor_id, db()))
 
 
 @server.tool()
@@ -389,16 +389,16 @@ def list_equipment(equipment_type: str | None = None, query: str | None = None) 
     equipment_type: e.g. boiler, compressor, urea-reactor, offshore-outfitting — call with no
     arguments first to see the classes that exist. A class may carry specifications: [] and a gap
     instead of a borrowed number. query: text."""
-    return _with_neon(lambda: pg.equipment_rows(equipment_type, query),
-                      lambda: library.list_equipment(equipment_type, query, db()))
+    return _with_db(lambda: pg.equipment_rows(equipment_type, query),
+                    lambda: library.list_equipment(equipment_type, query, db()))
 
 
 @server.tool()
 def get_equipment(equipment_id: str) -> dict | None:
     """One equipment record: specification ranges with basis and source URLs (the original
     datasheet/catalogue page for each figure), vendor model lines, source_urls and the gaps."""
-    return _with_neon(lambda: pg.equipment_row(equipment_id),
-                      lambda: library.get_equipment(equipment_id, db()))
+    return _with_db(lambda: pg.equipment_row(equipment_id),
+                    lambda: library.get_equipment(equipment_id, db()))
 
 
 @server.tool()
@@ -410,8 +410,8 @@ def list_projects(status: str | None = None, sector: str | None = None, country:
     status: proposed, FID, under-construction, commissioning, operating, suspended or decommissioned.
     sector: a taxonomy code such as H2, CCS or IDC. country: full name or two-letter code, e.g.
     "US" (matches "United States"), "Canada", "NL". query: text."""
-    return _with_neon(lambda: pg.project_rows(status, sector, country, query),
-                      lambda: library.list_projects(status, sector, country, query, db=db()))
+    return _with_db(lambda: pg.project_rows(status, sector, country, query),
+                    lambda: library.list_projects(status, sector, country, query, db=db()))
 
 
 @server.tool()
@@ -419,8 +419,8 @@ def get_project(project_id: str) -> dict | None:
     """One project record: capacities and capex each with their dollar year and source, milestones
     (each dated and sourced), owners, contractors, offtakers, the technology cards it deploys, and
     recorded gaps. Returns null for an unknown id."""
-    return _with_neon(lambda: pg.project_row(project_id),
-                      lambda: library.get_project(project_id, db()))
+    return _with_db(lambda: pg.project_row(project_id),
+                    lambda: library.get_project(project_id, db()))
 
 
 @server.tool()
@@ -430,8 +430,8 @@ def list_products(product_type: str | None = None, manufacturer: str | None = No
     and source_urls (all original datasheets cited by its specifications) — open these as primary
     sources and quote the figure's basis. product_type is an equipment type (e.g. boiler, burner,
     valve-train); manufacturer is a vendor id; query is text. Call with no arguments to see types."""
-    return _with_neon(lambda: pg.product_rows(product_type, manufacturer, query),
-                      lambda: library.list_products(product_type, manufacturer, query, db()))
+    return _with_db(lambda: pg.product_rows(product_type, manufacturer, query),
+                    lambda: library.list_products(product_type, manufacturer, query, db()))
 
 
 @server.tool()
@@ -440,8 +440,8 @@ def get_product(product_id: str) -> dict | None:
     source_url pointing to the original OEM catalogue or datasheet; the description ends with
     'Primary source: <url>'. Open that URL as the primary source and quote the printed basis.
     Returns null for an unknown id."""
-    return _with_neon(lambda: pg.product_row(product_id),
-                      lambda: library.get_product(product_id, db()))
+    return _with_db(lambda: pg.product_row(product_id),
+                    lambda: library.get_product(product_id, db()))
 
 
 @server.tool()
@@ -449,16 +449,16 @@ def list_drawings(diagram_type: str | None = None, sector: str | None = None, qu
     """Citable process drawings: PFDs, P&IDs, schematics and flowsheets for processes, technologies
     and equipment, each with publisher, url and what it shows. diagram_type: PFD, P&ID, schematic,
     flowsheet or block-diagram. sector is a taxonomy code; query is text."""
-    return _with_neon(lambda: pg.drawing_rows(diagram_type, sector, query),
-                      lambda: library.list_drawings(diagram_type, sector, query, db()))
+    return _with_db(lambda: pg.drawing_rows(diagram_type, sector, query),
+                    lambda: library.list_drawings(diagram_type, sector, query, db()))
 
 
 @server.tool()
 def get_drawing(drawing_id: str) -> dict | None:
     """One drawing record: what the diagram shows, its publisher and url, which equipment and
     technology cards it covers, and the recorded reuse terms. Returns null for an unknown id."""
-    return _with_neon(lambda: pg.drawing_row(drawing_id),
-                      lambda: library.get_drawing(drawing_id, db()))
+    return _with_db(lambda: pg.drawing_row(drawing_id),
+                    lambda: library.get_drawing(drawing_id, db()))
 
 
 @server.tool()
@@ -466,15 +466,15 @@ def list_materials(material_category: str | None = None, query: str | None = Non
     """Engineering materials with sourced properties: concrete, steel, coatings, fenders, anodes and
     more for civil, jetty, terminal and nearshore work. material_category groups them (call with no
     arguments to see the categories); query is text."""
-    return _with_neon(lambda: pg.material_rows(material_category, query),
-                      lambda: library.list_materials(material_category, query, db()))
+    return _with_db(lambda: pg.material_rows(material_category, query),
+                    lambda: library.list_materials(material_category, query, db()))
 
 
 @server.tool()
 def get_material(material_id: str) -> dict | None:
     """One material: property values with their basis and source URL, applications, standards, suppliers and gaps."""
-    return _with_neon(lambda: pg.material_row(material_id),
-                      lambda: library.get_material(material_id, db()))
+    return _with_db(lambda: pg.material_row(material_id),
+                    lambda: library.get_material(material_id, db()))
 
 
 @server.tool()
@@ -483,8 +483,8 @@ def list_technology_register(code: str | None = None, maturity: str | None = Non
     code list). Maturity and examples are indicative and unverified; entries with a "card" id have
     a verified technology card (use get_technology). Use it to find technologies the library has
     not written a card for yet."""
-    return _with_neon(lambda: pg.register_rows(code, maturity, query),
-                      lambda: library.list_register(code, maturity, query))
+    return _with_db(lambda: pg.register_rows(code, maturity, query),
+                    lambda: library.list_register(code, maturity, query))
 
 
 @server.tool()
@@ -492,8 +492,8 @@ def get_register_entry(entry_id: str) -> dict | None:
     """One register entry by its id, which list_technology_register rows carry ("code/slug-of-name",
     e.g. "CCS/amine-solvent-post-combustion-capture"). Maturity and examples are indicative
     and unverified. Returns null for an unknown id."""
-    return _with_neon(lambda: pg.register_row(entry_id),
-                      lambda: library.get_register_entry(entry_id))
+    return _with_db(lambda: pg.register_row(entry_id),
+                    lambda: library.get_register_entry(entry_id))
 
 
 @server.tool()
@@ -506,8 +506,8 @@ def list_gaps(sector: str | None = None, field: str | None = None, reason_code: 
     Use it to tell users what the library cannot answer yet, or to pick the next collection task.
     limit: rows returned (default 100, capped at 1000) — the full set is several hundred rows, most
     of them one per card, so narrow with sector/field/reason_code rather than raising it blindly."""
-    rows = _with_neon(lambda: pg.gap_rows(sector, field, reason_code, include_no_card),
-                      lambda: library.list_gaps(sector, field, reason_code, include_no_card, db()))
+    rows = _with_db(lambda: pg.gap_rows(sector, field, reason_code, include_no_card),
+                    lambda: library.list_gaps(sector, field, reason_code, include_no_card, db()))
     return rows[:max(1, min(int(limit), 1000))]
 
 
@@ -554,18 +554,18 @@ def get_standard(ref: str) -> dict | None:
 def library_stats() -> dict:
     """Counts of sources, documents, chunks, vectors, technology cards, vendors, equipment classes
     and projects — the freshness check: compare against what you expect after a publish. `documents`
-    counts distinct source documents (one per source url, so no copies). On a Neon-backed server the
+    counts distinct source documents (one per source url, so no copies). On a Postgres-backed server the
     numbers are live; on the baked-index fallback documents exclude full-text-restricted sources and
-    vectors may be absent. `backend` says which one answered ("neon" or "sqlite-fallback"),
+    vectors may be absent. `backend` says which one answered ("postgres" or "sqlite-fallback"),
     `semantic_search` is false when that backend holds no embeddings (search is keyword-only), and on
     the fallback a `note` and `fallback_reason` say why — a zero `vectors` is never left unexplained.
     """
-    # Neon first (decision #34): the container's baked index is the offline fallback and holds
+    # Postgres first (decision #34): the container's baked index is the offline fallback and holds
     # no embeddings, so without this the MCP number disagreed with REST /api/stats.
     if pg.configured():
         try:
             out = pg.library_stats()
-            out["backend"] = "neon"
+            out["backend"] = "postgres"
             out["semantic_search"] = _semantic_backend()
             return out
         except (pg.NotConfigured, pg.DatabaseError) as exc:
@@ -576,11 +576,11 @@ def library_stats() -> dict:
     out["backend"] = "sqlite-fallback"
     out["semantic_search"] = bool(out.get("vectors"))
     if out["semantic_search"]:
-        out["note"] = ("Neon did not answer, so these counts come from the baked index, which can "
+        out["note"] = ("Postgres did not answer, so these counts come from the baked index, which can "
                        "lag the live catalogue and holds open documents only (full-text-restricted "
                        "ones are absent). Retry before treating a zero as real.")
     else:
-        out["note"] = ("Neon did not answer, so these counts come from the baked index: open "
+        out["note"] = ("Postgres did not answer, so these counts come from the baked index: open "
                        "documents only (full-text-restricted ones are absent) and no embeddings — "
                        "search is keyword-only. The numbers can lag the live catalogue; retry "
                        "before treating a zero as real.")

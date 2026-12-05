@@ -142,7 +142,7 @@ def routes(tools):
         return _found(tools.get_standard(request.path_params["ref"]))
 
     async def stats(request: Request):
-        # Decision #34: the live counts come from Neon when it is configured (the baked SQLite
+        # Decision #34: the live counts come from Postgres when it is configured (the baked SQLite
         # index in a container is the fallback, and it can be stale); no embedding_model key.
         if pg.configured():
             try:
@@ -152,11 +152,11 @@ def routes(tools):
         return JSONResponse(tools.library_stats())
 
     async def version(request: Request):
-        """Drift stamp (decision #34 R4): Neon counts, vector total and the freshest review /
+        """Drift stamp (decision #34 R4): Postgres counts, vector total and the freshest review /
         verify dates when the database is configured; the baked SQLite index otherwise."""
         if pg.configured():
             try:
-                return JSONResponse({"service": "HILIR Technology Library", "layer": "neon", **pg.drift_stamp()})
+                return JSONResponse({"service": "HILIR Technology Library", "layer": "postgres", **pg.drift_stamp()})
             except (pg.NotConfigured, pg.DatabaseError):
                 pass
         stats = tools.library_stats()

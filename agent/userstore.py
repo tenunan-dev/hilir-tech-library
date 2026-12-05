@@ -1,4 +1,4 @@
-"""Durable accounts and activity events for the admin layer (Neon, schema `library`).
+"""Durable accounts and activity events for the admin layer (Postgres, schema `library`).
 
 Enabled by the USER_STORE_URL environment variable (a least-privilege DSN with
 SELECT/INSERT/DELETE on library.account and library.event only — see db/library.sql

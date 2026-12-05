@@ -8,6 +8,45 @@ decisions in [docs/DECISIONS.md](docs/DECISIONS.md); superseded documentation is
 [docs/archive/](docs/archive/) (see its README) and never deleted.
 
 
+## [2026.12.05] — 2026-12-05 — the last Neon residue leaves the tree
+
+The data layer moved to `hilir-postgres-1` on 2026-11-29, but the naming, the scaffolding and one
+client-visible field still said Neon. Removed.
+
+### Removed
+
+- **`package.json`, `package-lock.json`, `neon.ts`** — `neon init` scaffolding committed on
+  2026-10-26 (`b6a67232`). Nothing in the repo, the Workers or CI ever consumed them; the real
+  Node packages are `deploy/{backend,frontend,edge,cloudflare}`.
+- **`.env.local` and `.neon/`** from the checkout. The file held the Neon **owner** DSN, which the
+  vault did not have (it only kept the `og_mcp_read` role in `techlib.env.neon-backup`), so it was
+  archived byte-identically to `/mnt/vault/secrets/techlib.env.neon-owner-backup` (mode 600) before
+  deletion. The live DSN never came from this file: it is `/mnt/vault/secrets/techlib.env`.
+
+### Changed
+
+- **`agent/api.py`, `agent/server.py`** — the machine-readable backend labels now say `postgres`,
+  not `neon`: `/api/version` `layer`, and `library_stats()` `backend` (`"postgres"` /
+  `"sqlite-fallback"`). Clients matching the old `"neon"` string must update. `docs/MCP.md` and
+  `tests/test_agent.py` follow.
+- **`agent/web.py`, `agent/server.py`** — `_neon_first` → `_db_first`, `_neon_degraded` →
+  `_db_degraded`, `_with_neon` → `_with_db`. Behaviour unchanged; the helpers only ever gated on
+  `pg.configured()`.
+- **`agent/web.py` `_db_panel()`** — the unconfigured-database panel told the reader to create a
+  Neon project and set a Cloudflare Worker secret. It now points at `docs/POSTGRES.md` and the
+  container's `/mnt/vault/secrets/techlib.env`.
+- Comments and docstrings in `agent/pg.py`, `agent/README.md`, `tools/load_postgres.py`,
+  `tools/provision_userstore.py`, `tests/test_pg.py`, `tests/test_web.py`, `tests/test_mcp_tools.py`
+  and both Dockerfiles. `docs/HOSTING.md` keeps its Neon lines because that whole section is
+  labelled historical; `docs/POSTGRES.md` keeps its retired-project section by design.
+
+### Fixed
+
+- **`docs/DEVELOPMENT.md` §2** — the venv recipe omitted `vendor/hilir_auth-0.1.0-py3-none-any.whl`.
+  Without it `server.py` cannot import and `tests/test_web.py` skips itself silently, which hides
+  regressions in the web layer.
+
+
 ## [2026.12.03] — 2026-12-03 — WWT joins the graph, the retired DSN stops crossing the UI hop, and the runbook matches the one-container estate
 
 **Taxonomy is single-sourced.** `agent/graph.py` and `agent/web.py` carried hand-maintained code

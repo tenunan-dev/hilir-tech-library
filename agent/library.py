@@ -639,7 +639,7 @@ def list_register(code=None, maturity=None, query=None):
 
 
 def get_register_entry(entry_id):
-    """One register entry by its id — "<code>/<slug-of-name>", the same id the Neon rows carry
+    """One register entry by its id — "<code>/<slug-of-name>", the same id the Postgres rows carry
     (graph.register_id minus the "register:" prefix). Returns None for an unknown id."""
     from graph import slug
     needle = (entry_id or "").strip().removeprefix("register:")

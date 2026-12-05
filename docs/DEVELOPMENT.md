@@ -43,11 +43,14 @@ Python side (all content work and the Python agent):
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt -r requirements-collect.txt \
-  -r requirements-agent.txt -r requirements-postgres.txt pytest
+  -r requirements-agent.txt -r requirements-postgres.txt pytest \
+  vendor/hilir_auth-0.1.0-py3-none-any.whl
 ```
 
 - **Always call `.venv/bin/python -m pytest`**, not a bare `pytest` — a stale shim on the owner's
   Mac shadows it.
+- `vendor/hilir_auth-0.1.0-py3-none-any.whl` is required, not optional: without it `server.py`
+  raises `No module named 'hilir_auth'` and `tests/test_web.py` skips itself silently.
 - `requirements-postgres.txt` is only needed for the Postgres loader and the Postgres tests.
 
 Node side (only for the Workers and container images):
@@ -58,8 +61,10 @@ npx tsc --noEmit                    # typecheck (backend has this script)
 npm test                            # backend only: node --test tests/*.test.ts
 ```
 
-Secrets never live in the repo: `.env.local` (owner DSNs), `~/.config/hilir-tech-library/*`, and
-Worker secrets set with `wrangler secret put`. If you need one you do not have, ask the owner.
+Secrets never live in the repo and are no longer kept in the checkout: the database DSNs are in
+`/mnt/vault/secrets/techlib.env` on the VPS (readable by the `deploy` user, mode 600), the Worker
+secrets are set with `wrangler secret put`, and local-only copies live under
+`~/.config/hilir-tech-library/*`. If you need one you do not have, ask the owner.
 
 ## 3. Where a change goes
 

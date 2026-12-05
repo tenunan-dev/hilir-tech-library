@@ -1,5 +1,5 @@
 # Frontend container of the split deployment (decision #34): serves the web UI at
-# techlib.hilir.app and reads Neon live (DATABASE_URL, read-only role). R1: no embeddings are
+# techlib.hilir.app and reads Postgres live (DATABASE_URL, read-only role). R1: no embeddings are
 # computed here — the SQLite index is built WITHOUT vectors as the offline fallback (R5), and
 # fastembed serves only runtime QUERY embedding (model cache warmed below, never a corpus pass).
 # Only catalog records and open-licence documents enter the image (agent/export_public.py).
@@ -18,7 +18,7 @@ RUN pip install --no-cache-dir ./vendor/hilir_auth-0.1.0-py3-none-any.whl -r req
  && OMP_NUM_THREADS=4 python -c "import sys; sys.path.insert(0, 'agent'); import embed; from fastembed import TextEmbedding; TextEmbedding(model_name=embed.DEFAULT_MODEL)"
 ENV PORT=8000
 EXPOSE 8000
-# DATABASE_URL (read-only Neon role) and USER_STORE_URL (library_app role) come from the
+# DATABASE_URL (read-only Postgres role) and USER_STORE_URL (library_app role) come from the
 # container's own environment (/srv/hilir/techlib/.env via compose) — never baked in.
 # Run as an unprivileged user (CIS Docker benchmark); nothing in the image needs root.
 RUN useradd --system --uid 10001 library

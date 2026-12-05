@@ -1,7 +1,13 @@
-"""One-off Neon provisioning: schema `library` + least-privilege role library_app.
+"""One-off user-store provisioning: schema `library` + least-privilege role library_app.
 
-Run from the repo root on the Mac (reads owner DSNs from .env.local, never prints secrets):
+Completed for the self-hosted Postgres on 2026-11-29; kept for a new database.
+Run from the repo root (reads owner DSNs from .env.local, never prints secrets):
     .venv/bin/python tools/provision_userstore.py
+
+The checkout no longer carries .env.local. Restore an owner DSN pair before running: for the
+retired Neon project it is in the vault at
+`/mnt/vault/secrets/techlib.env.neon-owner-backup`; for the live database, use the owner DSN
+from `/mnt/vault/secrets/techlib.env` (the container's own environment file).
 Idempotent: re-running re-applies the DDL, rotates the role password, and rewrites
 ~/.config/hilir-tech-library/user-store.url (mode 600).
 

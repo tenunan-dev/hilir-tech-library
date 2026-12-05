@@ -21,8 +21,8 @@ an off-source spec there is a missing `sources` entry, not a foreign figure.
     python tools/spec_source_repair.py --apply    # write the files
 
 Run from the repo root. After an apply: `tools/build.py`, regenerate the index
-(`agent/library.py build`), `agent/embed.py --incremental`, then the Neon load
-(see docs/PUBLISHING.md).
+(`agent/library.py build`), `agent/embed.py --incremental`, then the Postgres load
+(see docs/DEVELOPMENT.md §5a).
 """
 from __future__ import annotations
 

@@ -109,7 +109,7 @@ Write a generator in `collectors/adapters.py` that yields `(title, url, body_mar
 
 ### Publish after any change
 
-Content changes reach the hosted copy **without a deploy**: both containers read Neon live.
+Content changes reach the hosted copy **without a deploy**: the container reads Postgres live.
 
 ```
 python tools/build.py

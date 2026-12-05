@@ -1023,13 +1023,14 @@ def _compare_table(selected):
 
 def _db_panel() -> str:
     steps = (
-        "Create a Neon project (neon.tech).",
+        "Have the self-hosted Postgres (<code>pgvector/pgvector:pg18</code>, database <code>techlib</code>) "
+        "running and reachable — see docs/POSTGRES.md.",
         "<code>pip install -r requirements-postgres.txt</code>",
         "<code>export DATABASE_URL=&lt;owner DSN&gt;</code>",
         "<code>python tools/load_postgres.py</code>",
         "<code>OG_READONLY_PASSWORD=... python tools/load_postgres.py --grant-readonly</code>",
         "Set the printed read-only DSN as this server's <code>DATABASE_URL</code> "
-        "(Cloudflare: <code>wrangler secret put DATABASE_URL</code>) and redeploy.",
+        "(the container's <code>/mnt/vault/secrets/techlib.env</code> on the VPS) and redeploy.",
     )
     links = " · ".join(f'<a href="{href}">{label}</a>' for href, label in (
         ("/database/sql", "SQL console"), ("/database/search", "Semantic search"), ("/database/graph", "Graph")))
@@ -1042,9 +1043,9 @@ def _db_panel() -> str:
             f'<p class="muted">{links}</p></section>')
 
 
-# Set per request when a configured Neon read failed and the SQLite fallback answered instead
-# (R5); _page renders the degradation notice and clears it.
-_neon_degraded = contextvars.ContextVar("oglib_neon_degraded", default=False)
+# Set per request when a configured Postgres read failed and the SQLite fallback answered
+# instead (R5); _page renders the degradation notice and clears it.
+_db_degraded = contextvars.ContextVar("oglib_db_degraded", default=False)
 
 
 def _page(title, body, *, q="", active="", subnav=None, subactive="", admin_nav=False) -> HTMLResponse:
@@ -1072,8 +1073,8 @@ def _page(title, body, *, q="", active="", subnav=None, subactive="", admin_nav=
             f'<a href="{href}"{" class=\"active\"" if href == subactive or (href == active and not subactive) else ""}>{esc(label)}</a>'
             for label, href in subnav) + "</div></nav>"
     notice = ""
-    if _neon_degraded.get():
-        _neon_degraded.set(False)
+    if _db_degraded.get():
+        _db_degraded.set(False)
         notice = ('<section class="card error"><p><b>The live database is unreachable right now — '
                   'this page is showing the built-in fallback index, which may be stale.</b> '
                   'Please try again in a few minutes.</p></section>')
@@ -1119,20 +1120,21 @@ def _not_found(message="Nothing is served at this address.") -> HTMLResponse:
     return resp
 
 
-def _neon_first(neon, sqlite):
-    """Decision #34 Phase 1: every page reads Neon (the live data layer) first and falls back to
-    the built SQLite index automatically — the UI works in a Neon-less checkout and degrades
-    cleanly when the database is unreachable (R5: the page then carries a notice, see _page)."""
+def _db_first(live, sqlite):
+    """Decision #34 Phase 1: every page reads Postgres (the live data layer) first and falls back
+    to the baked SQLite index automatically — the UI works in a database-less checkout and
+    degrades cleanly when the database is unreachable (R5: the page then carries a notice, see
+    _page)."""
     if pg.configured():
         try:
-            return neon()
+            return live()
         except (pg.NotConfigured, pg.DatabaseError):
-            _neon_degraded.set(True)
+            _db_degraded.set(True)
     return sqlite()
 
 
 def _query_vector(tools, query):
-    """Query embedding for the Neon search: the server module's helper (local fastembed — the
+    """Query embedding for the Postgres search: the server module's helper (local fastembed — the
     split containers warm the model cache — else the retired edge service), then the direct
     fallbacks for checkouts without it. None keeps the search keyword-only."""
     helper = getattr(tools, "_query_vector", None)
@@ -1152,7 +1154,7 @@ def _query_vector(tools, query):
 
 
 def _run_search(tools, query, kind, sector, discipline=None, region=None):
-    """Search over Neon hybrid_search first (decision #34 Phase 1), the SQLite index as fallback.
+    """Search over Postgres hybrid_search first (decision #34 Phase 1), the SQLite index as fallback.
     Returns (results, semantic_badge) — the badge is honest about whether fusion was possible."""
     if pg.configured():
         try:
@@ -1201,7 +1203,7 @@ def routes(tools) -> list:
     tools.db() and tools._embedder back the database pages."""
 
     async def home(request: Request):
-        stats = _neon_first(pg.library_stats, lambda: tools.library_stats())
+        stats = _db_first(pg.library_stats, lambda: tools.library_stats())
         cards = "".join(f'<div class="stat"><b>{esc(v)}</b>{esc(k)}</div>' for k, v in stats.items() if v is not None)
         sectors = "".join(
             f'<a href="/technologies?sector={code}"><span class="dot" '
@@ -1271,7 +1273,7 @@ def routes(tools) -> list:
     async def technologies(request: Request):
         qp = request.query_params
         sector, maturity, query = str(qp.get("sector") or ""), str(qp.get("maturity") or ""), str(qp.get("q") or "")
-        items = _neon_first(
+        items = _db_first(
             lambda: technology_records.compare(pg.tech_cards(), sector or None, maturity or None, None),
             lambda: tools.compare_technologies(sector or None, maturity or None, None))
         if query:
@@ -1293,11 +1295,11 @@ def routes(tools) -> list:
         return _page("Technologies", body, active="/technologies")
 
     async def technology(request: Request):
-        card = _neon_first(lambda: pg.tech_card(request.path_params["technology_id"]),
+        card = _db_first(lambda: pg.tech_card(request.path_params["technology_id"]),
                            lambda: tools.get_technology(request.path_params["technology_id"]))
         if not card:
             return _not_found("No technology card with that id.")
-        if "block_diagram_mermaid" not in card:  # the Neon card jsonb is raw; the SQLite one is not
+        if "block_diagram_mermaid" not in card:  # the Postgres card jsonb is raw; the SQLite one is not
             card["block_diagram_mermaid"] = technology_records.mermaid(card)
             card["licence"] = library.TECHNOLOGY_LICENCE
         body = [_card_head(card)]
@@ -1340,7 +1342,7 @@ def routes(tools) -> list:
             flat += [p.strip() for p in chunk.split(",") if p.strip()]
         flat = flat[:4]
         q = str(qp.get("q") or "").strip()
-        items = _neon_first(
+        items = _db_first(
             lambda: pg.tech_cards(),
             lambda: tools.compare_technologies(None, None, None))
         by_id = {i.get("id"): i for i in items}
@@ -1436,7 +1438,7 @@ def routes(tools) -> list:
         def _row(cells):
             return cells
         if kind == "technologies":
-            items = _neon_first(lambda: pg.tech_cards(), lambda: tools.compare_technologies(None, None, None))
+            items = _db_first(lambda: pg.tech_cards(), lambda: tools.compare_technologies(None, None, None))
             head = ["id", "name", "sector", "category", "maturity", "trl", "applications", "suppliers",
                     "performance_figures", "cost_figures", "reference_plants"]
             rows = [_row([c.get("id"), c.get("name"), c.get("sector"), c.get("category"), c.get("maturity"),
@@ -1445,14 +1447,14 @@ def routes(tools) -> list:
                           len(c.get("performance") or []), len(c.get("costs") or []),
                           len(c.get("reference_plants") or [])]) for c in items]
         elif kind == "vendors":
-            items = _neon_first(lambda: pg.vendor_rows(None, None, None),
+            items = _db_first(lambda: pg.vendor_rows(None, None, None),
                                 lambda: tools.list_vendors(None, None, None))
             head = ["id", "name", "country", "roles", "categories", "technologies"]
             rows = [_row([v.get("id"), v.get("name"), v.get("country"),
                           "; ".join(v.get("roles") or []), "; ".join(v.get("categories") or []),
                           "; ".join(v.get("technologies") or [])]) for v in items]
         elif kind == "sources":
-            items = _neon_first(lambda: pg.source_rows(None, None, None, None),
+            items = _db_first(lambda: pg.source_rows(None, None, None, None),
                                 lambda: tools.list_by_tag(None, None, None, None))
             head = ["id", "name", "source_type", "sectors", "disciplines", "access", "licence",
                     "reuse_level", "quality_tier", "url"]
@@ -1461,7 +1463,7 @@ def routes(tools) -> list:
                           s.get("access"), s.get("licence"), s.get("reuse_level"),
                           s.get("quality_tier"), s.get("url")]) for s in items]
         elif kind == "equipment":
-            items = _neon_first(lambda: pg.equipment_rows(None, None),
+            items = _db_first(lambda: pg.equipment_rows(None, None),
                                 lambda: tools.list_equipment(None, None))
             head = ["id", "name", "equipment_type", "applications", "vendors"]
             rows = [_row([e.get("id"), e.get("name"), e.get("equipment_type"),
@@ -1486,7 +1488,7 @@ def routes(tools) -> list:
         if query:
             entries = [e for e in entries if query in str(e.get("term", "")).lower()
                        or query in str(e.get("expansion", "")).lower()]
-        card_names = _neon_first(pg.card_names, lambda: {})
+        card_names = _db_first(pg.card_names, lambda: {})
         rows = "".join(
             "<tr><td><b>" + esc(e.get("term")) + "</b></td><td>" + esc(e.get("expansion"))
             + (f' <span class="muted small">{esc(e.get("note"))}</span>' if e.get("note") else "")
@@ -1516,7 +1518,7 @@ def routes(tools) -> list:
             entries = [e for e in entries if query in str(e.get("designation", "")).lower()
                        or query in str(e.get("title", "")).lower()
                        or query in str(e.get("scope", "")).lower()]
-        card_names = _neon_first(pg.card_names, lambda: {})
+        card_names = _db_first(pg.card_names, lambda: {})
         def related_links(e):
             out = []
             for r in e.get("related") or []:
@@ -1544,14 +1546,14 @@ def routes(tools) -> list:
     async def vendors_page(request: Request):
         qp = request.query_params
         sector, role, query = str(qp.get("sector") or ""), str(qp.get("role") or ""), str(qp.get("q") or "")
-        items = _neon_first(
+        items = _db_first(
             lambda: pg.vendor_rows(role or None, sector or None, query or None),
             lambda: tools.list_vendors(role or None, sector or None, query or None))
         vid = str(qp.get("id") or "")
         if vid:
             items = [v for v in items if v.get("id") == vid]
         # linked technology names come from the data layer, so both sources agree on this page
-        card_names = _neon_first(pg.card_names,
+        card_names = _db_first(pg.card_names,
                                  lambda: {t.get("id"): t.get("name") for t in tools.compare_technologies()})
         body_rows = []
         for v in items:
@@ -1574,7 +1576,7 @@ def routes(tools) -> list:
                 'the graph column opens the record in the network view.</p>'
                 + '<div class="scroll"><table><thead><tr><th>Vendor</th><th>Country</th><th>Roles</th><th>Products</th>'
                 + f'<th>Supplies</th><th></th></tr></thead><tbody>{"".join(body_rows)}</tbody></table></div></section>')
-        queue, notes = _neon_first(pg.coverage_queue, _coverage_queue)
+        queue, notes = _db_first(pg.coverage_queue, _coverage_queue)
         if queue:
             blocks = "".join(f"<li><b>{esc(code)}</b> ({len(names)}): {esc('; '.join(names))}</li>"
                              for code, names in queue)
@@ -1596,15 +1598,15 @@ def routes(tools) -> list:
     async def equipment_page(request: Request):
         qp = request.query_params
         etype, query = str(qp.get("type") or ""), str(qp.get("q") or "")
-        items = _neon_first(
+        items = _db_first(
             lambda: pg.equipment_rows(etype or None, query or None),
             lambda: tools.list_equipment(etype or None, query or None))
         eid = str(qp.get("id") or "")
         if eid:
             items = [e for e in items if e.get("id") == eid]
-        vendor_names_by_id = _neon_first(pg.vendor_names,
+        vendor_names_by_id = _db_first(pg.vendor_names,
                                          lambda: {v.get("id"): v.get("name") for v in tools.list_vendors()})
-        card_names = _neon_first(pg.card_names,
+        card_names = _db_first(pg.card_names,
                                  lambda: {t.get("id"): t.get("name") for t in tools.compare_technologies()})
 
         def detail(rec):
@@ -1644,7 +1646,7 @@ def routes(tools) -> list:
         pieces.append(' <button type="submit">Filter</button></form>')
         for e in items:
             pieces.append(f"<h3>{esc(e['name'])} <span class=\"muted small\">{esc(e['id'])}</span></h3>")
-            rec = _neon_first(lambda eid=e["id"]: pg.equipment_row(eid),
+            rec = _db_first(lambda eid=e["id"]: pg.equipment_row(eid),
                               lambda eid=e["id"]: next((r for r in equipment_records.load_equipment()
                                                         if r["id"] == eid), None))
             pieces.append(detail(rec) if rec else "<p class='muted small'>detail not available on this server</p>")
@@ -1654,7 +1656,7 @@ def routes(tools) -> list:
     async def products_page(request: Request):
         qp = request.query_params
         ptype, maker, query = str(qp.get("type") or ""), str(qp.get("manufacturer") or ""), str(qp.get("q") or "")
-        items = _neon_first(lambda: pg.product_rows(ptype or None, maker or None, query or None),
+        items = _db_first(lambda: pg.product_rows(ptype or None, maker or None, query or None),
                             lambda: tools.list_products(ptype or None, maker or None, query or None))
         pid = str(qp.get("id") or "")
         if pid:
@@ -1665,7 +1667,7 @@ def routes(tools) -> list:
         pieces.append(f' <input type="search" name="q" value="{esc(query)}" placeholder="product, spec" size="20">')
         pieces.append(' <button type="submit">Filter</button></form>')
         for item in items:
-            rec = _neon_first(lambda rid=item["id"]: pg.product_row(rid),
+            rec = _db_first(lambda rid=item["id"]: pg.product_row(rid),
                               lambda rid=item["id"]: next((r for r in product_records.load_products() if r["id"] == rid), None))
             if not rec:
                 pieces.append("<p class='muted small'>detail not available on this server</p>")
@@ -1717,7 +1719,7 @@ def routes(tools) -> list:
     async def materials_page(request: Request):
         qp = request.query_params
         cat, query = str(qp.get("category") or ""), str(qp.get("q") or "")
-        items = _neon_first(lambda: pg.material_rows(cat or None, query or None),
+        items = _db_first(lambda: pg.material_rows(cat or None, query or None),
                             lambda: tools.list_materials(cat or None, query or None))
         mid = str(qp.get("id") or "")
         if mid:
@@ -1729,7 +1731,7 @@ def routes(tools) -> list:
         pieces.append(' <button type="submit">Filter</button></form>')
         for item in items:
             pieces.append(f'<h3>{esc(item["name"])} <span class="muted small">{esc(item["id"])}</span></h3>')
-            rec = _neon_first(lambda rid=item["id"]: pg.material_row(rid),
+            rec = _db_first(lambda rid=item["id"]: pg.material_row(rid),
                               lambda rid=item["id"]: next((r for r in material_records.load_materials() if r["id"] == rid), None))
             if not rec:
                 continue
@@ -1752,7 +1754,7 @@ def routes(tools) -> list:
     async def drawings_page(request: Request):
         qp = request.query_params
         dtype, sector, query = str(qp.get("type") or ""), str(qp.get("sector") or ""), str(qp.get("q") or "")
-        items = _neon_first(lambda: pg.drawing_rows(dtype or None, sector or None, query or None),
+        items = _db_first(lambda: pg.drawing_rows(dtype or None, sector or None, query or None),
                             lambda: tools.list_drawings(dtype or None, sector or None, query or None))
         did = str(qp.get("id") or "")
         if did:
@@ -1765,7 +1767,7 @@ def routes(tools) -> list:
         for item in items:
             pieces.append(f'<h3><a href="{esc(item["url"])}" target="_blank" rel="noopener">{esc(item["title"])}</a> '
                           f'<span class="muted small">{esc(item.get("diagram_type"))} · {esc(item.get("publisher") or "")}</span></h3>')
-            rec = _neon_first(lambda rid=item["id"]: pg.drawing_row(rid),
+            rec = _db_first(lambda rid=item["id"]: pg.drawing_row(rid),
                               lambda rid=item["id"]: next((r for r in drawing_records.load_drawings() if r["id"] == rid), None))
             if rec:
                 pieces.append(f'<p>{esc(rec.get("description") or "")}</p>')
@@ -1779,7 +1781,7 @@ def routes(tools) -> list:
         qp = request.query_params
         status, sector, query = str(qp.get("status") or ""), str(qp.get("sector") or ""), str(qp.get("q") or "")
         country = str(qp.get("country") or "")
-        items = _neon_first(
+        items = _db_first(
             lambda: pg.project_rows(status or None, sector or None, country or None, query or None),
             lambda: tools.list_projects(status or None, sector or None, country or None, query or None))
         pieces = ['<section class="card"><form class="filters" method="get" action="/projects">']
@@ -1804,7 +1806,7 @@ def routes(tools) -> list:
         qp = request.query_params
         code, maturity, query = str(qp.get("code") or ""), str(qp.get("maturity") or ""), str(qp.get("q") or "")
         card_state = str(qp.get("card") or "")
-        entries = _neon_first(
+        entries = _db_first(
             lambda: pg.register_rows(code or None, maturity or None, query or None),
             lambda: tools.list_technology_register(code or None, maturity or None, query or None))
         # an uncovered register entry reads exactly like a covered one without this marker and filter
@@ -1832,7 +1834,7 @@ def routes(tools) -> list:
         qp = request.query_params
         code, region, reuse = str(qp.get("code") or ""), str(qp.get("region") or ""), str(qp.get("reuse_level") or "")
         docs_state = str(qp.get("docs") or "")
-        items = _neon_first(
+        items = _db_first(
             lambda: pg.source_rows(code or None, region or None, reuse or None),
             lambda: tools.list_by_tag(code or None, region or None, reuse or None, None))
         if docs_state:
@@ -1855,7 +1857,7 @@ def routes(tools) -> list:
         return _page("Sources", body, active="/sources")
 
     async def source(request: Request):
-        rec = _neon_first(lambda: pg.source_row(request.path_params["source_id"]),
+        rec = _db_first(lambda: pg.source_row(request.path_params["source_id"]),
                           lambda: tools.get_source(request.path_params["source_id"]))
         if not rec:
             return _not_found("No catalog source with that id.")
@@ -1905,7 +1907,7 @@ def routes(tools) -> list:
                                 "source_name": rec.get("name"), "source_url": rec.get("url"),
                                 "reuse_level": rec.get("reuse_level")})
                 return out
-            rows = _neon_first(lambda: pg.document_index(), _fallback)
+            rows = _db_first(lambda: pg.document_index(), _fallback)
             items = "".join(
                 '<div class="arow"><span class="grow"><a href="/documents?path=%s">%s</a>'
                 '<span class="slotsub">%s</span></span>'
@@ -1943,7 +1945,7 @@ def routes(tools) -> list:
                 doc["text"] = ""
             doc["source_url"], doc["source_name"] = rec.get("url"), rec.get("name")
             return doc
-        doc = _neon_first(lambda: pg.document_row(path), _fallback_doc)
+        doc = _db_first(lambda: pg.document_row(path), _fallback_doc)
         if not doc:
             return _not_found("No collected document at that path.")
         meta = doc.get("meta") or {}
@@ -1976,7 +1978,7 @@ def routes(tools) -> list:
         # structural hole and were invisible here while this passed False. Read the dataset
         # directly rather than through server.list_gaps: that is the MCP tool and caps its
         # response to a page-sized slice, which would silently drop rows from this page.
-        rows = _neon_first(lambda: pg.gap_rows(sector or None, field or None, None, True),
+        rows = _db_first(lambda: pg.gap_rows(sector or None, field or None, None, True),
                            lambda: library.list_gaps(sector or None, field or None, None, True, tools.db()))
         groups = {}
         for gap in rows:
@@ -2642,7 +2644,7 @@ def _hybrid_row(hit) -> str:
 
 def _coverage_queue():
     """Supplier names on technology cards that no vendor directory record answers to, by sector,
-    read from the catalog files. The Neon-backed read lives in pg.coverage_queue; the classifier
+    read from the catalog files. The Postgres-backed read lives in pg.coverage_queue; the classifier
     is shared (vendors.coverage_queue, same rules as tools/build.py)."""
     try:
         import technologies

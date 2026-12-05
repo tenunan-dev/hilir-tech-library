@@ -44,12 +44,12 @@ Run `embed.py` again after each `library.py build`.
 | **`taxonomy()`** | **Sector and discipline codes with names and subtopics, plus region codes** — call before filtering so a guess does not return zero rows |
 | **`list_glossary(query)` / `get_glossary_term(term)`** | **Terms and abbreviations with their expansion and a short note** |
 | **`list_standards(org, query)` / `get_standard(ref)`** | **Standards and codes referenced by the library, with designation, title, scope and url** |
-| `library_stats()` | Counts read from Neon first (baked index as fallback) |
+| `library_stats()` | Counts read from Postgres first (baked index as fallback) |
 | `sql_query(sql, max_rows=100)` | Rows from one read-only `SELECT`/`WITH` statement against the Postgres layer (schema `og`): guarded, read-only role, 15 s timeout, at most 500 rows. Answers `database not configured` unless `DATABASE_URL` is set |
 | `db_catalog()` | Reference for the Postgres layer — tables and their columns, views, and the `graph_neighbors` / `hybrid_search` functions; read before writing `sql_query` statements |
 | `graph_neighbors(node, depth=1, rels=None)` | The knowledge graph within `depth` hops (1-3) of a node such as `technology:ccs-cryogenic`, `source:netl`, `vendor:wartsila` or `org:honeywell-uop`; `rels` limits relations, `None` follows all |
 
-Every `get_*`/`list_*` tool reads Neon first and falls back to the baked SQLite index, so a data
+Every `get_*`/`list_*` tool reads Postgres first and falls back to the baked SQLite index, so a data
 publish reaches all of them without a deploy.
 
 Claude Desktop (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
@@ -84,7 +84,7 @@ HTTP mode also serves `agent/web.py`, an HTML interface: `/` (stats, search, sec
 graph browser (`/database/sql`, `/database/search`, `/database/graph`). Sign-in is hilir Access
 (the container reads identity from the bearer + userinfo and the role from `library.account`).
 The database tools need `DATABASE_URL` set to the read-only role's DSN
-([docs/POSTGRES.md](../docs/POSTGRES.md)). The hosted containers read Neon live; the image ships no
+([docs/POSTGRES.md](../docs/POSTGRES.md)). The hosted containers read Postgres live; the image ships no
 embedder, so keyword search is the default there while `hybrid_search`'s vector half works anywhere
 through the SQL console.
 

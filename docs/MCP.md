@@ -229,7 +229,7 @@ lives.
 
 **`library_stats()`** — counts (sources, documents, chunks, technologies, vendors, equipment,
 projects, vectors), Postgres first, baked index as fallback. It also says **which** backend answered and
-whether that backend can search semantically: `backend` (`"neon"` or `"sqlite-fallback"`),
+whether that backend can search semantically: `backend` (`"postgres"` or `"sqlite-fallback"`),
 `semantic_search` (false ⇒ keyword-only ranking), and on the fallback a `note` plus
 `fallback_reason`. A `vectors: 0` is therefore never left for the reader to interpret — the 2026-11-26
 health check saw exactly that and read the keyword-only result as "the library holds nothing"

@@ -30,8 +30,8 @@ def test_readonly_dsn_keeps_host_db_and_query():
 
 
 def test_unpooled_dsn_strips_only_the_pooler_marker():
-    pooled = pg.readonly_dsn("postgresql://u:p@ep-x-pooler.ap-southeast-1.aws.neon.tech/db?sslmode=require", password="xyz")
-    assert pg._unpooled_dsn(pooled) == "postgresql://og_mcp_read:xyz@ep-x.ap-southeast-1.aws.neon.tech/db?sslmode=require"
+    pooled = pg.readonly_dsn("postgresql://u:p@db-pooler.internal/db?sslmode=require", password="xyz")
+    assert pg._unpooled_dsn(pooled) == "postgresql://og_mcp_read:xyz@db.internal/db?sslmode=require"
     direct = pg.readonly_dsn("postgresql://u:p@h/db?sslmode=require", password="xyz")
     assert pg._unpooled_dsn(direct) == direct
 

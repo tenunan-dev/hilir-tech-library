@@ -14,7 +14,7 @@ Alignment rules (apply to every item below):
    (decision #33 rule, extended to the discipline layer by decision #37).
 3. **One evidence bar.** New sources are catalogued with access/verification; cards cite
    catalogued sources wherever possible (≤40% uncatalogued-citation cap, decision #21).
-4. **One publish path.** Content batches run `tools/build.py` + pytest, then the Neon publish
+4. **One publish path.** Content batches run `tools/build.py` + pytest, then the Postgres publish
    cycle, then deploy — per docs/DEVELOPMENT.md; auth/DNS/deploy changes stay owner-gated
    (decision #35).
 5. **Docs in the same pass** (decision #36): STATUS, CHANGELOG, plan doc, decision file.
@@ -76,7 +76,7 @@ tests 884 passed. Tracking tables for the 27 cards live in the archived plan; re
 ## 4. Sequencing
 
 Recommended order for the next sessions, each a self-contained batch (build → tests → docs →
-commit; Neon publish + deploy bundled when the owner says go):
+commit; Postgres publish + deploy bundled when the owner says go):
 
 1. **Publish batch 1** (2.1d) — get the 27 discipline cards + web changes live.
 2. **Quick wins** — 3.1 compare, 3.3 charts, 3.5 playground, 3.4 filters, 3.2 export.

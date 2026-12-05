@@ -1,7 +1,7 @@
 """The MCP tool surface: the figures, taxonomy, glossary and standards tools added 2026-11-17.
 
 These run against the baked SQLite index (no DATABASE_URL), which is the same fallback path a
-container uses when Neon is unreachable — so the test pins the shape an agent sees either way.
+container uses when the database is unreachable — so the test pins the shape an agent sees either way.
 """
 import pathlib
 import sys
@@ -68,8 +68,8 @@ def test_every_documented_tool_exists():
 
 
 def test_search_finds_projects():
-    """The search docstring promises kind="project"; the SQLite path and the Neon hybrid_search
-    (db/schema.sql) must both serve it — 2026-11-17 the Neon union silently dropped projects."""
+    """The search docstring promises kind="project"; the SQLite path and the hybrid_search
+    (db/schema.sql) must both serve it — 2026-11-17 the union silently dropped projects."""
     rows = server.search("Donaldsonville ammonia", kind="project")
     assert rows and all(r["kind"] == "project" for r in rows)
     assert "cf-donaldsonville" in {r["ref"] for r in rows}
@@ -92,7 +92,7 @@ def test_list_projects_country_filter():
 
 
 def test_hybrid_search_schema_serves_projects():
-    """Static guard on db/schema.sql: the Neon hybrid_search union must include the project
+    """Static guard on db/schema.sql: the hybrid_search union must include the project
     table and the reuse-level pass-through must admit project records."""
     sql = (pathlib.Path(__file__).resolve().parent.parent / "db" / "schema.sql").read_text(encoding="utf-8")
     fn = sql.split("CREATE OR REPLACE FUNCTION hybrid_search", 1)[1].split("$$;", 1)[0]
