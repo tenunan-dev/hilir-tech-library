@@ -49,6 +49,11 @@ python3 -m venv .venv
 
 - **Always call `.venv/bin/python -m pytest`**, not a bare `pytest` — a stale shim on the owner's
   Mac shadows it.
+- If `python3 -m venv .venv` leaves `.venv/bin/pip` missing (Ubuntu without `python3.12-venv`),
+  seed it with virtualenv instead of installing anything system-wide:
+  `python3 -m pip install --target /tmp/venv-seed virtualenv &&`
+  `PYTHONPATH=/tmp/venv-seed python3 -m virtualenv .venv`. `sudo apt install python3.12-venv`
+  also works and makes the plain command above work verbatim.
 - `vendor/hilir_auth-0.1.0-py3-none-any.whl` is required, not optional: without it `server.py`
   raises `No module named 'hilir_auth'` and `tests/test_web.py` skips itself silently.
 - `requirements-postgres.txt` is only needed for the Postgres loader and the Postgres tests.
