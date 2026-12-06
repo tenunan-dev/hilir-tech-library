@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "BR",
+  "country": "Brazil",
   "status": "proposed",
   "description": "6 to 7 ktpa goal",
   "technologies": [
@@ -25,5 +25,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "BR"
 }

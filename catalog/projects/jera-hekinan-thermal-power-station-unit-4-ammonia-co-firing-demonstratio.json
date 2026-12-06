@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "JP",
+  "country": "Japan",
   "status": "proposed",
   "description": "1 GW coal unit; world's first large-scale demonstration of 20% (by heating value) fuel-ammonia substitution; three-month trial concluded June 2024 with positive results",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: pilot"
+  "notes": "Status per card source: pilot",
+  "location": "JP"
 }

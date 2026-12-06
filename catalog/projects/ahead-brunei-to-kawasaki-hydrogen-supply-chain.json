@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "BN",
+  "country": "Brunei",
   "status": "operating",
   "description": "up to 210 t/yr hydrogen as MCH",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: demonstration completed December 2020"
+  "notes": "Status per card source: demonstration completed December 2020",
+  "location": "BN"
 }

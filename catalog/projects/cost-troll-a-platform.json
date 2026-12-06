@@ -1,7 +1,7 @@
 {
   "id": "cost-troll-a-platform",
   "name": "Troll A platform",
-  "country": "Norway (Troll gas field, North Sea)",
+  "country": "Norway",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -28,5 +28,6 @@
     }
   ],
   "notes": "Cost details sourced in the 2026-11-24 project-cost sweep.",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Norway (Troll gas field, North Sea)"
 }

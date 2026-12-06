@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "CA",
+  "country": "Canada",
   "status": "operating",
   "description": "1 Mt/yr CO2 from a 150 MW lignite unit (CANSOLV)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "CA"
 }

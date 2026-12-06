@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "CA",
+  "country": "Canada",
   "status": "operating",
   "description": "full production 155,000 b/d of bitumen (first oil delayed by a Jan 2003 fire, ramp-up during 2003)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "CA"
 }

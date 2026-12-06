@@ -1,7 +1,7 @@
 {
   "id": "civ-750-ton-millimetre-precision-move",
   "name": "750-ton millimetre-precision move",
-  "country": "unspecified",
+  "country": "XX",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "PWR",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "unspecified"
 }

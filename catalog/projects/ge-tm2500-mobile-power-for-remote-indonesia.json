@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "ID",
+  "country": "Indonesia",
   "status": "operating",
   "description": "TM2500 mobile generators on two-trailer assemblies, more than 25 MW per unit, delivering electricity to Indonesia's remote areas (2016)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "ID"
 }

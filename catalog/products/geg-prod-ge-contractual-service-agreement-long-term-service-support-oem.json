@@ -1,7 +1,7 @@
 {
   "id": "geg-prod-ge-contractual-service-agreement-long-term-service-support-oem",
   "name": "GE contractual service agreement (long-term service support)",
-  "manufacturer": "geg-vendor-ge-ge-energy-4ae9a",
+  "manufacturer": "ge-vernova",
   "product_type": "oem-long-term-service-spare-parts-availability-arr",
   "equipment": [
     "geg-two-year-operational-spares"

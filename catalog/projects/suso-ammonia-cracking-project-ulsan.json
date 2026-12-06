@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "KR",
+  "country": "South Korea",
   "status": "operating",
   "description": "10 t/day hydrogen from 72 t/day ammonia (KBR H2ACT)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: moving to EPC, target start-up 2028"
+  "notes": "Status per card source: moving to EPC, target start-up 2028",
+  "location": "KR"
 }

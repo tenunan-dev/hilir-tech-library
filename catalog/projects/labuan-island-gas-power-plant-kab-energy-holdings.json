@@ -39,6 +39,7 @@
       "next_action": "Read the project's primary announcement for dated milestones."
     }
   ],
-  "notes": "page_read:true; LTSA corroboration at https://www.everllence.com/company/press-releases/details/2026/10/06/everllence-expands-service-business-in-southeast-asia (search-verified snippet, page_read:false).",
-  "last_reviewed": "2026-11-24"
+  "notes": "page_read:true; LTSA corroboration at https://www.everllence.com/company/press-releases/details/2026/10/06/everllence-expands-service-business-in-southeast-asia (search-verified snippet, page_read:false). Merged duplicate record ge-labuan-island-gas-power-plant-kab-energy-holdings on 2026-12-06.",
+  "last_reviewed": "2026-12-06",
+  "aliases": []
 }

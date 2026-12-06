@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "MA",
+  "country": "Morocco",
   "status": "operating",
   "description": "about 510 MW of concentrated solar power (plus a 72 MW PV plant) across Noor I-III, including the Noor III molten-salt tower; about USD 2.5 bn; phases 2014-2018; world's largest CSP complex",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "MA"
 }

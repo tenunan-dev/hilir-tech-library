@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "two plants of 200 MMscfd each, upgraded from GSP to Ortloff RSV2; over 99% ethane and 100% propane recovery in performance tests",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: upgraded late 2021; tests completed December 2022"
+  "notes": "Status per card source: upgraded late 2021; tests completed December 2022",
+  "location": "US"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "GB",
+  "country": "United Kingdom",
   "status": "operating",
   "description": "USD 4.5 bn development targeting 640 million boe over about 40 years; world-first commercial low-salinity (LoSal) water injection EOR; first oil 23 Nov 2018",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "GB"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "±1,100 kV, 12 GW, about 3,300 km from Xinjiang to Anhui; world's highest-voltage DC transmission; full-voltage operation January 2019",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "CN"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "QA",
+  "country": "Qatar",
   "status": "operating",
   "description": "12-1/4-in. horizontal production and injection wells landed up to 86 deg inclination into the top of the Shuaiba, with 9-5/8-in. casing drilled and set through the unstable Nahr Umr shale",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "QA"
 }

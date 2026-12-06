@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "average incremental recovery about 11% over waterflooding across tested blocks",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: described as the world's largest commercial polymer flood"
+  "notes": "Status per card source: described as the world's largest commercial polymer flood",
+  "location": "CN"
 }

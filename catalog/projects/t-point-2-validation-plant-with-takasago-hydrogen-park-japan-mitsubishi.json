@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "JP",
+  "country": "Japan",
   "status": "operating",
   "description": "JAC advanced-class gas turbine validated in commercial configuration; world's first grid-connected 30% hydrogen co-firing demonstration (Nov 2023); Takasago Hydrogen Park supplies on-site hydrogen across the value chain",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "JP"
 }

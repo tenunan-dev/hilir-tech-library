@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "proposed",
   "description": "about 1 Mt/yr CO2 captured by vacuum swing adsorption from SMR process gas, used for enhanced oil recovery",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: capture began 2013 (first SMR; second planned months later)"
+  "notes": "Status per card source: capture began 2013 (first SMR; second planned months later)",
+  "location": "US"
 }

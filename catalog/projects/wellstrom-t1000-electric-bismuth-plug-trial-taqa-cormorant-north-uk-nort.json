@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "GB",
+  "country": "United Kingdom",
   "status": "proposed",
   "description": "9-5/8 x 13-3/8 in bismuth plug set on a platform well; NZTC covered Wellstrom's cost, up-front testing and third-party costs",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: pilot"
+  "notes": "Status per card source: pilot",
+  "location": "GB"
 }

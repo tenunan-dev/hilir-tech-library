@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "FI",
+  "country": "Finland",
   "status": "operating",
   "description": "Kankaanpaeae: world's first commercial sand battery, 100 kW heating power / 8 MWh, in commercial use since mid-2022; Pornainen: 1 MW / 100 MWh, world's largest, in operation 2025",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "FI"
 }

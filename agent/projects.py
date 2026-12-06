@@ -41,6 +41,19 @@ COUNTRY_ALIASES = {
     "gb": "united kingdom", "uae": "united arab emirates", "kr": "south korea",
     "id": "indonesia", "my": "malaysia", "sg": "singapore", "nl": "netherlands",
     "sa": "saudi arabia", "jp": "japan", "au": "australia", "no": "norway",
+    "de": "germany", "fr": "france", "it": "italy", "es": "spain", "be": "belgium",
+    "at": "austria", "dk": "denmark", "se": "sweden", "fi": "finland", "pl": "poland",
+    "ro": "romania", "gr": "greece", "hu": "hungary", "ie": "ireland", "is": "iceland",
+    "hr": "croatia", "mt": "malta", "ch": "switzerland", "tr": "türkiye", "ru": "russia",
+    "cn": "china", "tw": "taiwan", "in": "india", "br": "brazil", "mx": "mexico",
+    "ar": "argentina", "co": "colombia", "bo": "bolivia", "ve": "venezuela",
+    "do": "dominican republic", "jm": "jamaica", "eg": "egypt", "dz": "algeria",
+    "ma": "morocco", "ml": "mali", "ng": "nigeria", "gh": "ghana", "ao": "angola",
+    "mz": "mozambique", "ke": "kenya", "za": "south africa", "ae": "united arab emirates",
+    "qa": "qatar", "om": "oman", "iq": "iraq", "az": "azerbaijan", "kz": "kazakhstan",
+    "pk": "pakistan", "bd": "bangladesh", "lk": "sri lanka", "th": "thailand",
+    "vn": "vietnam", "ph": "philippines", "bn": "brunei", "nz": "new zealand",
+    "tl": "timor-leste", "xx": "xx",
 }
 
 

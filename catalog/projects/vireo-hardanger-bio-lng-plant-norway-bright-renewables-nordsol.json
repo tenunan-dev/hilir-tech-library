@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "about 125,000 t/yr organic feedstock (salmon-processing residues) to bio-LNG; Norway's first bio-LNG facility (2025)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "NO"
 }

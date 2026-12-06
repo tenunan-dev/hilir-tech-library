@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "under-construction",
   "description": "25 t/day engineering-scale",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: design, construction and operation (DOE-funded, USD 13M)"
+  "notes": "Status per card source: design, construction and operation (DOE-funded, USD 13M)",
+  "location": "US"
 }

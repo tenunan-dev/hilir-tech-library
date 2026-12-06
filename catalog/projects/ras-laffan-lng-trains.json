@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "QA",
+  "country": "Qatar",
   "status": "operating",
   "description": "14 trains on AP-C3MR or AP-X; AP-X trains 7.8 Mtpa each",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating; four North Field East AP-X trains in development"
+  "notes": "Status per card source: operating; four North Field East AP-X trains in development",
+  "location": "QA"
 }

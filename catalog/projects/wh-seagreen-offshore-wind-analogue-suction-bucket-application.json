@@ -1,7 +1,7 @@
 {
   "id": "wh-seagreen-offshore-wind-analogue-suction-bucket-application",
   "name": "Seagreen offshore wind (analogue suction bucket application)",
-  "country": "Scotland/UK",
+  "country": "United Kingdom",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "search-verified; wind-sector analogue not oil & gas",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Scotland/UK"
 }

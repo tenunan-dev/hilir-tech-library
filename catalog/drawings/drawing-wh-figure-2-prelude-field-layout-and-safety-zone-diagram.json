@@ -8,8 +8,9 @@
   "licence": "Document states '© Shell Development (Australia) Pty Ltd owns the copyright... All rights reserved'. Security Classification Restricted in the copy read; use as pointer only",
   "reuse_level": "summary-only",
   "sectors": [
-    "UPS",
-    "MID"
+    "GAS",
+    "MID",
+    "UPS"
   ],
   "regions": [
     "global",

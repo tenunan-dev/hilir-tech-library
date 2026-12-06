@@ -282,7 +282,7 @@
       "note": "OEM spare parts packages - out of scope for this line item"
     },
     {
-      "vendor": "geg-vendor-ge-ge-energy-4ae9a",
+      "vendor": "ge-vernova",
       "line": "GE contractual service agreement (long-term service support)",
       "note": "OEM long-term service / spare-parts availability arrangement (non-MAN)"
     },
@@ -294,7 +294,7 @@
   ],
   "vendors": [
     "everllence",
-    "geg-vendor-ge-ge-energy-4ae9a",
+    "ge-vernova",
     "wartsila"
   ],
   "technologies": [

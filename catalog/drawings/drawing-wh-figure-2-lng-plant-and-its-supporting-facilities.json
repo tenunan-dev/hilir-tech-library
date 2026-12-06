@@ -8,8 +8,9 @@
   "licence": "ADB-hosted operator EHS report; cite source, no open reuse licence stated",
   "reuse_level": "summary-only",
   "sectors": [
-    "UPS",
-    "MID"
+    "GAS",
+    "MID",
+    "UPS"
   ],
   "regions": [
     "global",

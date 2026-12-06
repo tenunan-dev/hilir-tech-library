@@ -1,7 +1,7 @@
 {
   "id": "pf-16-000-ton-jacket-offshore-support-ace-jacket",
   "name": "16,000 ton jacket offshore support (Ace jacket)",
-  "country": "unspecified",
+  "country": "XX",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "unspecified"
 }

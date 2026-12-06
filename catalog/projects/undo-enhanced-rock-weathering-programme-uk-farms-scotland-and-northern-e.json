@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "GB",
+  "country": "United Kingdom",
   "status": "operating",
   "description": "more than 141,000 t of crushed basalt spread on UK farms in 2023, expected over time to draw down about 37,000 t CO2 (projected, not yet measured); Microsoft-funded 25,000 t pilot (2023)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "GB"
 }

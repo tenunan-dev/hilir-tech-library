@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "MY",
+  "country": "Malaysia",
   "status": "operating",
   "description": "120,000 bopd process capacity; water depth about 1,300 m; first deepwater FPSO in Malaysia and Asia",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "MY"
 }

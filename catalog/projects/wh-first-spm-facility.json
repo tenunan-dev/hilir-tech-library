@@ -1,7 +1,7 @@
 {
   "id": "wh-first-spm-facility",
   "name": "First SPM facility",
-  "country": "Malaysia/SEA",
+  "country": "Malaysia",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "fetched",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Malaysia/SEA"
 }

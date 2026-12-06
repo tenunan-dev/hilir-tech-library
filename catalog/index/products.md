@@ -848,7 +848,7 @@
 
 | Product | Manufacturer | Equipment | Specifications |
 | --- | --- | --- | --- |
-| [GE contractual service agreement (long-term service support)](https://www.ge.com/news/press-releases/ges-frame-6fa-gas-turbines-help-meet-growing-power-needs-sabah-malaysia) | GE / GE Energy | Two-year operational spares | CSA duration at Kimanis Power plant; CSA service term (Kimanis Power); Plant capacity; Equipment supplied; GE long-term service agreements installed base; 6FA fleet experience |
+| [GE contractual service agreement (long-term service support)](https://www.ge.com/news/press-releases/ges-frame-6fa-gas-turbines-help-meet-growing-power-needs-sabah-malaysia) | GE Vernova | Two-year operational spares | CSA duration at Kimanis Power plant; CSA service term (Kimanis Power); Plant capacity; Equipment supplied; GE long-term service agreements installed base; 6FA fleet experience |
 
 ## oem-spare-parts-packages-out-of-scope-for-this-lin
 

@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "RU",
+  "country": "Russia",
   "status": "operating",
   "description": "two 4.8 Mtpa dual-mixed-refrigerant trains (9.6 Mtpa design; production 10.3 Mt in 2025), air-cooled design, first LNG February 2009; a third train is still planned",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "RU"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "DZ",
+  "country": "Algeria",
   "status": "operating",
   "description": "commercial agreement covering Ingrain's digital rock physics services (3D imaging and computation of reservoir rock properties)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "DZ"
 }

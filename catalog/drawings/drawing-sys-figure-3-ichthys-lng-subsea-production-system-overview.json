@@ -8,9 +8,10 @@
   "licence": "Publisher copyright; reuse level 'summary-only'. Record pointer and cite URL; do not reproduce the figure without permission.",
   "reuse_level": "summary-only",
   "sectors": [
-    "UPS",
+    "GAS",
     "MID",
-    "PWR"
+    "PWR",
+    "UPS"
   ],
   "regions": [
     "global",

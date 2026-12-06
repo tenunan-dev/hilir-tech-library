@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "CA",
+  "country": "Canada",
   "status": "FID",
   "description": "ATR-CCUS blue hydrogen complex",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: ATR-CCUS project at FID (GHR Chapter 5: 'a second ATR-CCUS project in Canada has reached FID'); commissioning delayed from a planned 2024 start to late 2027 or early 2028, capital costs almost tripled from USD 1.2 to 3.3 billion; ATR technology licensor not named in the report"
+  "notes": "Status per card source: ATR-CCUS project at FID (GHR Chapter 5: 'a second ATR-CCUS project in Canada has reached FID'); commissioning delayed from a planned 2024 start to late 2027 or early 2028, capital costs almost tripled from USD 1.2 to 3.3 billion; ATR technology licensor not named in the report",
+  "location": "CA"
 }

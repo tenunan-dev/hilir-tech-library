@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "GR",
+  "country": "Greece",
   "status": "operating",
   "description": "Lummus CDTaee unit producing bio-ethers (TAEE) from bio-ethanol and isobutylene; start-up announced August 2020",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "GR"
 }

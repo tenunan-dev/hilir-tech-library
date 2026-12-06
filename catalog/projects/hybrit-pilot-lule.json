@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "SE",
+  "country": "Sweden",
   "status": "proposed",
   "description": "more than 5,000 t sponge iron in total",
   "technologies": [
@@ -35,5 +35,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "SE"
 }

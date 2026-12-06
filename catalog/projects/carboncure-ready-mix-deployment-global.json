@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "CA",
+  "country": "Canada",
   "status": "operating",
   "description": "CO2 mineralisation retrofits across hundreds of ready-mix plants; 500,000 t CO2 saved over 7.5 million truckloads by October 2024",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "CA"
 }

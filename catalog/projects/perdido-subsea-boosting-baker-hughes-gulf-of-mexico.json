@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "subsea pumps boosting production from three satellite fields (Great White, Silvertip, Tobago) tied back to the Perdido spar; installed 2010",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "US"
 }

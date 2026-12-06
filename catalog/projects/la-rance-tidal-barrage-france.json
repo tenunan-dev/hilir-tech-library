@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "FR",
+  "country": "France",
   "status": "operating",
   "description": "240 MW (24 x 10 MW bulb turbines), commissioned 1966, the world's first large tidal-range power station, still in full operation",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "FR"
 }

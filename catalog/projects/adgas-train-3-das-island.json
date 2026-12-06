@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "AE",
+  "country": "United Arab Emirates",
   "status": "proposed",
   "description": "feed about 477 MMSCFD",
   "technologies": [
@@ -25,5 +25,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "AE"
 }

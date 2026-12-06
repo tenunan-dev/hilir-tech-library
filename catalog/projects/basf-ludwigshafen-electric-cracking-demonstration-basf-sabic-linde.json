@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "DE",
+  "country": "Germany",
   "status": "operating",
   "description": "two furnaces, about 4 t/h feed, 6 MW renewable power",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: inaugurated 17 April 2024; demonstration continuing, testing two heating concepts; the project won the ICIS Innovation Award 2024 (November 2024) and the Edison Award 2025 (May 2025); Linde is commercialising the technology under the Starbridge brand (as of September 2025)"
+  "notes": "Status per card source: inaugurated 17 April 2024; demonstration continuing, testing two heating concepts; the project won the ICIS Innovation Award 2024 (November 2024) and the Edison Award 2025 (May 2025); Linde is commercialising the technology under the Starbridge brand (as of September 2025)",
+  "location": "DE"
 }

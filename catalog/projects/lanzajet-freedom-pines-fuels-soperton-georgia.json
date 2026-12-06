@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "proposed",
   "description": "10 million gal/yr SAF and renewable diesel from ethanol",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: opened January 2024; described as the first ATJ SAF plant"
+  "notes": "Status per card source: opened January 2024; described as the first ATJ SAF plant",
+  "location": "US"
 }

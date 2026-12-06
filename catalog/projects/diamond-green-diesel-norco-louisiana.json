@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "proposed",
   "description": "275 million gal/yr, expanding to 675 million gal/yr (Ecofining)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: expansion announced September 2019, completion expected late 2021"
+  "notes": "Status per card source: expansion announced September 2019, completion expected late 2021",
+  "location": "US"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "QA",
+  "country": "Qatar",
   "status": "proposed",
   "description": "1.3 billion cubic feet per year",
   "technologies": [
@@ -35,5 +35,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "QA"
 }

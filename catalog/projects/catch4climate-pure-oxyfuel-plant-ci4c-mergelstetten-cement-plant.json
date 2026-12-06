@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "DE",
+  "country": "Germany",
   "status": "operating",
   "description": "450 t/day clinker; designed by thyssenkrupp Polysius; over EUR 120 million, no public funding",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: inaugurated 8 July 2026; first clinker end of May 2026, first oxygen mid-June 2026"
+  "notes": "Status per card source: inaugurated 8 July 2026; first clinker end of May 2026, first oxygen mid-June 2026",
+  "location": "DE"
 }

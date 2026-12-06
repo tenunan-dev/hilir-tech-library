@@ -7861,7 +7861,7 @@ Recorded gaps:
 
 Primary code: PWR: Power and renewables
 Two-year operational spares for the 7-unit gas-engine generator plant and SESB 132/33/11 kV connection. Commissioning. BOQ quantities and dimensions are design inputs, not sourced facts. Primary source: https://r.jina.ai/https://www.man-es.com/docs/default-source/document-sync/prepare-for-man-175d4ae1fb149e9f4d75844e2892bccbf135.pdf?sfvrsn=fc7eb654_6
-Vendors: Everllence, GE / GE Energy, Wärtsilä (3 model lines recorded).
+Vendors: Everllence, GE Vernova, Wärtsilä (3 model lines recorded).
 
 | Specification | Value | Basis |
 | --- | --- | --- |
@@ -7891,7 +7891,7 @@ Vendors: Everllence, GE / GE Energy, Wärtsilä (3 model lines recorded).
 | Standard spare parts packages | Post-commissioning, Mechanical, After-treatment, Automation n/a | This package includes ... four standardized spare parts packages |
 
 - **Everllence** MAN PrimeServ spare parts packages (EXCLUDED by the line item - context only): OEM spare parts packages - out of scope for this line item
-- **GE / GE Energy** GE contractual service agreement (long-term service support): OEM long-term service / spare-parts availability arrangement (non-MAN)
+- **GE Vernova** GE contractual service agreement (long-term service support): OEM long-term service / spare-parts availability arrangement (non-MAN)
 - **Wärtsilä** Wärtsilä Malaysia Sdn Bhd local service organisation: non-MAN OEM service provider presence
 
 Recorded gaps:

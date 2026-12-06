@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "NL",
+  "country": "Netherlands",
   "status": "proposed",
   "description": "200 MW, thyssenkrupp 20 MW alkaline modules; hydrogen piped about 40 km to Shell Energy and Chemicals Park Rotterdam",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: announced January 2022 with start of production intended for 2024"
+  "notes": "Status per card source: announced January 2022 with start of production intended for 2024",
+  "location": "NL"
 }

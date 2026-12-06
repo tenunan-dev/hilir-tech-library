@@ -1,7 +1,7 @@
 {
   "id": "sys-bayu-undan-gas-field",
   "name": "Bayu-Undan Gas Field",
-  "country": "Timor Sea (Australia / Timor-Leste zone)",
+  "country": "Australia",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "Added in the 2026-11-24 all-systems sweep.",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Timor Sea (Australia / Timor-Leste zone)"
 }

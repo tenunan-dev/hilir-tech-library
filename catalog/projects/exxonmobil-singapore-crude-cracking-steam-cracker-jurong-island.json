@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "SG",
+  "country": "Singapore",
   "status": "operating",
   "description": "1 Mtpa steam cracker",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: started mid-2013; formally launched 2014"
+  "notes": "Status per card source: started mid-2013; formally launched 2014",
+  "location": "SG"
 }

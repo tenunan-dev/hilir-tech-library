@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "DE",
+  "country": "Germany",
   "status": "operating",
   "description": "6 MW power-to-methane plant using renewable electricity, water and CO2 from a nearby biogas plant; opened June 2013, the world's largest power-to-gas facility at the time",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "DE"
 }

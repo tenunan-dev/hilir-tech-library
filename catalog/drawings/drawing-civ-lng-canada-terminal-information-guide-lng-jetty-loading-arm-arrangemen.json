@@ -8,8 +8,9 @@
   "licence": "Public information guide; © LNG Canada. PDF downloaded and read; figure captions not extracted. Pointer only.",
   "reuse_level": "summary-only",
   "sectors": [
-    "PWR",
-    "MID"
+    "GAS",
+    "MID",
+    "PWR"
   ],
   "regions": [
     "global"

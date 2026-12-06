@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "4,700 t/day design, 240 MW slipstream; 92.4% average capture; 3.54 Mt captured 2017-2019 (KM CDR)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: commercial operation from 29 Dec 2016; DOE demonstration period 2017-2019"
+  "notes": "Status per card source: commercial operation from 29 Dec 2016; DOE demonstration period 2017-2019",
+  "location": "US"
 }

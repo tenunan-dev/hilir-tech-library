@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "AO",
+  "country": "Angola",
   "status": "operating",
   "description": "seawater treatment for injection: SRP removes sulphates and other divalent ions from injection water (capacity not stated in the source)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "AO"
 }

@@ -1,6 +1,6 @@
 # Projects and operating plants
 
-1118 project records (one per named project or plant, schema `schema/project.schema.json`).
+1094 project records (one per named project or plant, schema `schema/project.schema.json`).
 Seeded from the technology cards' reference plants; every fact cites the page it was read from.
 
 ## CCS: CCUS
@@ -11,12 +11,12 @@ MCFC capture pilot; no open source states a MW or t/day capacity, so none is rec
 Technologies: ccs-molten-carbonate-fuel-cell-capture
 
 ### ADM Columbus (adm-columbus)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 1 Mtpa CO2 capture (biomass / ethanol, deep saline formation storage)
 Technologies: ccs-beccs
 
 ### ADM Illinois Industrial (adm-illinois-industrial)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 1 Mtpa CO2 capture (biomass / ethanol, deep saline formation storage)
 Technologies: ccs-beccs
 
@@ -26,37 +26,37 @@ Dedicated MMV programme at a deep saline storage site.
 Technologies: ccs-mmv
 
 ### BioCirc Vesthimmerland Biogas Plant (biocirc-vesthimmerland-biogas-plant)
-Status: **operating** | Country: DK
+Status: **operating** | Country: Denmark
 0.0276 Mtpa CO2 capture (biomass / ethanol, depleted oil and gas field storage)
 Technologies: ccs-beccs
 
 ### Boundary Dam Unit 3 (SaskPower) (boundary-dam-unit-3-saskpower)
-Status: **operating** | Country: CA
+Status: **operating** | Country: Canada
 1 Mt/yr CO2 from a 150 MW lignite unit (CANSOLV)
 Technologies: ccs-amine-post-combustion
 
 ### Brevik CCS (Heidelberg Materials) (brevik-ccs-heidelberg-materials)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 up to 400,000 t/yr CO2 from cement (SLB Capturi)
 Technologies: ccs-amine-post-combustion
 
 ### CapturePoint Arkalon CO2 Compression Facility (capturepoint-arkalon-co2-compression-facility)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 0.5 Mtpa CO2 capture (biomass / ethanol, enhanced oil recovery)
 Technologies: ccs-beccs
 
 ### Carbfix injection at Hellisheidi geothermal plant, Iceland (carbfix-injection-at-hellisheidi-geothermal-plant-iceland)
-Status: **operating** | Country: IS
+Status: **operating** | Country: Iceland
 about 12,000 t CO2 per year dissolved in water and injected into basalt, mineralising in under two years; injection cost below USD 25/t
 Technologies: ccs-in-situ-mineralisation
 
 ### CarbonCure ready-mix deployment (global) (carboncure-ready-mix-deployment-global)
-Status: **operating** | Country: CA
+Status: **operating** | Country: Canada
 CO2 mineralisation retrofits across hundreds of ready-mix plants; 500,000 t CO2 saved over 7.5 million truckloads by October 2024
 Technologies: ccs-co2-concrete
 
 ### catch4climate pure oxyfuel plant (CI4C), Mergelstetten cement plant (catch4climate-pure-oxyfuel-plant-ci4c-mergelstetten-cement-plant)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 450 t/day clinker; designed by thyssenkrupp Polysius; over EUR 120 million, no public funding
 Technologies: ccs-oxyfuel-cement
 
@@ -76,7 +76,7 @@ industrial scale; test phase about EUR 80 million
 Technologies: ccs-oxyfuel-cement
 
 ### Conestoga Energy Bonanza BioEnergy (conestoga-energy-bonanza-bioenergy)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 0.16 Mtpa CO2 capture (biomass / ethanol, enhanced oil recovery)
 Technologies: ccs-beccs
 
@@ -91,27 +91,27 @@ Phase-change solvent capture demonstration on a steel plant.
 Technologies: ccs-emerging-solvents-electrochemical
 
 ### Exomad Green biochar plants, Concepcion and Guarayos, Bolivia (exomad-green-biochar-plants-concepcion-and-guarayos-bolivia)
-Status: **operating** | Country: BO
+Status: **operating** | Country: Bolivia
 world's largest biochar producer: more than 108,000 t/yr of biochar across two facilities, sequestering about 260,000-420,000 t CO2/yr (company figures vary by date); Microsoft agreement (May 2025) for 1.24 Mt CO2 removal over 10 years - the largest biochar deal to date; world's largest biochar facility under construction in Guarayos since Jun 2025
 Technologies: ccs-biochar
 
 ### ExxonMobil Shute Creek gas plant (LaBarge), Wyoming (exxonmobil-shute-creek-gas-plant-labarge-wyoming)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 6-7 Mt/yr CO2 captured from LaBarge gas (about 66% CO2); expansion of up to 1.2 Mt/yr
 Technologies: ccs-high-purity-compression
 
 ### Great Plains Synfuels Plant (Dakota Gasification), Beulah, North Dakota (great-plains-synfuels-plant-dakota-gasification-beulah-north-dakota)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 about 2 Mt/yr CO2 from the Rectisol unit, about 95% pure, piped to Weyburn, Saskatchewan for EOR; 40 Mt captured cumulatively
 Technologies: ccs-physical-solvent-pre-combustion
 
 ### Green Plains Wood River Biorefinery (green-plains-wood-river-biorefinery)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 0.35 Mtpa CO2 capture (biomass / ethanol, deep saline formation storage)
 Technologies: ccs-beccs
 
 ### MCi Carbon Myrtle ex-situ mineralisation plant, Kooragang Island, Newcastle, Australia (mci-carbon-myrtle-ex-situ-mineralisation-plant-kooragang-island-newcastl)
-Status: **operating** | Country: AU
+Status: **operating** | Country: Australia
 about 2,500 t CO2/yr into about 10,000 t of carbonate materials; first-of-its-kind demonstration fed from Orica emissions
 Technologies: ccs-ex-situ-mineral-carbonation
 
@@ -121,7 +121,7 @@ Small direct air capture deployment using an electrochemical regeneration route.
 Technologies: ccs-electro-swing-moisture-swing-dac
 
 ### Northern Lights CO2 transport and storage, Norway (Equinor/Shell/TotalEnergies) (northern-lights-co2-transport-and-storage-norway-equinor-shell-totalener)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 world's first merchant CO2 transport and storage: Phase 1 up to 1.5 Mtpa (operational 2024, first injection August 2025); March 2025 FID on a USD 714 m expansion for 900 kt/yr biogenic CO2 over 15 years; Phase 2 to lift capacity to at least 5 Mtpa from 2028
 Technologies: ccs-saline-aquifer-storage, ccs-well-integrity-cements
 
@@ -131,125 +131,125 @@ Pilot converting CO2 and water to formate; the card covers CO, formic acid and e
 Technologies: ccs-co2-electroreduction
 
 ### Petra Nova, W.A. Parish Unit 8 (NRG) (petra-nova-w-a-parish-unit-8-nrg)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 4,700 t/day design, 240 MW slipstream; 92.4% average capture; 3.54 Mt captured 2017-2019 (KM CDR)
 Technologies: ccs-amine-post-combustion
 
 ### Project Permian (NET Power), west Texas (project-permian-net-power-west-texas)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 initial phase now targets 80 MW, using Siemens A35 gas turbines with Entropy post-combustion capture rather than an Allam-Fetvedt cycle plant
 Technologies: ccs-allam-cycle
 
 ### Quest, Scotford upgrader (Shell) (quest-scotford-upgrader-shell)
-Status: **operating** | Country: CA
+Status: **operating** | Country: Canada
 1 Mt/yr nameplate; about 80% of CO2 from the hydrogen units
 Technologies: ccs-syngas-chemical-solvent, ccs-co2-compression-dehydration
 
 ### Sleipner CO2 storage, Utsira Formation, Norwegian North Sea (Equinor) (sleipner-co2-storage-utsira-formation-norwegian-north-sea-equinor)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 about 1 Mt CO2/yr injected into a deep saline formation since 1996; more than 20 Mt stored; injection cost about USD 17/t (storage only); zero leakage detected across 28+ years of monitoring
 Technologies: ccs-saline-aquifer-storage
 
 ### Squamish pilot (squamish-pilot)
-Status: **operating** | Country: CA
+Status: **operating** | Country: Canada
 about 0.6 t/day (contactor and pellet reactor loop)
 Technologies: ccs-dac-liquid-solvent
 
 ### Twence CCU, Hengelo (twence-ccu-hengelo)
-Status: **operating** | Country: NL
+Status: **operating** | Country: Netherlands
 100,000 t/yr CO2 from waste-to-energy (Just Catch)
 Technologies: ccs-amine-post-combustion
 
 ### UNDO enhanced rock weathering programme, UK farms (Scotland and northern England) (undo-enhanced-rock-weathering-programme-uk-farms-scotland-and-northern-e)
-Status: **operating** | Country: GB
+Status: **operating** | Country: United Kingdom
 more than 141,000 t of crushed basalt spread on UK farms in 2023, expected over time to draw down about 37,000 t CO2 (projected, not yet measured); Microsoft-funded 25,000 t pilot (2023)
 Technologies: ccs-enhanced-weathering
 
 ### BECCS Stockholm (Stockholm Exergi) (beccs-stockholm-stockholm-exergi)
-Status: **proposed** | Country: SE
+Status: **proposed** | Country: Sweden
 about 0.7 Mt CO2/yr implied by 7 Mt over ten years
 Technologies: ccs-beccs
 
 ### CO2MENT Richmond, Lafarge cement plant (co2ment-richmond-lafarge-cement-plant)
-Status: **proposed** | Country: CA
+Status: **proposed** | Country: Canada
 1 t/day with CALF-20
 Technologies: ccs-solid-sorbent-tsa
 
 ### George Olah plant, Svartsengi (george-olah-plant-svartsengi)
-Status: **proposed** | Country: IS
+Status: **proposed** | Country: Iceland
 4,000 t/yr methanol
 Technologies: ccs-co2-to-methanol-fuels
 Recorded gaps: confirmed project status
 
 ### La Pereda pilot (la-pereda-pilot)
-Status: **proposed** | Country: ES
+Status: **proposed** | Country: Spain
 1.7 MWth
 Technologies: ccs-calcium-looping
 
 ### La Porte demonstration (la-porte-demonstration)
-Status: **proposed** | Country: US
+Status: **proposed** | Country: United States
 50 MWth (25 MWe)
 Technologies: ccs-allam-cycle
 
 ### Mammoth, Iceland (mammoth-iceland)
-Status: **proposed** | Country: IS
+Status: **proposed** | Country: Iceland
 up to 36,000 t/yr nameplate; geothermal energy; storage by Carbfix
 Technologies: ccs-dac-solid-sorbent
 
 ### Northern Lights, Øygarden terminal and Aurora storage (northern-lights-ygarden-terminal-and-aurora-storage)
-Status: **proposed** | Country: NO
+Status: **proposed** | Country: Norway
 1.5 Mtpa phase 1
 Technologies: ccs-co2-shipping
 
 ### Porthos, Rotterdam to North Sea (porthos-rotterdam-to-north-sea)
-Status: **proposed** | Country: NL
+Status: **proposed** | Country: Netherlands
 2.5 Mtpa
 Technologies: ccs-depleted-field-storage
 
 ### Sugar Creek cement plant pilot (sugar-creek-cement-plant-pilot)
-Status: **proposed** | Country: US
+Status: **proposed** | Country: United States
 30 t/day nominal (after 1 t/day tests)
 Technologies: ccs-cryogenic
 
 ### Chevron Kern River oil field (chevron-kern-river-oil-field)
-Status: **under-construction** | Country: US
+Status: **under-construction** | Country: United States
 25 t/day engineering-scale
 Technologies: ccs-solid-sorbent-tsa
 
 ### Stratos, Ector County, Texas (stratos-ector-county-texas)
-Status: **under-construction** | Country: US
+Status: **under-construction** | Country: United States
 up to 500,000 t/yr
 Technologies: ccs-dac-liquid-solvent
 
 ### Wyoming Integrated Test Center large pilot, Dry Fork Station (wyoming-integrated-test-center-large-pilot-dry-fork-station)
-Status: **under-construction** | Country: US
+Status: **under-construction** | Country: United States
 150 t/day CO2
 Technologies: ccs-polymeric-membrane
 
 ## GAS: Gas processing and LNG
 
 ### Motunui synthetic fuels plant (New Zealand Synfuels), Taranaki, New Zealand (motunui-synthetic-fuels-plant-new-zealand-synfuels-taranaki-new-zealand)
-Status: **decommissioned** | Country: NZ
+Status: **decommissioned** | Country: New Zealand
 14,500 bpd of synthetic gasoline from Maui natural gas via methanol; the world's first natural-gas-to-gasoline plant, opened February 1985 (Methanex later closed the Taranaki units after 30+ years)
 Technologies: gas-to-methanol
 
 ### Australia Pacific LNG, Curtis Island (australia-pacific-lng-curtis-island)
-Status: **operating** | Country: AU
+Status: **operating** | Country: Australia
 2 trains, 9.0 Mtpa
 Technologies: lng-optimized-cascade
 
 ### Brazos Midstream gas plants, Permian Basin (brazos-midstream-gas-plants-permian-basin)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 two plants of 200 MMscfd each, upgraded from GSP to Ortloff RSV2; over 99% ethane and 100% propane recovery in performance tests
 Technologies: gas-turboexpander-ngl
 
 ### Corpus Christi Liquefaction, Texas (corpus-christi-liquefaction-texas)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 3 trains, 15.0 Mtpa
 Technologies: lng-optimized-cascade
 
 ### Darwin LNG (darwin-lng)
-Status: **operating** | Country: AU
+Status: **operating** | Country: Australia
 1 train, 3.7 Mtpa
 Technologies: lng-optimized-cascade
 
@@ -259,17 +259,17 @@ Floating storage and regasification unit supplying the German grid.
 Technologies: gas-lng-regasification
 
 ### Freeport LNG, Texas (electric-motor-driven refrigeration compressors) (freeport-lng-texas-electric-motor-driven-refrigeration-compressors)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 three trains equipped with the largest electric motor-powered refrigeration compressors in the US; Train 1 commercial operation December 2019
 Technologies: gas-electric-drive-lng
 
 ### Freeport LNG, Texas, Trains 1 to 3 (electric motor drive) (freeport-lng-texas-trains-1-to-3-electric-motor-drive)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 Technologies: gas-electric-drive-lng
 Recorded gaps: project capacity
 
 ### Gorgon CO2 Injection, Barrow Island (gorgon-co2-injection-barrow-island)
-Status: **operating** | Country: AU
+Status: **operating** | Country: Australia
 3.4 to 4 Mtpa
 Technologies: gas-lng-acid-gas-reinjection
 
@@ -279,22 +279,22 @@ LNG trains with molecular sieve dehydration as train pretreatment.
 Technologies: gas-dehydration
 
 ### Hammerfest LNG (Snohvit), Norway (Equinor) - all-electric liquefaction (hammerfest-lng-snohvit-norway-equinor-all-electric-liquefaction)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 world-scale LNG plant in which, for the first time, all main refrigeration compressors are electrically driven; Equinor investing about USD 1.3 bn to grid-connect and further electrify the plant
 Technologies: gas-electric-drive-lng, gas-lng-acid-gas-reinjection
 
 ### Hammerfest LNG, Melkøya (hammerfest-lng-melk-ya)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 4.3 Mtpa; all main compressors electric
 Technologies: lng-mixed-fluid-cascade
 
 ### Ichthys LNG (ichthys-lng)
 Status: **operating** | Country: Australia
 LNG plant with gas-phase mercury removal units ahead of acid gas removal. Semi-submersible Central Processing Facility (CPF) plus Floating Production Storage and Offloading (FPSO) vessel for condensate; subsea well development | CPF process topsides (described by Total as one of the largest in the world); onshore two-train LNG plant at Bladin Point, 4.2 Mtpa per train | Subsea wells tied back to CPF; gas exported by 889 km subsea pipeline to Darwin; condensate offloaded from FPSO to carriers | JV operator INPEX with Total; ~75% of EPC contract value was lump-sum (INPEX 2014 annual report, search-verified). Named contractors from search only: McDermott/Heerema subsea flowline, Saipem pipelay, Mitsui/Europipe/Sumitomo/Nippon Steel/Metal One line pipe (Industrial Info, search-verified) - not confirmed by a fetched page. | 260 m (TotalEnergies FID release, fetched) | 8.4 Mtpa LNG at FID (2 x 4.2 Mtpa); 1.6 Mtpa LPG; ~100,000 bbl/d condensate at peak; INPEX currently quotes up to 9.3 Mtpa LNG and 1.65 Mtpa LPG Semi-submersible Central Processing Facility (CPF) plus Floating Production Storage and Offloading (FPSO) vessel for condensate; subsea well development | CPF process topsides (de
-Technologies: gas-mercury-removal
+Technologies: gas-mercury-removal, ups-subsea-production-systems
 
 ### Kasawari gas field development and CCS project (Block SK316, offshore Sarawak) (kasawari-ccs-sarawak)
-Status: **operating** | Country: MY
+Status: **operating** | Country: Malaysia
 3.3 Mtpa CO2 reinjection — Malaysia's first large-scale CCS project. The Kasawari gas field began production in August 2024; CO2 injection had not started as of April 2026 — PETRONAS said on 1 April 2026 it is looking to bring the first injection forward to as early as 2027, from a previous projection of end-2029/early 2030
 Technologies: gas-high-co2-reinjection, ccs-depleted-field-storage
 Capacity: CO2 reinjection capacity:  Mtpa
@@ -311,29 +311,29 @@ LNGC with an on-board boil-off reliquefaction system.
 Technologies: gas-boil-off-reliquefaction
 
 ### Mont Belvieu NGL complex, Texas (Energy Transfer and others) (mont-belvieu-ngl-complex-texas-energy-transfer-and-others)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 world's largest NGL storage and fractionation hub: Energy Transfer facilities alone hold over 46 million barrels of storage and fractionate over 900,000 bpd; US NGL hub since the 1960s
 Technologies: gas-ngl-fractionation
 
 ### Nordsol bio-LNG plant, Amsterdam (Nordsol/Shell/Renewi) (nordsol-bio-lng-plant-amsterdam-nordsol-shell-renewi)
-Status: **operating** | Country: NL
+Status: **operating** | Country: Netherlands
 3,400 t/yr bio-LNG plus 6,800 t/yr liquid bio-CO2; feedstock is biogas from Renewi waste processing; opened 15 Oct 2021 - the first bio-LNG plant in the Netherlands
 Technologies: gas-bio-lng
 
 ### PETRONAS PFLNG Dua (PFLNG 2), Rotan field, offshore Sabah (petronas-pflng-dua-rotan-field-offshore-sabah)
-Status: **operating** | Country: MY
+Status: **operating** | Country: Malaysia
 1.5 Mtpa LNG in 1,300 m water depth; first cargo 24 March 2021; first floating LNG reference for BASF OASE acid gas removal
 Technologies: lng-flng, gas-amine-agr
 Capacity: LNG production capacity:  Mtpa
 
 ### PETRONAS PFLNG Satu (PFLNG 1), Kanowit then Kebabangan, offshore Malaysia (petronas-pflng-satu)
-Status: **operating** | Country: MY
+Status: **operating** | Country: Malaysia
 world's first operational floating LNG vessel: 360 m long, 1.2 Mtpa; first gas November 2016 at Kanowit, 180 km offshore Bintulu; redeployed to the Kebabangan (KBB) field, offshore Sabah, in 2019; 50th cargo delivered by October 2021; acid gas removal designed by PETRONAS and UOP (Amine Guard FS) for floating service
 Technologies: lng-flng, gas-amine-agr
 Capacity: LNG production capacity:  Mtpa
 
 ### Ras Laffan LNG trains (ras-laffan-lng-trains)
-Status: **operating** | Country: QA
+Status: **operating** | Country: Qatar
 14 trains on AP-C3MR or AP-X; AP-X trains 7.8 Mtpa each
 Technologies: lng-c3mr-apx
 
@@ -343,17 +343,17 @@ Public CNG/LNG refuelling station.
 Technologies: gas-natural-gas-vehicle-fuel
 
 ### Sabine Pass Liquefaction, Louisiana (sabine-pass-liquefaction-louisiana)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 6 trains, 30.0 Mtpa
 Technologies: lng-optimized-cascade
 
 ### Sakhalin LNG (Prigorodnoye) (sakhalin-lng-prigorodnoye)
-Status: **operating** | Country: RU
+Status: **operating** | Country: Russia
 not stated in source read
 Technologies: lng-dmr
 
 ### Sakhalin-2 LNG plant, Prigorodnoye, Russia (Sakhalin Energy) (sakhalin-2-lng-plant-prigorodnoye-russia-sakhalin-energy)
-Status: **operating** | Country: RU
+Status: **operating** | Country: Russia
 two 4.8 Mtpa dual-mixed-refrigerant trains (9.6 Mtpa design; production 10.3 Mt in 2025), air-cooled design, first LNG February 2009; a third train is still planned
 Technologies: lng-dmr
 
@@ -363,22 +363,22 @@ Large sour gas plant with Claus-type sulfur recovery; several figures circulate 
 Technologies: gas-sulfur-recovery
 
 ### Shell Prelude FLNG (shell-prelude-flng)
-Status: **operating** | Country: AU
+Status: **operating** | Country: Australia
 488 m long; 3.6 Mtpa LNG, 1.3 Mtpa condensate, 0.4 Mtpa LPG; 475 km NNE of Broome
 Technologies: lng-flng
 
 ### Vireo Hardanger bio-LNG plant, Norway (Bright Renewables/Nordsol) (vireo-hardanger-bio-lng-plant-norway-bright-renewables-nordsol)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 about 125,000 t/yr organic feedstock (salmon-processing residues) to bio-LNG; Norway's first bio-LNG facility (2025)
 Technologies: gas-bio-lng
 
 ### World helium supply by plant (Ras Laffan, Amur GPP, US BLM Cliffside) (world-helium-supply-by-plant-ras-laffan-amur-gpp-us-blm-cliffside)
-Status: **operating** | Country: QA
+Status: **operating** | Country: Qatar
 Ras Laffan (Qatar): about 75-81 million m3/yr across three plants - roughly a third of world supply; Amur GPP (Russia): about 45-50 million m3/yr (designed up to 60 Mm3/yr); US BLM Cliffside (Amarillo, Texas) enrichment units; world production capacity about 360 million m3 (13 bcf) per year in 2023 (USGS)
 Technologies: gas-helium-recovery
 
 ### ADGAS Train 3, Das Island (adgas-train-3-das-island)
-Status: **proposed** | Country: AE
+Status: **proposed** | Country: United Arab Emirates
 feed about 477 MMSCFD
 Technologies: gas-hot-potassium-carbonate
 Recorded gaps: confirmed project status
@@ -389,12 +389,12 @@ Technologies: gas-nitrogen-rejection
 Recorded gaps: confirmed project status; project capacity
 
 ### BECCS Stockholm (Stockholm Exergi), hot potassium carbonate capture on a biomass cogeneration plant (beccs-stockholm-stockholm-exergi-hot-potassium-carbonate-capture-on-a-bi)
-Status: **proposed** | Country: SE
+Status: **proposed** | Country: Sweden
 about 7 Mt CO2 avoided over ten years
 Technologies: gas-hot-potassium-carbonate
 
 ### Coso Operating Company geothermal plant, China Lake, California (Navy 1, first unit 1993; three LO-CAT units) (coso-operating-company-geothermal-plant-china-lake-california-navy-1-fir)
-Status: **proposed** | Country: US
+Status: **proposed** | Country: United States
 Technologies: gas-liquid-redox-lo-cat
 Recorded gaps: confirmed project status; project capacity
 
@@ -404,34 +404,34 @@ Status: **proposed** | Country: XX
 Technologies: lng-fsru
 
 ### FueLNG Singapore, 500th ship-to-ship bunkering (receiving ship Amphitrite Highway, K Line) (fuelng-singapore-500th-ship-to-ship-bunkering-receiving-ship-amphitrite)
-Status: **proposed** | Country: SG
+Status: **proposed** | Country: Singapore
 Technologies: gas-lng-bunkering
 Recorded gaps: confirmed project status; project capacity
 
 ### Hammerfest LNG (Melkøya, Norway), electrification and onshore compression (hammerfest-lng-melk-ya-norway-electrification-and-onshore-compression)
-Status: **proposed** | Country: NO
+Status: **proposed** | Country: Norway
 4.65 Mt LNG, 0.34 Mt LPG, 0.73 Mt condensate per year
 Technologies: gas-electric-drive-lng
 
 ### Japex LNG plants, Japan (AP-N) (japex-lng-plants-japan-ap-n)
-Status: **proposed** | Country: JP
+Status: **proposed** | Country: Japan
 144 t/d (2004) and 206 t/d (2007)
 Technologies: gas-small-scale-lng
 Recorded gaps: confirmed project status
 
 ### NAM gas-desulfurisation plant, Emmen (nam-gas-desulfurisation-plant-emmen)
-Status: **proposed** | Country: NL
+Status: **proposed** | Country: Netherlands
 300 MMscfd intake
 Technologies: gas-hybrid-solvent-sulfinol
 Recorded gaps: confirmed project status
 
 ### Pearl GTL, Ras Laffan (pearl-gtl-ras-laffan)
-Status: **proposed** | Country: QA
+Status: **proposed** | Country: Qatar
 140,000 bbl/d GTL products in two 70,000 bbl/d trains, plus about 120,000 boe/d NGLs and ethane, from 1.6 bcf/d North Field gas
 Technologies: gas-gtl-ft
 
 ### RasGas Helium 2, Ras Laffan (rasgas-helium-2-ras-laffan)
-Status: **proposed** | Country: QA
+Status: **proposed** | Country: Qatar
 1.3 billion cubic feet per year
 Technologies: gas-helium-recovery
 Recorded gaps: confirmed project status
@@ -447,7 +447,7 @@ Status: **proposed** | Country: XX
 Technologies: gas-membrane-co2
 
 ### Separex trains, Egyptian desert (separex-trains-egyptian-desert)
-Status: **proposed** | Country: EG
+Status: **proposed** | Country: Egypt
 three trains expanding to five, 560 MMSCFD total
 Technologies: gas-membrane-co2
 
@@ -457,19 +457,19 @@ Technologies: gas-physical-solvent-agr
 Recorded gaps: confirmed project status; project capacity
 
 ### US plant, 412 t/d AP-N (us-plant-412-t-d-ap-n)
-Status: **proposed** | Country: US
+Status: **proposed** | Country: United States
 Technologies: gas-small-scale-lng
 Recorded gaps: confirmed project status; project capacity
 
 ## H2: Hydrogen and low-carbon fuels
 
 ### Air Products Net-Zero Hydrogen Complex, Alberta (air-products-net-zero-hydrogen-complex-alberta)
-Status: **FID** | Country: CA
+Status: **FID** | Country: Canada
 ATR-CCUS blue hydrogen complex
 Technologies: h2-atr-ccs
 
 ### Blue Point Complex (CF Industries / JERA / Mitsui JV), Louisiana (blue-point-complex-cf-industries-jera-mitsui-jv-louisiana)
-Status: **FID** | Country: US
+Status: **FID** | Country: United States
 1.4 Mtpa low-emissions ammonia via autothermal reforming; about 2 Mtpa CO2 captured (about 95% of plant emissions).
 Technologies: h2-atr-ccs, h2-green-blue-ammonia
 Capacity: ammonia production: 1.4 Mt/yr; CO2 captured: 2 Mt/yr
@@ -480,17 +480,17 @@ Anion exchange membrane electrolyser at a university hydrogen hub; commissioning
 Technologies: h2-aem-electrolysis
 
 ### AHEAD Brunei to Kawasaki hydrogen supply chain (ahead-brunei-to-kawasaki-hydrogen-supply-chain)
-Status: **operating** | Country: BN
+Status: **operating** | Country: Brunei
 up to 210 t/yr hydrogen as MCH
 Technologies: h2-lohc
 
 ### Audi e-gas plant, Werlte, Lower Saxony, Germany (audi-e-gas-plant-werlte-lower-saxony-germany)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 6 MW power-to-methane plant using renewable electricity, water and CO2 from a nearby biogas plant; opened June 2013, the world's largest power-to-gas facility at the time
 Technologies: h2-e-methane
 
 ### Beaumont New Ammonia (Woodside), Texas (woodside-beaumont-new-ammonia)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 1.1 Mt/yr ammonia plant at Beaumont, Texas, which produced first ammonia in December 2025 and came under Woodside's operational control in March 2026 after Woodside acquired OCI's clean-ammonia business; lower-carbon output is targeted for 2027.
 Technologies: pch-ammonia-urea, h2-green-blue-ammonia
 Capacity: ammonia: 1.1 Mt/yr; reported direct GHG emissions (EPA GHGRP): 723476 t CO2e/yr
@@ -517,7 +517,7 @@ Heavy-duty hydrogen refuelling station with 18,000 kg/day design capacity.
 Technologies: h2-refuelling-stations
 
 ### Hydrogen Energy Supply Chain (HESC), Suiso Frontier (hydrogen-energy-supply-chain-hesc-suiso-frontier)
-Status: **operating** | Country: AU
+Status: **operating** | Country: Australia
 1,250 m3 LH2 tank, loaded at Port of Hastings for Kobe
 Technologies: h2-liquid-hydrogen
 
@@ -527,7 +527,7 @@ Petcoke partial oxidation to syngas; the operator page gives no start-up date, s
 Technologies: h2-gasification-pox
 
 ### Monolith Olive Creek 1, Nebraska (monolith-olive-creek-1-nebraska)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 about 14,000 t/yr carbon black and about 2,500 t/yr hydrogen
 Technologies: h2-methane-pyrolysis
 
@@ -542,7 +542,7 @@ High-capacity composite tube trailer; recorded as a product unveiling, not an op
 Technologies: h2-compressed-storage-tube-trailers
 
 ### REFHYNE, Shell Energy and Chemicals Park Rheinland (refhyne-shell-energy-and-chemicals-park-rheinland)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 10 MW PEM, described by Shell as Europe's largest PEM electrolyser at start-up
 Technologies: h2-pem-electrolysis, ref-green-hydrogen
 
@@ -552,7 +552,7 @@ Demonstration-scale HTL unit; a 2,000 bpd commercial unit is proposed but not bu
 Technologies: h2-pyrolysis-htl
 
 ### Sinopec Kuqa green hydrogen pilot, Xinjiang (sinopec-kuqa-green-hydrogen-pilot-xinjiang)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 20,000 t/yr green hydrogen from solar power; 210,000 m3 hydrogen storage; supplies Tahe Refining & Chemical
 Technologies: h2-alkaline-electrolysis
 
@@ -562,59 +562,59 @@ Module-scale solid-oxide co-electrolysis demonstration, not a full plant.
 Technologies: h2-co-electrolysis
 
 ### SUSO ammonia cracking project, Ulsan (suso-ammonia-cracking-project-ulsan)
-Status: **operating** | Country: KR
+Status: **operating** | Country: South Korea
 10 t/day hydrogen from 72 t/day ammonia (KBR H2ACT)
 Technologies: h2-ammonia-cracking
 
 ### Topsoe SOEC manufacturing plant, Herning (topsoe-soec-manufacturing-plant-herning)
-Status: **operating** | Country: DK
+Status: **operating** | Country: Denmark
 initially 500 MW of electrolysers per year; first offtakers First Ammonia (Texas) and Forestal (e-methanol, Spain)
 Technologies: h2-soec
 
 ### ACES Delta, Utah (aces-delta-utah)
-Status: **proposed** | Country: US
+Status: **proposed** | Country: United States
 220 MW alkaline (HydrogenPro), up to 100 t/day hydrogen stored in salt caverns
 Technologies: h2-alkaline-electrolysis, h2-salt-cavern-storage
 
 ### Air Products Port Arthur SMR CO2 capture (Valero refinery site) (air-products-port-arthur-smr-co2-capture-valero-refinery-site)
-Status: **proposed** | Country: US
+Status: **proposed** | Country: United States
 about 1 Mt/yr CO2 captured by vacuum swing adsorption from SMR process gas, used for enhanced oil recovery
 Technologies: h2-smr
 
 ### Anhui, first vessel on ammonia only (200 kW engine), maiden voyage June 2025 (anhui-first-vessel-on-ammonia-only-200-kw-engine-maiden-voyage-june-2025)
-Status: **proposed** | Country: CN
+Status: **proposed** | Country: China
 Technologies: h2-ammonia-marine-fuel
 Recorded gaps: confirmed project status; project capacity
 
 ### Bourakebougou field, Mali (bourakebougou-field-mali)
-Status: **proposed** | Country: ML
+Status: **proposed** | Country: Mali
 5 tpa
 Technologies: h2-natural-hydrogen
 Recorded gaps: confirmed project status
 
 ### bp H2Teesside (JM LCH licence) (bp-h2teesside-jm-lch-licence)
-Status: **proposed** | Country: GB
+Status: **proposed** | Country: United Kingdom
 1.2 GW hydrogen production targeted by 2030, over 10% of the UK 10 GW target
 Technologies: h2-gas-heated-reforming
 
 ### Clariant sunliquid, Podari (clariant-sunliquid-podari)
-Status: **proposed** | Country: RO
+Status: **proposed** | Country: Romania
 about 50,000 t ethanol
 Technologies: h2-cellulosic-ethanol
 Recorded gaps: confirmed project status
 
 ### European Energy Kassø, Denmark (european-energy-kass-denmark)
-Status: **proposed** | Country: DK
+Status: **proposed** | Country: Denmark
 42,000 t e-methanol; 52.5 MW electrolysis
 Technologies: h2-e-methanol
 
 ### FrontFuel SynFuels, Denmark (12 kg/h CO2) (frontfuel-synfuels-denmark-12-kg-h-co2)
-Status: **proposed** | Country: DK
+Status: **proposed** | Country: Denmark
 Technologies: h2-rwgs
 Recorded gaps: confirmed project status; project capacity
 
 ### H2H Saltend (Equinor-led, JM LCH selected) (h2h-saltend-equinor-led-jm-lch-selected)
-Status: **proposed** | Country: GB
+Status: **proposed** | Country: United Kingdom
 large-scale low-carbon hydrogen for Saltend Chemicals Park, Hull
 Technologies: h2-gas-heated-reforming
 
@@ -624,29 +624,29 @@ Blue hydrogen project using a gas-heated reformer paired with autothermal reform
 Technologies: h2-gas-heated-reforming
 
 ### Holland Hydrogen 1 (Shell), Rotterdam (holland-hydrogen-1-shell-rotterdam)
-Status: **proposed** | Country: NL
+Status: **proposed** | Country: Netherlands
 200 MW, thyssenkrupp 20 MW alkaline modules; hydrogen piped about 40 km to Shell Energy and Chemicals Park Rotterdam
 Technologies: h2-alkaline-electrolysis
 
 ### HYBRIT pilot, Luleå (hybrit-pilot-lule)
-Status: **proposed** | Country: SE
+Status: **proposed** | Country: Sweden
 more than 5,000 t sponge iron in total
 Technologies: h2-dri
 Recorded gaps: confirmed project status
 
 ### INERATEC, Germany (ineratec-germany)
-Status: **proposed** | Country: DE
+Status: **proposed** | Country: Germany
 2.5 ktpa
 Technologies: h2-ft-saf-efuels
 Recorded gaps: confirmed project status
 
 ### NEOM Green Hydrogen Project (neom-green-hydrogen-project)
-Status: **proposed** | Country: SA
+Status: **proposed** | Country: Saudi Arabia
 2 GW+ alkaline electrolysis in 20 MW modules (thyssenkrupp), 600 t/day hydrogen
 Technologies: h2-alkaline-electrolysis, h2-green-blue-ammonia
 
 ### Sakigake tug, Tokyo Bay, 95% ammonia co-firing trial March 2025 (sakigake-tug-tokyo-bay-95-ammonia-co-firing-trial-march-2025)
-Status: **proposed** | Country: JP
+Status: **proposed** | Country: Japan
 Technologies: h2-ammonia-marine-fuel
 Recorded gaps: confirmed project status; project capacity
 
@@ -656,17 +656,17 @@ Billed as the world's largest fuel cell installation at announcement; recorded a
 Technologies: h2-fuel-cells
 
 ### Sparc Hydrogen photocatalytic pilot, commissioning from mid-2025 (sparc-hydrogen-photocatalytic-pilot-commissioning-from-mid-2025)
-Status: **proposed** | Country: AU
+Status: **proposed** | Country: Australia
 Technologies: h2-solar-water-splitting
 Recorded gaps: confirmed project status; project capacity
 
 ### SunHydrogen PEC pilot (planned >25 m2, about 15 panels of 1.92 m2) (sunhydrogen-pec-pilot-planned-25-m2-about-15-panels-of-1-92-m2)
-Status: **proposed** | Country: US
+Status: **proposed** | Country: United States
 Technologies: h2-solar-water-splitting
 Recorded gaps: confirmed project status; project capacity
 
 ### Yara Cubatão, Brazil, ammonia from biomethane (yara-cubat-o-brazil-ammonia-from-biomethane)
-Status: **proposed** | Country: BR
+Status: **proposed** | Country: Brazil
 6 to 7 ktpa goal
 Technologies: h2-biogas-reforming
 Recorded gaps: confirmed project status
@@ -682,19 +682,19 @@ Autothermal reforming with carbon capture for blue hydrogen; capacity stated in 
 Technologies: h2-atr-ccs
 
 ### BASF methane pyrolysis pilot, Ludwigshafen (basf-methane-pyrolysis-pilot-ludwigshafen)
-Status: **under-construction** | Country: DE
+Status: **under-construction** | Country: Germany
 pilot
 Technologies: h2-methane-pyrolysis
 
 ### Stegra Boden hydrogen-DRI steel plant, Sweden (stegra-boden-hydrogen-dri-steel-plant-sweden)
-Status: **under-construction** | Country: SE
+Status: **under-construction** | Country: Sweden
 integrated green hydrogen, iron and steel plant; about USD 7 bn raised; on track for startup in 2026 with about 2.5 Mt/yr initial capacity scaling toward 5 Mt/yr by 2030; EUR 975 m completion round launched Oct 2025
 Technologies: h2-dri
 
 ## IDC: Data centres
 
 ### Google-Kairos Power SMR fleet agreement (google-kairos-power-smr-fleet)
-Status: **FID** | Country: US
+Status: **FID** | Country: United States
 The first corporate agreement for multiple deployments of a single advanced reactor design in the United States: a master plant development agreement under which Kairos Power develops, constructs and operates up to 500 MW of KP-FHR advanced reactors and sells energy and environmental attributes to Google through PPAs, sited in territories serving Google data centres.
 Technologies: idc-smr-fuel-cell-ppa, pwr-microreactors
 Capacity: contracted advanced-nuclear capacity: 500 MW
@@ -724,13 +724,13 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Named data-centre genset supply contracts and values; AVK packager role; Dollar year for USD 24 million
 
 ### Amazon data centre, 10321 Tanner Way, Manassas, VA (amazon-data-centre-10321-tanner-way-manassas-va)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 93 Caterpillar 3516C-HD gensets at 2.5 MW standby each, identified from satellite imagery dated 8/19/2023.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Global (non-US) data-centre genset fleet counts; Failure-rate statistics for data-centre diesel gensets; Dollar year for $1 billion-scale project costs in this item
 
 ### Amazon Data Services campus, Leesburg, VA (amazon-data-services-campus-leesburg-va)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Virginia air permit registration 74303, approved 12 March 2025, covering 166 Tier 4 and five Tier 2 generators.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Global (non-US) data-centre genset fleet counts; Failure-rate statistics for data-centre diesel gensets; Dollar year for $1 billion-scale project costs in this item
@@ -754,7 +754,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Data-centre-specific supply contract; Contract value
 
 ### Bremen coal-to-gas CHP (swb Erzeugung / Uniper) (bremen-coal-to-gas-chp-swb-erzeugung-uniper)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 31SG flexible CHP; vendor page states CO2 emissions decrease up to 75%
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Measured NOx values for 31SG/50SG;  priced 31SG/50SG genset
@@ -796,7 +796,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Named projects and practical completion dates
 
 ### Cheyenne, WY data centre site (cheyenne-wy-data-centre-site)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 120 MW of natural gas generators and 130 MW of diesel; facility F025213, permit P0027701 covers 40 Jenbacher J620 3 MW natural gas generators.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Global (non-US) data-centre genset fleet counts; Failure-rate statistics for data-centre diesel gensets; Dollar year for $1 billion-scale project costs in this item
@@ -808,7 +808,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Actual site electricity consumption; Peak unpermitted turbine capacity (approx. 421–422 MW reported elsewhere); Cost of turbine installation
 
 ### Corban data-centre engine supply (HD Hyundai) (corban-data-centre-engine-supply-hd-hyundai)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 1 GW, $676m; analyst judges this likely engine supply rather than a complete plant.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Monetary value of the Wartsila 507 MW, INNIO 1.1 GW, VoltaGrid 1.5 GW and Caterpillar 2 GW orders; Customer identity for several large orders
@@ -832,7 +832,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Restart capital expenditure; PPA strike price and contract value; Annual MWh output
 
 ### Daigas Energy ANNEX Torishima hydrogen CHP demonstration (daigas-energy-annex-torishima-hydrogen-chp-demonstration)
-Status: **operating** | Country: JP
+Status: **operating** | Country: Japan
 EP400G 400 kW CHP on 30 vol% hydrogen in municipal gas; same rated output and efficiency as gas-only
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: EP400G electrical and thermal efficiency; TECO and Honda small gas gensets; Malaysia-specific gas engine installation
@@ -850,7 +850,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Supply/contract values and dollar years; Siemens collaboration details
 
 ### Dettenhausen municipal heat and power (dettenhausen-municipal-heat-and-power)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 1 x J416; 999 kW electrical, 1,232 kW thermal; natural gas
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: J624 bore and stroke; availability/reliability figure for Type 6
@@ -874,7 +874,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Contract price for Microsoft/Crane, Meta/Clinton, Vistra/Comanche Peak and Google/Duane Arnold PPAs
 
 ### Equinix Bloom Energy fuel-cell programme (equinix-bloom-fuel-cell-programme)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 Equinix's decade-long partnership with Bloom Energy, expanded in 2025, deploying more than 100 MW of natural-gas solid-oxide fuel cells at about 19 data centres as on-site generation that bypasses grid interconnection queues and improves power reliability for colocation customers.
 Technologies: idc-smr-fuel-cell-ppa
 Capacity: fuel-cell capacity deployed:  MW
@@ -887,7 +887,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Per-site capacities and dollar value
 
 ### Forsa Energy peaking plant, Manchester (forsa-energy-peaking-plant-manchester)
-Status: **operating** | Country: GB
+Status: **operating** | Country: United Kingdom
 9 x J624, 40.5 MW electrical, natural gas; described by vendor as a peaking plant delivering reliable power when needed
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: J624 bore and stroke; availability/reliability figure for Type 6
@@ -953,7 +953,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Supply/contract values and dollar years; Siemens collaboration details
 
 ### HanseWerk Natur hydrogen CHP, Hamburg-Othmarschen (hansewerk-natur-hydrogen-chp-hamburg-othmarschen)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 1 MW class gas engine converted to run on hydrogen, supplying district heat and buildings
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Cost of 100% hydrogen conversion; Dated CO2 price basis for hydrogen saving
@@ -965,13 +965,13 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Dated EIA installed-cost tables for 2016-2023
 
 ### Holzheim biogas CHP (holzheim-biogas-chp)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 2 x J420, 4.48 MWe / 4.52 MWth, biogas
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Type 4 bore and stroke; Measured availability of the 2024 NorthC installation
 
 ### INNIO 1.1 GW Jenbacher J624 order (innio-1-1-gw-jenbacher-j624-order)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 More than 200 containerised J624 engines for behind-the-meter prime power; customer not disclosed under confidentiality practice.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Monetary value of the Wartsila 507 MW, INNIO 1.1 GW, VoltaGrid 1.5 GW and Caterpillar 2 GW orders; Customer identity for several large orders
@@ -983,7 +983,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Additional MW
 
 ### Jenbacher CCHP data centre reference installations (jenbacher-cchp-data-centre-reference-installations)
-Status: **operating** | Country: China / Germany / Italy
+Status: **operating** | Country: China
 Brochure cites 800 CCHP systems globally; real business-case example uses 9.8 euro-cent/kWh electricity and 2.85 euro-cent/kWh gas (EUR, not USD — not recorded in prices array)
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Commissioning dates for Karlsruhe and Vodafone Village; USD project costs
@@ -1007,13 +1007,13 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Supply/contract values and dollar years; Siemens collaboration details
 
 ### Los Toldos II Este flare-gas power (los-toldos-ii-este-flare-gas-power)
-Status: **operating** | Country: AR
+Status: **operating** | Country: Argentina
 8 x J420, 12 MW electrical, associated petroleum/flare gas; vendor describes unblocking computing by monetising flare gas
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Type 4 bore and stroke; Measured availability of the 2024 NorthC installation
 
 ### Loudoun County campus (unnamed), Virginia (loudoun-county-campus-unnamed-virginia)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Estimated maximum grid load of about 360 MW; 245 generators totalling 715 MW; built to 2N UPS redundancy according to Digital Realty.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Global (non-US) data-centre genset fleet counts; Failure-rate statistics for data-centre diesel gensets; Dollar year for $1 billion-scale project costs in this item
@@ -1025,7 +1025,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Customer name and contract value; Brazil EPC scope and value
 
 ### McCloud generation facility (El Paso Electric / Wurldwide-Meta) (mccloud-generation-facility-el-paso-electric-wurldwide-met)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 366 MW net peak from 813 modular 450 kW gas generators on 31 acres adjacent to the Meta data centre in northeast El Paso County; 225 MW continuous at ~95% load factor during bridge period; EPE owns, Enchanted Rock engineers/procures/constructs/operates/maintains; no RFP or cost-benefit analysis was conducted.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Enchanted Rock EPC contract value; Reconciliation of $499.8m versus $551.8m
@@ -1049,7 +1049,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Commercial deployment date and site; System cost
 
 ### Monarch Compute Campus, Mason County, West Virginia (monarch-compute-campus-mason-county-west-virginia)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 Caterpillar G3500 reciprocating engines for 2 GW on-site generation tied to Microsoft and NVIDIA; reported as 2 GW Caterpillar engine capacity by RaboResearch and by Power Engineering via Nodus.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Monetary value of the Wartsila 507 MW, INNIO 1.1 GW, VoltaGrid 1.5 GW and Caterpillar 2 GW orders; Customer identity for several large orders
@@ -1061,13 +1061,13 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Supply/contract values and dollar years; Siemens collaboration details
 
 ### NorthC data centre (northc-data-centre)
-Status: **operating** | Country: NL
+Status: **operating** | Country: Netherlands
 6 x J420, 6 MWe, dual-gas natural gas/hydrogen; evidence of load-following and lower-carbon data-centre supply
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Type 4 bore and stroke; Measured availability of the 2024 NorthC installation
 
 ### NorthC data centre, Eindhoven (northc-data-centre-eindhoven)
-Status: **operating** | Country: NL
+Status: **operating** | Country: Netherlands
 6 MWe from 6 x J420 dual-gas engines, with hydrogen plan
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Measured ramp rate of the NorthC installation; Black-start and island-mode demonstration for these 2024-2026 plants
@@ -1121,13 +1121,13 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Framework value
 
 ### Port Westward Unit 2, Portland Oregon (port-westward-unit-2-portland-oregon)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 50SG engines provide peaking power without efficiency loss, balancing wind and solar variability
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Measured NOx values for 31SG/50SG;  priced 31SG/50SG genset
 
 ### Prometheus Hyperscale, Texas (prometheus-hyperscale-texas)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Plans to use gas-fired generators plus batteries as bridging power for five years until grid connection.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Global (non-US) data-centre genset fleet counts; Failure-rate statistics for data-centre diesel gensets; Dollar year for $1 billion-scale project costs in this item
@@ -1139,7 +1139,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Contract value and EPC price; Commercial operation date
 
 ### Quality Technology Services data centre, Eagle Mountain, Utah (quality-technology-services-data-centre-eagle-mountain-uta)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Utah approval order DAQ-2025-002983, 17 June 2025, covering 310 Tier 2 generators with SCR; 800 MWe total, 8,400 gallon belly tanks each, 2.6 million gallons stored, 48 hours at 100% load and about 90 hours at typical load.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Global (non-US) data-centre genset fleet counts; Failure-rate statistics for data-centre diesel gensets; Dollar year for $1 billion-scale project costs in this item
@@ -1193,7 +1193,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Incremental SCR capital and operating cost per turbine, and NOx CEMS cost; Emissions compliance cost specific to data-centre engine fleets
 
 ### Tokyo Gas Yokohama Techno Station methanation CHP (tokyo-gas-yokohama-techno-station-methanation-chp)
-Status: **operating** | Country: JP
+Status: **operating** | Country: Japan
 35 kW synthetic-methane micro-CHP based on CP35D2
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: EP400G electrical and thermal efficiency; TECO and Honda small gas gensets; Malaysia-specific gas engine installation
@@ -1247,7 +1247,7 @@ Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Measured multi-year availability of gas engine data-centre plants; Jenbacher 'up to 98% availability' and '8,000 engines delivered since 1988'; ISO 8528-6:2023 test-method content
 
 ### Wartsila 507 MW US data-centre order (customer undisclosed) (wartsila-507-mw-us-data-centre-order-customer-undisclosed)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 27 x Wartsila 50SG engines, continuous primary power, natural gas with future sustainable-fuel conversion capability.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Monetary value of the Wartsila 507 MW, INNIO 1.1 GW, VoltaGrid 1.5 GW and Caterpillar 2 GW orders; Customer identity for several large orders
@@ -1288,13 +1288,13 @@ Data-centre campus powered by behind-the-meter solar and storage; announced, not
 Technologies: idc-onsite-solar-storage
 
 ### VoltaGrid proposed data centre, Covington, GA (voltagrid-proposed-data-centre-covington-ga)
-Status: **proposed** | Country: USA
+Status: **proposed** | Country: United States
 Proposed use of natural gas generators as primary power for a relatively small 90 MW data centre.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Global (non-US) data-centre genset fleet counts; Failure-rate statistics for data-centre diesel gensets; Dollar year for $1 billion-scale project costs in this item
 
 ### AirTrunk Malaysia hyperscale platform (JHB1-JHB4, Johor Bahru) (airtrunk-malaysia-platform)
-Status: **under-construction** | Country: MY
+Status: **under-construction** | Country: Malaysia
 AirTrunk's Malaysian hyperscale platform: four campuses in Johor Bahru (Iskandar Puteri) totalling more than 700 MW of IT capacity and about USD 6.8 billion (MYR 27 billion) of committed investment — the anchor data-centre supply for the Johor-Singapore AI corridor. JHB1 (150+ MW, 20 data halls, 132 kV, design PUE 1.15) opened 30 July 2024 with one of the world's largest direct-to-chip liquid-cooling deployments and its remaining ~100 MW of phases began construction August 2024 (initial tranche mid-2025); JHB2 (scalable to 270+ MW, 275 kV, announced 12 February 2025) carries USD 2.325 billion of green financing raised July 2026 (largest single-asset data-centre green financing in Malaysia, first IFC financing, 30 lenders); JHB3 (138+ MW) and JHB4 (142+ MW) were announced 30 April 2026 under a MYR 12 billion (USD 3 billion) investment, powered by 275 kV dual feeds from JHB2. JHB1 and JHB2 (420+ MW combined) were reported almost 100% contracted at the JHB3/JHB4 announcement.
 Technologies: idc-siting-power-procurement, idc-direct-to-chip-liquid-cooling
 Capacity: platform IT capacity:  MW; JHB1 campus:  MW; JHB2 campus:  MW; JHB3 campus:  MW; JHB4 campus:  MW
@@ -1308,7 +1308,7 @@ Technologies: idc-utility-feed-substation
 ## MAT: Materials and integrity
 
 ### Chevron Duri field flare stacks (Rokan PSC, Sumatra) (chevron-duri-field-flare-stacks-rokan-psc-sumatra)
-Status: **proposed** | Country: ID
+Status: **proposed** | Country: Indonesia
 Technologies: mat-drones-robotics-inspection
 Recorded gaps: project capacity
 
@@ -1340,7 +1340,7 @@ Reinforced thermoplastic pipe used for water injection.
 Technologies: mid-composite-reinforced-thermoplastic-pipe
 
 ### HyDeploy hydrogen blending trials, Keele University and Winlaton (Cadent/Northern Gas Networks) (hydeploy-hydrogen-blending-trials-keele-university-and-winlaton-cadent-n)
-Status: **operating** | Country: GB
+Status: **operating** | Country: United Kingdom
 up to 20% hydrogen by volume blended into existing gas networks; Keele University network trial first, then Winlaton, Gateshead from 2021 supplying 668 houses, a school and small businesses
 Technologies: mid-hydrogen-blending-repurposing
 
@@ -1355,22 +1355,22 @@ Arc7 ice-class LNG carrier serving Yamal.
 Technologies: mid-lng-carriers
 
 ### MGC Antwerpen (EXMAR) (mgc-antwerpen)
-Status: **operating** | Country: Belgium (owner)
+Status: **operating** | Country: Belgium
 Medium gas carrier able to run on ammonia as fuel.
 Technologies: mid-lpg-ammonia-carriers
 
 ### MT Gagarin Prospect (Sovcomflot / Shell) (mt-gagarin-prospect)
-Status: **operating** | Country: Russia (owner)
+Status: **operating** | Country: Russia
 LNG dual-fuel Aframax tanker.
 Technologies: mid-crude-product-tankers
 
 ### Northern Lights LCO2 carrier fleet (Northern Pioneer, Pathfinder, Liaison, Phoenix) (northern-lights-lco2-carrier-fleet-northern-pioneer-pathfinder-liaison-p)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 four 7,500 m3 liquefied-CO2 carriers (two full-pressure C-type tanks each, 130 m length); first three delivered from late 2024, fourth arrived July 2026 completing the phase-one fleet; further four 7,500 m3 ships chartered from K Line, scaling to larger vessels
 Technologies: mid-liquid-co2-carriers
 
 ### Suiso Frontier LH2 pilot supply chain (Kawasaki and HESC partners), Australia-Japan (suiso-frontier-lh2-pilot-supply-chain-kawasaki-and-hesc-partners-austral)
-Status: **operating** | Country: JP
+Status: **operating** | Country: Japan
 world's first purpose-built liquid-hydrogen carrier; 1,250 m3 vacuum-insulated tank; brown-coat HESC pilot project
 Technologies: mid-liquid-hydrogen-carriers
 
@@ -1385,7 +1385,7 @@ Pipeline expansion with a documented coating and cathodic protection system.
 Technologies: mid-cathodic-protection-coatings
 
 ### Trans-Alaska Pipeline System (TAPS) drag-reducer programme (trans-alaska-pipeline-system-taps-drag-reducer-programme)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 first commercial use of a polymeric drag-reducing additive to raise crude-oil pipeline flow, beginning 1979 after two full-scale experiments (Burger et al., 1982); DRA let TAPS exceed its design throughput
 Technologies: mid-drag-reducing-agents
 
@@ -1405,19 +1405,19 @@ Field operated without continuous monoethylene glycol injection; the year is the
 Technologies: mid-hydrate-wax-asphaltene-management
 
 ### Yamal-Europe pipeline (yamal-europe-pipeline)
-Status: **operating** | Country: Russia / Poland / Germany
+Status: **operating** | Country: Russia
 Large-diameter high-strength line built with automatic welding; the source gives no throughput figure.
 Technologies: mid-high-strength-steel-pipelines
 
 ### Porthos CO2 transport system, Port of Rotterdam, Netherlands (porthos-co2-transport-system-port-of-rotterdam-netherlands)
-Status: **under-construction** | Country: NL
+Status: **under-construction** | Country: Netherlands
 about 55 km of CO2 pipeline (about 30 km onshore laid, more than 20 km offshore); 10 Mtpa design; transports Rotterdam industry CO2 to depleted North Sea gas fields; under construction (2024-)
 Technologies: mid-co2-pipelines
 
 ## PCH: Petrochemicals
 
 ### BASF Ludwigshafen electric cracking demonstration (BASF, SABIC, Linde) (basf-ludwigshafen-electric-cracking-demonstration-basf-sabic-linde)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 two furnaces, about 4 t/h feed, 6 MW renewable power
 Technologies: pch-electric-steam-cracking
 
@@ -1428,61 +1428,61 @@ Technologies: pch-ammonia-urea
 Capacity: production capacity: 000 t/y
 
 ### Carbios Longlaville plant, Meurthe-et-Moselle (carbios-longlaville-plant-meurthe-et-moselle)
-Status: **operating** | Country: FR
+Status: **operating** | Country: France
 50,000 t/yr PET waste, EUR 230 million
 Technologies: pch-pet-depolymerisation
 
 ### Celanese acetic acid plant, Singapore (celanese-acetic-acid-plant-singapore)
-Status: **operating** | Country: SG
+Status: **operating** | Country: Singapore
 500,000 t/yr; plant cost about USD 300 million at launch
 Technologies: pch-acetic-acid
 
 ### Celanese Clear Lake acetic acid plant, Texas (celanese-clear-lake-acetic-acid-plant-texas)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 1.3 Mt/yr, with a planned expansion to about 2 Mt/yr announced March 2019 - among the world's largest acetic acid units (methanol carbonylation)
 Technologies: pch-acetic-acid
 
 ### Evonik-Uhde HPPO complex, China (evonik-uhde-hppo-complex-china)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 new HPPO plant using Evonik-Uhde hydrogen-peroxide-to-propylene-oxide technology; capacity not stated in the open announcement
 Technologies: pch-propylene-oxide
 
 ### HMC Polymers polypropylene plants, Map Ta Phut and Bangkok-region sites, Thailand (PTT/PCD joint venture) (hmc-polymers-polypropylene-plants-map-ta-phut-and-bangkok-region-sites-t)
-Status: **operating** | Country: TH
+Status: **operating** | Country: Thailand
 more than 800,000 t/yr of PP (2018); Thailand's first and largest PP producer, passing 1 million tons cumulative-capacity milestone (2023); PP Line IV at Map Ta Phut adds 250 kt/yr
 Technologies: pch-polypropylene
 
 ### Koch Fertilizer Enid nitrogen complex (koch-enid)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 Operating nitrogen complex with two ammonia plants of 1,700 and 1,900 tons per day and a urea plant of 4,000 tons per day; Koch describes a USD 1.3 billion expansion and modernisation from 2014 to 2017 and a further USD 150 million investment in 2021.
 Technologies: pch-ammonia-urea, h2-refinery-ammonia-feedstock
 Capacity: ammonia (two plants): 1,700 and 1,900 t/d; urea: 4000 t/d; reported direct GHG emissions (EPA GHGRP): 2379962 t CO2e/yr
 
 ### LSB Industries El Dorado nitrogen complex (lsb-el-dorado)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 Operating ammonia plant with 493,000 t/yr ammonia capacity (based on 1,350 tons per day); a blue-ammonia and carbon-capture project is in development that would capture and sequester 400,000 to 500,000 t/yr of CO2 and yield 305,000 to 380,000 t/yr of low-carbon ammonia.
 Technologies: pch-ammonia-urea, h2-refinery-ammonia-feedstock, h2-green-blue-ammonia
 Capacity: ammonia: 493000 t/yr; CO2 captured (project): 400,000 to 500,000 t/yr; low-carbon ammonia (project): 305,000 to 380,000 t/yr; reported direct GHG emissions (EPA GHGRP): 1027772 t CO2e/yr
 
 ### LSB Industries Pryor nitrogen complex (lsb-pryor)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 Operating ammonia plant with 246,000 t/yr ammonia capacity (based on 675 tons per day).
 Technologies: pch-ammonia-urea, h2-refinery-ammonia-feedstock
 Capacity: ammonia: 246000 t/yr; reported direct GHG emissions (EPA GHGRP): 427703 t CO2e/yr
 
 ### NatureWorks Ingeo PLA plant, Blair, Nebraska (natureworks-ingeo-pla-plant-blair-nebraska)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 nameplate 140,000 t/yr (300 million lb), world's first and largest PLA plant (doubled to full design capacity by 2009)
 Technologies: pch-bio-based-chemicals
 
 ### Nutrien Geismar nitrogen complex (nutrien-geismar)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 Operating nitrogen complex producing ammonia, nitric acid, urea, urea ammonium nitrate and diesel exhaust fluid; the 2025 annual report gives gross annual capacity of 0.6 Mt ammonia and 0.4 Mt urea.
 Technologies: pch-ammonia-urea, h2-refinery-ammonia-feedstock
 Capacity: ammonia: 0.6 Mt/yr; urea: 0.4 Mt/yr; reported direct GHG emissions (EPA GHGRP): 1666091 t CO2e/yr
 
 ### Nutrien Redwater nitrogen complex (nutrien-redwater)
-Status: **operating** | Country: CA
+Status: **operating** | Country: Canada
 Operating nitrogen complex in Alberta with gross annual capacity of 1.0 Mt ammonia and 0.7 Mt urea; the site produces low-carbon ammonia with CO2 sent to the Alberta Carbon Trunk Line and was certified under the TFI Verified Ammonia Carbon Intensity programme in 2025.
 Technologies: pch-ammonia-urea, h2-refinery-ammonia-feedstock, h2-green-blue-ammonia
 Capacity: ammonia: 1.0 Mt/yr; urea: 0.7 Mt/yr
@@ -1499,7 +1499,7 @@ Technologies: pch-ammonia-urea
 Capacity: production capacity: 100 MT
 
 ### Plastic Energy and TotalEnergies advanced recycling plant, Seville (plastic-energy-and-totalenergies-advanced-recycling-plant-seville)
-Status: **operating** | Country: ES
+Status: **operating** | Country: Spain
 33,000 t/yr plastic waste
 Technologies: pch-plastics-pyrolysis
 
@@ -1510,72 +1510,72 @@ Technologies: pch-ammonia-urea
 Capacity: production capacity: 000 t/y
 
 ### PureCycle Ironton, Ohio (purecycle-ironton-ohio)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 107 million lb/yr (projected)
 Technologies: pch-solvent-based-plastics-purification
 
 ### Shell monoethylene glycol plant, Jurong Island, Singapore (OMEGA process) (shell-monoethylene-glycol-plant-jurong-island-singapore-omega-process)
-Status: **operating** | Country: SG
+Status: **operating** | Country: Singapore
 MEG via the OMEGA route (EO to ethylene carbonate, then catalytic hydrolysis) - the first fully catalytic EG process; supported by Shell's 2015 ethylene-unit upgrade on the island
 Technologies: pch-ethylene-oxide-glycols
 
 ### Shenhua Baotou coal-to-olefins plant (shenhua-baotou-coal-to-olefins-plant)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 1.8 Mt/yr methanol feed, 600,000 t/yr polyethylene and polypropylene (first commercial DMTO)
 Technologies: pch-methanol-to-olefins
 
 ### Siluria OCM demonstration plant, La Porte, Texas (siluria-ocm-demonstration-plant-la-porte-texas)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 Technologies: pch-oxidative-coupling-methane
 Recorded gaps: project capacity
 
 ### Braskem Green PE, Triunfo (braskem-green-pe-triunfo)
-Status: **proposed** | Country: BR
+Status: **proposed** | Country: Brazil
 200,000 t/yr
 Technologies: pch-bio-based-chemicals
 Recorded gaps: confirmed project status
 
 ### Hengyi Brunei Tatoray unit (hengyi-brunei-tatoray-unit)
-Status: **proposed** | Country: BN
+Status: **proposed** | Country: Brunei
 Technologies: pch-toluene-disproportionation
 Recorded gaps: confirmed project status; project capacity
 
 ### Hengyi Industries aromatics expansion, Pulau Muara Besar (hengyi-industries-aromatics-expansion-pulau-muara-besar)
-Status: **proposed** | Country: BN
+Status: **proposed** | Country: Brunei
 2.3 Mtpa Parex; total PX above 3.8 Mtpa
 Technologies: pch-aromatics-complex
 
 ### Jubail United alpha-SABLIN LAO plant (jubail-united-alpha-sablin-lao-plant)
-Status: **proposed** | Country: SA
+Status: **proposed** | Country: Saudi Arabia
 150,000 t/yr
 Technologies: pch-linear-alpha-olefins
 Recorded gaps: confirmed project status
 
 ### MOL Group Tiszaújváros HPPO (under construction when read) (mol-group-tisza-jv-ros-hppo-under-construction-when-read)
-Status: **proposed** | Country: HU
+Status: **proposed** | Country: Hungary
 200,000 t/yr
 Technologies: pch-propylene-oxide
 Recorded gaps: confirmed project status
 
 ### Oriental Energy, Maoming, Guangdong (fourth Oleflex unit) (oriental-energy-maoming-guangdong-fourth-oleflex-unit)
-Status: **proposed** | Country: CN
+Status: **proposed** | Country: China
 three earlier units of 660,000 t/yr each; capacity of the new unit not stated
 Technologies: pch-propane-dehydrogenation
 
 ### SKC Ulsan HPPO plant (skc-ulsan-hppo-plant)
-Status: **proposed** | Country: KR
+Status: **proposed** | Country: South Korea
 130,000 t/yr PO
 Technologies: pch-propylene-oxide
 Recorded gaps: confirmed project status
 
 ### Stamicarbon N=3 process, Bontang, Indonesia (stamicarbon-n-3-process-bontang-indonesia)
-Status: **proposed** | Country: ID
+Status: **proposed** | Country: Indonesia
 2,100 t/d
 Technologies: pch-ammonia-urea
 Recorded gaps: confirmed project status
 
 ### Stamicarbon N=3 process, Geleen (stamicarbon-n-3-process-geleen)
-Status: **proposed** | Country: NL
+Status: **proposed** | Country: Netherlands
 400 t/d
 Technologies: pch-ammonia-urea
 Recorded gaps: confirmed project status
@@ -1593,7 +1593,7 @@ Technologies: pch-ammonia-urea, h2-green-blue-ammonia
 Capacity: production capacity: 500 t/y
 
 ### Amoco/M.W. Kellogg single-converter ammonia plant, Texas City (nh3-amoco-m-w-kellogg-single-converter-ammonia-plant-texas-city)
-Status: **under-construction** | Country: USA
+Status: **under-construction** | Country: United States
 First large single-train design; syngas compressed to 152 bar in four-case centrifugal compressor and to 324 bar in reciprocating compressor; won 1967 Kirkpatrick Chemical Engineering Achievement Award. Wikipedia secondary source.
 Technologies: pch-ammonia-urea
 
@@ -1603,7 +1603,7 @@ First industrial-scale Haber process plant; demonstrated by Carl Bosch's scale-u
 Technologies: pch-ammonia-urea
 
 ### Beaumont New Ammonia (formerly OCI Clean Ammonia), Beaumont, Texas (nh3-beaumont-new-ammonia-formerly-oci-clean-ammonia-beaumont-texas)
-Status: **under-construction** | Country: USA
+Status: **under-construction** | Country: United States
 Expected to be one of first ammonia plants paired with autothermal reforming and 95% CO2 capture; lifecycle intensity ~0.8 tCO2/tNH3 vs 2.3 tCO2/tNH3 unabated (contracted threshold with Linde; subject to ExxonMobil CCS start-up and permits). Owner page read, last updated 25 Aug 2026.
 Technologies: pch-ammonia-urea
 Capacity: production capacity: 1.1 MT
@@ -1627,7 +1627,7 @@ Technologies: pch-ammonia-urea, h2-green-blue-ammonia
 Capacity: production capacity: 000 t/y
 
 ### KPIC butadiene extraction unit, Ulsan, South Korea (Lummus, BASF NMP process) (kpic-butadiene-extraction-unit-ulsan-south-korea-lummus-basf-nmp-process)
-Status: **under-construction** | Country: KR
+Status: **under-construction** | Country: South Korea
 146,000 t/yr butadiene via BASF BDE NMP extractive distillation, licensed by Lummus (award May 2021)
 Technologies: pch-butadiene
 
@@ -1637,7 +1637,7 @@ Up to 445 wind turbines (3.1 GW), 2.6 GW solar PV, desalination 5 GL/a, marine e
 Technologies: pch-ammonia-urea, h2-green-blue-ammonia
 
 ### NatureWorks Ingeo PLA plant, Rayong, Thailand (natureworks-ingeo-pla-plant-rayong-thailand)
-Status: **under-construction** | Country: TH
+Status: **under-construction** | Country: Thailand
 75,000 t/yr; construction milestone Feb 2023, production planned from 2025
 Technologies: pch-bio-based-chemicals
 
@@ -1685,7 +1685,7 @@ Owner Maharashtra State Power Generation Company Ltd; BHEL Power Sector Project 
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### 10,000 t historic building moved 600 m (civ-10-000-t-historic-building-moved-600-m)
-Status: **operating** | Country: unspecified
+Status: **operating** | Country: XX
 SCHEUERLE SPMT triple record
 Technologies: civ-floating-structures-fpso
 
@@ -1694,28 +1694,18 @@ Status: **operating** | Country: Malaysia
 Natural gas main fuel, distillate fuel oil backup; generated electricity connected to the utility substation through a new 132 kV switching station and underground cables, integrated into the Sabah grid; CNEEC as EPC contractor
 Technologies: pwr-geg-plant-wbs-supply-chain
 
-### 100 MW dual-fuel gas peaking station, Gimli/Kimanis Sabah - CNEEC (100-mw-dual-fuel-gas-peaking-station-gimli-kimanis-sabah)
-Status: **operating** | Country: Malaysia
-Natural gas main fuel and distillate fuel oil backup; new 132 kV switching station and underground cables connect to utility substation
-Technologies: pwr-geg-plant-wbs-supply-chain
-
-### 100 MW gas engine plant for Sabah state grid, Kimanis (100-mw-gas-engine-plant-for-sabah-state-grid-kimanis)
-Status: **operating** | Country: Malaysia (Sabah)
-Six Everllence 18V51/60DF engines, total output around 100 MW; customer valued fast delivery of main equipment
-Technologies: pwr-geg-plant-wbs-supply-chain
-
 ### 132 kV GIS Huntsman Tioxide project, Kemaman, Terengganu - NER (132-kv-gis-huntsman-tioxide-project-kemaman-terengganu-n)
 Status: **operating** | Country: Malaysia
 VA Tech Malaysia Sdn Bhd: 132 kV control relay protection panels, NER, outdoor junction box and distribution board.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### 132 kV MSS Kayu Madang, Sepanggar, Kota Kinabalu, Sabah (132-kv-mss-kayu-madang-sepanggar-kota-kinabalu-sabah)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 One 90 MVA 132/33/11 kV and one 30 MVA 132/11 kV power transformer; BUMISEM / SESB
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### 132 kV MSS Kayu Madang, Sepanggar, Kota Kinabalu, Sabah - power transformers (132-kv-mss-kayu-madang-sepanggar-kota-kinabalu-sabah-power)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 Deltaspec portfolio item 6: one 90 MVA 132/33/11 kV and one 30 MVA 132/11 kV power transformer; client BUMISEM / SESB.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Equipment, Mech, Elec, C&I; Equipment, Mech, Elec, C&I
@@ -1726,7 +1716,7 @@ HE Group Berhad / Hexatech Engineering Sdn Bhd, approx. US$20 M (RM86 M).
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### 132/33 kV Sakura Ferroalloys Substation, Samalaju Industrial Park (132-33-kv-sakura-ferroalloys-substation-samalaju-industria)
-Status: **operating** | Country: Malaysia (Sarawak)
+Status: **operating** | Country: Malaysia
 PESTEC reference: turnkey engineering, design, installation, testing, commissioning and warranty; client Metix Malaysia Sdn Bhd.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: 33 kV substation and low voltage distribution room (reinforced concrete 27.2x7x5.3)
@@ -1749,12 +1739,12 @@ Contract value 183,000,000 AED; EPC included site development, GIS building, mas
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### 1915 Çanakkale Bridge (civ-1915-anakkale-bridge)
-Status: **operating** | Country: Turkey
+Status: **operating** | Country: Türkiye
 suspension bridge over Dardanelles; referenced on Boskalis related-projects panel
 Technologies: civ-floating-structures-fpso
 
 ### 23,000 t ship move on 880 axle lines (civ-23-000-t-ship-move-on-880-axle-lines)
-Status: **operating** | Country: unspecified
+Status: **operating** | Country: XX
 World record transport using SCHEUERLE SPMTs
 Technologies: civ-floating-structures-fpso
 
@@ -1769,7 +1759,7 @@ Status: **operating** | Country: Algeria
 Technologies: pwr-mobile-gas-turbine-plants
 
 ### 52 MW gas power plant for FLNG extraction platform, Sipitang, Sabah (52-mw-gas-power-plant-for-flng-extraction-platform-sipit)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 Seven Everllence 20V35/44G gas engines with potential output more than 70 MW covering demand of the 52 MW plant
 Technologies: pwr-geg-plant-wbs-supply-chain
 
@@ -1779,7 +1769,7 @@ Supply, delivery, installation and commissioning of one 65 MVA 33/132 kV step-up
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### 750-ton millimetre-precision move (civ-750-ton-millimetre-precision-move)
-Status: **operating** | Country: unspecified
+Status: **operating** | Country: XX
 Cometto success story
 Technologies: civ-floating-structures-fpso
 
@@ -1794,29 +1784,22 @@ PERI DUO brochure project example
 Technologies: civ-floating-structures-fpso
 
 ### ASU RAPID (R14) - Civil, air separation unit, Johor (asu-rapid-r14-civil-air-separation-unit-johor)
-Status: **operating** | Country: Malaysia (Johor)
+Status: **operating** | Country: Malaysia
 JML scope: temporary facility, piling, civil and building work for an air separation unit; industrial plant; client Linde Engineering (Malaysia) Sdn Bhd.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Building (C&S)
 
 ### Bakun Hydroelectric Plant, Sarawak, Malaysia (Sarawak Energy) (bakun-hydroelectric-plant-sarawak-malaysia-sarawak-energy)
-Status: **operating** | Country: MY
+Status: **operating** | Country: Malaysia
 2,400 MW turbine capacity (installed 2,520 MW per 2026 trade press); commissioned 2011; 205 m concrete-faced rockfill dam; firm energy about 1,771 MW; Southeast Asia's largest hydropower installation
 Technologies: pwr-hydropower
 
 ### Barakah Nuclear Energy Plant, UAE (ENEC/NAWAH) (barakah-nuclear-energy-plant-uae-enec-nawah)
-Status: **operating** | Country: AE
+Status: **operating** | Country: United Arab Emirates
 four APR1400 units, 5.6 GW total, about 25% of UAE electricity; construction from 2012; Unit 4 grid-connected March 2024; ~40 TWh/yr
 Technologies: pwr-large-light-water-reactors
 
 ### Batam gas power plant (MAN/Everllence 20V35/44G) (batam-gas-power-plant-man-everllence-20v35-44g)
-Status: **operating** | Country: Indonesia
-New plant feeding the Indonesian grid in Batam opposite Singapore; low-emission natural gas; selected for hot, humid climate. page_read:true. A separate INNIO/PT MPower 80 MW Jenbacher grid-stabilisation agreement in Batam (14 Oct 2025), explicitly linked to ten data centres under development, is recorded at https://www.innio.com/en/news-media/press-releases/innio-and-pt-mpower-daya-energia-supply-80-mw-for-grid-stabilization-in-indonesia/ (page_read:true); number of engines not stated there.
-Technologies: pwr-gas-engines
-Capacity: power generation: 52.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
-
-### Batam gas power plant (MAN/Everllence 20V35/44G) (ge-batam-gas-power-plant-man-everllence-20v35-44g)
 Status: **operating** | Country: Indonesia
 New plant feeding the Indonesian grid in Batam opposite Singapore; low-emission natural gas; selected for hot, humid climate. page_read:true. A separate INNIO/PT MPower 80 MW Jenbacher grid-stabilisation agreement in Batam (14 Oct 2025), explicitly linked to ten data centres under development, is recorded at https://www.innio.com/en/news-media/press-releases/innio-and-pt-mpower-daya-energia-supply-80-mw-for-grid-stabilization-in-indonesia/ (page_read:true); number of engines not stated there.
 Technologies: pwr-gas-engines
@@ -1874,17 +1857,17 @@ Secant pile wall, diameter 880 mm, depth 16 m, double-head drilling method
 Technologies: civ-floating-structures-fpso
 
 ### CACT Operators Group HZ21-1A offshore gas platform - PLC to CENTUM CS 3000 migration (cact-operators-group-hz21-1a-offshore-gas-platform-plc-t)
-Status: **operating** | Country: China (South China Sea, 130 km south of Shenzhen)
+Status: **operating** | Country: China
 Yokogawa Bulletin 00A01A55-01EN (copyright 2016): four wells in the HZ21-1 field produce 54 million cubic feet of natural gas per day; water depth approximately 115 metres; Yokogawa Engineering Asia worked with Aker Kvaerner and COOEC. No price printed.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Cakerawala gas field (civ-cakerawala-gas-field)
-Status: **operating** | Country: Malaysia/Thailand JDA
+Status: **operating** | Country: Malaysia
 permanent living quarters and office cabins installed 2013
 Technologies: civ-floating-structures-fpso
 
 ### California wastewater treatment plant — 2.5 MW digester-gas engine pilot; eight SCR systems subsequently installed (california-wastewater-treatment-plant-2-5-mw-digester-gas)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 JM brochure 'Power from digester gas', engines generate 70% of plant power; cover ©2018 Johnson Matthey.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: DOC and SCR system Package
@@ -1900,7 +1883,7 @@ Status: **operating** | Country: Taiwan
 Technologies: civ-floating-structures-fpso
 
 ### Changji-Guquan ±1,100 kV UHVDC link, China (SGCC) (changji-guquan-1-100-kv-uhvdc-link-china-sgcc)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 ±1,100 kV, 12 GW, about 3,300 km from Xinjiang to Anhui; world's highest-voltage DC transmission; full-voltage operation January 2019
 Technologies: pwr-hvdc-transmission
 
@@ -1916,41 +1899,34 @@ Technologies: pwr-gas-engines
 Capacity: power generation: 50.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
-### Cikarang gas power plant (MAN/Everllence 20V35/44G TS) (ge-cikarang-gas-power-plant-man-everllence-20v35-44g-ts)
-Status: **operating** | Country: Indonesia
-Suburb of Jakarta; low-emission natural gas feeding Indonesian grid. page_read:true
-Technologies: pwr-gas-engines
-Capacity: power generation: 50.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
-
 ### Cirata floating solar PV plant, West Java, Indonesia (cirata-floating-solar-pv-plant-west-java-indonesia)
-Status: **operating** | Country: ID
+Status: **operating** | Country: Indonesia
 145 MW floating PV, the largest in Southeast Asia at commissioning (planned expansion to up to 500 MW); powers about 50,000 homes
 Technologies: pwr-crystalline-silicon-pv, pwr-floating-solar
 
 ### Colorado energy plant, USA — twenty 6 MW natural gas engines with JM SCR and oxidation catalyst (colorado-energy-plant-usa-twenty-6-mw-natural-gas-engines)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Printed in JM power generation brochure, cover ©2018 Johnson Matthey.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: DOC and SCR system Package
 
 ### Conversion of contractors site office and quarters to SEB temporary staff quarters, Murum Junction 275/33 kV substation (conversion-of-contractors-site-office-and-quarters-to-se)
-Status: **operating** | Country: Malaysia (Sarawak)
+Status: **operating** | Country: Malaysia
 Client Syarikat SESCO Berhad; conversion and refurbishment of site office/quarters building
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### CoTender mirror of SESB T.9467 SCADA replacement tender (cotender-mirror-of-sesb-t-9467-scada-replacement-tender)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 CoTender page read 25 Nov 2026: summarizes 'Tender For The Replacement Of Obsolete Scada System At Selected 33/11kV Distribution Substations', three packages PPU Manikar, PPU Kiansam, PPU Bangat; tender limited to Gred G4, ME, CIDB E03 (building automation), E04 (low voltage), E05 (high voltage up to 11kV); document price RM150. Kept as an independent report of the same tender; no award value.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Cypark Merchang solar farm, Marang, Terengganu - 33/132 kV step-up transformer (cypark-merchang-solar-farm-marang-terengganu-33-132-kv-s)
-Status: **operating** | Country: Malaysia (Terengganu)
+Status: **operating** | Country: Malaysia
 One 110/140 MVA 33/132 kV ONAN/ONAF step-up transformer; CYPARK RESOURCES BERHAD
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Dalian Flow Battery Energy Storage Peak-shaving Power Station (Rongke Power), Dalian, Liaoning (dalian-flow-battery-energy-storage-peak-shaving-power-station-rongke-pow)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 Phase 1 100 MW / 400 MWh vanadium redox flow battery, first phase of a planned 200 MW / 800 MWh station; grid-connected 29 September 2022 with commercial operation from mid-October 2022 — the largest flow-battery station in the world at the time
 Technologies: pwr-flow-batteries
 
@@ -1977,12 +1953,12 @@ Status: **operating** | Country: Germany
 Technologies: pwr-cogeneration-chp
 
 ### Dubai Waste Management Centre (Warsan), United Arab Emirates (dubai-waste-management-centre-warsan-united-arab-emirates)
-Status: **operating** | Country: AE
+Status: **operating** | Country: United Arab Emirates
 world's largest waste-to-energy plant: processes 1.9 million tonnes of waste a year, powers about 135,000 homes; about USD 1 bn project; began transmitting electricity July 2023
 Technologies: pwr-biomass-waste-to-energy
 
 ### Edwards & Sanborn Solar + Energy Storage project, Kern County, California (Terra-Gen) (edwards-sanborn-solar-energy-storage-project-kern-county-california-terr)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 about USD 2 bn project: 875 MW solar PV with 3,287 MWh of lithium-ion battery storage (about 1,300 MW discharge); largest of its kind when completed; first phases from 2021, full operation 2023
 Technologies: pwr-lithium-ion-bess
 
@@ -1993,7 +1969,7 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Lube Oil Tank System Package; Lube Oil Tank System Package; Lube Oil Tank System Package
 
 ### Eklutna Generation Station (Matanuska Electric Association), Alaska, USA (eklutna-generation-station-matanuska-electric-association)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 10 x Wärtsilä 18V50DF multi-fuel gensets, 171 MW, natural gas & LFO, EEQ scope; printed in Wärtsilä gas/multi-fuel brochure (08.2017).
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Exhaust Gas System Package
@@ -2011,12 +1987,12 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Plant Control System; Plant Control System
 
 ### Energy Vault EVx Rudong gravity storage, Rudong, Jiangsu (with China Tianying) (energy-vault-evx-rudong-gravity-storage-rudong-jiangsu-with-china-tianyi)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 25 MW / 100 MWh grid-connected gravity-energy-storage system supporting a wind farm under SGCC — first-of-its-kind commercial EVx deployment, shown as operating on the company's project page
 Technologies: pwr-gravity-storage
 
 ### Expansion of Victoria Hydropower Station (expansion-of-victoria-hydropower-station)
-Status: **operating** | Country: Sri Lanka - Mahaweli river basin
+Status: **operating** | Country: Sri Lanka
 2 x 122 MW vertical Francis turbines, 140 MVA generators at 50 Hz; direct cost US$181,488,963 and administration/engineering fee US$18,148,896; cost estimate as of 31 October 2008.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
@@ -2031,12 +2007,12 @@ Status: **operating** | Country: Romania
 Technologies: pwr-onshore-wind
 
 ### Fengning Pumped Storage Power Station, Hebei, China (Grid Corporation) (fengning-pumped-storage-power-station-hebei-china-grid-corporation)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 world's most powerful pumped storage station: 3,600 MW installed (12 units), designed to generate 6.61 billion kWh/yr; fully operational December 2024
 Technologies: pwr-pumped-hydro-storage
 
 ### Fervo Energy Cape Station, Beaver County, Utah (fervo-energy-cape-station-beaver-county-utah)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 500 MW under construction (GeoBlocks 1-11); approximately 900 MW fully contracted with offtakers; GeoBlock 1 reached commercial operation 30 September 2026, about 100 MW of operating capacity expected by early 2027 and GeoBlocks 4-11 targeted for 2028 — the first greenfield enhanced-geothermal development to reach contractual commercial operation
 Technologies: pwr-enhanced-geothermal
 
@@ -2046,7 +2022,7 @@ ShibataFenderTeam designed/manufactured 4 x CSS3000 (G3.1) cell fender systems f
 Technologies: civ-floating-structures-fpso
 
 ### Forth Road Bridge refurbishment (civ-forth-road-bridge-refurbishment)
-Status: **operating** | Country: Scotland/UK
+Status: **operating** | Country: United Kingdom
 Layher success story: suspension bridge over Firth of Forth
 Technologies: civ-floating-structures-fpso
 
@@ -2057,7 +2033,7 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Lube Oil Tank System Package; Lube Oil Tank System Package; Lube Oil Tank System Package
 
 ### Fulin Sodium-ion Battery Energy Storage Station, Nanning, Guangxi (China Southern Power Grid / HiNa Battery) (fulin-sodium-ion-battery-energy-storage-station-nanning-guangxi-china-so)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 China's first large-scale sodium-ion BESS; first phase 10 MWh entered operation 11 May 2024; 42 battery containers and 21 PCS units at full build-out (1 July 2024 completion reported)
 Technologies: pwr-sodium-ion-batteries
 
@@ -2067,12 +2043,12 @@ Yokogawa Bulletin 00A01A55-01EN (copyright 2016): FAST/TOOLS SCADA at NGMC Noida
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### GE TM2500 mobile power for remote Indonesia (ge-tm2500-mobile-power-for-remote-indonesia)
-Status: **operating** | Country: ID
+Status: **operating** | Country: Indonesia
 TM2500 mobile generators on two-trailer assemblies, more than 25 MW per unit, delivering electricity to Indonesia's remote areas (2016)
 Technologies: pwr-mobile-gas-turbine-plants
 
 ### Generator step-up transformer Tx1 replacement, Tenom Pangi Hydro Power Station, Sabah (generator-step-up-transformer-tx1-replacement-tenom-pang)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 One 30 MVA 11/132 kV generator transformer; TNB REMACO / SESB
 Technologies: pwr-geg-plant-wbs-supply-chain
 
@@ -2082,12 +2058,12 @@ Neeco Trading: 34 x 33 kV feeder panels and 10 x 33 kV transformer protection an
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### GS Caltex Yeosu SOLEX burner retrofit (gs-caltex-yeosu-solex-burners)
-Status: **operating** | Country: KR
+Status: **operating** | Country: South Korea
 Refinery fired-heater retrofit using 32 John Zink SOLEX burners, achieving below 5 ppm NOx and avoiding an SCR; the case study quotes about USD 150,000 per year in avoided operating cost without a dollar year.
 Technologies: rot-fired-heaters-low-nox-burners, hse-nox-control, pwr-gas-fired-boilers
 
 ### Hamriyah Independent Power Plant (hamriyah-independent-power-plant)
-Status: **operating** | Country: AE
+Status: **operating** | Country: United Arab Emirates
 Combined-cycle independent power plant with GE Vernova gas turbines and turnkey EPC; all three blocks began operation in October 2023 and the plant supplies up to 40% of Sharjah's electricity needs.
 Technologies: pwr-combined-cycle-hrsg, pwr-gas-fired-boilers
 
@@ -2097,37 +2073,37 @@ Status: **operating** | Country: United Arab Emirates
 Technologies: pwr-heavy-duty-gas-turbines
 
 ### Hellisheidi geothermal power plant, Hengill, Iceland (ON Power) (hellisheidi-geothermal-power-plant-hengill-iceland-on-power)
-Status: **operating** | Country: IS
+Status: **operating** | Country: Iceland
 303 MWe plus 200-400 MWth hot-water supply; commissioned in five stages 2006-2011; Iceland's largest geothermal CHP plant
 Technologies: pwr-geothermal-flash-binary
 
 ### Hornsdale Power Reserve, South Australia (Neoen/Tesla) (hornsdale-power-reserve-south-australia-neoen-tesla)
-Status: **operating** | Country: AU
+Status: **operating** | Country: Australia
 100 MW / 129 MWh lithium-ion big battery (Nov 2017) expanded by 50 MW / 64.5 MWh; first grid-forming-inverter inertia services approved by AEMO
 Technologies: pwr-grid-forming-inverters
 
 ### Hornsea 2 offshore wind farm, UK North Sea (Orsted) (hornsea-2-offshore-wind-farm-uk-north-sea-orsted)
-Status: **operating** | Country: GB
+Status: **operating** | Country: United Kingdom
 1.3 GW (165 turbines x 8 MW), world's largest offshore wind farm at full commissioning on 31 Aug 2022; powers about 1.4 million UK homes
 Technologies: pwr-offshore-wind-fixed
 
 ### HTR-PM demonstration plant, Shidaowan, China (CNNC/Huaneng/Tsinghua) (htr-pm-demonstration-plant-shidaowan-china-cnnc-huaneng-tsinghua)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 world's first high-temperature gas-cooled reactor pebble-bed module plant; two 105 MWe reactor modules; grid-connected December 2021, commercial operation from December 2023; 750 C core-outlet helium, 566 C steam
 Technologies: pwr-advanced-reactors
 
 ### Humboldt power plant, Eureka, California - equipped with SCRs (humboldt-power-plant-eureka-california-equipped-with-scr)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 10 x Wartsila 18V50DF gas engines, total 162 MW; dual-fuel with light fuel oil backup; equipped with SCRs meeting strict Californian emission requirements in both gas and liquid fuel modes
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Huntorf CAES (Germany, 1978) and McIntosh CAES (Alabama, USA, 1991) (huntorf-caes-germany-1978-and-mcintosh-caes-alabama-usa-1991)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 Huntorf: world's first CAES plant, 290 MW (1978); McIntosh: 110 MW salt-cavern CAES storing air in a 19-million-cubic-foot cavern (1991)
 Technologies: pwr-compressed-liquid-air-storage
 
 ### Hywind Tampen floating wind farm, North Sea (Equinor) (hywind-tampen-floating-wind-farm-north-sea-equinor)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 88 MW, 11 floating turbines, world's largest floating wind farm; first power 13 Nov 2022; powers Snorre and Gullfaks oil and gas platforms
 Technologies: pwr-floating-offshore-wind
 
@@ -2147,7 +2123,7 @@ Stone columns 900 mm dia, 2.4 m triangular spacing, 8–14 m deep, design capaci
 Technologies: civ-floating-structures-fpso
 
 ### Industrial process blast wall project (civ-industrial-process-blast-wall-project)
-Status: **operating** | Country: USA (Linn County, OR)
+Status: **operating** | Country: United States
 16–20 in RC walls, two large sliding steel blast doors, smaller man access door, TM 5-1300/SBEDS design
 Technologies: civ-floating-structures-fpso
 
@@ -2157,7 +2133,7 @@ PERI DUO brochure project example
 Technologies: civ-floating-structures-fpso
 
 ### Jeju LNG combined-cycle plant (KOMIPO) (jeju-lng-cogen-komipo)
-Status: **operating** | Country: KR
+Status: **operating** | Country: South Korea
 250 MW small-block LNG generation described in a GE Vernova HRSG customer story as a high-efficiency island solution.
 Technologies: pwr-combined-cycle-hrsg, pwr-gas-fired-boilers
 Capacity: power generation: 250 MW
@@ -2168,12 +2144,12 @@ two 4-leg jackets, main steel 1,528 t, pile pipe 2,792 t, risers 578 t, total 4,
 Technologies: civ-floating-structures-fpso
 
 ### KAB Energy Holdings 120 MW gas power plant, Labuan Island (kab-energy-holdings-120-mw-gas-power-plant-labuan-island)
-Status: **operating** | Country: Malaysia (Labuan)
+Status: **operating** | Country: Malaysia
 Seven Everllence 18V51/60DF engines, total 120 MW; KAB Energy Holdings is EPC; replaces retiring assets and supplies local grid/manufacturing region
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Karpowership Indonesia floating power plants with PAL Indonesia shipyard cooperation (karpowership-indonesia-floating-power-plants-with-pal-indonesia-shipyard)
-Status: **operating** | Country: ID
+Status: **operating** | Country: Indonesia
 Karpowership Indonesia operates floating power plants; cooperation agreement with state shipbuilder PAL Indonesia to build power ships for Indonesia (2016); per-ship capacity not stated in the source
 Technologies: pwr-powerships-power-barges
 
@@ -2193,17 +2169,10 @@ Status: **operating** | Country: Malaysia
 Technologies: civ-floating-structures-fpso
 
 ### Kibing Solar New Materials solar-glass factory near Kota Kinabalu (kibing-solar-new-materials-solar-glass-factory-near-kota-k)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 One Everllence 18V51/60DF GenSet providing more than 18 MW, added to an existing installation of more than 64 MW; industrial self-generation for production; press release dated 4 December 2025.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Powerhouse Building (steel structure 32x71x16); Powerhouse Building (steel structure 32x71x16)
-
-### Kibing Solar New Materials solar-glass plant expansion, Kota Kinabalu, Sabah (ge-kibing-solar-new-materials-solar-glass-plant-expansion-kota-kinabalu-s)
-Status: **operating** | Country: Malaysia
-Decentralised industrial self-generation independent of the public grid; energy used directly in solar-glass production processes. page_read:true; original 65 MW / 4-engine project described at https://man-es.com/company/press-releases/press-details/2023/06/27/65-mw-dual-fuel-engines-bound-for-malaysian-power-plant (search-verified, page_read:false).
-Technologies: pwr-gas-engines
-Capacity: power generation: 18.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### Kibing Solar New Materials solar-glass plant expansion, Kota Kinabalu, Sabah (kibing-solar-new-materials-solar-glass-plant-expansion-kota-kinabalu-sabah)
 Status: **operating** | Country: Malaysia
@@ -2212,67 +2181,21 @@ Technologies: pwr-gas-engines
 Capacity: power generation: 18.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
-### Kimanis 300 MW Combined Cycle Power Plant (kimanis-300-mw-combined-cycle-power-plant)
-Status: **operating** | Country: Malaysia (Sabah)
-JML scope: HRSG, GTG, STG and BOP mechanical erection, piping fabrication/erection and field-erected tank fabrication/erection; client CTCI Malaysia Sdn Bhd; plant type Power Plant, location Sabah.
-Technologies: pwr-geg-plant-wbs-supply-chain
-Recorded gaps: Powerhouse Building (steel structure 32x71x16); Powerhouse Building (steel structure 32x71x16)
-
-### Kimanis Power (Dua) 100 MW gas-fired peaking plant (kimanis-power-dua-100-mw-gas-fired-peaking-plant)
-Status: **operating** | Country: Malaysia
-Six Everllence 18V51/60DF dual-fuel engines; Malaysia's first large-scale gas engine facility; 21-year PPA with SESB; RM580 mil Sukuk Wakalah; EPCC consortium Synerlitz (Malaysia), China Energy Engineering Group Guangxi Electric Power Design Institute and CEEC Guangxi Electric Power (Malaysia)
-Technologies: pwr-geg-plant-wbs-supply-chain
-
-### Kimanis Power (Dua) 100 MW peaking plant - dual fuel backup (kimanis-power-dua-100-mw-peaking-plant-dual-fuel-backup)
-Status: **operating** | Country: Malaysia
-18V51/60DF dual-fuel engine sets manufactured by Everllence SE; availability-based PPA with full pass-through of fuel costs; Everllence long-term service agreement with performance-linked guarantees
-Technologies: pwr-geg-plant-wbs-supply-chain
-
-### Kimanis Power (Dua) gas-engine peaking plant, Kimanis, Sabah (ge-kimanis-power-dua-gas-engine-peaking-plant-kimanis-sabah)
-Status: **operating** | Country: Malaysia
-Malaysia's first large-scale (utility-scale) gas engine facility; 21-year PPA with Sabah Electricity; EPCC consortium Synerlitz (Malaysia), China Energy Engineering Group Guangxi Electric Power Design Institute and CEEC Guangxi Electric Power (Malaysia); RM580 million Sukuk Wakalah facility rated AA1/Stable by RAM; with sister 285 MW CCGT plant supplies about one-third of Sabah installed capacity. page_read:true (WebFetch 2026-11-24). Corroborated by Everllence release https://www.everllence.com/company/press-releases/details/2025/12/04/cumulative-240-mw-bound-for-malaysian-power-plants (page_read:true).
-Technologies: pwr-gas-engines
-Capacity: power generation: 100.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
-
 ### Kimanis Power (Dua) gas-engine peaking plant, Kimanis, Sabah (kimanis-power-dua-gas-engine-peaking-plant-kimanis-sabah)
 Status: **operating** | Country: Malaysia
 Malaysia's first large-scale (utility-scale) gas engine facility; 21-year PPA with Sabah Electricity; EPCC consortium Synerlitz (Malaysia), China Energy Engineering Group Guangxi Electric Power Design Institute and CEEC Guangxi Electric Power (Malaysia); RM580 million Sukuk Wakalah facility rated AA1/Stable by RAM; with sister 285 MW CCGT plant supplies about one-third of Sabah installed capacity. page_read:true (WebFetch 2026-11-24). Corroborated by Everllence release https://www.everllence.com/company/press-releases/details/2025/12/04/cumulative-240-mw-bound-for-malaysian-power-plants (page_read:true).
-Technologies: pwr-gas-engines
+Technologies: pwr-gas-engines, pwr-geg-plant-wbs-supply-chain
 Capacity: power generation: 100.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
+Recorded gaps: Detailed commissioning dates and owner/contractor roles; Equipment, Mech, Elec, C&I; Equipment, Mech, Elec, C&I
 
 ### Kimanis Power Plant (kimanis-power-plant)
-Status: **operating** | Country: Malaysia - Kimanis, Papar, Sabah
+Status: **operating** | Country: Malaysia
 300 MW gas-fired CCGT, three 100 MW blocks (GTG + HRSG + STG); RM1.5 billion; owner Kimanis Power Sdn Bhd (60:40 Petronas Gas / Yayasan Sabah-NRG Consortium); EPCC consortium CTCI Corporation, Synerlitz, SCHB Engineering Services; about 65 km from Kota Kinabalu.
 Technologies: pwr-geg-plant-wbs-supply-chain
-
-### Kimanis Power plant CSA (kimanis-power-plant-csa)
-Status: **operating** | Country: Malaysia (Sabah)
-Non-MAN reference for long-term service/availability contracting; no spare-parts price list printed.
-Technologies: pwr-geg-plant-wbs-supply-chain
-Recorded gaps: 2-Year Operational Spares (exclude MAN spare part)
-
-### Kimanis Power Plant, 300 MW CCGT (3 x 100 MW blocks) (kimanis-power-plant-300-mw-ccgt-3-x-100-mw-blocks)
-Status: **operating** | Country: Malaysia (Sabah, Kimanis, Papar)
-EPCC consortium CTCI Corporation, Synerlitz Sdn Bhd, SCHB Engineering Services; owner Kimanis Power Sdn Bhd; RM1.5 billion printed.
-Technologies: pwr-geg-plant-wbs-supply-chain
-Recorded gaps: Construction Management + Svc (Sub-con, Third Party Cost, Local Authorities etc)
-
-### Kimanis Power Project - equipment delivery (kimanis-power-project-equipment-delivery)
-Status: **operating** | Country: Malaysia (Sabah, Kimanis Bay)
-3 x Frame 6FA gas turbines plus generators; BOOT plant developed by Kimanis Power Sdn Bhd.
-Technologies: pwr-geg-plant-wbs-supply-chain
-Recorded gaps: Freight, Transportation, Cargo Insurance and Installation [Handling, Taxes and Insurances] - GEG & BOP
-
-### Kimanis ~100 MW gas-engine power plant for Sabah state grid (kimanis-100-mw-gas-engine-power-plant-for-sabah-state-grid)
-Status: **operating** | Country: Malaysia (Sabah)
-Six Everllence 18V51/60DF engines, total output around 100 MW, dual-fuel switching between gaseous and liquid fuel; press release dated 4 December 2025.
-Technologies: pwr-geg-plant-wbs-supply-chain
-Recorded gaps: Equipment, Mech, Elec, C&I; Equipment, Mech, Elec, C&I
+Recorded gaps: Construction Management + Svc (Sub-con, Third Party Cost, Local Authorities etc); Powerhouse Building (steel structure 32x71x16); Powerhouse Building (steel structure 32x71x16); 2-Year Operational Spares (exclude MAN spare part); Freight, Transportation, Cargo Insurance and Installation [Handling, Taxes and Insurances] - GEG & BOP
 
 ### Kinmen Bridge / HKZMB transition structure (civ-kinmen-bridge-hkzmb-transition-structure)
-Status: **operating** | Country: Taiwan / Hong Kong
+Status: **operating** | Country: Taiwan
 PERI VARIO VT20 girder wall formwork reference projects
 Technologies: civ-floating-structures-fpso
 
@@ -2289,13 +2212,13 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: GEG (7 units); GEG (7 units); GEG (7 units)
 
 ### Kubota Power Station, Tawau, Sabah - generator transformer replacement (kubota-power-station-tawau-sabah-generator-transformer-rep)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 Deltaspec portfolio item 15: replacement of two 45 MVA 11/132 kV generator transformers, supply and transport; client TNB REMACO / SESB.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Transformer Bay Area for LV Auxiliary (11/0.433kV) - blast wall & platform
 
 ### La Rance tidal barrage, France (la-rance-tidal-barrage-france)
-Status: **operating** | Country: FR
+Status: **operating** | Country: France
 240 MW (24 x 10 MW bulb turbines), commissioned 1966, the world's first large tidal-range power station, still in full operation
 Technologies: pwr-tidal-wave
 
@@ -2305,17 +2228,10 @@ KINERGYEH-Sinohydro JV EPCC contract RM646.3m issued by Rancha Power Sdn Bhd (JV
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Labuan Island 120 MW gas power plant (KAB Energy Holdings EPC) (labuan-island-120-mw-gas-power-plant-kab-energy-holdings-e)
-Status: **operating** | Country: Malaysia (Labuan)
+Status: **operating** | Country: Malaysia
 Seven Everllence 18V51/60DF engines, total output 120 MW, replacing retiring assets and supplying local grid; KAB Energy Holdings responsible for EPC; press release dated 4 December 2025.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Equipment, Mech, Elec, C&I; Equipment, Mech, Elec, C&I
-
-### Labuan Island gas power plant (KAB Energy Holdings) (ge-labuan-island-gas-power-plant-kab-energy-holdings)
-Status: **operating** | Country: Malaysia
-New gas-fired plant on Labuan Island off Borneo replacing retiring assets, supplying local grid and a manufacturing region; dual-fuel switching between gas and liquid fuels; covered by a 10-year Everllence LTSA (Oct 2026). page_read:true; LTSA corroboration at https://www.everllence.com/company/press-releases/details/2026/10/06/everllence-expands-service-business-in-southeast-asia (search-verified snippet, page_read:false).
-Technologies: pwr-gas-engines
-Capacity: power generation: 120.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### Labuan Island gas power plant (KAB Energy Holdings) (labuan-island-gas-power-plant-kab-energy-holdings)
 Status: **operating** | Country: Malaysia
@@ -2331,7 +2247,7 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Lube Oil Tank System Package; Lube Oil Tank System Package; Lube Oil Tank System Package
 
 ### LNG-FPSO / LNG tanker offloading (ultra-large fender application) (civ-lng-fpso-lng-tanker-offloading-ultra-large-fender-application)
-Status: **operating** | Country: Japan / global
+Status: **operating** | Country: Japan
 Yokohama's ultra-large 'Mega Fender' enables LNG-FPSO and LNG tanker to maintain greater separation distance than with previous fenders; company developed world's largest floating fender (release dated 24 Jan 2018).
 Technologies: civ-floating-structures-fpso
 
@@ -2356,12 +2272,12 @@ See LMT2 entry under fenders; bollards supplied in same package as 36 cone fende
 Technologies: civ-floating-structures-fpso
 
 ### Meerwind / Anholt / DanTysk (civ-meerwind-anholt-dantysk)
-Status: **operating** | Country: Germany / Denmark
+Status: **operating** | Country: Germany
 see grading specs above
 Technologies: civ-floating-structures-fpso
 
 ### Melaka Track 4B - Demin water tank supply and installation (melaka-track-4b-demin-water-tank-supply-and-installation)
-Status: **operating** | Country: Malaysia (Melaka)
+Status: **operating** | Country: Malaysia
 JML scope: supplier and install of demin water tank; industrial plant; client GE Power Solutions (Malaysia) Sdn Bhd.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Fire/ Service Water Pump House (upper steel 9x28x6)
@@ -2378,7 +2294,7 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: GEG (7 units); GEG (7 units); GEG (7 units)
 
 ### MeyGen tidal stream array, Pentland Firth, Scotland (SAE Renewables) (meygen-tidal-stream-array-pentland-firth-scotland-sae-renewables)
-Status: **operating** | Country: GB
+Status: **operating** | Country: United Kingdom
 phase 1 tidal stream array; more than 91 GWh generated over seven-plus years of operation; supporting a 59 MW commercial-scale development
 Technologies: pwr-tidal-wave
 
@@ -2388,17 +2304,17 @@ Powership supplying Ghana's grid under a power purchase agreement with ECG.
 Technologies: pwr-powerships-power-barges
 
 ### Naepo district heating CHP conversion (naepo-district-heating-chp)
-Status: **operating** | Country: KR
+Status: **operating** | Country: South Korea
 GE Vernova customer story describing conversion to LNG-based combined heat and power for district heating, replacing individual hot-water boilers.
 Technologies: pwr-cogeneration-chp, pwr-gas-fired-boilers
 
 ### Naistenlahti 3 CFB plant (naistenlahti-3-cfb)
-Status: **operating** | Country: FI
+Status: **operating** | Country: Finland
 Tampereen Energia CFB plant piloting Valmet partial-bed combustion for fuel flexibility; Valmet states CO2 emissions more than halved.
 Technologies: pwr-biomass-waste-to-energy, pwr-gas-fired-boilers
 
 ### NAM ONEgas Den Helder low-calorific gas plant shutdown-system migration (nam-onegas-den-helder-low-calorific-gas-plant-shutdown-s)
-Status: **operating** | Country: The Netherlands
+Status: **operating** | Country: Netherlands
 Yokogawa Bulletin 00A01A55-01EN (copyright 2016): migration from Maglog 14 magnetic-logic ASD to ProSafe-RS integrated with the site CENTUM VP DCS through Vnet/IP; Yokogawa acted as main automation contractor and also performed the EPC role, stated to have sped completion by six months. No contract value printed.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
@@ -2408,12 +2324,12 @@ Status: **operating** | Country: United Arab Emirates
 Technologies: civ-floating-structures-fpso
 
 ### Next Kraftwerke Next Pool VPP (next-kraftwerke-next-pool)
-Status: **operating** | Country: Germany (plus seven EU countries)
+Status: **operating** | Country: Germany
 Virtual power plant pooling distributed generation and flexible demand across eight European markets.
 Technologies: pwr-smart-grids-vpp
 
 ### Noor Ouarzazate solar complex, Morocco (MASEN) (noor-ouarzazate-solar-complex-morocco-masen)
-Status: **operating** | Country: MA
+Status: **operating** | Country: Morocco
 about 510 MW of concentrated solar power (plus a 72 MW PV plant) across Noor I-III, including the Noor III molten-salt tower; about USD 2.5 bn; phases 2014-2018; world's largest CSP complex
 Technologies: pwr-concentrated-solar-power
 
@@ -2423,38 +2339,31 @@ world's first cross-border CO2 transport and storage; first CO2 injected August 
 Technologies: civ-floating-structures-fpso
 
 ### Obayashi Kamisu CFB boiler (kamisu-cfb-boiler)
-Status: **operating** | Country: JP
+Status: **operating** | Country: Japan
 ANDRITZ PowerFluid CFB reference with two stated steam conditions of 148/137 t/h at 543/543 C and 136.5/34 bar(a).
 Technologies: pwr-biomass-waste-to-energy, pwr-gas-fired-boilers
 Capacity: steam production:  t/h
 
-### Ohio hyperscale data-centre engine plant (Wärtsilä 34SG debut) (ge-ohio-hyperscale-data-centre-engine-plant-w-rtsil-34sg-debut)
-Status: **operating** | Country: USA (non-APAC comparator)
-Primary off-grid power; first data-centre application of the 34SG model; brings Wärtsilä US data-centre capacity sold to over 1.6 GW at the time. page_read:false - WebSearch result marked search-verified; direct page not fetched this session
-Technologies: pwr-gas-engines
-Capacity: power generation: 412.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
-
 ### Ohio hyperscale data-centre engine plant (Wärtsilä 34SG debut) (ohio-hyperscale-data-centre-engine-plant-w-rtsil-34sg-debut)
-Status: **operating** | Country: USA (non-APAC comparator)
+Status: **operating** | Country: United States
 Primary off-grid power; first data-centre application of the 34SG model; brings Wärtsilä US data-centre capacity sold to over 1.6 GW at the time. page_read:false - WebSearch result marked search-verified; direct page not fetched this session
 Technologies: pwr-gas-engines
 Capacity: power generation: 412.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### Oxford PV perovskite-on-silicon tandem line, Brandenburg an der Havel, Germany (oxford-pv-perovskite-on-silicon-tandem-line-brandenburg-an-der-havel-ger)
-Status: **operating** | Country: DE
+Status: **operating** | Country: Germany
 world's first commercial shipment of perovskite-tandem solar modules to a customer (5 Sep 2024); production modules 24.5% efficiency (up to 20% more energy than silicon); record 28.6% commercial-size cell (2024)
 Technologies: pwr-perovskite-tandem
 
 ### Pennsylvania power company — advanced JM SCR on prime-power natural gas engines (pennsylvania-power-company-advanced-jm-scr-on-prime-power)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 NOx maintained within 0.06 g/bhp-hr permit limit; PA DEP limit 0.50 g/bhp-hr; federal limit 1.0 g/bhp-hr, all as printed in brochure.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: DOC and SCR system Package
 
 ### PERI formwork project list (cross-reference) (civ-peri-formwork-project-list-cross-reference)
-Status: **operating** | Country: Multiple APAC
+Status: **operating** | Country: XX
 PERI brochure lists infrastructure construction Pilbara Australia, Choa Chu Kang Grove Singapore, Aspen Residence George Town Penang Malaysia, Tonson Park View Bangkok Thailand
 Technologies: civ-floating-structures-fpso
 
@@ -2469,17 +2378,12 @@ Wärtsilä reference: 12 x Wärtsilä 18V50DF, 200 MW, owner PT Indonesia Power,
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: GEG (7 units); GEG (7 units); GEG (7 units)
 
-### PLTD Pesanggaran, Bali (PT Indonesia Power) (ge-pltd-pesanggaran-bali-pt-indonesia-power)
+### PLTD Pesanggaran, Bali (PT Indonesia Power) (pltd-pesanggaran-bali-pt-indonesia-power)
 Status: **operating** | Country: Indonesia
-Utility reference plant recorded in the HILIR techlib project catalogue; source is a Wärtsilä reference page. page_read:false - techlib catalogue record with cited source; page not re-fetched this session
+200 MW, 12 x Wärtsilä 50DF multi-fuel engines
 Technologies: pwr-gas-engines
 Capacity: power generation: 200.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
-
-### PLTD Pesanggaran, Bali (PT Indonesia Power) (pltd-pesanggaran-bali-pt-indonesia-power)
-Status: **operating** | Country: ID
-200 MW, 12 x Wärtsilä 50DF multi-fuel engines
-Technologies: pwr-gas-engines
 
 ### PLTMG Balai Pungut Duri gas engine power plant (7 x 17.1 MW) (pltmg-balai-pungut-duri-gas-engine-power-plant-7-x-17-1-mw)
 Status: **operating** | Country: Indonesia
@@ -2524,12 +2428,12 @@ PESTECH: 'Supply, Erect and Commissioning of Power Transformer Mainhead A: 2 x 1
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### PMU 132/33/11 kV AIS Tanjung Langsat extension (pmu-132-33-11-kv-ais-tanjung-langsat-extension)
-Status: **operating** | Country: Malaysia (Johor)
+Status: **operating** | Country: Malaysia
 132 kV secondary switchyard, 132/33/11 kV control and relay panels, RTU, 11 kV switchgear, 11/33 kV NER system
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### PMU 132/33/11 kV Bidor substation, Perak (pmu-132-33-11-kv-bidor-substation-perak)
-Status: **operating** | Country: Malaysia (Perak)
+Status: **operating** | Country: Malaysia
 132 kV, 33 kV and 11 kV remote control/protection panels, NER and cabling; client Bras Ventures Sdn Bhd
 Technologies: pwr-geg-plant-wbs-supply-chain
 
@@ -2549,18 +2453,18 @@ NEECO Sdn Bhd supply and delivery of 33 kV GIS switchgear.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### PMU Sandakan 132/33 kV step-up transformers (pmu-sandakan-132-33-kv-step-up-transformers)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 Deltaspec portfolio item 4: two 60 MVA 132/33 kV transformers, supply/delivery/installation/commissioning; client Penulaju Sdn Bhd / SESB.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Transformer Bay Area for LV Auxiliary (11/0.433kV) - blast wall & platform
 
 ### PMU Sandakan, two 60 MVA 132/33 kV transformers (pmu-sandakan-two-60-mva-132-33-kv-transformers)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 Supply, delivery, installation and commissioning; PENULAJU SDN BHD / SESB
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Polar Night Energy sand batteries: Kankaanpaeae (Vatajankoski) and Pornainen, Finland (polar-night-energy-sand-batteries-kankaanpaeae-vatajankoski-and-pornaine)
-Status: **operating** | Country: FI
+Status: **operating** | Country: Finland
 Kankaanpaeae: world's first commercial sand battery, 100 kW heating power / 8 MWh, in commercial use since mid-2022; Pornainen: 1 MW / 100 MWh, world's largest, in operation 2025
 Technologies: pwr-thermal-energy-storage
 
@@ -2570,7 +2474,7 @@ Status: **operating** | Country: Australia
 Technologies: pwr-containerised-hybrid-modules
 
 ### Port extension high-replacement vibro stone columns (civ-port-extension-high-replacement-vibro-stone-columns)
-Status: **operating** | Country: unspecified
+Status: **operating** | Country: XX
 High replacement vibro stone columns; most contracts 5%–30% area replacement
 Technologies: civ-floating-structures-fpso
 
@@ -2585,21 +2489,14 @@ Tenaga Switchgear Sdn Bhd: 33 kV and 11 kV control relay panels, Neutral Earthin
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Prai Power Plant (combined cycle gas turbine) (prai-power-plant-combined-cycle-gas-turbine)
-Status: **operating** | Country: Malaysia - Seberang Prai, Penang
+Status: **operating** | Country: Malaysia
 1,071 MW CCGT; RM2.47 billion; EPC with Samsung E&C Malaysia, 20-year LTSA with Siemens AG, OMA with TNB REMACO; World Bank emission limits, efficiency over 60%.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
-### Pure DC / AVK off-grid data-centre microgrid, Dublin (ge-pure-dc-avk-off-grid-data-centre-microgrid-dublin)
-Status: **operating** | Country: Ireland (non-APAC comparator - gas-engine data-centre reference)
-Described as Europe's first large-scale off-grid data-centre microgrid; gas primary fuel with HVO backup; hydrogen-blend ready and CHP-ready; fully independent of national grid. page_read:true (WebFetch 2026-11-24)
-Technologies: pwr-gas-engines, idc-behind-the-meter-gas
-Capacity: power generation: 60.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
-
 ### Pure DC / AVK off-grid data-centre microgrid, Dublin (pure-dc-avk-off-grid-data-centre-microgrid-dublin)
-Status: **operating** | Country: Ireland (non-APAC comparator - gas-engine data-centre reference)
+Status: **operating** | Country: Ireland
 Described as Europe's first large-scale off-grid data-centre microgrid; gas primary fuel with HVO backup; hydrogen-blend ready and CHP-ready; fully independent of national grid. page_read:true (WebFetch 2026-11-24)
-Technologies: pwr-gas-engines, idc-behind-the-meter-gas
+Technologies: idc-behind-the-meter-gas, pwr-gas-engines
 Capacity: power generation: 60.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
@@ -2631,7 +2528,7 @@ IES perforated trays used in power distribution panel rooms, data centres, refin
 Technologies: civ-floating-structures-fpso
 
 ### RFP for the Development of SESB Business Intelligent Solution and Platform (T.9073) (rfp-for-the-development-of-sesb-business-intelligent-sol)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 SESB tender-status listing gives the title and 'Closing Date: 28/02/2024', 'Award Date: In-Progress'. No scope detail, supplier or contract value is printed on the page.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
@@ -2642,13 +2539,13 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: GEG (7 units); GEG (7 units); GEG (7 units)
 
 ### Samajaya GIS 132/33/11 kV Substation (samajaya-gis-132-33-11-kv-substation)
-Status: **operating** | Country: Malaysia (Sarawak)
+Status: **operating** | Country: Malaysia
 PESTEC reference: design, engineering, supply, erect and commissioning of substation establishment; client Sarawak Energy Berhad.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: SESB_132kV Switchgear Room (reinforced concrete 10.8x35x13.2 + 10.8 x26x7.5)
 
 ### Samajaya GIS 132/33/11 kV substation establishment (samajaya-gis-132-33-11-kv-substation-establishment)
-Status: **operating** | Country: Malaysia (Sarawak)
+Status: **operating** | Country: Malaysia
 Client Sarawak Energy Berhad; design, engineering, supply, erect and commissioning
 Technologies: pwr-geg-plant-wbs-supply-chain
 
@@ -2658,7 +2555,7 @@ Design, engineering, supply, erect and commissioning for Sarawak Energy Berhad.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Samur Project - Fertilizer Plant, Sabah (samur-project-fertilizer-plant-sabah)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 JML scope: task force work - piping, mechanical, structural and E&I; industrial plant; client Mitsubishi Heavy Industries, Ltd.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Building (C&S)
@@ -2690,59 +2587,59 @@ Client NGCP; upgrading of secondary devices and construction of a separate prote
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### SESB 94 MW gas turbine generators, Kimanis (sesb-94-mw-gas-turbine-generators-kimanis)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 Connected to Sabah Grid at Langsat Main Intake Substation (PMU).
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Construction Management + Svc (Sub-con, Third Party Cost, Local Authorities etc)
 
 ### SESB P.6953(R1) - installation, testing and commissioning of relays and SCADA facilities at PMU Minintod (1T0 & 2T0) and PMU Kepayan (2T0, H (sesb-p-6953-r1-installation-testing-and-commissioning-of)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 SESB Tender/Quotation List read 25 Nov 2026; Malay title printed as 'Kerja-Kerja Memasang, Menguji Dan Memula Tugas Relay & Fasiliti SCADA Serta Kerja-Kerja Berkaitan Di Penyuap PMU Minintod (1T0 & 2T0) Dan PMU Kepayan (2T0, H01 & H02)'; quotation fee shown as 45.00. No award value printed.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### SESB P.6953(R1) - relay and SCADA facilities at PMU Minintod and PMU Kepayan (sesb-p-6953-r1-relay-and-scada-facilities-at-pmu-mininto)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 SESB Tender/Quotation List read 25 Nov 2026; named feeders 1T0 & 2T0 (Minintod) and 2T0, H01 & H02 (Kepayan). No value printed.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### SESB Patau-Patau power plant automation modernisation (sesb-patau-patau-power-plant-automation-modernisation)
-Status: **operating** | Country: Malaysia (Labuan)
+Status: **operating** | Country: Malaysia
 112 MWe combined cycle plant, three gas turbines plus one steam turbine; Valmet DNA replacing existing automation; local partner PESTECH Technology; TNB Remaco on GE gas turbine interface.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Plant Control System; Plant Control System
 
 ### SESB Quotation P.6411 - onsite/portable lube oil analyser including MLA I & MLA II training and examination for Sandakan Power Station (sesb-quotation-p-6411-onsite-portable-lube-oil-analyser)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 SESB Tender/Quotation List read 25 Nov 2026: title 'Quotation For Supply And Delivery Onsite/ Portable Lube Oil Analyzer Including Machinery Lubricant Analyst Level (MLA I & MLA II) Training & Examination For Sandakan Power Station.' Named, dated, located and sized only by scope; no price printed. Detail page read had no fee or award information.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### SESB Sabah West Coast project transformer package (sesb-sabah-west-coast-project-transformer-package)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 MTM lists 2 x 90 MVA 132/66 kV, 4 x 45 MVA 132/33 kV, 2 x 30 MVA 132/11 kV and 4 x 30 MVA 132/11 kV. Page gives no year or price.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### SESB Tender T.9068 - strategic spare parts for 33 kV, 132 kV and 275 kV transmission substation current transformers (sesb-tender-t-9068-strategic-spare-parts-for-33-kv-132-k)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 SESB tender-status listing read 25 Nov 2026: 'TENDER FOR SUPPLY, DELIVERY & GUARANTEE OF STRATEGIC SPARE PARTS FOR TRANSMISSION SUBSTATION OF 33kV, 132kV, and 275kV CURRENT TRANSFORMER TO SESB CENTRAL STORE, KOTA KINABALU'. No value printed; instrument-transformer spares relevant to field instrumentation but no award or price.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### SESB Tender T.9459 - fibre optic cable (ADSS and OPUG) repair and maintenance schedule rate (sesb-tender-t-9459-fibre-optic-cable-adss-and-opug-repai)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 SESB page read 25 Nov 2026; utility communication carrier network referencing ADSS and OPUG cable; no schedule rates printed.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### SESB Tender T.9459 - schedule rate for repair and maintenance of Sabah Electricity's fibre optic cable (ADSS and OPUG) (sesb-tender-t-9459-schedule-rate-for-repair-and-maintena)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 SESB page read 25 Nov 2026; fee 150.00; bidders CIDB G2-G7 ME/CE with E07/E08/CE31 or PUKONSA Classes A-D, Head VIII Sub 1/2. 'OPUG' spelling preserved as printed in the tender title. No schedule rates, lengths or award value printed.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### SESB Tender T.9467 - replacement of obsolete SCADA system at selected 33/11 kV distribution substations (Package A: PPU Manikar, Package B:  (sesb-tender-t-9467-replacement-of-obsolete-scada-system)
-Status: **operating** | Country: Malaysia (Sabah, including Labuan briefing)
+Status: **operating** | Country: Malaysia
 SESB page read 25 Nov 2026: fee 150.00; CIDB G4-G7 ME with E03/E04/E05/E24 or PUKONSA Classes A/B/C, Head VII Sub 1,2,10(a),10(b). Three named, located 33/11 kV packages. No quantities, vendor or award value printed.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### SESB Tender T.9468 - supply and delivery of 1PH NCM 7-digit and 3PH NCM 8-digit energy meters to SESB Central Store, Kota Kinabalu (sesb-tender-t-9468-supply-and-delivery-of-1ph-ncm-7-digi)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 SESB page read 25 Nov 2026. Tender fee printed as 175.00. Registered bidders under PUKONSA 200100/200200/200300/200399 or PMS/KKM 130201/130202/120299/140101/140102/140199/140301/140302/140399. No quantities, unit rates or award value printed.
 Technologies: pwr-geg-plant-wbs-supply-chain
 
@@ -2753,28 +2650,28 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: HVAC System Package
 
 ### Shell offshore platform drone inspections (civ-shell-offshore-platform-drone-inspections)
-Status: **operating** | Country: global
+Status: **operating** | Country: Global
 Flyability/CAN case study; rope-access inspections that took a day now accomplished in minutes
 Technologies: civ-floating-structures-fpso
 
 ### Shell OGP Project, Bintulu, Sarawak (shell-ogp-project-bintulu-sarawak)
-Status: **operating** | Country: Malaysia (Sarawak)
+Status: **operating** | Country: Malaysia
 JML scope: steel structure/equipment erection, piping and painting for process area and boiler package; industrial plant; client Samsung Engineering (Malaysia) Sdn Bhd.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Building (C&S)
 
 ### Shell Prelude FLNG — 7 offshore footless marine loading arms (4 LNG, 3 LPG) (civ-shell-prelude-flng-7-offshore-footless-marine-loading-arms-4-lng-3-lpg)
-Status: **operating** | Country: Australia (offshore) / Korea
+Status: **operating** | Country: Australia
 FMC Technologies contract with Technip France for Technip Samsung Consortium; designed/manufactured in Sens, France; Prelude built at Samsung Heavy Industries, Geoje, Korea; 488 m LOA, ~600,000 tonnes fully loaded, moored >200 km from land.
 Technologies: civ-floating-structures-fpso
 
 ### Shell Prelude FLNG — offshore loading and mooring interface (civ-shell-prelude-flng-offshore-loading-and-mooring-interface)
-Status: **operating** | Country: Australia (offshore) / Korea (build)
+Status: **operating** | Country: Australia
 TechnipFMC/FMC supplied seven offshore footless marine loading arms (4 LNG, 3 LPG) to Shell Prelude FLNG built by Samsung Heavy Industries, Geoje, Korea (search-verified press-release snippet).
 Technologies: civ-floating-structures-fpso
 
 ### Sibiyu 132/33 kV GIS Substation (sibiyu-132-33-kv-gis-substation)
-Status: **operating** | Country: Malaysia (Sarawak)
+Status: **operating** | Country: Malaysia
 PESTEC reference: design, engineering, supply, erect and commissioning, Contract PLS-150129; client Sarawak Energy Berhad.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: SESB_132kV Switchgear Room (reinforced concrete 10.8x35x13.2 + 10.8 x26x7.5)
@@ -2785,7 +2682,7 @@ Pestech Sdn Bhd contract from Syarikat Sesco Bhd (Sarawak Energy unit), RM57.95 
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Singapore/Malaysia tank construction service footprint (civ-singapore-malaysia-tank-construction-service-footprint)
-Status: **operating** | Country: Singapore, Malaysia
+Status: **operating** | Country: Singapore
 L-Vision Engineering delivers API 650 construction, fabrication and field erection for storage terminals and process plants in Singapore, Malaysia and Southeast Asia (page actually read).
 Technologies: civ-floating-structures-fpso
 
@@ -2795,17 +2692,10 @@ Regas Terminal (Petronas Gas) awarded KAB Energy Holdings EPCC contract worth RM
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### Sipitang 52 MW gas-engine power plant (Everllence / FLNG host) (sipitang-52-mw-gas-engine-power-plant-everllence-flng-host)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 Seven Everllence 20V35/44G gas engines, potential output more than 70 MW, serving a 52 MW plant for an FLNG extraction platform; KAB Energy Holdings is named as EPC for the Labuan project; press release dated 4 December 2025.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Equipment, Mech, Elec, C&I; Equipment, Mech, Elec, C&I
-
-### Sipitang FLNG dedicated power plant, Sabah (ge-sipitang-flng-dedicated-power-plant-sabah)
-Status: **operating** | Country: Malaysia
-Decentralised sole electricity supply to a nearshore FLNG terminal; 10-year LTSA with 52,000 operating hours spare-parts structure; engines reach full load in under three minutes and cope with rapid load changes. page_read:true (MAN ES press release; company now Everllence). LTSA detail from Everllence Oct 2026 release (search-verified).
-Technologies: pwr-gas-engines
-Capacity: power generation: 52.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### Sipitang FLNG dedicated power plant, Sabah (sipitang-flng-dedicated-power-plant-sabah)
 Status: **operating** | Country: Malaysia
@@ -2815,7 +2705,7 @@ Capacity: power generation: 52.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### Spiritwood Station CFB CHP plant (spiritwood-station-cfb-chp)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 Approximately 56 MW net electricity plus process steam for an adjacent malt plant, using a B&W internal-recirculation circulating fluidized bed boiler.
 Technologies: pwr-cogeneration-chp, pwr-gas-fired-boilers
 Capacity: net power generation: 56 MW
@@ -2827,13 +2717,13 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: GEG (7 units); GEG (7 units); GEG (7 units)
 
 ### Sultan Ibrahim Power Plant, Track 4A (sultan-ibrahim-power-plant-track-4a)
-Status: **operating** | Country: MY
+Status: **operating** | Country: Malaysia
 1,440 MW combined-cycle plant with two GE Vernova 9HA.02 gas turbines, STF-D650 steam turbines, W88 generators and two once-through HRSGs; POWER magazine 2021 Plant of the Year.
 Technologies: pwr-combined-cycle-hrsg, pwr-heavy-duty-gas-turbines, pwr-gas-fired-boilers
 Capacity: net plant power generation: 1440 MW
 
 ### Sunny Bangchak solar plant, Thailand (sunny-bangchak-solar-plant-thailand)
-Status: **operating** | Country: TH
+Status: **operating** | Country: Thailand
 44 MW silicon PV, Southeast Asia's largest silicon photovoltaic plant at grid connection (27 Sep 2012)
 Technologies: pwr-crystalline-silicon-pv
 
@@ -2843,7 +2733,7 @@ Bastion Systems news page read 25 Nov 2026: 'Bastion also awarded 2 years mainte
 Technologies: pwr-geg-plant-wbs-supply-chain
 
 ### T-Point 2 validation plant with Takasago Hydrogen Park, Japan (Mitsubishi Power) (t-point-2-validation-plant-with-takasago-hydrogen-park-japan-mitsubishi)
-Status: **operating** | Country: JP
+Status: **operating** | Country: Japan
 JAC advanced-class gas turbine validated in commercial configuration; world's first grid-connected 30% hydrogen co-firing demonstration (Nov 2023); Takasago Hydrogen Park supplies on-site hydrogen across the value chain
 Technologies: pwr-hydrogen-ammonia-turbines
 
@@ -2853,27 +2743,20 @@ Ampelmann signed two E1000 systems in May 2024; each compensates waves up to 4.5
 Technologies: civ-floating-structures-fpso
 
 ### Tenom Pangi hydro power station - generator step-up transformer replacement (tenom-pangi-hydro-power-station-generator-step-up-transfor)
-Status: **operating** | Country: Malaysia (Sabah)
+Status: **operating** | Country: Malaysia
 Deltaspec portfolio item 17: one 30 MVA 11/132 kV generator transformer; client TNB REMACO / SESB. Portfolio also lists rehabilitation/upgrading of the 132 kV Tenom Pangi hydro power station (item 5).
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: MV Switchgear Room (reinforced concrete 16.5x9.9x5.3)
 
-### Texas off-grid data-centre plant (Wärtsilä 50SG, 790 MW) (ge-texas-off-grid-data-centre-plant-w-rtsil-50sg-790-mw)
-Status: **operating** | Country: USA (non-APAC comparator)
-Heat rate approx. 6,800 Btu/kWh (approx. 50% efficiency) as stated; natural gas; full capacity at temperatures exceeding 100 F (~38 C). page_read:false - WebSearch result marked search-verified; direct page not fetched this session
-Technologies: pwr-gas-engines
-Capacity: power generation: 790.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
-
 ### Texas off-grid data-centre plant (Wärtsilä 50SG, 790 MW) (texas-off-grid-data-centre-plant-w-rtsil-50sg-790-mw)
-Status: **operating** | Country: USA (non-APAC comparator)
+Status: **operating** | Country: United States
 Heat rate approx. 6,800 Btu/kWh (approx. 50% efficiency) as stated; natural gas; full capacity at temperatures exceeding 100 F (~38 C). page_read:false - WebSearch result marked search-verified; direct page not fetched this session
 Technologies: pwr-gas-engines
 Capacity: power generation: 790.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### Three LM6000PC units (three-lm6000pc-units)
-Status: **operating** | Country: not stated
+Status: **operating** | Country: XX
 Prismecs delivered project scope; location and date not printed in article published 11 February 2024.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Lube Oil Tank System Package; Lube Oil Tank System Package; Lube Oil Tank System Package
@@ -2885,7 +2768,7 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: GEG (7 units); GEG (7 units); GEG (7 units)
 
 ### TMP2 Project (WWT), Sarawak (tmp2-project-wwt-sarawak)
-Status: **operating** | Country: Malaysia (Sarawak)
+Status: **operating** | Country: Malaysia
 JML scope: civil, building works and mechanical erection; industrial plant; client Kobelco Eco-Solutions (Malaysia) Sdn Bhd.
 Technologies: pwr-geg-plant-wbs-supply-chain
 Recorded gaps: Fire/ Service Water Pump House (upper steel 9x28x6)
@@ -2937,7 +2820,7 @@ Geothermal ORC plant in Croatia; two figures circulate (17.5 MWe gross per the s
 Technologies: pwr-modular-orc-units
 
 ### Virgin Voyages cruise ships, HeatPower 150 (virgin-voyages-cruise-ships-heatpower-150)
-Status: **operating** | Country: multi-country operation
+Status: **operating** | Country: XX
 900 kW per vessel (six units)
 Technologies: pwr-modular-orc-units
 
@@ -2947,7 +2830,7 @@ scour protection at 108 turbines; Norwegian rock shipped via Holyhead
 Technologies: civ-floating-structures-fpso
 
 ### World's first liquefied CO2 marine loading arm (civ-world-s-first-liquefied-co2-marine-loading-arm)
-Status: **operating** | Country: France/global
+Status: **operating** | Country: France
 Technip Energies states CO2Connect by T.EN is 'the world's first liquefied marine loading arm, designed to transfer CO2 from the point of capture to destination for utilization or storage'
 Technologies: civ-floating-structures-fpso
 
@@ -2967,17 +2850,17 @@ Technologies: pwr-powerships-power-barges
 Recorded gaps: project capacity
 
 ### Fervo Energy geothermal order (fervo-energy-geothermal-order)
-Status: **proposed** | Country: USA
+Status: **proposed** | Country: United States
 300 MWe (largest project named)
 Technologies: pwr-modular-orc-units
 
 ### JERA Hekinan Thermal Power Station Unit 4 ammonia co-firing demonstration, Aichi, Japan (with IHI) (jera-hekinan-thermal-power-station-unit-4-ammonia-co-firing-demonstratio)
-Status: **proposed** | Country: JP
+Status: **proposed** | Country: Japan
 1 GW coal unit; world's first large-scale demonstration of 20% (by heating value) fuel-ammonia substitution; three-month trial concluded June 2024 with positive results
 Technologies: pwr-ammonia-coal-cofiring
 
 ### Maersk Horsburgh retrofit (maersk-horsburgh-retrofit)
-Status: **proposed** | Country: Denmark (operator)
+Status: **proposed** | Country: Denmark
 150 kW
 Technologies: pwr-modular-orc-units
 
@@ -2992,15 +2875,9 @@ Status: **proposed** | Country: Venezuela
 Technologies: pwr-powerships-power-barges
 
 ### Texas peaking plant for KPUB (texas-peaking-plant-for-kpub)
-Status: **proposed** | Country: USA
+Status: **proposed** | Country: United States
 124 MW
 Technologies: pwr-modular-engine-plants
-
-### Wärtsilä / TGES Japan data-centre power evaluation (ge-w-rtsil-tges-japan-data-centre-power-evaluation)
-Status: **proposed** | Country: Japan
-Framework to jointly evaluate on-site/off-grid gas- or dual-fuel engine power for selected TGES data-centre opportunities in Japan; technical concepts, performance parameters and feasibility. page_read:true; no capacity, engine count or owner-of-final-plant disclosed
-Technologies: pwr-gas-engines
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### Wärtsilä / TGES Japan data-centre power evaluation (w-rtsil-tges-japan-data-centre-power-evaluation)
 Status: **proposed** | Country: Japan
@@ -3015,49 +2892,28 @@ Technologies: pwr-gas-engines
 Capacity: power generation: 300.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
-### Australia's largest reciprocating engine power plant (grid balancing) (ge-australia-s-largest-reciprocating-engine-power-plant-grid-balancing)
-Status: **under-construction** | Country: Australia
-Grid balancing and system security to support wind/solar integration; up to 25 vol-% hydrogen blend currently supported. page_read:true
-Technologies: pwr-gas-engines
-Capacity: power generation: 300.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
-
 ### Concord Group four palm-oil-waste/biogas plants, Malaysia (concord-group-four-palm-oil-waste-biogas-plants-malaysia)
 Status: **under-construction** | Country: Malaysia
 Palm-oil-waste biogas with methane capture; long-term servicing by INNIO; INNIO stated >500 Jenbacher engines operating on biogas and about 1 GW installed in ASEAN at the time. page_read:true
-Technologies: pwr-gas-engines, pwr-biomass-waste-to-energy
-Capacity: power generation: 8.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
-
-### Concord Group four palm-oil-waste/biogas plants, Malaysia (ge-concord-group-four-palm-oil-waste-biogas-plants-malaysia)
-Status: **under-construction** | Country: Malaysia
-Palm-oil-waste biogas with methane capture; long-term servicing by INNIO; INNIO stated >500 Jenbacher engines operating on biogas and about 1 GW installed in ASEAN at the time. page_read:true
-Technologies: pwr-gas-engines, pwr-biomass-waste-to-energy
+Technologies: pwr-biomass-waste-to-energy, pwr-gas-engines
 Capacity: power generation: 8.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### Darlington BWRX-300, Ontario (OPG / GE Hitachi) (darlington-bwrx-300-ontario-opg-ge-hitachi)
-Status: **under-construction** | Country: CA
+Status: **under-construction** | Country: Canada
 300 MWe BWRX-300; OPG received construction approval April 2025 - first grid-scale SMR under construction in a G7 country; CAD 7.7 bn project
 Technologies: pwr-small-modular-reactors
 
 ### Hsinta and Taichung once-through HRSG fleet (hsinta-taichung-ot-hrsg)
-Status: **under-construction** | Country: TW
+Status: **under-construction** | Country: Taiwan
 Ten GE Vernova once-through HRSGs ordered behind 7HA.03 gas turbines; technology win announced September 2020.
 Technologies: pwr-combined-cycle-hrsg, pwr-gas-fired-boilers
 Capacity: once-through HRSGs: 10 units
 
 ### ITER, Cadarache, France (35-nation collaboration) (iter-cadarache-france-35-nation-collaboration)
-Status: **under-construction** | Country: FR
+Status: **under-construction** | Country: France
 tokamak designed for 500 MW fusion power (ten times the input heating); European Council approved EUR 5.61 bn EU funding to 2027 (Feb 2021); first plasma had been expected December 2025 before the 2024 schedule re-baseline added years and about EUR 5 bn; NIF (US) demonstrated fusion ignition December 2022
 Technologies: pwr-fusion
-
-### Moomba power plant extension, South Australia (gas-field electrification) (ge-moomba-power-plant-extension-south-australia-gas-field-electrification)
-Status: **under-construction** | Country: Australia
-Part of infrastructure upgrade replacing compression at seven gas-driven compressor stations with a single centralised electric-driven station; local Moomba field gas supply. page_read:false - WebSearch result marked search-verified; direct page not fetched this session
-Technologies: pwr-gas-engines
-Capacity: power generation: 59.0 MW
-Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### Moomba power plant extension, South Australia (gas-field electrification) (moomba-power-plant-extension-south-australia-gas-field-electrification)
 Status: **under-construction** | Country: Australia
@@ -3067,74 +2923,74 @@ Capacity: power generation: 59.0 MW
 Recorded gaps: Detailed commissioning dates and owner/contractor roles
 
 ### QPM Isaac Power Station aeroderivative units, Queensland (qpm-isaac-power-station-aeroderivative-units-queensland)
-Status: **under-construction** | Country: AU
+Status: **under-construction** | Country: Australia
 two GE Vernova LM6000 aeroderivative gas turbines generating up to 112 MW; delivered 2025
 Technologies: pwr-aeroderivative-turbines
 
 ## REF: Refining
 
 ### CDTaee bio-etherification unit, Hellenic Petroleum Aspropyrgos refinery, Greece (cdtaee-bio-etherification-unit-hellenic-petroleum-aspropyrgos-refinery-g)
-Status: **operating** | Country: GR
+Status: **operating** | Country: Greece
 Lummus CDTaee unit producing bio-ethers (TAEE) from bio-ethanol and isobutylene; start-up announced August 2020
 Technologies: ref-etherification
 
 ### Chevron Salt Lake City refinery ISOALKY unit (chevron-salt-lake-city-refinery-isoalky-unit)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 retrofit of a 4,500 b/d HF alkylation unit in a 58,000 b/d refinery, with capacity increased
 Technologies: ref-alkylation
 
 ### Eni Sannazzaro EST unit (eni-sannazzaro-est-unit)
-Status: **operating** | Country: IT
+Status: **operating** | Country: Italy
 23,000 b/d design
 Technologies: ref-resid-hydrocracking
 
 ### Essar Oil (now Nayara Energy) Vadinar refinery delayed coker, Gujarat (essar-oil-now-nayara-energy-vadinar-refinery-delayed-coker-gujarat)
-Status: **operating** | Country: IN
+Status: **operating** | Country: India
 coker capacity not stated (described as one of the largest in the world); refinery expanded to 20 Mt/yr (405,000 b/d); Lummus technology and heater design
 Technologies: ref-delayed-coking
 
 ### ExxonMobil Singapore crude-cracking steam cracker, Jurong Island (exxonmobil-singapore-crude-cracking-steam-cracker-jurong-island)
-Status: **operating** | Country: SG
+Status: **operating** | Country: Singapore
 1 Mtpa steam cracker
 Technologies: ref-direct-crude-cracking
 
 ### Jamnagar refinery complex, Gujarat, India (Reliance) (jamnagar-refinery-complex-gujarat-india-reliance)
-Status: **operating** | Country: IN
+Status: **operating** | Country: India
 1.24 million bpd combined crude capacity - the world's largest refining complex (first phase 1999, doubled by 2008); Bechtel was the builder
 Technologies: ref-cdu-vdu
 
 ### Jiangsu Xinhai Petrochemicals isomerisation unit (jiangsu-xinhai-petrochemicals-isomerisation-unit)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 isomerate RON above 88, up to 89.2, at 65-105% of design feed
 Technologies: ref-isomerisation
 
 ### Neste Singapore refinery (neste-singapore-refinery)
-Status: **operating** | Country: SG
+Status: **operating** | Country: Singapore
 2.6 Mt/yr renewable products including up to 1 Mt/yr SAF
 Technologies: ref-hefa
 
 ### PETRONAS Pengerang RAPID (PIC), Johor (petronas-pengerang-rapid-pic-johor)
-Status: **operating** | Country: MY
+Status: **operating** | Country: Malaysia
 300 kb/d refinery with 3.3 Mt/yr petrochemical capacity; PETRONAS and Saudi Aramco joint ventures
 Technologies: ref-crude-to-chemicals
 
 ### Porthos CO2 transport and storage, Rotterdam (Pernis refinery is a source) (porthos-co2-transport-and-storage-rotterdam-pernis-refinery-is-a-source)
-Status: **operating** | Country: NL
+Status: **operating** | Country: Netherlands
 2.5 Mtpa
 Technologies: ref-flue-gas-carbon-capture
 
 ### Preem Gothenburg refinery hydrotreater co-processing, Sweden (Preem/Topsoe HydroFlex) (preem-gothenburg-refinery-hydrotreater-co-processing-sweden-preem-topsoe)
-Status: **operating** | Country: SE
+Status: **operating** | Country: Sweden
 6,600 bpd hydrotreater co-processing 85% renewable feedstock (achieved May 2021); first company in the world to produce renewable diesel at refinery scale through co-processing
 Technologies: ref-co-processing
 
 ### Sinopec Hainan Petrochemical (200th UOP CCR Platforming unit) (sinopec-hainan-petrochemical-200th-uop-ccr-platforming-unit)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 not stated; CCR Platforming first commercialised 1971
 Technologies: ref-catalytic-reforming
 
 ### Vadinar refinery delayed coking unit (Essar Oil, now Nayara Energy), Gujarat, India (vadinar-refinery-delayed-coking-unit-essar-oil-now-nayara-energy-gujarat)
-Status: **operating** | Country: IN
+Status: **operating** | Country: India
 delayed coker described as one of the largest in the world (unit capacity not published in the open article); part of the expansion that lifted the refinery from 200,000 to 405,000 bpd (20 Mt/yr) with Nelson complexity 6.1 to 11.8; commissioned by CB&I in 2012 after a 30-month EPC
 Technologies: ref-delayed-coking
 
@@ -3144,23 +3000,23 @@ more than 95 C5/C6 licences in 25 years, over 20 once-through
 Technologies: ref-isomerisation
 
 ### Diamond Green Diesel, Norco, Louisiana (diamond-green-diesel-norco-louisiana)
-Status: **proposed** | Country: US
+Status: **proposed** | Country: United States
 275 million gal/yr, expanding to 675 million gal/yr (Ecofining)
 Technologies: ref-hefa
 
 ### Hengli Petrochemical, Dalian (hengli-petrochemical-dalian)
-Status: **proposed** | Country: CN
+Status: **proposed** | Country: China
 20 Mt/yr crude processing
 Technologies: ref-crude-to-chemicals
 
 ### HS-FCC demonstration plant near Ras Tanura refinery (30 b/d; 5,000 b/d planned at the time) (hs-fcc-demonstration-plant-near-ras-tanura-refinery-30-b-d-5-000-b-d-pla)
-Status: **proposed** | Country: SA
+Status: **proposed** | Country: Saudi Arabia
 30 b/d
 Technologies: ref-petrochemical-integration
 Recorded gaps: confirmed project status
 
 ### LanzaJet Freedom Pines Fuels, Soperton, Georgia (lanzajet-freedom-pines-fuels-soperton-georgia)
-Status: **proposed** | Country: US
+Status: **proposed** | Country: United States
 10 million gal/yr SAF and renewable diesel from ethanol
 Technologies: ref-alcohol-to-jet
 
@@ -3170,19 +3026,19 @@ over 215 FCC/RFCC/MSCC units licensed; over 150 of more than 400 FCC units world
 Technologies: ref-fcc
 
 ### SPEC Energy DMCC refinery, Fujairah, UAE (multiple Honeywell UOP units including Merox) (spec-energy-dmcc-refinery-fujairah-uae-multiple-honeywell-uop-units-incl)
-Status: **under-construction** | Country: AE
+Status: **under-construction** | Country: United Arab Emirates
 refinery project using UOP Merox plus other UOP technologies; UOP provides licensing, design services, catalysts and adsorbents
 Technologies: ref-merox-sweetening
 
 ## UPS: Upstream
 
 ### 16,000 ton jacket offshore support (Ace jacket) (pf-16-000-ton-jacket-offshore-support-ace-jacket)
-Status: **operating** | Country: unspecified
+Status: **operating** | Country: XX
 Orca Offshore provided offshore support for a 16,000 ton jacket (March 2023).
 Technologies: civ-offshore-platform-structures
 
 ### 2,500+ wind turbine foundations (pf-2-500-wind-turbine-foundations)
-Status: **operating** | Country: global
+Status: **operating** | Country: Global
 Acteon/Menck states 2,500+ wind turbine foundations driven with its hammers.
 Technologies: civ-offshore-platform-structures
 
@@ -3203,7 +3059,7 @@ Status: **operating** | Country: Norway
 Technologies: civ-offshore-platform-structures
 
 ### Aasta Hansteen spar and Polarled pipeline (cost-aasta-hansteen-spar-and-polarled-pipeline)
-Status: **operating** | Country: Norway (Norwegian Sea)
+Status: **operating** | Country: Norway
 Truss spar (first spar on the Norwegian continental shelf; 198 m hull, 50 m diameter), polyester moorings | Gas processing topsides; total platform height 339 m; 70,000 t | Hull and topsides built by Hyundai Heavy Industries in South Korea; hull transported on Dockwise Vanguard; upended in fjord near Stord; topsides installed by floatover; towed vertically 300 km to field | Technip (spar hull design); CB&I (topsides design); Hyundai Heavy Industries (fabrication) | 1,300 m; moorings in ~1,200 m | 55.6 billion Sm3 gas and 0.6 million Sm3 condensate (353 MMboe) including Snefrid North; 144,000 boe/d plateau total project cost (Aasta Hansteen and Polarled): 37.5 NOK billion (Operator-stated project cost, explicitly given as '2018 value'; covers Aasta Hansteen field development together with the 482 km Polarled pi) Truss spar (first spar on the Norwegian continental shelf; 198 m hull, 50 m diameter), polyester moorings | Gas processing topsides; total platform height 339 m; 70,000 t | Hull and topsides built by Hyundai Heavy Industries in South Korea; hull transported on Dockwise Vanguard; upended in fjord near Stord; topsides installed by floatover; towed vertically 300 km to field | 
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -3214,7 +3070,7 @@ Three WHCPs delivered and accepted March 2024; hydraulic control unit plus PLC l
 Technologies: ups-subsea-production-systems
 
 ### Ain Sifni early production facility (ain-sifni-early-production-facility)
-Status: **operating** | Country: Iraq (Kurdistan Region)
+Status: **operating** | Country: Iraq
 SPEC scope included utility systems (including chemical injection) alongside process equipment (page read).
 
 ### Ain Sifni EPF, Kurdistan Region of Iraq (wh-ain-sifni-epf-kurdistan-region-of-iraq)
@@ -3313,7 +3169,7 @@ First prestressed concrete barge, 43 m, 1974
 Technologies: civ-offshore-platform-structures
 
 ### Argyll FPF (pf-argyll-fpf)
-Status: **operating** | Country: UK
+Status: **operating** | Country: United Kingdom
 First semi-submersible floating production platform, converted 1975
 Technologies: civ-offshore-platform-structures
 
@@ -3360,12 +3216,12 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Dollar-year basis for USD contract figures; Kraken RM4.6b and Angola RM9.5b contract USD equivalents
 
 ### Asgard subsea gas compression, Norwegian Sea (asgard-subsea-gas-compression-norwegian-sea)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 world's first subsea gas compression facility; on stream 17 Sep 2015; phase 2 started 2025 (first module replaced 2023, second installed at 270 m); recovery from Mikkel and Midgard rising to 90%, about 306 million boe additional, about NOK 175 bn added value
 Technologies: ups-subsea-gas-compression
 
 ### Asia Pacific high-pressure gas well HWO intervention (wh-asia-pacific-high-pressure-gas-well-hwo-intervention)
-Status: **operating** | Country: Asia Pacific (country not named)
+Status: **operating** | Country: XX
 460K HWO/snubbing unit on unmanned platform supported by tender vessels; slip-and-shear BOP stack; recovered 2-inch CT string stuck at 3,865 m; reported up to 20% production uplift.
 Technologies: ups-subsea-production-systems
 
@@ -3376,7 +3232,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: capital cost and production capacity; verification of 89%/95% allegations
 
 ### Auger (Shell) (pf-auger-shell)
-Status: **operating** | Country: USA GOM
+Status: **operating** | Country: United States
 12,700 t topsides, 2,860 ft water depth, first GOM TLP with drilling rig and full production facilities
 Technologies: civ-offshore-platform-structures
 
@@ -3393,13 +3249,13 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Individual WHP weights; Full development outcome; Incidents
 
 ### Balai Cluster Development (balai-cluster-development)
-Status: **operating** | Country: Malaysia (Bintulu, Sarawak)
+Status: **operating** | Country: Malaysia
 EPCIC of four WHPs at Balai, Bentara, Spaoh and West Acis fields; guyed caissons, anchor piles and platforms.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Balai cluster contract value
 
 ### Balai Cluster fields (balai-cluster-fields)
-Status: **operating** | Country: Malaysia (offshore Bintulu, Sarawak)
+Status: **operating** | Country: Malaysia
 DIALOG's 2011 upstream entry per Annual Report 2026; Balai/Bentara/Spaoh/West Acis WHPs built by Tarpon 2011-2012 as a separate item.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Salbiah water depth, WHP design and contract value; Decommissioning / abandonment year for BJC fields
@@ -3411,12 +3267,12 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Named-asset WHP availability/failure rates; Unit capex of conductor-supported WHPs; ZEEPod patent grant date
 
 ### Baldpate GB 260 (pf-baldpate-gb-260)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 12 skirt piles through 84 in sleeves, ~430 ft penetration
 Technologies: civ-offshore-platform-structures
 
 ### Balingian PSC (Bayan, D18, D28, Temana) (balingian-psc-bayan-d18-d28-temana)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 90% PI proposed acquisition; 33.7 kboepd 2025 net PI; crude exported via Bintulu Crude Oil Terminal, gas processed at Bayan MOPU.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Balingian/D35 field-specific WHP capex; Completion of EnQuest acquisition
@@ -3428,13 +3284,13 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Water depth; Capex / contract values; First oil / FID
 
 ### Baram Junior Cluster SFA PSC (baram-junior-cluster-sfa-psc)
-Status: **operating** | Country: Malaysia (offshore Miri, Sarawak)
+Status: **operating** | Country: Malaysia
 DIALOG Resources 70%, PSEP 30%; operatorship DIALOG; SFA PSC to 2037; resource assessment and pre-development reported in Annual Report 2024/2025.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Salbiah water depth, WHP design and contract value; Decommissioning / abandonment year for BJC fields
 
 ### Barossa FPSO / FPSO seawater injection systems (barossa-fpso-fpso-seawater-injection-systems)
-Status: **operating** | Country: Multiple
+Status: **operating** | Country: XX
 Valve Magazine / Baker Hughes article (search extracts) describes overboard dump valves as part of FPSO seawater injection systems; no figures asserted from unread PDFs.
 
 ### Barossa LNG Project (sys-barossa-lng-project)
@@ -3443,18 +3299,18 @@ capacity: ~3.4 Mtpa LNG; 25-year production life; $3.6bn (A$4.98bn) FID | status
 Technologies: ups-subsea-production-systems
 
 ### Bayan Oilfield Services Contract (bayan-oilfield-services-contract)
-Status: **operating** | Country: Malaysia (offshore Bintulu, Sarawak)
+Status: **operating** | Country: Malaysia
 DIALOG Bayan Petroleum Sdn Bhd is OSC contractor to PCSB for recoverable-reserve enhancement at Bayan field.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Balingian/D35 field-specific WHP capex; Completion of EnQuest acquisition
 
 ### Bayu Undan (pf-bayu-undan)
-Status: **operating** | Country: Australia (Timor Sea)
+Status: **operating** | Country: Australia
 jacket opening sized for Dockwise floatover vessel
 Technologies: civ-offshore-platform-structures
 
 ### Bayu-Undan Gas Field (sys-bayu-undan-gas-field)
-Status: **operating** | Country: Timor Sea (Australia / Timor-Leste zone)
+Status: **operating** | Country: Australia
 capacity: 250-400 million bbl liquids + 3.4 tcf gas; 115,000 bpd condensate and LPG (Phase I); 3.24 Mtpa LNG (Phase II) | status: Operating/phased: Phase I Apr 2004, Phase II Feb 2006, Phase III Stage 1 Apr 2015 | dates: ['1995 Bayu and Undan discoveries', 'Apr 2004 Phase I production', 'Feb 2006 Phase II production', 'Apr 2015 Phase III Stage 1 first gas'] | location: 500 km offshore Darwin, 250 km south of East Timor; blocks 91-12 and 91-13; 80 m water depth
 Technologies: ups-subsea-production-systems
 
@@ -3486,12 +3342,12 @@ Status: **operating** | Country: Azerbaijan
 Technologies: civ-offshore-platform-structures
 
 ### Big Foot (pf-big-foot)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Deepest ETLP 1,580 m
 Technologies: civ-offshore-platform-structures
 
 ### Big Foot ETLP (pf-big-foot-etlp)
-Status: **operating** | Country: USA (Gulf of Mexico)
+Status: **operating** | Country: United States
 Deepest ETLP at 1,580 m (2018).
 Technologies: civ-offshore-platform-structures
 
@@ -3531,7 +3387,7 @@ Status: **operating** | Country: Malaysia
 Technologies: ups-subsea-production-systems
 
 ### Bokor Phase 3 redevelopment (bokor-phase-3-redevelopment)
-Status: **operating** | Country: Malaysia (Baram Delta, offshore Sarawak)
+Status: **operating** | Country: Malaysia
 Three new WHPs and new CPP under Baram Delta EOR; operator PCSB with Sarawak Shell.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Bokor three-WHP EPCIC value; Dollar year of $226.7m
@@ -3566,7 +3422,7 @@ Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
 
 ### Borkum Riffgrund / Hornsea / Aberdeen Bay (pf-borkum-riffgrund-hornsea-aberdeen-bay)
-Status: **operating** | Country: Germany/UK
+Status: **operating** | Country: Germany
 suction bucket support structures for offshore wind
 Technologies: civ-offshore-platform-structures
 
@@ -3576,17 +3432,17 @@ Converter platform delivered to He Dreiht wind farm 2025.
 Technologies: civ-offshore-platform-structures
 
 ### Brent Alpha jacket removal (pf-brent-alpha-jacket-removal)
-Status: **operating** | Country: UK North Sea
+Status: **operating** | Country: United Kingdom
 10,100 t jacket removed by Sleipnir in 2020 — Heerema states world record for largest single-lift jacket removal.
 Technologies: civ-offshore-platform-structures
 
 ### Brent Charlie topsides removal (pf-brent-charlie-topsides-removal)
-Status: **operating** | Country: UK North Sea
+Status: **operating** | Country: United Kingdom
 31,000 t removed in July 2024 by Pioneering Spirit, described as heaviest offshore lift ever performed.
 Technologies: civ-offshore-platform-structures
 
 ### Brent Delta / Brent Bravo / Brent Charlie removals (pf-brent-delta-brent-bravo-brent-charlie-removals)
-Status: **operating** | Country: UK North Sea
+Status: **operating** | Country: United Kingdom
 Pioneering Spirit removed 24,200 t Brent Delta (2017), 25,000 t Brent Bravo (2019), 31,000 t Brent Charlie (2024, described as heaviest offshore lift ever performed).
 Technologies: civ-offshore-platform-structures
 
@@ -3595,7 +3451,7 @@ Status: **operating** | Country: United States
 First TEMPSC, 1968, manufactured in Beverly Hills, California; single hook, 28-passenger spherical capsule; USCG approval led to IMO SOLAS amendment.
 
 ### Bullwinkle jacket (pf-bullwinkle-jacket)
-Status: **operating** | Country: USA (Gulf of Mexico)
+Status: **operating** | Country: United States
 47,000 t jacket launched in 412 m water depth, Shell 1988; cited as largest jacket launched in the article.
 Technologies: civ-offshore-platform-structures
 
@@ -3617,7 +3473,7 @@ World's largest offshore power generation per Siemens Energy; 5 x SGT-750 combin
 Technologies: ups-subsea-production-systems
 
 ### BW Pioneer (pf-bw-pioneer)
-Status: **operating** | Country: USA (converted Malaysia)
+Status: **operating** | Country: United States
 2,600 m water depth, 80,000 bbl/d, disconnectable turret
 Technologies: civ-offshore-platform-structures
 
@@ -3680,7 +3536,7 @@ Scientific drillship, 7 km below seabed capability
 Technologies: civ-offshore-platform-structures
 
 ### Clair Ridge low-salinity waterflood project, west of Shetland (clair-ridge-low-salinity-waterflood-project-west-of-shetland)
-Status: **operating** | Country: GB
+Status: **operating** | Country: United Kingdom
 USD 4.5 bn development targeting 640 million boe over about 40 years; world-first commercial low-salinity (LoSal) water injection EOR; first oil 23 Nov 2018
 Technologies: ups-waterflood-low-salinity
 
@@ -3729,7 +3585,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: project capital cost; water depth and hull dimensions; EPC/conversion yard
 
 ### Coulomb to NaKika (pf-coulomb-to-nakika)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 2,307 m subsea tieback, 2004
 Technologies: civ-offshore-platform-structures
 
@@ -3745,7 +3601,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Individual unit specifications; Contract value and charter terms
 
 ### D18 Phase 2 (d18-phase-2)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 OceanMight for PCSB, 35 m water, eighth 2H conductor-supported installation.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Contract values for D28/D18/Tanjong Baram
@@ -3756,7 +3612,7 @@ D18 Phase 2 installed in 35 m water depth for OceanMight on behalf of PETRONAS C
 Technologies: ups-subsea-production-systems
 
 ### D28 Phase 1 (d28-phase-1)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 PETRONAS Carigali-operated field, OceanMight fabricator, 35 m water.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Contract values for D28/D18/Tanjong Baram
@@ -3773,13 +3629,13 @@ Status: **operating** | Country: Malaysia
 Technologies: ups-subsea-production-systems
 
 ### D35-D21-J4 PSC (d35-d21-j4-psc)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 50% PI proposed acquisition; DIALOG Resources 20% participating interest per DIALOG upstream page; operator PCSB.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Balingian/D35 field-specific WHP capex; Completion of EnQuest acquisition
 
 ### Daqing oilfield polymer flood (daqing-oilfield-polymer-flood)
-Status: **operating** | Country: CN
+Status: **operating** | Country: China
 average incremental recovery about 11% over waterflooding across tested blocks
 Technologies: ups-chemical-eor
 
@@ -3790,7 +3646,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Named FPSO decommissioning contract values; Total Rosebank Knarr upgrade value
 
 ### Deep-draft semisubmersible FPU concepts (pf-deep-draft-semisubmersible-fpu-concepts)
-Status: **operating** | Country: various
+Status: **operating** | Country: XX
 authors compare 20,000 t crane floatover, heavy-lift derrick barge, jacking system, Kiewit Heavy Lift Device and multiple modular lifts
 Technologies: civ-offshore-platform-structures
 
@@ -3812,7 +3668,7 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Purchase-price allocation to the Tarpon patent/IP
 
 ### Diana (pf-diana)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 30 m high × 6.5 m diameter suction anchors at ~1,500 m water depth, 1999
 Technologies: civ-offshore-platform-structures
 
@@ -3822,7 +3678,7 @@ SPEC horizontal three-phase separator skid reference, 2015.
 Technologies: ups-subsea-production-systems
 
 ### DolWin Kappa converter station (pf-dolwin-kappa-converter-station)
-Status: **operating** | Country: Germany (North Sea)
+Status: **operating** | Country: Germany
 900 MW offshore converter station transport and installation, 2022.
 Technologies: civ-offshore-platform-structures
 
@@ -3842,7 +3698,7 @@ Condeep monotower concrete platform at 251 m, installed 1993
 Technologies: civ-offshore-platform-structures
 
 ### Duyong Field (duyong-field)
-Status: **operating** | Country: Malaysia (offshore Terengganu, Peninsular Malaysia)
+Status: **operating** | Country: Malaysia
 Processing hub CPP with GCP, DDP-B, FTP, LQ; remote drilling platforms DDP-A and DDP-C; Sotong Collector Platform-A.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Conflicting first-gas month (April vs December 1984); Duyong decommission year; 2025 CCS permit primary page
@@ -3859,7 +3715,7 @@ Three horizontal trees, four-slot steel subsea template with integrated manifold
 Technologies: ups-subsea-production-systems
 
 ### Eagle Ford Shale (Ensign Natural Resources) (eagle-ford-shale-ensign-natural-resources)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Vx Spectra MPFM case study cited on SLB page
 
 ### Egina field, OML 130 / PML 2/3/4 (egina-field-oml-130-pml-2-3-4)
@@ -3879,21 +3735,21 @@ capacity: ~560,000 bpd oil piped 354 km to Teesside; ~2 bcfd gas piped 440 km to
 Technologies: ups-subsea-production-systems
 
 ### Enefit shale-oil plants (Eesti Energia), Estonia (enefit-shale-oil-plants-eesti-energia-estonia)
-Status: **operating** | Country: EE
+Status: **operating** | Country: Estonia
 group shale-oil production 475,000 t in 2023 (including the Enefit 280-2 oil plant), up 11.9% on 2022; record 411,000 t in 2018
 Technologies: ups-oil-shale-retorting
 
 ### Equinor Fram Sør all-electric subsea development (North Sea, tieback to Troll C) (equinor-fram-s-r-all-electric-subsea-development-north-sea-tieback-to-tr)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 116 mmboe gross recoverable; four templates with 12 all-electric trees (SLB OneSubsea)
 Technologies: ups-all-electric-subsea
 
 ### Equinor patent example - unmanned WHP/UPP field development (equinor-patent-example-unmanned-whp-upp-field-development)
-Status: **operating** | Country: not stated
+Status: **operating** | Country: XX
 Six-slot subsea production system 12 km from UWP/UPP site; 34 km from tie-in to host; water depth 100-110 m; UPS-fed ventilation, F&G, gas-supply control and communications during black start.
 
 ### Espoir Ivorien (espoir-ivorien)
-Status: **operating** | Country: Ivory Coast
+Status: **operating** | Country: Côte d'Ivoire
 Espoir field, CNR; 2002-2017 contract; sold to CNR in 2023.
 Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Contract values for Catcher, Prosafe and individual FPSO charters; Dollar-year basis for APL USD 500 million
@@ -3904,12 +3760,12 @@ Status: **operating** | Country: Norway
 Technologies: civ-offshore-platform-structures
 
 ### First SPM facility (wh-first-spm-facility)
-Status: **operating** | Country: Malaysia/SEA
+Status: **operating** | Country: Malaysia
 1959 Shell Malaysia CALM Type Gusto in 48 ft water depth, concept developed by Esso, first SPM facility
 Technologies: ups-subsea-production-systems
 
 ### FLNG Gimi / Greater Tortue Ahmeyim (flng-gimi-greater-tortue-ahmeyim)
-Status: **operating** | Country: Mauritania and Senegal
+Status: **operating** | Country: Mauritania
 Converted FLNG; Golar reports asset under development of USD 1.34bn and USD 630m debt drawn at 30 Sep 2023.
 Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Unit cost of Eni Tango FLNG acquired from Exmar in 2022; Per-unit newbuild FLNG EPC price for Wison 3.5 mtpa Congo FLNG
@@ -3921,7 +3777,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: First-oil date detail; Lease terms; Incidents
 
 ### Forties Unity (forties-unity)
-Status: **operating** | Country: United Kingdom (North Sea)
+Status: **operating** | Country: United Kingdom
 Named example of a normally unmanned installation with a helipad; not a Malaysian asset.
 
 ### FPSO Agogo (fpso-agogo)
@@ -3954,7 +3810,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: FPSO charter contract values 2006-2026; SOFEC acquisition price (2006)
 
 ### FPSO Kikeh (Kikeh field, offshore Sabah) (fpso-kikeh-kikeh-field-offshore-sabah)
-Status: **operating** | Country: MY
+Status: **operating** | Country: Malaysia
 120,000 bopd process capacity; water depth about 1,300 m; first deepwater FPSO in Malaysia and Asia
 Technologies: ups-fpso-floating-production
 
@@ -4027,7 +3883,7 @@ Status: **operating** | Country: Malaysia
 Minimal-facility wellhead platform fully powered by solar energy; first gas May 2020.
 
 ### Gorgon Gas Project (cost-gorgon-gas-project)
-Status: **operating** | Country: Australia (Barrow Island, Western Australia)
+Status: **operating** | Country: Australia
 Subsea gas-gathering infrastructure and pipelines to onshore; no offshore production platform for the main fields | Onshore LNG plant (three 5.2 Mt/y trains) and domestic gas plant on Barrow Island | Subsea wells and gathering pipelines to Barrow Island; 2,100 m jetty for LNG/condensate export | Kellogg Joint Venture (Chevron downstream facilities, incl. Clough); JGC | ~200 m (Gorgon field); 1,300 m (Jansz-Io) | 15.6 Mt/y LNG; 300 TJ/d domestic gas analyst/media estimate of total investment: 11 AUD billion (Estimated total project cost, as stated with year by the source) analyst/media estimate of total investment: 16 AUD billion (Estimated total project cost; source cites Sydney Morning Herald 4 September 2007) analyst/media estimate of total investment: 50 AUD billion (Estimated total project cost reported in March/August 2009; source cites The Australian 19 August 2009) analyst/media estimate of total investment: 43 AUD billion (Alternative 2009 cost estimate (September 2009)) analyst/media estimate of total investment: 53 AUD billion Subsea gas-gathering infrastructure and pipelines to onshore; no offshore production platform for the main fields | Onshore LNG plant (three 5.2 Mt
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -4077,7 +3933,7 @@ capacity: FPS processing capacity 150,000 bbl/d oil; average production expected
 Technologies: ups-subsea-production-systems
 
 ### Gumusut-Kakap unitised development, Blocks J/K (gumusut-kakap-unitised-development-blocks-j-k)
-Status: **operating** | Country: Malaysia / Brunei
+Status: **operating** | Country: Malaysia
 Joint development operated by Sabah Shell with ConocoPhillips, PETRONAS Carigali, Murphy, Brunei Contractors, PTTEP and Pertamina.
 Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: 25-year lease contract value; Capacity basis discrepancy; Incidents
@@ -4106,7 +3962,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: verified 2022 Sagar Samrat jack-up-to-MOPU conversion figures; Ocean Legend MOPU figures verified by page read
 
 ### Haynesville Shale HPHT sour gas well test, Texas (wh-haynesville-shale-hpht-sour-gas-well-test-texas)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 SLB 42 in 1440 psi NACE separator in 15K psi package with zero NPT; search-verified case study.
 Technologies: ups-subsea-production-systems
 
@@ -4131,7 +3987,7 @@ Status: **operating** | Country: Canada
 Technologies: civ-offshore-platform-structures
 
 ### Hibernia oil field platform (cost-hibernia-oil-field-platform)
-Status: **operating** | Country: Canada (Jeanne d'Arc Basin, offshore Newfoundland)
+Status: **operating** | Country: Canada
 Concrete gravity-base structure (GBS), 600,000 t, with 1.3 million bbl storage | 37,000 t integrated topsides (five super-modules, drilling modules); shuttle-tanker loading | GBS built at Bull Arm; topsides mated over partially submerged GBS; towed to field; 450,000 t solid ballast added | Nodeco (GBS design); Doris Development Canada (detailed design); HMDC | 80 m | Topsides design 150,000 bpd; recoverable reserves ~704-1,200 million bbl total development investment to date: USD 5.8 — dollar year not stated (Total investment in Hibernia development 'by that time' (January 2007), as stated by Offshore Technology) Concrete gravity-base structure (GBS), 600,000 t, with 1.3 million bbl storage | 37,000 t integrated topsides (five super-modules, drilling modules); shuttle-tanker loading | GBS built at Bull Arm; topsides mated over partially submerged GBS; towed to field; 450,000 t solid ballast added | Nodeco (GBS design); Doris Development Canada (detailed design); HMDC | 80 m | Topsides design 150,000 bpd; recoverable reserves ~704-1,200 million bbl total development investment to date: USD 5.8 — dollar year not stated (Total investment in Hibernia development 'by that time' (January
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -4142,22 +3998,22 @@ Status: **operating** | Country: Norway
 Technologies: civ-offshore-platform-structures
 
 ### Huldra DEH pipeline (North Sea) (huldra-deh-pipeline-north-sea)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 16 km DEH piggybacked pipeline; activated about 60 times since commissioning in May 2002 — first commercial DEH use in the source
 Technologies: ups-direct-electrical-heating-tiebacks
 
 ### Hutton (pf-hutton)
-Status: **operating** | Country: UK
+Status: **operating** | Country: United Kingdom
 World's first TLP, 1984, 16 tension legs
 Technologies: civ-offshore-platform-structures
 
 ### Hutton (Conoco) (pf-hutton-conoco)
-Status: **operating** | Country: UK North Sea
+Status: **operating** | Country: United Kingdom
 first TLP, 1984; 20,000 Te integrated topsides fabricated at Ardersier
 Technologies: civ-offshore-platform-structures
 
 ### Hutton TLP (pf-hutton-tlp)
-Status: **operating** | Country: UK North Sea
+Status: **operating** | Country: United Kingdom
 First TLP, Conoco, early 1980s; 16 tension legs; hull/deck mated in Moray Firth 1984.
 Technologies: civ-offshore-platform-structures
 
@@ -4167,7 +4023,7 @@ Trelleborg lists offshore wind HVDC as an LMU application; Wikipedia HVDC pages 
 Technologies: civ-offshore-platform-structures
 
 ### Hywind Scotland (pf-hywind-scotland)
-Status: **operating** | Country: UK
+Status: **operating** | Country: United Kingdom
 World's first commercial floating wind farm, 30 MW, 2017
 Technologies: civ-offshore-platform-structures
 
@@ -4177,27 +4033,22 @@ World's first floating wind farm built to power offshore oil and gas installatio
 Technologies: civ-offshore-platform-structures
 
 ### Ichthys CPF (wh-ichthys-cpf)
-Status: **operating** | Country: Australia/APAC
+Status: **operating** | Country: Australia
 Production flowlines terminate at Production Riser Bases and route to CPF via flexible risers on Riser Support Structure; gas exported via four flexible risers to Gas Export Riser Base
 Technologies: ups-subsea-production-systems
 
 ### Ichthys FPSO condensate offtake (wh-ichthys-fpso-condensate-offtake)
-Status: **operating** | Country: Australia/APAC
+Status: **operating** | Country: Australia
 Tandem offload at FPSO stern with 150 m 32 mm HMPE messenger, 150 m 78 mm PP pickup rope, 80 m 152 mm nylon hawser, 8.9 m 76 mm R3 chafe chain
 Technologies: ups-subsea-production-systems
 
 ### Ichthys Gas Export Pipeline (GEP) (wh-ichthys-gas-export-pipeline-gep)
-Status: **operating** | Country: Australia/APAC
+Status: **operating** | Country: Australia
 Gas dehydrated and compressed at CPF then exported via GEP to onshore LNG plant; two LNG trains each 4.2 mtpa
 Technologies: ups-subsea-production-systems
 
-### Ichthys LNG (wh-ichthys-lng)
-Status: **operating** | Country: Australia/APAC
-Subsea tieback to CPF; gas export pipeline to onshore LNG plant with two 4.2 mtpa trains; condensate stored and exported via offtake tankers
-Technologies: ups-subsea-production-systems
-
 ### Ichthys LNG (Ichthys gas field) (cost-ichthys-lng-ichthys-gas-field)
-Status: **operating** | Country: Australia (Timor Sea, offshore Western Australia)
+Status: **operating** | Country: Australia
 Semi-submersible central processing facility (Ichthys Explorer); FPSO (Ichthys Venturer); onshore LNG plant at Bladin Point | Semi-submersible processing topsides (~130 x 120 m, 120,000 t); FPSO top-side process/condensate facilities | CPF and FPSO towed to field; FPSO permanently moored on turret (not disconnectable); 889 km subsea gas pipeline to Darwin | JGC/KBR/Chiyoda joint venture; Samsung Heavy Industries; GE; McDermott | approximately 250 m average | 8.9 Mt/y LNG in two trains; 10 million m3/d gas; 1.12 million bbl condensate storage initial project cost: USD 34 — dollar year not stated (Initial cost of the integrated LNG project (offshore CPF + FPSO + 889 km pipeline + onshore liquefaction plant)) revised project cost: USD 37 — dollar year not stated (Subsequently increased total project cost; described as largest overseas project undertaken by a Japanese company) Semi-submersible central processing facility (Ichthys Explorer); FPSO (Ichthys Venturer); onshore LNG plant at Bladin Point | Semi-submersible processing topsides (~130 x 120 m, 120,000 t); FPSO top-side process/condensate facilities | CPF and FPSO towed to field; FPSO permanently moored on turret (not disconnect
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -4217,7 +4068,7 @@ substructure_type: Semi-submersible CPF (one of largest of its kind) + ship-shap
 Technologies: civ-offshore-platform-structures
 
 ### Independence Hub (pf-independence-hub)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Deepest semi-submersible at 2,438 m, Gulf of Mexico, 2007
 Technologies: civ-offshore-platform-structures
 
@@ -4227,7 +4078,7 @@ Vestigo Petroleum satellite wellhead platforms; rigid pipeline from IRONG WHP to
 Technologies: ups-subsea-production-systems
 
 ### Jack & St Malo (wh-jack-st-malo)
-Status: **operating** | Country: Gulf of Mexico/USA
+Status: **operating** | Country: United States
 Chevron power umbilicals installed August 2014 at about 2,400 m - deepest power umbilical installation for Nexans
 Technologies: ups-subsea-production-systems
 
@@ -4259,7 +4110,7 @@ flare towers delivered 2018 and 2019 by WorleyParsons
 Technologies: civ-offshore-platform-structures
 
 ### Johan Sverdrup field development (cost-johan-sverdrup-field-development)
-Status: **operating** | Country: Norway (North Sea, Utsira High)
+Status: **operating** | Country: Norway
 Fixed steel jacket platforms (P1 production, DP drilling, RP riser, LQ living quarters, P2 Phase 2); shore power via HVDC | Production, drilling, riser and accommodation topsides; Phase 2 P2 220,000 bpd | Jackets built at Kvaerner Verdal and Dragados Spain; installed in 110-120 m water; hookup by Kvaerner/Aker Solutions | Aker Solutions (FEED, RP and P1, hookup); Aibel (FEED, DP, P2); Kvaerner (three jackets, hookup); Dragados (LQ jacket); Saipem | 110-120 m | 755,000 bpd plateau (Phase 1 440,000 bpd; Phase 2 adds 220,000 bpd) development cost announced at sanction: USD 29 — dollar year not stated (Statoil announcement to develop Johan Sverdrup, 13 February 2015, reported as a USD 29 billion field development) development cost paid back: 83 NOK billion (Cost of NOK 83 billion reported as paid off after 16 months of operation (Teknisk Ukeblad, 11 February 2021)) Fixed steel jacket platforms (P1 production, DP drilling, RP riser, LQ living quarters, P2 Phase 2); shore power via HVDC | Production, drilling, riser and accommodation topsides; Phase 2 P2 220,000 bpd | Jackets built at Kvaerner Verdal and Dragados Spain; installed in 110-120 m water; hookup by Kvaerner/Aker Solutions | Ak
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -4285,7 +4136,7 @@ capacity: Field producing since Oct 2019 entirely on hydropower from shore; 0.67
 Technologies: ups-subsea-production-systems
 
 ### Johan Sverdrup power-from-shore (Equinor), North Sea (johan-sverdrup-power-from-shore-equinor-north-sea)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 field producing since Oct 2019 entirely on hydropower from shore; CO2 emissions 0.67 kg/bbl vs about 9 kg/bbl NCS average; launch estimate 460,000 t CO2/yr avoided, Equinor now states more than 620,000 t/yr
 Technologies: ups-platform-electrification
 
@@ -4339,13 +4190,13 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Length discrepancy; LNG/condensate tank capacities; Contract value; Incidents
 
 ### Kashagan field development (Island D artificial islands) (cost-kashagan-field-development-island-d-artificial-islands)
-Status: **operating** | Country: Kazakhstan (northern Caspian Sea)
+Status: **operating** | Country: Kazakhstan
 Artificial islands / onshore-style pads in very shallow water (Island D) rather than offshore platforms | Two-train production, separation, dehydration and sour-gas reinjection facilities on artificial islands; onshore plant | Artificial islands constructed in 3-9 m water; 92 km pipeline to shore; workers accommodated on living-quarters barge Vivaldi | Agip KCO then NCOC; Aker Solutions/WorleyParsons/CB&I FEED JV; Wagenborg Offshore and Ersai Caspian Contractor (LQ barge) | 3-9 m | 13 billion bbl recoverable estimate; 370,000 bpd target; 400,000 bpd in 2019 alternative development cost estimate: USD 50 — dollar year not stated (Other sources report cost up to USD 50 billion; Bloomberg headline 'Oil From $50 Billion Kashagan Field Starts Flowing to Export' (14 Octobe) phase-two FEED letter of intent: USD 31 — dollar year not stated (Letter of intent for FEED work on phase two awarded October 2008 to Aker Solutions/WorleyParsons/CB&I JV) Artificial islands / onshore-style pads in very shallow water (Island D) rather than offshore platforms | Two-train production, separation, dehydration and sour-gas reinjection facilities on artificial islands; onshore plant | Artificial islands cons
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
 
 ### Kashagan MPFM deployment (NCOC/Schlumberger), Kashagan field, Kazakhstan (kashagan-mpfm-deployment-ncoc-schlumberger-kashagan-field-kazakhstan)
-Status: **operating** | Country: KZ
+Status: **operating** | Country: Kazakhstan
 multiphase flow meters on unmanned production islands: one MPFM per group of wells on some islands, one per well on others; used for allocation, well testing and virtual-meter calibration
 Technologies: ups-multiphase-flow-metering
 
@@ -4458,13 +4309,13 @@ Truss spar in 1,310 m water, South China Sea — only spar installed outside Gul
 Technologies: civ-offshore-platform-structures
 
 ### Kinabalu Redevelopment (kinabalu-redevelopment)
-Status: **operating** | Country: Malaysia (offshore Sabah)
+Status: **operating** | Country: Malaysia
 Talisman Malaysia to OceanMight for EPC of one wellhead platform.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Kinabalu WHP standalone contract value; SK305 operator attribution; Tukau full paper
 
 ### Kincardine (pf-kincardine)
-Status: **operating** | Country: UK
+Status: **operating** | Country: United Kingdom
 48-50 MW semi-submersible WindFloat, 60-80 m depth, 2021
 Technologies: civ-offshore-platform-structures
 
@@ -4480,7 +4331,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Kizomba A first-oil year; Kizomba A processing capacity
 
 ### Kizomba A / B / C deepwater project (cost-kizomba-a-b-c-deepwater-project)
-Status: **operating** | Country: Angola (Block 15)
+Status: **operating** | Country: Angola
 Kizomba A: extended-leg TLP (dry tree, ABB ETLP design) plus subsea completions; B: surface wellhead platform and subsea wells; C: subsea wells only | TLP dry-tree topsides (two 6,000 t modules, 7,500 t drilling rig) tied to FPSO; FPSO processing/storage topsides | TLP hull towed from Rotterdam; FPSOs built in Korea and towed to field; subsea tiebacks to FPSOs | ABB (TLP design); Hyundai Heavy Industries (FPSOs); McDermott (TLP detailed engineering); Saipem; SBM Offshore | 1,250 m (Kizomba A TLP); ~1,000-1,400 m (discoveries); 4,425 ft stated for project | Kizomba A target 250,000 bpd; B target 250,000 bpd; C 100,000 bpd from Saxi/Batuque; ~2 billion boe recoverable Kizomba A FPSO construction cost: USD 800 — dollar year not stated (Construction cost of the Kizomba A FPSO by Hyundai Heavy Industries) Kizomba A development investment: USD 3.2 — dollar year not stated (Estimated total investment in Kizomba A development (TLP + FPSO + wells)) Kizomba B project cost: USD 3 — dollar year not stated (Construction/development cost of the Kizomba B project, started early 2003) Kizomba B FPSO allocation: USD 750 — dollar year not stated (Amount earmarked by ExxonMobil for the Kizomba B FPSO
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -4517,7 +4368,7 @@ Orca Offshore and SeaCamel developed an LMU allowing direct welding of topside t
 Technologies: civ-offshore-platform-structures
 
 ### LAM-E topside float-over (pf-lam-e-topside-float-over)
-Status: **operating** | Country: Netherlands/North Sea
+Status: **operating** | Country: Netherlands
 Direct-weld LMU used; no sand-jack lowering phase.
 Technologies: civ-offshore-platform-structures
 
@@ -4546,17 +4397,17 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: MISC Lekas FSU Malaysia details from a read primary page; FSRU regasification send-out capacities with a read source
 
 ### Lena (pf-lena)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 First compliant tower, guyed, Exxon, 1983, 396 m tall, 24,000-27,000 t jacket
 Technologies: civ-offshore-platform-structures
 
 ### Leviathan gas field topsides (record crane lift) (pf-leviathan-gas-field-topsides-record-crane-lift)
-Status: **operating** | Country: Israel/Mediterranean
+Status: **operating** | Country: Israel
 Sleipnir lifted 15,300 t topsides in September 2019 — record at the time.
 Technologies: civ-offshore-platform-structures
 
 ### Lingshui 17-2 (wh-lingshui-17-2)
-Status: **operating** | Country: China (South China Sea, APAC)
+Status: **operating** | Country: China
 CNOOC deepwater gas field, water depths up to about 1,500 m; 11 horizontal trees, four manifolds, >70 km static and dynamic umbilicals to a semisubmersible platform
 Technologies: ups-subsea-production-systems
 
@@ -4565,7 +4416,7 @@ Status: **operating** | Country: China
 Deepwater subsea wells tied back via manifolds/flowlines to a shallow-water platform and onshore Gaolan terminal (registered drawing caption; source page not fetched).
 
 ### Liwan 3-1 CEP (pf-liwan-3-1-cep)
-Status: **operating** | Country: China (South China Sea)
+Status: **operating** | Country: China
 jacket and topsides each >30,000 t; jacket launched, topsides float-over; modified HYSY229 installation barge
 Technologies: civ-offshore-platform-structures
 
@@ -4594,7 +4445,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: published unit capital cost of a named FPSO with an explicit dollar year; ISO 19904-1 full normative text
 
 ### Long Lake SAGD with in-field upgrader (Nexen, later CNOOC), Alberta (long-lake-sagd-with-in-field-upgrader-nexen-later-cnooc-alberta)
-Status: **operating** | Country: CA
+Status: **operating** | Country: Canada
 design 72,000 bpd bitumen (SAGD + integrated in-field upgrader); operator guided 38,000-45,000 bpd for 2011
 Technologies: ups-heavy-oil-upgrading-in-field
 
@@ -4604,12 +4455,12 @@ Concrete gravity base substructure off northeastern Sakhalin Island.
 Technologies: civ-offshore-platform-structures
 
 ### Lun-A CGBS (pf-lun-a-cgbs)
-Status: **operating** | Country: Russia (Sakhalin)
+Status: **operating** | Country: Russia
 Concrete gravity base substructure platform shown in Wikipedia oil platform article; float-out/float-in concept described for Condeep-type structures.
 Technologies: civ-offshore-platform-structures
 
 ### Macondo well / Deepwater Horizon (macondo-well-deepwater-horizon)
-Status: **operating** | Country: United States of America
+Status: **operating** | Country: United States
 Dynamically positioned semi-submersible MODU; major mobile offshore unit accident used as reliability boundary case, not a production platform
 Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Source list behind the 'at least 23 mooring failures since 2000' count; Observed (not modelled) distribution of single vs multiple line failures on FPSOs
@@ -4646,7 +4497,7 @@ capacity: Design 508 MMscfd gas + 32,800 bbl/d stabilised condensate; 2,700 MW p
 Technologies: ups-subsea-production-systems
 
 ### Malampaya Gas-to-Power Project (cost-malampaya-gas-to-power-project)
-Status: **operating** | Country: Philippines (offshore Palawan)
+Status: **operating** | Country: Philippines
 Shallow-water fixed platform (Malampaya Phase 1) plus subsea wells; Phase 3 depletion compression platform | Fixed-platform process/compression topsides; onshore gas plant at Batangas City | Five production wells tied back by flowlines to shallow-water platform; 504 km subsea gas export pipeline to Batangas | Shell Philippines Exploration B.V.; Chevron Malampaya LLC; PNOC-EC | 820 m (wells); shallow-water platform separately | About 429 million ft3/d gas and 15,000 bpd condensate; supplies up to ~40% of Luzon power needs (3,200 MW) upstream component of gas-to-power project: USD 4.5 — dollar year not stated (Stated upstream component cost of the Malampaya gas-to-power project) Shallow-water fixed platform (Malampaya Phase 1) plus subsea wells; Phase 3 depletion compression platform | Fixed-platform process/compression topsides; onshore gas plant at Batangas City | Five production wells tied back by flowlines to shallow-water platform; 504 km subsea gas export pipeline to Batangas | Shell Philippines Exploration B.V.; Chevron Malampaya LLC; PNOC-EC | 820 m (wells); shallow-water platform separately | About 429 million ft3/d gas and 15,000 bpd condensate; supplies up to ~40% of Luzon
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -4703,7 +4554,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Dollar-year basis for USD contract figures; Kraken RM4.6b and Angola RM9.5b contract USD equivalents
 
 ### Maureen ALC (pf-maureen-alc)
-Status: **operating** | Country: UK
+Status: **operating** | Country: United Kingdom
 Concrete articulated loading column in 92 m, 1982, removed
 Technologies: civ-offshore-platform-structures
 
@@ -4718,12 +4569,12 @@ Status: **operating** | Country: Brazil
 Technologies: civ-offshore-platform-structures
 
 ### Miller (pf-miller)
-Status: **operating** | Country: UK
+Status: **operating** | Country: United Kingdom
 12 modules; living quarter module an independent five-level structure with 98 cabins/196 beds
 Technologies: civ-offshore-platform-structures
 
 ### Miller (BP), North Sea (pf-miller-bp-north-sea)
-Status: **operating** | Country: UK
+Status: **operating** | Country: United Kingdom
 topsides installed with twelve modules; five-level living quarter with 98 cabins / 196 beds
 Technologies: civ-offshore-platform-structures
 
@@ -4773,22 +4624,22 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Named-asset WHP availability/failure rates; Unit capex of conductor-supported WHPs; ZEEPod patent grant date
 
 ### Muskeg River Mine (Albian Sands Energy, Shell-led), Athabasca, Alberta (muskeg-river-mine-albian-sands-energy-shell-led-athabasca-alberta)
-Status: **operating** | Country: CA
+Status: **operating** | Country: Canada
 full production 155,000 b/d of bitumen (first oil delayed by a Jan 2003 fire, ramp-up during 2003)
 Technologies: ups-oil-sands-mining
 
 ### Nabors R801 robotic drilling rig (with ExxonMobil) (nabors-r801-robotic-drilling-rig-with-exxonmobil)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 world's first fully automated land drilling rig; purpose-built proving ground for drilling automation
 Technologies: ups-drilling-automation
 
 ### Neptune (pf-neptune)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 First production spar, classic, 1996, 588 m
 Technologies: civ-offshore-platform-structures
 
 ### Neptune (Oryx/CNG) (pf-neptune-oryx-cng)
-Status: **operating** | Country: USA GOM
+Status: **operating** | Country: United States
 first production spar 1996, 1,930 ft water depth, 6,600 t topsides
 Technologies: civ-offshore-platform-structures
 
@@ -4805,27 +4656,27 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: APL standalone revenue, asset and equipment figures
 
 ### Ninian Northern platform removal (pf-ninian-northern-platform-removal)
-Status: **operating** | Country: UK North Sea
+Status: **operating** | Country: United Kingdom
 23,000 t complete platform removed in single lift 2020.
 Technologies: civ-offshore-platform-structures
 
 ### Noble Lloyd Noble (pf-noble-lloyd-noble)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Tallest jackup built, 214 m legs, completed 2016
 Technologies: civ-offshore-platform-structures
 
 ### Northstar Island (pf-northstar-island)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Artificial drilling island, Beaufort Sea
 Technologies: civ-offshore-platform-structures
 
 ### Occidental Petroleum of Qatar — directional casing while drilling at Idd Shargi North Dome (offshore Qatar) (occidental-petroleum-of-qatar-directional-casing-while-drilling-at-idd-s)
-Status: **operating** | Country: QA
+Status: **operating** | Country: Qatar
 12-1/4-in. horizontal production and injection wells landed up to 86 deg inclination into the top of the Shuaiba, with 9-5/8-in. casing drilled and set through the unstable Nahr Umr shale
 Technologies: ups-casing-drilling-expandable-tubulars
 
 ### Odoptu OP-11 extended-reach well (Sakhalin-1, Exxon Neftegas) (odoptu-op-11-extended-reach-well-sakhalin-1-exxon-neftegas)
-Status: **operating** | Country: RU
+Status: **operating** | Country: Russia
 world-record extended-reach well at completion: 12,345 m measured depth (40,502 ft)
 Technologies: ups-extended-reach-multilateral-wells
 
@@ -4836,16 +4687,16 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Sapura 3000 daily charter rate; Malaysia/Sarawak WHP installation vessel or jack-up day rate, 2006-2026
 
 ### Offshore platform / FPSO / MODU lifeboat installations (offshore-platform-fpso-modu-lifeboat-installations)
-Status: **operating** | Country: Multiple
+Status: **operating** | Country: XX
 Gohi Marine lists totally enclosed lifeboats as suitable for various oil platforms and FPSO; gravity luffing arm, platform and free-fall davits are offered for offshore installations.
 
 ### Olympus / Mars B (Shell) (pf-olympus-mars-b-shell)
-Status: **operating** | Country: USA GOM
+Status: **operating** | Country: United States
 22,400 t topsides, 342,000 ft2 deck, 24 well slots, 100,000 BOEPD
 Technologies: civ-offshore-platform-structures
 
 ### Olympus TLP (pf-olympus-tlp)
-Status: **operating** | Country: USA GOM
+Status: **operating** | Country: United States
 2-million-lbm hook load rig centred on topsides; rig tied into platform power grid
 Technologies: civ-offshore-platform-structures
 
@@ -4920,32 +4771,32 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Measured hybrid-system availability; CAPEX/OPEX of hybrid power
 
 ### Perdido (pf-perdido)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Deepest spar, truss, 2,383 m mooring depth
 Technologies: civ-offshore-platform-structures
 
 ### Perdido (Shell) (pf-perdido-shell)
-Status: **operating** | Country: USA GOM
+Status: **operating** | Country: United States
 9,500-ton single-lift topsides on 2,450 m water depth spar; three decks
 Technologies: civ-offshore-platform-structures
 
 ### Perdido spar (pf-perdido-spar)
-Status: **operating** | Country: USA GOM
+Status: **operating** | Country: United States
 three-deck single-lift topsides supporting oil/gas processing, drilling rig and living quarters
 Technologies: civ-offshore-platform-structures
 
 ### Perdido subsea boosting (Baker Hughes), Gulf of Mexico (perdido-subsea-boosting-baker-hughes-gulf-of-mexico)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 subsea pumps boosting production from three satellite fields (Great White, Silvertip, Tobago) tied back to the Perdido spar; installed 2010
 Technologies: ups-subsea-boosting
 
 ### Petrobras enterprise deployment of SLB Delfi digital platform (petrobras-enterprise-deployment-of-slb-delfi-digital-platform)
-Status: **operating** | Country: BR
+Status: **operating** | Country: Brazil
 enterprisewide 5-year contract covering exploration, development and production workflows, moving subsurface workflows to the cloud
 Technologies: ups-ai-seismic-interpretation-history-matching
 
 ### Petrobras managed-pressure drilling programme, offshore Brazil pre-salt (petrobras-managed-pressure-drilling-programme-offshore-brazil-pre-salt)
-Status: **operating** | Country: BR
+Status: **operating** | Country: Brazil
 2 rigs equipped for MPD as of mid-2014, planned expansion to 12 by end-2015 and 16 by 2016; seven wells drilled with MPD at the time
 Technologies: ups-managed-pressure-drilling
 
@@ -4966,12 +4817,12 @@ capacity: 1.5 million tonnes per annum LNG; world's first FLNG serving a deepwat
 Technologies: ups-subsea-production-systems
 
 ### Petronius (pf-petronius)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Deepest compliant tower, 623 m
 Technologies: civ-offshore-platform-structures
 
 ### Petronius platform (cost-petronius-platform)
-Status: **operating** | Country: United States (Gulf of Mexico, Viosca Knoll block 786)
+Status: **operating** | Country: United States
 Compliant piled tower (flexible tower; 43,000 t, 1,870 ft design height) | 7,500 t multi-deck topsides, 21 well slots, 60,000 bpd oil and 100 MMscf/d gas | Foundation piles driven 1997; North Module installed November 1998; replacement South Module lifted by Saipem 7000 in May 2000 | J Ray McDermott (tower construction and installation); Gulf Island Fabrication (deck modules); Saipem (module lift); WH Linder (topsides engineering) | 535 m (1,754 ft) | 60,000 bpd oil; 100 million ft3/d gas; 80-100 million boe recoverable estimated total project cost: USD 500 — dollar year not stated (Cost of the Petronius project estimated by Offshore Technology) compliant tower construction contract: USD 140 — dollar year not stated (Contract for construction of the compliant tower awarded to J Ray McDermott) deck fabrication and integration contract: USD 50 — dollar year not stated (Gulf Island Fabrication contract for deck fabrication and integration) topsides engineering design contract: USD 10 — dollar year not stated (WH Linder & Associates contract for topsides engineering design and procurement support) lost module val Compliant piled tower (flexible tower; 43,000 t, 1,870 ft design height) 
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -5000,7 +4851,7 @@ Status: **operating** | Country: Malaysia
 Technologies: civ-offshore-platform-structures
 
 ### PM6-12 PSC proposed acquisition (pm6-12-psc-proposed-acquisition)
-Status: **operating** | Country: Malaysia (offshore Peninsular Malaysia)
+Status: **operating** | Country: Malaysia
 EnQuest proposed 30% non-operated PI; Duyong, Gansar, Resak plus Beranang pre-development.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Conflicting first-gas month (April vs December 1984); Duyong decommission year; 2025 CCS permit primary page
@@ -5055,7 +4906,7 @@ Status: **operating** | Country: France
 Technologies: civ-offshore-platform-structures
 
 ### PTTEP Marginal Field Design Platform programme (pttep-marginal-field-design-platform-programme)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 Up to 11 standardised WHPs over four years; four work orders awarded; fabricated at Pasir Gudang.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: MHB MFDP contract value; SK405B water depth
@@ -5067,7 +4918,7 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Contract values for the 2023 Sarawak Shell standard WHP EPC award and the 2026 PTTEP/MHB 11-WHP agreement
 
 ### RAJA Cluster SFA PSC (raja-cluster-sfa-psc)
-Status: **operating** | Country: Malaysia (offshore East Kertih, Terengganu)
+Status: **operating** | Country: Malaysia
 DIALOG Resources 100% participating interest and sole operatorship; PSC up to 2038; development supported by in-house Tarpon platform.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: RAJA exact water depth and well count; EPC contract value for RAJA WHPs
@@ -5085,12 +4936,12 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Charter value; Uptime
 
 ### Red Hawk (pf-red-hawk)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Only cell spar, 1,615 m, decommissioned 2014 under Rigs-to-Reefs
 Technologies: civ-offshore-platform-structures
 
 ### Red Hawk spar decommissioning (pf-red-hawk-spar-decommissioning)
-Status: **operating** | Country: USA (Gulf of Mexico)
+Status: **operating** | Country: United States
 Decommissioned 2014 under Rigs-to-Reefs.
 Technologies: civ-offshore-platform-structures
 
@@ -5159,20 +5010,20 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Asset-specific inspection intervals and corrosion rates; Owner/field identity of the June 2023 decommissioned conductor-supported platform
 
 ### SE Asia minimum-facilities wellhead platform (CoSMOS) (se-asia-minimum-facilities-wellhead-platform-cosmos)
-Status: **operating** | Country: South East Asia (operator/field withheld)
+Status: **operating** | Country: XX
 Unmanned MFP, two production wells, future gas lift provision, 8 km flexible flowline tieback; EPCi by 2H with installation team including operator and rig.
 
 ### SE Asia minimum-facilities wellhead platform (operator withheld) (se-asia-minimum-facilities-wellhead-platform-operator-withheld)
-Status: **operating** | Country: South East Asia (country not named)
+Status: **operating** | Country: XX
 Two production wells with future gas lift provision, tied back by an 8 km flexible flowline.
 
 ### Seagreen offshore wind (analogue suction bucket application) (wh-seagreen-offshore-wind-analogue-suction-bucket-application)
-Status: **operating** | Country: Scotland/UK
+Status: **operating** | Country: United Kingdom
 114 jackets 2,000-2,250 t, 77.5-93 m height, suction caisson diameter 10.5-11.5 m; scour protection and grouting; 312 km 66 kV cables
 Technologies: ups-subsea-production-systems
 
 ### Seagreen offshore wind farm (pf-seagreen-offshore-wind-farm)
-Status: **operating** | Country: UK
+Status: **operating** | Country: United Kingdom
 Saipem 7000 installing 114 jacket foundations ~27 km east of Montrose, Scotland (per Wikipedia page, current at time of read).
 Technologies: civ-offshore-platform-structures
 
@@ -5233,7 +5084,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: Dollar-year basis for Skarv contracts; Contract values for Shell LNG FPSO series
 
 ### Shell Perdido spar (pf-shell-perdido-spar)
-Status: **operating** | Country: USA (Gulf of Mexico)
+Status: **operating** | Country: United States
 lightweight single-lift topsides installed by Thialf in March 2009, living quarter added three days later
 Technologies: civ-offshore-platform-structures
 
@@ -5255,7 +5106,7 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Kikeh, Kakap, Siakap and Rotan detailed technology, processing and export specifications; Incidents, uptime, workovers and decommissioning for the deepwater assets
 
 ### SK305 D1 cluster (D30 and Dana) (sk305-d1-cluster-d30-and-dana)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 Two MOPU units, wellhead support frames, operator listed as PetroVietnam with PETRONAS and Pertamina.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Kinabalu WHP standalone contract value; SK305 operator attribution; Tukau full paper
@@ -5313,7 +5164,7 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Tieback reliability data; TNAG pipeline contract dollar year
 
 ### SK405B Sirung & Chenda development (sk405b-sirung-chenda-development)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 PTTEP first operated Malaysian greenfield; central processing platform plus wellhead platform; zero routine flaring and remote operations.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: MHB MFDP contract value; SK405B water depth
@@ -5324,7 +5175,7 @@ Status: **operating** | Country: Malaysia
 Technologies: ups-subsea-production-systems
 
 ### SK8 PSC (Jintan, Cili Padi, Bijan) (sk8-psc-jintan-cili-padi-bijan)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 100% PI proposed acquisition; 11.3 kboepd 2025; Jintan via M1 Hub, Cili Padi via F23 Hub.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Balingian/D35 field-specific WHP capex; Completion of EnQuest acquisition
@@ -5370,7 +5221,7 @@ Seven vertical trees, three 4-slot template/manifolds, one cluster manifold; 60 
 Technologies: ups-subsea-production-systems
 
 ### Snorre / Heidrun / Jolliet (pf-snorre-heidrun-jolliet)
-Status: **operating** | Country: Norway / USA
+Status: **operating** | Country: Norway
 Snorre full drilling and workover package; Heidrun concrete hull TLP; Jolliet wellhead TLP with small workover rig only
 Technologies: civ-offshore-platform-structures
 
@@ -5395,7 +5246,7 @@ capacity: 193 billion Sm3 gas, 113 million bbl condensate, 5.1 Mt NGL; 5.75 bcm/
 Technologies: ups-subsea-production-systems
 
 ### Sonatrach commercial use of Ingrain digital rock physics services (sonatrach-commercial-use-of-ingrain-digital-rock-physics-services)
-Status: **operating** | Country: DZ
+Status: **operating** | Country: Algeria
 commercial agreement covering Ingrain's digital rock physics services (3D imaging and computation of reservoir rock properties)
 Technologies: ups-digital-core-analysis
 
@@ -5417,12 +5268,12 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Contract price for the related SA-PA / SA-AA South Acis topsides
 
 ### Statfjord WAG (water-alternating-gas injection) (statfjord-wag-water-alternating-gas-injection)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 largest oil field in the North Sea at start-up (production began 23 Nov 1979); injection converted from water-only to WAG in the late 1990s
 Technologies: ups-gas-injection-wag
 
 ### Statoil (now Equinor) first North Sea HP/HT coiled tubing milling job, Kvitebjoern field, block 34/11, Norwegian continental shelf (statoil-now-equinor-first-north-sea-hp-ht-coiled-tubing-milling-job-kvit)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 well 34/11-A-9 T2, gas/condensate producer with reservoir at about 4,000 m, 770 bar and 160 C; CT milling of a stuck-closed isolation ball valve
 Technologies: ups-coiled-tubing-intervention
 
@@ -5433,12 +5284,12 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: charter hire rate; actual field peak production achieved
 
 ### Sukowati field, Bojonegoro (Pertamina EP, with JOGMEC and JAPEX) (sukowati-field-bojonegoro-pertamina-ep-with-jogmec-and-japex)
-Status: **operating** | Country: ID
+Status: **operating** | Country: Indonesia
 pilot: about 500 t CO2 huff-and-puff into well SKW-18 over 7 days
 Technologies: ups-co2-eor
 
 ### Sulfate Removal Package (Veolia SRP with Dow FilmTec nanofiltration membranes), offshore Angola (sulfate-removal-package-veolia-srp-with-dow-filmtec-nanofiltration-membr)
-Status: **operating** | Country: AO
+Status: **operating** | Country: Angola
 seawater treatment for injection: SRP removes sulphates and other divalent ions from injection water (capacity not stated in the source)
 Technologies: ups-seawater-sulfate-removal
 
@@ -5454,7 +5305,7 @@ Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
 
 ### Tanjong Baram field (tanjong-baram-field)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 EQ Petroleum/EnQuest, 10 m water, 8 km tieback to West Lutong-A.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Contract values for D28/D18/Tanjong Baram
@@ -5489,7 +5340,7 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Specific Stolt Comex Seaway Tarpon patent number; Copyright/licence of Tarpon AutoCAD drawings; Exact topside weight contradiction (350 t vs 700 MT)
 
 ### Tarpon installations — West Africa (tarpon-installations-west-africa)
-Status: **operating** | Country: West Africa
+Status: **operating** | Country: XX
 4 installations per Tarpon What We Do page counter.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Specific Stolt Comex Seaway Tarpon patent number; Copyright/licence of Tarpon AutoCAD drawings; Exact topside weight contradiction (350 t vs 700 MT)
@@ -5512,7 +5363,7 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: DWT/LOA figures; Post-2024 charter; Charter value at inception
 
 ### TechnipFMC subsea wellhead installations (regional tally from Subsea Drilling Services brochure) (wh-technipfmc-subsea-wellhead-installations-regional-tally-from-subsea-dr)
-Status: **operating** | Country: multiple regions
+Status: **operating** | Country: XX
 North America 665 UWD systems installed; South America 74; Africa/Mediterranean 553; Europe/Russia 675; Asia/Australia 328 (brochure figures, undated beyond 2018 publication date).
 Technologies: ups-subsea-production-systems
 
@@ -5627,17 +5478,17 @@ Technologies: ups-mobile-production-twenty-year-retrospective
 Recorded gaps: dollar year of US$5bn cost; nameplate oil and gas capacity
 
 ### Thunder Horse PDQ dry transport (not floating installation) (pf-thunder-horse-pdq-dry-transport-not-floating-installation)
-Status: **operating** | Country: USA
+Status: **operating** | Country: United States
 Moved by semi-submersible heavy transport vessel Blue Marlin in 2004.
 Technologies: civ-offshore-platform-structures
 
 ### Thunder Horse PDQ transport (pf-thunder-horse-pdq-transport)
-Status: **operating** | Country: USA/South Korea
+Status: **operating** | Country: United States
 Blue Marlin transported BP's then-largest semi-submersible platform from DSME yard to Kiewit Offshore Services, Ingleside, Texas, 2004.
 Technologies: civ-offshore-platform-structures
 
 ### Timi field development, SK318 (timi-field-development-sk318)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 New wellhead fixed platform tied to F23 via 80 km pipeline; Malaysia's deepest fixed platform at about 143 m.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Timi platform capex / contract value; Two production figures with different bases
@@ -5697,12 +5548,12 @@ Condeep-type concrete GBS, 330 m water depth, 30 m skirts, 600 kt structure.
 Technologies: civ-offshore-platform-structures
 
 ### Troll A Condeep gravity-based structure (Troll field, Norwegian North Sea) (troll-a-condeep-gravity-based-structure-troll-field-norwegian-north-sea)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 natural-gas production platform; gravity-based substructure about 472 m total height in about 300 m water depth, about 245,000 m3 concrete, about 683,600 t unballasted weight
 Technologies: ups-fixed-jackets-gravity-structures
 
 ### Troll A platform (cost-troll-a-platform)
-Status: **operating** | Country: Norway (Troll gas field, North Sea)
+Status: **operating** | Country: Norway
 Condeep concrete gravity-base structure (GBS), four legs, reinforced concrete | Integrated gas processing topsides; later compressor modules M12 | Base built at Vats, Rogaland; towed >200 km over seven days (10-17 May 1995); lowered to seabed and penetrated 36 m into soil; no mooring required | Norwegian Contractors (base construction), for Norske Shell | 303 m | Gas from 40 wells exported to Kollsnes; Guinness record largest offshore gas platform (1996) base construction cost: USD 4150 — dollar year not stated (Cost of constructing the Troll A base; Wikipedia notes approx. USD 650 million 'at the time' and cites Norges Bank exchange rate) Condeep concrete gravity-base structure (GBS), four legs, reinforced concrete | Integrated gas processing topsides; later compressor modules M12 | Base built at Vats, Rogaland; towed >200 km over seven days (10-17 May 1995); lowered to seabed and penetrated 36 m into soil; no mooring required | Norwegian Contractors (base construction), for Norske Shell | 303 m | Gas from 40 wells exported to Kollsnes; Guinness record largest offshore gas platform (1996) base construction cost: USD 4150 — dollar year not stated (Cost of constructing the Troll A b
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -5718,7 +5569,7 @@ capacity: 1.8 tcm gas and 2 billion bbl oil recoverable; 2008 output ~138,000 bp
 Technologies: ups-subsea-production-systems
 
 ### Tukau field (tukau-field)
-Status: **operating** | Country: Malaysia (offshore Sarawak)
+Status: **operating** | Country: Malaysia
 Complex domal anticline, seven fault blocks, nine well jackets; additional jacket expected to boost production about 50%.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Kinabalu WHP standalone contract value; SK305 operator attribution; Tukau full paper
@@ -5734,7 +5585,7 @@ substructure_type: FPSO (floating production storage and offloading) | topside_t
 Technologies: civ-offshore-platform-structures
 
 ### Tyrihans DEH tieback to the Kristin FPSO (Norwegian Sea) (tyrihans-deh-tieback-to-the-kristin-fpso-norwegian-sea)
-Status: **operating** | Country: NO
+Status: **operating** | Country: Norway
 43 km, 18-in production pipeline with piggybacked DEH cable, about 10 MW, 52 kV cable — the longest DEH line described in the source
 Technologies: ups-direct-electrical-heating-tiebacks
 
@@ -5744,7 +5595,7 @@ Molecular sieve dehydration unit in 100 tonne/day LPG plant, 2009.
 Technologies: ups-subsea-production-systems
 
 ### Unnamed offshore gas company wellhead pressure monitoring (unnamed-offshore-gas-company-wellhead-pressure-monitoring)
-Status: **operating** | Country: unspecified
+Status: **operating** | Country: XX
 Hundreds of offshore wells; wireless sensor to gateway ~4 km with threshold alerts; reduced rounds and improved worker safety
 
 ### Valhall QP removal (pf-valhall-qp-removal)
@@ -5769,17 +5620,17 @@ Status: **operating** | Country: Australia
 Wandoo Facility EP summary (search extract of document) lists platform ESD closing riser shutdown valve and isolation of wells as part of facility ESD as controls for hydrocarbon release; not WebFetch-read, no figures asserted.
 
 ### Wasson field Denver Unit, West Texas (Shell) (wasson-field-denver-unit-west-texas-shell)
-Status: **operating** | Country: US
+Status: **operating** | Country: United States
 31,500 bbl/d of which 26,850 bbl/d incremental from CO2; over 120 million bbl incremental to 2008
 Technologies: ups-co2-eor
 
 ### Wellhead jacket, 71.5 m water depth (pf-wellhead-jacket-71-5-m-water-depth)
-Status: **operating** | Country: unspecified
+Status: **operating** | Country: XX
 about 2,000 t; Rosemond-EMI 2020 — example of small launch jacket.
 Technologies: civ-offshore-platform-structures
 
 ### West Desaru development (west-desaru-development)
-Status: **operating** | Country: Malaysia (offshore Peninsular Malaysia)
+Status: **operating** | Country: Malaysia
 WSS bridge-linked to FP5 MOPU; oil processed at MOPU then exported via 14 km pipeline to FSO.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: West Desaru contract value
@@ -5832,12 +5683,12 @@ Wellhead platform on concrete gravity structure, 20 slots / 40 wells with conduc
 Technologies: civ-offshore-platform-structures
 
 ### Weyburn field, Saskatchewan (EnCana) (weyburn-field-saskatchewan-encana)
-Status: **operating** | Country: CA
+Status: **operating** | Country: Canada
 about 95 million ft3/d CO2 (4,935 t/d) from the Dakota Gasification plant via a 205-mile pipeline; 130 million bbl incremental oil expected
 Technologies: ups-co2-eor
 
 ### Wheatstone LNG (36,000 t) and Arkutun Dagi (42,380 t) (pf-wheatstone-lng-36-000-t-and-arkutun-dagi-42-380-t)
-Status: **operating** | Country: Australia / Azerbaijan (Caspian)
+Status: **operating** | Country: Australia
 Single-lift topsides installs with H 851, cited as heavier than Johan Sverdrup P1.
 Technologies: civ-offshore-platform-structures
 
@@ -5917,7 +5768,7 @@ Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Named-asset WHP availability/failure rates; Unit capex of conductor-supported WHPs; ZEEPod patent grant date
 
 ### Zuhal East Development (zuhal-east-development)
-Status: **operating** | Country: Malaysia (offshore Labuan, Sabah)
+Status: **operating** | Country: Malaysia
 EPCIC of 220 MT WHP and 200 MT caisson, 6-in x 5 km pipeline to SUPG-B and provision of marine spread.
 Technologies: ups-whp-platform-structures-and-marine-systems
 Recorded gaps: Zuhal East contract value and completion year
@@ -5928,32 +5779,32 @@ OneSubsea case study: next-generation compression for difficult subsea challenge
 Technologies: ups-subsea-production-systems
 
 ### Kerrobert THAI in-situ combustion pilot (Petrobank, later Baytex), Saskatchewan (kerrobert-thai-in-situ-combustion-pilot-petrobank-later-baytex-saskatche)
-Status: **proposed** | Country: CA
+Status: **proposed** | Country: Canada
 THAI (toe-to-heel air injection) pilot; per-well production and injection data published by the operator; numeric capacity not stated on the public data page
 Technologies: ups-in-situ-combustion-solvent-sagd
 
 ### PETRONAS Carigali and Shell Malaysia EOR program, Baram Delta (Sarawak) and North Sabah PSCs, offshore Malaysia (petronas-carigali-and-shell-malaysia-eor-program-baram-delta-sarawak-and)
-Status: **proposed** | Country: MY
+Status: **proposed** | Country: Malaysia
 HOA aims to lift production by 90,000-100,000 boe/d across the Baram Delta and North Sabah fields, raising average recovery factor from 36% to 50% and extending field life beyond 2040; technology deployed at North Sabah flagged as possibly the world's first field-scale offshore chemical EOR process
 Technologies: ups-chemical-eor
 
 ### Tordis subsea separation and water reinjection station, Tordis field, North Sea (tordis-subsea-separation-and-water-reinjection-station-tordis-field-nort)
-Status: **proposed** | Country: NO
+Status: **proposed** | Country: Norway
 first commercial full-scale subsea separation installation: separator station at about 200 m water depth, separated water and sand to a dedicated injection well; online October 2007
 Technologies: ups-subsea-separation
 
 ### Two-well nanofluid CSS field trial, heavy-oil field, Colombia (two-well-nanofluid-css-field-trial-heavy-oil-field-colombia)
-Status: **proposed** | Country: CO
+Status: **proposed** | Country: Colombia
 cyclic steam stimulation in two wells; incremental 11,966 bbl (well A) and 3,213 bbl (well B); well names confidential in the source
 Technologies: ups-nanofluid-eor
 
 ### USGS Western Canada Sedimentary Basin petroleum systems modeling demonstration (PetroMod) (usgs-western-canada-sedimentary-basin-petroleum-systems-modeling-demonst)
-Status: **proposed** | Country: CA
+Status: **proposed** | Country: Canada
 1D, 2D and 3D petroleum systems models of the Lower Cretaceous Mannville petroleum system, Western Canada Sedimentary Basin, applied to USGS oil and gas resource assessment
 Technologies: ups-basin-petroleum-systems-modelling
 
 ### Wellstrom T1000 electric bismuth-plug trial, TAQA Cormorant North, UK North Sea (wellstrom-t1000-electric-bismuth-plug-trial-taqa-cormorant-north-uk-nort)
-Status: **proposed** | Country: GB
+Status: **proposed** | Country: United Kingdom
 9-5/8 x 13-3/8 in bismuth plug set on a platform well; NZTC covered Wellstrom's cost, up-front testing and third-party costs
 Technologies: ups-thermite-bismuth-plugs
 
@@ -5963,7 +5814,7 @@ Floating Production Storage and Offloading (FPSO) unit plus subsea facilities, r
 Technologies: civ-offshore-platform-structures
 
 ### Brent field (development and decommissioning) (cost-brent-field-development-and-decommissioning)
-Status: **under-construction** | Country: United Kingdom (East Shetland Basin, North Sea)
+Status: **under-construction** | Country: United Kingdom
 Four fixed platforms: Brent Alpha steel jacket; Brent Bravo, Charlie and Delta concrete gravity/Condeep structures; plus Brent Spar spar storage buoy | Drilling, production, storage and accommodation topsides (14,762-23,194 t per installation) | Platforms installed 1975-1978; topsides removed by single-lift using Pioneering Spirit (Delta 2017, Bravo 2019); GBS legs left in place | Norwegian Contractors (Condeep bases); Redpath Dorman Long (Alpha jacket); McAlpine/Sea Tank (Charlie); Allseas (removal) | 140-142 m (~470 ft) | Peak 504,000 bpd (1982); ~3 billion boe produced initial field development investment: 3 GBP billion (Total initial investment required to develop the field, install infrastructure, drill wells and bring oil and gas to shore) mid-1990s field upgrade: 1.3 GBP billion (Upgrade project to depressurise the reservoir and modify three of four platforms for low-pressure operation) Four fixed platforms: Brent Alpha steel jacket; Brent Bravo, Charlie and Delta concrete gravity/Condeep structures; plus Brent Spar spar storage buoy | Drilling, production, storage and accommodation topsides (14,762-23,194 t per installation) | Platforms installed 1975-1978; topsides removed
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -5974,7 +5825,7 @@ capacity: 15.4 tcf dry gas + 453 million bbl condensate (2C contingent resources
 Technologies: ups-subsea-production-systems
 
 ### Deepwater Horizon / Macondo Prospect BOP failure and capping response (sys-deepwater-horizon-macondo-prospect-bop-failure-and-capping-response)
-Status: **under-construction** | Country: United States (Gulf of Mexico)
+Status: **under-construction** | Country: United States
 capacity: Not applicable — well-control incident; capping stack 'Top Hat 10' with three Hydril blind shear ram BOPs | status: Well sealed by capping stack on 15 July 2010 after 87 days; failed BOP removed 3 September 2010 and replaced | dates: ['20 Apr 2010 Deepwater Horizon explosion', '22 Apr 2010 ROV attempted BOP activation', '10 Jul 2010 capping stack installation began', '15 Jul 2010 well temporarily sealed', '3 Sep 2010 failed BOP removed', '4 Sep 2010 replacement BOP placed', '20 Mar 2011 DNV final report presented to US Department of the Interior'] | location: Macondo Prospect, Gulf of Mexico; drilling rig in ~1,500 m water (depth not stated on page read)
 Technologies: ups-subsea-production-systems
 
@@ -5984,7 +5835,7 @@ substructure_type: Conventional TLP, 16 tension legs — first TLP in the world 
 Technologies: civ-offshore-platform-structures
 
 ### Kizomba A (TLP + FPSO) (pf-kizomba-a-tlp-fpso)
-Status: **under-construction** | Country: Angola (West Africa)
+Status: **under-construction** | Country: Angola
 substructure_type: Tension leg platform plus FPSO | topside_type: TLP production topsides and separate storage/offloading FPSO | water_depth: 1,200 m (FPSO); 1,177 m for Kizomba A TLP per TLP type table | topside_weight: FPSO 81,000 t | installation_method: TLP plus FPSO receives oil from wells and stores until tanker transfer (method detail not on page read) | contractor: Hyundai Heavy Industries, Ulsan Korea (FPSO build, >US$800m) | dates: ExxonMobil began production at Block 15 in 2003; contract extended to 2037 (2025 addendum)
 Technologies: civ-offshore-platform-structures
 
@@ -6009,7 +5860,7 @@ substructure_type: Conventional one-piece cylindrical spar — first production 
 Technologies: civ-offshore-platform-structures
 
 ### Perdido Regional Host Development (sys-perdido-regional-host-development)
-Status: **under-construction** | Country: United States (Gulf of Mexico)
+Status: **under-construction** | Country: United States
 capacity: 130,000 bpd production; 17 subsea trees rated 10,000 psi; 2 subsea manifolds; 5 subsea caisson separation and boosting systems; 60 km production umbilicals | status: Development/host documented as deepest spar production facility and first with Direct Vertical Access (article dated Mar 2008) | dates: ['2004 Tobago and Silvertip discoveries'] | location: Alaminos Canyon, ~200 miles south of Freeport/Galveston, Texas; spar in 7,817 ft (2,383 m) water
 Technologies: ups-subsea-production-systems
 
@@ -6034,7 +5885,7 @@ substructure_type: Condeep concrete gravity base structure (notable failure case
 Technologies: civ-offshore-platform-structures
 
 ### Yme field redevelopment (MOPUstor) and Yme New Development (cost-yme-field-redevelopment-mopustor-and-yme-new-development)
-Status: **under-construction** | Country: Norway (Egersund Basin, North Sea)
+Status: **under-construction** | Country: Norway
 Jack-up production facility: Maersk Giant (original), MOPUstor jack-up with subsea storage tank (Talisman), Maersk Inspirer jack-up (Repsol) | Mobile offshore production unit topsides; subsea storage tank; submerged loading system | MOPUstor built by SBM Offshore, installed 2011; cracks in leg grouting found 2012; single-lift removal by Pioneering Spirit August 2016; new jack-up installed late 2020 | SBM Offshore (MOPUstor design/construction); Odim (workover jack-up); Adyard (hull/topsides fabrication); Technip (flowlines/umbilicals); Maersk Drilling (rigs); Allseas (removal) | 93 m | ~60 million barrels recoverable; maximum 40,000 bpd estimated field development investment: USD 629.5 — dollar year not stated (Estimated investment in the Yme field development (Offshore Technology project profile)) planned further investment: USD 800 — dollar year not stated (Further investment Talisman planned after the initial expenditure) project writedown: USD 250 — dollar year not stated (Talisman writedown announced May 2011 on the Yme project after commissioning delays) subsea installation contract: USD 155 — dollar year not stated (Technip contract for rigid flowlines, umbilicals, tie-ins, 
 Technologies: civ-offshore-platform-structures
 Recorded gaps: Dollar year not stated for some published costs
@@ -6042,25 +5893,25 @@ Recorded gaps: Dollar year not stated for some published costs
 ## WWT: Wastewater treatment / Effluent treatment (WWT/ETS)
 
 ### Changi Water Reclamation Plant, Singapore (changi-water-reclamation-plant)
-Status: **operating** | Country: SG
+Status: **operating** | Country: Singapore
 One of Singapore's two used-water reclamation plants serving the NEWater scheme: treats used water with deep-tunnel conveyance (DTSS Phase 1 came online 2019 moving flows underground to Changi) and supplies effluent to NEWater factories; Phase 2 will co-locate with a Tuas biogas energy facility under the integrated Tuas WRP development.
 Technologies: wwt-activated-sludge, wwt-uf-pretreatment, wwt-potable-reuse-schemes
 Capacity: design treatment capacity:  m3/d (x1000)
 
 ### Pantai 2 Sewage Treatment Plant, Kuala Lumpur (pantai-2-stp-kuala-lumpur)
-Status: **operating** | Country: MY
+Status: **operating** | Country: Malaysia
 SEA's largest underground sewage treatment plant: built by Indah Water Konsortium (IWK) under the Greater KL sewage project, replacing an old open plant with a multi-storey underground facility beneath a public park; serves ~1.4 million population equivalent with a membrane-type advanced process; completed under the 11th Malaysia Plan programme.
 Technologies: wwt-membrane-bioreactor, wwt-activated-sludge, wwt-uv-disinfection
 Capacity: population equivalent served:  PE
 
 ### Pengerang Integrated Complex effluent and utility systems (pengerang-integrated-complex-effluent)
-Status: **operating** | Country: MY
+Status: **operating** | Country: Malaysia
 The industrial-effluent and water-utility systems of PETRONAS' Refinery and Petrochemical Integrated Development (RAPID) complex at Pengerang: integrated effluent treatment serving the refinery and petrochemical trains, plus supplied industrial water; anchors the WWT sector's industrial-relevance link to the REF sector.
 Technologies: ups-produced-water-treatment, wwt-daf, wwt-activated-sludge
 Capacity: refinery capacity:  bbl/d
 
 ### Tuas Water Reclamation Park, Singapore (tuas-water-reclamation-park)
-Status: **under-construction** | Country: SG
+Status: **under-construction** | Country: Singapore
 Singapore's next-generation co-located water-reclamation and energy facility under DTSS Phase 2: used water from the deep tunnel is treated at Tuas with an integrated used-water treatment, NEWater production and biogas energy recovery complex; designed with membrane bioreactors and up to ~2 MW-scale solar on site. PUB positions Tuas WRP as the world's most energy-efficient WRP concept (pre-cooling of digesters, co-location with IWMF waste-to-energy).
 Technologies: wwt-membrane-bioreactor, wwt-sludge-digestion, wwt-potable-reuse-schemes, wwt-uv-disinfection
 Capacity: design capacity:  m3/d (x1000)

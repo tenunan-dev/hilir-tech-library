@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "IS",
+  "country": "Iceland",
   "status": "proposed",
   "description": "4,000 t/yr methanol",
   "technologies": [
@@ -35,5 +35,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "IS"
 }

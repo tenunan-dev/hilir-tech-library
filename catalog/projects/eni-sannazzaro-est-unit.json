@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "IT",
+  "country": "Italy",
   "status": "operating",
   "description": "23,000 b/d design",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: oil-in 14 October 2013"
+  "notes": "Status per card source: oil-in 14 October 2013",
+  "location": "IT"
 }

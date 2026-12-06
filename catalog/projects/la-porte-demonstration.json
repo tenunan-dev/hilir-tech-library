@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "proposed",
   "description": "50 MWth (25 MWe)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: first fire 30 May 2018"
+  "notes": "Status per card source: first fire 30 May 2018",
+  "location": "US"
 }

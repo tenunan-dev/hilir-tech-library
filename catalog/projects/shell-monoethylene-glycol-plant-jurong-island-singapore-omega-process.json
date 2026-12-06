@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "SG",
+  "country": "Singapore",
   "status": "operating",
   "description": "MEG via the OMEGA route (EO to ethylene carbonate, then catalytic hydrolysis) - the first fully catalytic EG process; supported by Shell's 2015 ethylene-unit upgrade on the island",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "SG"
 }

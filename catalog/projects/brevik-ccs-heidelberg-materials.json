@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "up to 400,000 t/yr CO2 from cement (SLB Capturi)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: in operation since June 2025"
+  "notes": "Status per card source: in operation since June 2025",
+  "location": "NO"
 }

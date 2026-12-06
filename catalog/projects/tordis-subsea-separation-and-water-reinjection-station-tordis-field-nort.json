@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "proposed",
   "description": "first commercial full-scale subsea separation installation: separator station at about 200 m water depth, separated water and sand to a dedicated injection well; online October 2007",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: pilot"
+  "notes": "Status per card source: pilot",
+  "location": "NO"
 }

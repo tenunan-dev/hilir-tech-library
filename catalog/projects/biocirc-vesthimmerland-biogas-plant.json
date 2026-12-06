@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "DK",
+  "country": "Denmark",
   "status": "operating",
   "description": "0.0276 Mtpa CO2 capture (biomass / ethanol, depleted oil and gas field storage)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "DK"
 }

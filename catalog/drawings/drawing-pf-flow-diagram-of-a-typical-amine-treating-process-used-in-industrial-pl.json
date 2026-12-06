@@ -8,8 +8,9 @@
   "licence": "Wikipedia article text CC BY-SA 4.0; verify individual image licence on Commons file page.",
   "reuse_level": "summary-only",
   "sectors": [
-    "UPS",
-    "PWR"
+    "CCS",
+    "PWR",
+    "UPS"
   ],
   "regions": [
     "global",

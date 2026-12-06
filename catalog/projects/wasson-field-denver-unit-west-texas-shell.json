@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "31,500 bbl/d of which 26,850 bbl/d incremental from CO2; over 120 million bbl incremental to 2008",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operating as of 2008"
+  "notes": "Status per card source: operating as of 2008",
+  "location": "US"
 }

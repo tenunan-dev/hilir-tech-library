@@ -1,7 +1,7 @@
 {
   "id": "civ-industrial-process-blast-wall-project",
   "name": "Industrial process blast wall project",
-  "country": "USA (Linn County, OR)",
+  "country": "United States",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "PWR",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "USA (Linn County, OR)"
 }

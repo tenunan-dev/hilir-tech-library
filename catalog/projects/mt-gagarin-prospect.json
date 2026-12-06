@@ -6,7 +6,7 @@
   "sector_codes": [
     "MID"
   ],
-  "country": "Russia (owner)",
+  "country": "Russia",
   "status": "operating",
   "description": "LNG dual-fuel Aframax tanker.",
   "technologies": [
@@ -28,5 +28,6 @@
       "date": "2018",
       "event": "start-up / delivery"
     }
-  ]
+  ],
+  "location": "Russia (owner)"
 }

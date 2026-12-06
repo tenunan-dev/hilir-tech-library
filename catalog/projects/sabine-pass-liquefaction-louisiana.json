@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "6 trains, 30.0 Mtpa",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "US"
 }

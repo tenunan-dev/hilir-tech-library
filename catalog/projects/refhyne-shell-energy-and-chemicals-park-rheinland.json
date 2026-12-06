@@ -7,7 +7,7 @@
     "H2",
     "REF"
   ],
-  "country": "DE",
+  "country": "Germany",
   "status": "operating",
   "description": "10 MW PEM, described by Shell as Europe's largest PEM electrolyser at start-up",
   "technologies": [
@@ -21,5 +21,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "DE"
 }

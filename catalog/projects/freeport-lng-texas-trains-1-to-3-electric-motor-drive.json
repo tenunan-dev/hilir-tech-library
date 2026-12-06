@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "",
   "technologies": [
@@ -36,5 +36,6 @@
       "why": "reference-plant entry carried no capacity",
       "next_action": "add MW/t-per-year/IT-load from the cited source"
     }
-  ]
+  ],
+  "location": "US"
 }

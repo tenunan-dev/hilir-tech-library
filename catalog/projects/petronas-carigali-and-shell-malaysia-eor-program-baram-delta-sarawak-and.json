@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "MY",
+  "country": "Malaysia",
   "status": "proposed",
   "description": "HOA aims to lift production by 90,000-100,000 boe/d across the Baram Delta and North Sabah fields, raising average recovery factor from 36% to 50% and extending field life beyond 2040; technology deployed at North Sabah flagged as possibly the world's first field-scale offshore chemical EOR process",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: planned"
+  "notes": "Status per card source: planned",
+  "location": "MY"
 }

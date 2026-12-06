@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "16 km DEH piggybacked pipeline; activated about 60 times since commissioning in May 2002 — first commercial DEH use in the source",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "NO"
 }

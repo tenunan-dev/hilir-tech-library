@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "AE",
+  "country": "United Arab Emirates",
   "status": "operating",
   "description": "world's largest waste-to-energy plant: processes 1.9 million tonnes of waste a year, powers about 135,000 homes; about USD 1 bn project; began transmitting electricity July 2023",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "AE"
 }

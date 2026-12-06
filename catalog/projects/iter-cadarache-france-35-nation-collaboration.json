@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "FR",
+  "country": "France",
   "status": "under-construction",
   "description": "tokamak designed for 500 MW fusion power (ten times the input heating); European Council approved EUR 5.61 bn EU funding to 2027 (Feb 2021); first plasma had been expected December 2025 before the 2024 schedule re-baseline added years and about EUR 5 bn; NIF (US) demonstrated fusion ignition December 2022",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: construction"
+  "notes": "Status per card source: construction",
+  "location": "FR"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "GB",
+  "country": "United Kingdom",
   "status": "operating",
   "description": "phase 1 tidal stream array; more than 91 GWh generated over seven-plus years of operation; supporting a 59 MW commercial-scale development",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "GB"
 }

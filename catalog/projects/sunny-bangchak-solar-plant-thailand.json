@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "TH",
+  "country": "Thailand",
   "status": "operating",
   "description": "44 MW silicon PV, Southeast Asia's largest silicon photovoltaic plant at grid connection (27 Sep 2012)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "TH"
 }

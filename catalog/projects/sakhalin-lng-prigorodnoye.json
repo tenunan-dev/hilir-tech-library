@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "RU",
+  "country": "Russia",
   "status": "operating",
   "description": "not stated in source read",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating (Shell DMR)"
+  "notes": "Status per card source: operating (Shell DMR)",
+  "location": "RU"
 }

@@ -100,15 +100,15 @@ commit; Postgres publish + deploy bundled when the owner says go):
 ## 6. MCP acceptance follow-up (2026-12-06)
 
 A live five-project test (CCUS, urea, LNG, biomass and power) exercised the 32-tool MCP surface.
-The search guide is [MCP.md](MCP.md) §4; this is the fix list, ordered by the friction it removes.
+The search guide is [MCP.md](MCP.md) §4. All items below were closed on 2026-12-06.
 
 | # | Item | Why it matters | Size | Status |
 | --- | --- | --- | --- | --- |
-| 6.1 | Glossary: `CCUS`, `C3MR`, `MRV`, `BECCS`, `904L`, `AP-X`, `UASB` | The first thing an engineer types; `get_glossary_term` returns null today | S | open |
-| 6.2 | Missing project records: LNG Canada, Drax | Two obvious reference plants; searches return other projects | S | open |
-| 6.3 | Missing equipment classes: steam turbine/generator, LNG MCHE/cryogenic exchanger, CO2 compressor | The equipment layer cannot answer three core project questions | M | open |
-| 6.4 | Urea-grade materials (316L/904L) and urea/ammonia standards | Urea searches return cement and no standard | M | open |
-| 6.5 | Standards: NFPA 59A, ASME PTC 46 | LNG and power-plant design checks have no record | S | open |
-| 6.6 | Costs: LNG liquefaction, BECCS | Cards carry explicit cost gaps; do not fill them with estimates | M | open |
-| 6.7 | Search/data hygiene: `list_*` ranking, drawing sector tags, country normalisation, duplicate Kimanis/GE Vernova records | Current results need manual filtering and counts can double | M | open |
+| 6.1 | Glossary: `CCUS`, `C3MR`, `MRV`, `BECCS`, `904L`, `AP-X`, `UASB` | The first thing an engineer types; all now resolve in `get_glossary_term` | S | **done 2026-12-06** |
+| 6.2 | Missing project records: LNG Canada, Drax | Both now have sourced project records with explicit remaining gaps | S | **done 2026-12-06** |
+| 6.3 | Missing equipment classes: steam turbine/generator, LNG MCHE/cryogenic exchanger, CO2 compressor | All three classes now exist with OEM-printed envelopes and gaps | M | **done 2026-12-06** |
+| 6.4 | Urea-grade materials (316L UG, 2RE69) and ammonia standards; record that 904L is not a urea grade | Urea searches now rank 316L UG/2RE69 first (cement remains only as a urea-storage-building link); ASME B31.5 and IIAR 2 added | M | **done 2026-12-06** |
+| 6.5 | Standards: NFPA 59A, ASME PTC 46 | LNG and power-plant design checks now have records | S | **done 2026-12-06** |
+| 6.6 | Costs: LNG liquefaction, BECCS | Both cards now carry sourced cost ranges with basis and year | M | **done 2026-12-06** |
+| 6.7 | Search/data hygiene: `list_*` ranking, drawing sector tags, country normalisation, duplicate records | `list_*` now uses word-boundary/token scoring; GAS/CCS and P&ID filters work; countries canonicalised; duplicate names merged | M | **done 2026-12-06** |
 | 6.8 | Documentation: MCP project queries + known limits, user-guide starter searches | Done 2026-12-06 | S | done |

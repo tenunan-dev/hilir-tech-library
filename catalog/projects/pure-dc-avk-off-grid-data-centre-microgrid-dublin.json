@@ -1,7 +1,7 @@
 {
   "id": "pure-dc-avk-off-grid-data-centre-microgrid-dublin",
   "name": "Pure DC / AVK off-grid data-centre microgrid, Dublin",
-  "country": "Ireland (non-APAC comparator - gas-engine data-centre reference)",
+  "country": "Ireland",
   "location": "Ireland (non-APAC comparator - gas-engine data-centre reference)",
   "status": "operating",
   "project_type": "operating-asset",
@@ -24,8 +24,8 @@
     }
   ],
   "technologies": [
-    "pwr-gas-engines",
-    "idc-behind-the-meter-gas"
+    "idc-behind-the-meter-gas",
+    "pwr-gas-engines"
   ],
   "sources": [
     {
@@ -40,6 +40,7 @@
       "next_action": "Read the project's primary announcement for dated milestones."
     }
   ],
-  "notes": "page_read:true (WebFetch 2026-11-24)",
-  "last_reviewed": "2026-11-24"
+  "notes": "page_read:true (WebFetch 2026-11-24) Merged duplicate record ge-pure-dc-avk-off-grid-data-centre-microgrid-dublin on 2026-12-06.",
+  "last_reviewed": "2026-12-06",
+  "aliases": []
 }

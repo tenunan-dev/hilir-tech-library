@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "under-construction",
   "description": "up to 500,000 t/yr",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: start of operations moved to end of 2026 (originally end of 2024); construction began May 2023"
+  "notes": "Status per card source: start of operations moved to end of 2026 (originally end of 2024); construction began May 2023",
+  "location": "US"
 }

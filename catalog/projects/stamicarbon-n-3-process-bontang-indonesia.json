@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "ID",
+  "country": "Indonesia",
   "status": "proposed",
   "description": "2,100 t/d",
   "technologies": [
@@ -25,5 +25,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "ID"
 }

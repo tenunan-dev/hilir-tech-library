@@ -6,7 +6,7 @@
   "sector_codes": [
     "MID"
   ],
-  "country": "Belgium (owner)",
+  "country": "Belgium",
   "status": "operating",
   "description": "Medium gas carrier able to run on ammonia as fuel.",
   "technologies": [
@@ -28,5 +28,6 @@
       "date": "2026",
       "event": "start-up / delivery"
     }
-  ]
+  ],
+  "location": "Belgium (owner)"
 }

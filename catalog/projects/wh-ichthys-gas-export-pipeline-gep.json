@@ -1,7 +1,7 @@
 {
   "id": "wh-ichthys-gas-export-pipeline-gep",
   "name": "Ichthys Gas Export Pipeline (GEP)",
-  "country": "Australia/APAC",
+  "country": "Australia",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "search-verified; PDF fetch unsupported",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Australia/APAC"
 }

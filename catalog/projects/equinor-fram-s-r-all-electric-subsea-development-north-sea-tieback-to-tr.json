@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "116 mmboe gross recoverable; four templates with 12 all-electric trees (SLB OneSubsea)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: PDO submitted and development plan approved 26 June 2025; EPC contract for four templates and 12 all-electric trees awarded to SLB OneSubsea in August 2025; production scheduled to start at the end of 2029, so the first large-scale all-electric system is not yet operating (as of October 2026)"
+  "notes": "Status per card source: PDO submitted and development plan approved 26 June 2025; EPC contract for four templates and 12 all-electric trees awarded to SLB OneSubsea in August 2025; production scheduled to start at the end of 2029, so the first large-scale all-electric system is not yet operating (as of October 2026)",
+  "location": "NO"
 }

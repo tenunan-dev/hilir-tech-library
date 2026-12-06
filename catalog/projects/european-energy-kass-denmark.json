@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "DK",
+  "country": "Denmark",
   "status": "proposed",
   "description": "42,000 t e-methanol; 52.5 MW electrolysis",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: first e-methanol March 2025; full ramp-up expected Q2 2025"
+  "notes": "Status per card source: first e-methanol March 2025; full ramp-up expected Q2 2025",
+  "location": "DK"
 }

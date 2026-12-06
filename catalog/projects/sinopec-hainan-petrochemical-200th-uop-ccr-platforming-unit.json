@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "not stated; CCR Platforming first commercialised 1971",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: commissioned by 2007"
+  "notes": "Status per card source: commissioned by 2007",
+  "location": "CN"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "CA",
+  "country": "Canada",
   "status": "under-construction",
   "description": "300 MWe BWRX-300; OPG received construction approval April 2025 - first grid-scale SMR under construction in a G7 country; CAD 7.7 bn project",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: construction"
+  "notes": "Status per card source: construction",
+  "location": "CA"
 }

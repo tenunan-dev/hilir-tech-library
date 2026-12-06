@@ -1,7 +1,7 @@
 {
   "id": "pf-lun-a-cgbs",
   "name": "Lun-A CGBS",
-  "country": "Russia (Sakhalin)",
+  "country": "Russia",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Russia (Sakhalin)"
 }

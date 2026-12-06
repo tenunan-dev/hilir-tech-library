@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "RO",
+  "country": "Romania",
   "status": "proposed",
   "description": "about 50,000 t ethanol",
   "technologies": [
@@ -35,5 +35,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "RO"
 }

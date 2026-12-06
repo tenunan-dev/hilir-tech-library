@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "43 km, 18-in production pipeline with piggybacked DEH cable, about 10 MW, 52 kV cable — the longest DEH line described in the source",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "NO"
 }

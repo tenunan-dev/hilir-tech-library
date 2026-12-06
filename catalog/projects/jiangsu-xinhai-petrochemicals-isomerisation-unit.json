@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "isomerate RON above 88, up to 89.2, at 65-105% of design feed",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: started up 2019"
+  "notes": "Status per card source: started up 2019",
+  "location": "CN"
 }

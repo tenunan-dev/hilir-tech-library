@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "AU",
+  "country": "Australia",
   "status": "operating",
   "description": "1,250 m3 LH2 tank, loaded at Port of Hastings for Kobe",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: ship completed 2020; pilot voyage Australia to Japan"
+  "notes": "Status per card source: ship completed 2020; pilot voyage Australia to Japan",
+  "location": "AU"
 }

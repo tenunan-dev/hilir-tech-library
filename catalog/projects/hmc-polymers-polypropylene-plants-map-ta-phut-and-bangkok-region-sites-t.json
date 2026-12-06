@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "TH",
+  "country": "Thailand",
   "status": "operating",
   "description": "more than 800,000 t/yr of PP (2018); Thailand's first and largest PP producer, passing 1 million tons cumulative-capacity milestone (2023); PP Line IV at Map Ta Phut adds 250 kt/yr",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "TH"
 }

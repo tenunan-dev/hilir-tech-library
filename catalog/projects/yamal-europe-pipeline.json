@@ -6,7 +6,7 @@
   "sector_codes": [
     "MID"
   ],
-  "country": "Russia / Poland / Germany",
+  "country": "Russia",
   "status": "operating",
   "description": "Large-diameter high-strength line built with automatic welding; the source gives no throughput figure.",
   "technologies": [
@@ -28,5 +28,6 @@
       "date": "1999",
       "event": "start-up / delivery"
     }
-  ]
+  ],
+  "location": "Russia / Poland / Germany"
 }

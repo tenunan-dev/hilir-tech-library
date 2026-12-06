@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "proposed",
   "description": "three earlier units of 660,000 t/yr each; capacity of the new unit not stated",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: start scheduled 2022 (as of November 2020)"
+  "notes": "Status per card source: start scheduled 2022 (as of November 2020)",
+  "location": "CN"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "proposed",
   "description": "1.5 Mtpa phase 1",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: first CO2 injected, reported 25 August 2025"
+  "notes": "Status per card source: first CO2 injected, reported 25 August 2025",
+  "location": "NO"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "ID",
+  "country": "Indonesia",
   "status": "operating",
   "description": "pilot: about 500 t CO2 huff-and-puff into well SKW-18 over 7 days",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: first CO2 injection 7 December 2023 (500 t huff-and-puff pilot into well SKW-18); inter-well CO2 injection field trial started 8 October 2024 under an August 2024 joint study by Pertamina EP, JAPEX and JOGMEC; full-scale application is still being evaluated by the joint study and Pertamina EP Cepu (operator of the adjacent Jambaran Tiung Biru field) as of October 2026, with commercial CO2-EOR not yet running"
+  "notes": "Status per card source: first CO2 injection 7 December 2023 (500 t huff-and-puff pilot into well SKW-18); inter-well CO2 injection field trial started 8 October 2024 under an August 2024 joint study by Pertamina EP, JAPEX and JOGMEC; full-scale application is still being evaluated by the joint study and Pertamina EP Cepu (operator of the adjacent Jambaran Tiung Biru field) as of October 2026, with commercial CO2-EOR not yet running",
+  "location": "ID"
 }

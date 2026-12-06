@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "USA",
+  "country": "United States",
   "status": "proposed",
   "description": "300 MWe (largest project named)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: Turboden homepage names a 300 MWe supply for Fervo Energy"
+  "notes": "Status per card source: Turboden homepage names a 300 MWe supply for Fervo Energy",
+  "location": "USA"
 }

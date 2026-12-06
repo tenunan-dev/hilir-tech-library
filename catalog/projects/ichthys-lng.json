@@ -10,15 +10,20 @@
   "status": "operating",
   "description": "LNG plant with gas-phase mercury removal units ahead of acid gas removal. Semi-submersible Central Processing Facility (CPF) plus Floating Production Storage and Offloading (FPSO) vessel for condensate; subsea well development | CPF process topsides (described by Total as one of the largest in the world); onshore two-train LNG plant at Bladin Point, 4.2 Mtpa per train | Subsea wells tied back to CPF; gas exported by 889 km subsea pipeline to Darwin; condensate offloaded from FPSO to carriers | JV operator INPEX with Total; ~75% of EPC contract value was lump-sum (INPEX 2014 annual report, search-verified). Named contractors from search only: McDermott/Heerema subsea flowline, Saipem pipelay, Mitsui/Europipe/Sumitomo/Nippon Steel/Metal One line pipe (Industrial Info, search-verified) - not confirmed by a fetched page. | 260 m (TotalEnergies FID release, fetched) | 8.4 Mtpa LNG at FID (2 x 4.2 Mtpa); 1.6 Mtpa LPG; ~100,000 bbl/d condensate at peak; INPEX currently quotes up to 9.3 Mtpa LNG and 1.65 Mtpa LPG Semi-submersible Central Processing Facility (CPF) plus Floating Production Storage and Offloading (FPSO) vessel for condensate; subsea well development | CPF process topsides (de",
   "technologies": [
-    "gas-mercury-removal"
+    "gas-mercury-removal",
+    "ups-subsea-production-systems"
   ],
   "sources": [
     {
       "url": "https://www.inpex.com.au/projects/ichthys-lng",
       "note": "INPEX project page; NT EPA onshore EMP confirms gas-phase MRUs ahead of the AGRUs, read 2026-11-16"
+    },
+    {
+      "url": "https://www.inpex.com.au/media/lldoewsu/offshore-terminal-regulations-manual-february-2019.pdf",
+      "source_id": "inpex-com-au-lldoewsu-offshore-terminal-regulations-manual-februar"
     }
   ],
-  "last_reviewed": "2026-11-24",
+  "last_reviewed": "2026-12-06",
   "milestones": [
     {
       "source": {
@@ -66,5 +71,7 @@
         "source_id": "cost-ogj-com-inpex-total-make-fid-for-ichthys-lng-project"
       }
     }
-  ]
+  ],
+  "aliases": [],
+  "notes": "Merged duplicate record wh-ichthys-lng on 2026-12-06."
 }

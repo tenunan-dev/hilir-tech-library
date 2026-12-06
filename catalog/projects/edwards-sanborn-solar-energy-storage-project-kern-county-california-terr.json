@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "about USD 2 bn project: 875 MW solar PV with 3,287 MWh of lithium-ion battery storage (about 1,300 MW discharge); largest of its kind when completed; first phases from 2021, full operation 2023",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "US"
 }

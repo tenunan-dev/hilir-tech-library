@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "world's largest NGL storage and fractionation hub: Energy Transfer facilities alone hold over 46 million barrels of storage and fractionate over 900,000 bpd; US NGL hub since the 1960s",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "US"
 }

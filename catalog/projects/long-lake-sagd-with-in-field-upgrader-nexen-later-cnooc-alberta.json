@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "CA",
+  "country": "Canada",
   "status": "operating",
   "description": "design 72,000 bpd bitumen (SAGD + integrated in-field upgrader); operator guided 38,000-45,000 bpd for 2011",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "CA"
 }

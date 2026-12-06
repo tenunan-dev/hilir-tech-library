@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "SA",
+  "country": "Saudi Arabia",
   "status": "proposed",
   "description": "2 GW+ alkaline electrolysis in 20 MW modules (thyssenkrupp), 600 t/day hydrogen",
   "technologies": [
@@ -20,5 +20,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: electrolyser commissioning after 4 GW renewables due mid-2026; first product expected 2027"
+  "notes": "Status per card source: electrolyser commissioning after 4 GW renewables due mid-2026; first product expected 2027",
+  "location": "SA"
 }

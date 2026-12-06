@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "IN",
+  "country": "India",
   "status": "operating",
   "description": "delayed coker described as one of the largest in the world (unit capacity not published in the open article); part of the expansion that lifted the refinery from 200,000 to 405,000 bpd (20 Mt/yr) with Nelson complexity 6.1 to 11.8; commissioned by CB&I in 2012 after a 30-month EPC",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "IN"
 }

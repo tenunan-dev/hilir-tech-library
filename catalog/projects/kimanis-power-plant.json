@@ -7,7 +7,7 @@
     "PWR",
     "MID"
   ],
-  "country": "Malaysia - Kimanis, Papar, Sabah",
+  "country": "Malaysia",
   "location": "Malaysia - Kimanis, Papar, Sabah",
   "status": "operating",
   "description": "300 MW gas-fired CCGT, three 100 MW blocks (GTG + HRSG + STG); RM1.5 billion; owner Kimanis Power Sdn Bhd (60:40 Petronas Gas / Yayasan Sabah-NRG Consortium); EPCC consortium CTCI Corporation, Synerlitz, SCHB Engineering Services; about 65 km from Kota Kinabalu.",
@@ -19,8 +19,185 @@
       "url": "https://www.dailyexpress.com.my/news/78066/rm1-5b-gas-fired-plant-operational-in-3-years/",
       "source_id": "geg-dailyexpress-com-my-76deb3e",
       "note": "300 MW gas-fired CCGT, three 100 MW blocks (GTG + HRSG + STG); RM1.5 billion; ow"
+    },
+    {
+      "url": "https://www.dailyexpress.com.my/news/78066/rm1-5b-gas-fired-plant-operational-in-3-years/",
+      "source_id": "geg-dailyexpress-com-my-76deb3e",
+      "note": "EPCC consortium CTCI Corporation, Synerlitz Sdn Bhd, SCHB Engineering Services; "
+    },
+    {
+      "url": "https://www.dailyexpress.com.my/news/78066/rm1-5b-gas-fired-plant-operational-in-3-years/",
+      "source_id": "geg-dailyexpress-com-my-76deb3e"
+    },
+    {
+      "url": "https://www.theborneopost.com/2024/09/25/94mw-gas-turbine-generators-project-in-kimanis-to-boost-sabahs-grid-reserve/",
+      "source_id": "geg-theborneopost-com-db0284b"
+    },
+    {
+      "url": "https://www.cidb.gov.my/akta-520-lembaga-pembangunan-industri-pembinaan-malaysia-cidb/",
+      "source_id": "geg-cidb-gov-my-7ada474"
+    },
+    {
+      "url": "https://r.jina.ai/https://dosh.gov.my/wp-content/uploads/2025/03/Act-514-Reprint-Version-1.6.2024_English.pdf",
+      "source_id": "geg-r-jina-ai-act-514-reprint-version-1-6-2024-e-1968ed4"
+    },
+    {
+      "url": "https://r.jina.ai/https://eswis.doe.gov.my/helpDocs/No.4%20-%202015/Perintah-Kualiti-Alam-Sekeliling-Aktiviti-Yang-Ditetapkan-Eia-2015_EN.pdf",
+      "source_id": "geg-r-jina-ai-perintah-kualiti-alam-sekeliling-a-1d5ada5"
+    },
+    {
+      "url": "https://jml.com.sg/what-we-do/construction/projects",
+      "source_id": "geg-jml-com-sg-projects-18172e3",
+      "note": "JML scope: HRSG, GTG, STG and BOP mechanical erection, piping fabrication/erecti"
+    },
+    {
+      "url": "https://knowledge.bsigroup.com/products/eurocode-3-design-of-steel-structures-general-rules-and-rules-for-buildings/standard",
+      "source_id": "geg-knowledge-bsigroup-com-standard-ec3c86b"
+    },
+    {
+      "url": "https://knowledge.bsigroup.com/products/execution-of-steel-structures-and-aluminium-structures-technical-requirements-for-steel-structures/standard",
+      "source_id": "geg-knowledge-bsigroup-com-standard-66d5e66"
+    },
+    {
+      "url": "https://www.everllence.com/company/press-releases/details/2025/12/04/cumulative-240-mw-bound-for-malaysian-power-plants",
+      "source_id": "everllence-com-04-cumulative-240-mw-bound-for-malaysian-power-plan"
+    },
+    {
+      "url": "https://jml.com.sg/what-we-do/construction/projects",
+      "source_id": "geg-jml-com-sg-projects-18172e3"
+    },
+    {
+      "url": "https://knowledge.bsigroup.com/products/eurocode-2-design-of-concrete-structures-general-rules-and-rules-for-buildings/standard",
+      "source_id": "geg-knowledge-bsigroup-com-standard-0143e45"
+    },
+    {
+      "url": "https://www.ge.com/news/press-releases/ges-frame-6fa-gas-turbines-help-meet-growing-power-needs-sabah-malaysia",
+      "source_id": "geg-ge-com-ges-frame-6fa-gas-turbines-help-meet-1ddfead",
+      "note": "Non-MAN reference for long-term service/availability contracting; no spare-parts"
+    },
+    {
+      "url": "https://r.jina.ai/https://www.man-es.com/docs/default-source/document-sync/prepare-for-man-175d4ae1fb149e9f4d75844e2892bccbf135.pdf?sfvrsn=fc7eb654_6",
+      "source_id": "geg-r-jina-ai-prepare-for-man-175d4ae1fb149e9f4d-ceb0047"
+    },
+    {
+      "url": "https://www.ge.com/news/press-releases/ges-frame-6fa-gas-turbines-help-meet-growing-power-needs-sabah-malaysia",
+      "source_id": "geg-ge-com-ges-frame-6fa-gas-turbines-help-meet-1ddfead"
+    },
+    {
+      "url": "https://www.wartsila.com/mys",
+      "source_id": "geg-wartsila-com-mys-1e8ef98"
+    },
+    {
+      "url": "https://www.ge.com/news/press-releases/ges-frame-6fa-gas-turbines-help-meet-growing-power-needs-sabah-malaysia",
+      "source_id": "geg-ge-com-ges-frame-6fa-gas-turbines-help-meet-1ddfead",
+      "note": "Non-MAN reference for long-term service/availability contracting; no spare-parts price list printed."
+    },
+    {
+      "url": "https://www.ge.com/news/press-releases/ges-frame-6fa-gas-turbines-help-meet-growing-power-needs-sabah-malaysia",
+      "source_id": "geg-ge-com-ges-frame-6fa-gas-turbines-help-meet-1ddfead",
+      "note": "3 x Frame 6FA gas turbines plus generators; BOOT plant developed by Kimanis Powe"
+    },
+    {
+      "url": "https://r.jina.ai/https://www.hasil.gov.my/wp-content/uploads/garis-panduan-pengenaan-duti-setem-jadual-pertama-as-1949.pdf",
+      "source_id": "geg-r-jina-ai-garis-panduan-pengenaan-duti-setem-4790bb4"
+    },
+    {
+      "url": "https://www.ge.com/news/press-releases/ges-frame-6fa-gas-turbines-help-meet-growing-power-needs-sabah-malaysia",
+      "source_id": "geg-ge-com-ges-frame-6fa-gas-turbines-help-meet-1ddfead",
+      "note": "3 x Frame 6FA gas turbines plus generators; BOOT plant developed by Kimanis Power Sdn Bhd."
     }
   ],
-  "last_reviewed": "2026-11-25",
-  "notes": "Reference project found in the GEG core-item gap-fill for Construction management and services."
+  "last_reviewed": "2026-12-06",
+  "notes": "Reference project found in the GEG core-item gap-fill for Construction management and services. Merged duplicate record kimanis-power-plant-300-mw-ccgt-3-x-100-mw-blocks on 2026-12-06. Merged duplicate record kimanis-300-mw-combined-cycle-power-plant on 2026-12-06. Merged duplicate record kimanis-power-plant-csa on 2026-12-06. Merged duplicate record kimanis-power-project-equipment-delivery on 2026-12-06.",
+  "gaps": [
+    {
+      "what": "Construction Management + Svc (Sub-con, Third Party Cost, Local Authorities etc)",
+      "why": "No public document publishes a construction-management fee, subcontract third-party cost schedule, or Sabah local-authority fee schedule for this 7-unit project. The RM1.5 billion figure is a whole-plant capital sum with no indirect breakdown.",
+      "next_action": "Obtain the bidder's priced BOQ and the relevant Sabah local-authority fee schedule; do not derive an indirect percentage from the RM1.5 billion total."
+    },
+    {
+      "what": "Powerhouse Building (steel structure 32x71x16)",
+      "why": "No published unit rate (RM/m2 or RM/tonne) for a steel powerhouse frame; the JKR 2025 reproduction notes steel is priced per kg but prints no rate.",
+      "next_action": "Source a structural-steel fabrication/erection rate from a Malaysian published cost book or steel fabricator catalogue."
+    },
+    {
+      "what": "Powerhouse Building (steel structure 32x71x16)",
+      "why": "No public source states the dimensions or structural form of this plant's powerhouse.",
+      "next_action": "Treat 32x71x16 as bidder design data, not evidence."
+    },
+    {
+      "what": "2-Year Operational Spares (exclude MAN spare part)",
+      "why": "No published 2-year operational spares list, quantity or price for non-MAN equipment for this plant was found. MAN's printed packages are expressly excluded by the BOQ wording.",
+      "next_action": "Obtain the bidder's 2-year spares schedule with part numbers and prices, and keep MAN items out of this line item."
+    },
+    {
+      "what": "Freight, Transportation, Cargo Insurance and Installation [Handling, Taxes and Insurances] - GEG & BOP",
+      "why": "No ocean freight rate, heavy-lift/handling charge, Malaysian import duty or sales-tax figure, cargo-insurance premium or installation price for GEG/BOP into Sabah was found in the sources read. Only the RM10 cargo-insurance stamp duty and a shipment date are printed.",
+      "next_action": "Obtain quoted freight/handling/insurance/tax amounts per shipment and keep them separate from the RM10 stamp duty."
+    }
+  ],
+  "capex": [
+    {
+      "metric": "total Kimanis 300 MW CCGT plant capital (not a construction-management component)",
+      "year": 2011,
+      "unit": "RM",
+      "basis": "Daily Express, published 24 May 2011: 'The RM1.5 billion plant owned by Kimanis Power Sdn Bhd (KPSB)', 60:40 JV of Petronas Gas Berhad and NRG Consortium (Sabah) Sdn Bhd. Whole-plant figure; no indirect-cost breakdown printed.",
+      "value": 1500000000,
+      "source": {
+        "url": "https://www.dailyexpress.com.my/news/78066/rm1-5b-gas-fired-plant-operational-in-3-years/",
+        "source_id": "geg-dailyexpress-com-my-76deb3e"
+      }
+    },
+    {
+      "metric": "fixed stamp duty for marine/cargo insurance documents",
+      "year": 2026,
+      "unit": "RM (FIXED)",
+      "basis": "HASiL guideline LHDN.AG.600-1/10/3 printed 30 June 2026, section G 4.11: Cargo Insurance Certificate, Cargo Insurance Policy, Certificate of Insurance Marine Cargo Policy (Export), Marine Cargo Insurance Certificate. This is a stamp duty, not an insurance premium.",
+      "value": 10,
+      "source": {
+        "url": "https://r.jina.ai/https://www.hasil.gov.my/wp-content/uploads/garis-panduan-pengenaan-duti-setem-jadual-pertama-as-1949.pdf",
+        "source_id": "geg-r-jina-ai-garis-panduan-pengenaan-duti-setem-4790bb4"
+      }
+    }
+  ],
+  "milestones": [
+    {
+      "event": "EPCC contract signed for Kimanis 300 MW plant",
+      "date": "2011",
+      "source": {
+        "url": "https://www.dailyexpress.com.my/news/78066/rm1-5b-gas-fired-plant-operational-in-3-years/",
+        "source_id": "geg-dailyexpress-com-my-76deb3e"
+      }
+    },
+    {
+      "event": "SESB 94 MW fast-track Kimanis project notified",
+      "date": "2024",
+      "source": {
+        "url": "https://www.theborneopost.com/2024/09/25/94mw-gas-turbine-generators-project-in-kimanis-to-boost-sabahs-grid-reserve/",
+        "source_id": "geg-theborneopost-com-db0284b"
+      }
+    },
+    {
+      "event": "18-year CSA signed for Kimanis plant",
+      "date": "2011",
+      "source": {
+        "url": "https://www.ge.com/news/press-releases/ges-frame-6fa-gas-turbines-help-meet-growing-power-needs-sabah-malaysia",
+        "source_id": "geg-ge-com-ges-frame-6fa-gas-turbines-help-meet-1ddfead"
+      }
+    },
+    {
+      "event": "GE turbine shipment scheduled",
+      "date": "2012",
+      "source": {
+        "url": "https://www.ge.com/news/press-releases/ges-frame-6fa-gas-turbines-help-meet-growing-power-needs-sabah-malaysia",
+        "source_id": "geg-ge-com-ges-frame-6fa-gas-turbines-help-meet-1ddfead"
+      }
+    }
+  ],
+  "aliases": [
+    "Kimanis 300 MW Combined Cycle Power Plant",
+    "Kimanis Power Plant, 300 MW CCGT (3 x 100 MW blocks)",
+    "Kimanis Power Project - equipment delivery",
+    "Kimanis Power plant CSA"
+  ]
 }

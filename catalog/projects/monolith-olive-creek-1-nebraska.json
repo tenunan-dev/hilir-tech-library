@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "about 14,000 t/yr carbon black and about 2,500 t/yr hydrogen",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: commissioned 2020; Olive Creek 2 planned at about 194,000 t/yr carbon black and 40,000 t/yr hydrogen"
+  "notes": "Status per card source: commissioned 2020; Olive Creek 2 planned at about 194,000 t/yr carbon black and 40,000 t/yr hydrogen",
+  "location": "US"
 }

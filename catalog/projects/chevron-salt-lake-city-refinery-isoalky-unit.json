@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "retrofit of a 4,500 b/d HF alkylation unit in a 58,000 b/d refinery, with capacity increased",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: first commercial ionic liquid alkylation; start-up announced 13 April 2021"
+  "notes": "Status per card source: first commercial ionic liquid alkylation; start-up announced 13 April 2021",
+  "location": "US"
 }

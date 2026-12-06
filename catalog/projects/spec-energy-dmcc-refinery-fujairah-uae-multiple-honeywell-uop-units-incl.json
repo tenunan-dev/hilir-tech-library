@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "AE",
+  "country": "United Arab Emirates",
   "status": "under-construction",
   "description": "refinery project using UOP Merox plus other UOP technologies; UOP provides licensing, design services, catalysts and adsorbents",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: construction"
+  "notes": "Status per card source: construction",
+  "location": "AE"
 }

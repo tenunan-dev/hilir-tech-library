@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "MY",
+  "country": "Malaysia",
   "status": "operating",
   "description": "2,400 MW turbine capacity (installed 2,520 MW per 2026 trade press); commissioned 2011; 205 m concrete-faced rockfill dam; firm energy about 1,771 MW; Southeast Asia's largest hydropower installation",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "MY"
 }

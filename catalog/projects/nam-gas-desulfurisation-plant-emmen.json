@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "NL",
+  "country": "Netherlands",
   "status": "proposed",
   "description": "300 MMscfd intake",
   "technologies": [
@@ -35,5 +35,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "NL"
 }

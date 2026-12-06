@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "under-construction",
   "description": "150 t/day CO2",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: under construction in Sept 2023, slated to operate in 2024"
+  "notes": "Status per card source: under construction in Sept 2023, slated to operate in 2024",
+  "location": "US"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "IN",
+  "country": "India",
   "status": "operating",
   "description": "coker capacity not stated (described as one of the largest in the world); refinery expanded to 20 Mt/yr (405,000 b/d); Lummus technology and heater design",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: commissioned 2012"
+  "notes": "Status per card source: commissioned 2012",
+  "location": "IN"
 }

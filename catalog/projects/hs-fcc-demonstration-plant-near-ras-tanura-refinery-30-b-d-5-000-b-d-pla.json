@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "SA",
+  "country": "Saudi Arabia",
   "status": "proposed",
   "description": "30 b/d",
   "technologies": [
@@ -25,5 +25,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "SA"
 }

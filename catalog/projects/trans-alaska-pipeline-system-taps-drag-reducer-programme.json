@@ -6,7 +6,7 @@
   "sector_codes": [
     "MID"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "first commercial use of a polymeric drag-reducing additive to raise crude-oil pipeline flow, beginning 1979 after two full-scale experiments (Burger et al., 1982); DRA let TAPS exceed its design throughput",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "US"
 }

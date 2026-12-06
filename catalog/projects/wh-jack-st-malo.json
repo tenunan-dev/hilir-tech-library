@@ -1,7 +1,7 @@
 {
   "id": "wh-jack-st-malo",
   "name": "Jack & St Malo",
-  "country": "Gulf of Mexico/USA",
+  "country": "United States",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "search-verified",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Gulf of Mexico/USA"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "AU",
+  "country": "Australia",
   "status": "operating",
   "description": "1 train, 3.7 Mtpa",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "AU"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "NL",
+  "country": "Netherlands",
   "status": "operating",
   "description": "3,400 t/yr bio-LNG plus 6,800 t/yr liquid bio-CO2; feedstock is biogas from Renewi waste processing; opened 15 Oct 2021 - the first bio-LNG plant in the Netherlands",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "NL"
 }

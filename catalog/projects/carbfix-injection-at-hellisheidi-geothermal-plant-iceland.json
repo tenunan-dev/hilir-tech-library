@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "IS",
+  "country": "Iceland",
   "status": "operating",
   "description": "about 12,000 t CO2 per year dissolved in water and injected into basalt, mineralising in under two years; injection cost below USD 25/t",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-16",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "IS"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "ML",
+  "country": "Mali",
   "status": "proposed",
   "description": "5 tpa",
   "technologies": [
@@ -25,5 +25,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "ML"
 }

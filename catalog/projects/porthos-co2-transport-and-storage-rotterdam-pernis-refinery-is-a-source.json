@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "NL",
+  "country": "Netherlands",
   "status": "operating",
   "description": "2.5 Mtpa",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: works from 2024, operational expected 2026 per the article"
+  "notes": "Status per card source: works from 2024, operational expected 2026 per the article",
+  "location": "NL"
 }

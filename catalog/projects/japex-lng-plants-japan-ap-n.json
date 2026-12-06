@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "JP",
+  "country": "Japan",
   "status": "proposed",
   "description": "144 t/d (2004) and 206 t/d (2007)",
   "technologies": [
@@ -25,5 +25,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "JP"
 }

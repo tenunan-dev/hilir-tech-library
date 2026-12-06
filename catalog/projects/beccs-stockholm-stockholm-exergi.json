@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "SE",
+  "country": "Sweden",
   "status": "proposed",
   "description": "about 0.7 Mt CO2/yr implied by 7 Mt over ten years",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: environmental permit 28 March 2024; capture targeted late 2028"
+  "notes": "Status per card source: environmental permit 28 March 2024; capture targeted late 2028",
+  "location": "SE"
 }

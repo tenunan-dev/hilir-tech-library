@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "DE",
+  "country": "Germany",
   "status": "operating",
   "description": "world's first commercial shipment of perovskite-tandem solar modules to a customer (5 Sep 2024); production modules 24.5% efficiency (up to 20% more energy than silicon); record 28.6% commercial-size cell (2024)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "DE"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "world's first fully automated land drilling rig; purpose-built proving ground for drilling automation",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "US"
 }

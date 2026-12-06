@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "KR",
+  "country": "South Korea",
   "status": "proposed",
   "description": "130,000 t/yr PO",
   "technologies": [
@@ -35,5 +35,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "KR"
 }

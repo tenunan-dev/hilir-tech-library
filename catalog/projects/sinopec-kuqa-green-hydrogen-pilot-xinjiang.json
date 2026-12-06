@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "20,000 t/yr green hydrogen from solar power; 210,000 m3 hydrogen storage; supplies Tahe Refining & Chemical",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: in operation from 2023"
+  "notes": "Status per card source: in operation from 2023",
+  "location": "CN"
 }

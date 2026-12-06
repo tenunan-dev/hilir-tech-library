@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "IS",
+  "country": "Iceland",
   "status": "proposed",
   "description": "up to 36,000 t/yr nameplate; geothermal energy; storage by Carbfix",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: first CO2 captured, May 2024"
+  "notes": "Status per card source: first CO2 captured, May 2024",
+  "location": "IS"
 }

@@ -812,24 +812,61 @@ def get_vendor(vendor_id, db=None):
     return json.loads(row[0]) if row else None
 
 
+_WORD_RE = re.compile(r"[a-z0-9]+")
+
+
+def _word_tokens(text):
+    return _WORD_RE.findall((text or "").lower())
+
+
+def _text_score(query, name, aliases=(), text=""):
+    """Rank one listing row against a browse query.
+
+    Word-boundary phrase match first, then token coverage. Deliberately not a
+    substring test: "urea" must not match "bureau" (the old list_* bug).
+    """
+    q = (query or "").strip().lower()
+    if not q:
+        return 0.0
+    name_text = " ".join([name or "", " ".join(aliases or [])]).lower()
+    hay = " ".join([name_text, text or ""]).lower()
+    q_tokens = _word_tokens(q)
+    if not q_tokens:
+        return 0.0
+    name_tokens = set(_word_tokens(name_text))
+    hay_tokens = set(_word_tokens(hay))
+    score = 0.0
+    if re.search(rf"(?<![a-z0-9]){re.escape(q)}(?![a-z0-9])", name_text):
+        score += 100
+    name_hits = sum(1 for token in q_tokens if token in name_tokens)
+    hay_hits = sum(1 for token in q_tokens if token in hay_tokens)
+    if name_hits == len(q_tokens):
+        score += 40
+    score += 30 * name_hits / len(q_tokens)
+    score += 20 * hay_hits / len(q_tokens)
+    return score
+
+
 def list_vendors(role=None, sector=None, query=None, db=None):
     """Vendor directory records, optionally filtered by role, sector code or text."""
     db = db or connect()
-    q = (query or "").lower()
-    out = []
+    q = query or ""
+    scored = []
     for blob, sectors in db.execute("SELECT vendor, sectors FROM vendors"):
         v = json.loads(blob)
         if role and role not in v.get("roles", []):
             continue
         if sector and sector not in json.loads(sectors):
             continue
-        hay = " ".join([v["name"], " ".join(v.get("aliases", [])), v.get("description", ""),
-                        " ".join(v.get("products", [])), v.get("country", "")]).lower()
-        if q and q not in hay:
+        text = " ".join([v.get("description", ""), " ".join(v.get("products", [])),
+                         v.get("country", ""), " ".join(v.get("roles", [])),
+                         " ".join(v.get("categories", [])), " ".join(v.get("technologies", []))])
+        score = _text_score(q, v["name"], v.get("aliases", []), text)
+        if q and not score:
             continue
-        out.append(vendors.summary(v))
-    out.sort(key=lambda s: s["name"].lower())
-    return out
+        scored.append((score, vendors.summary(v)))
+    scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+    return [row for _, row in scored]
 
 
 def get_equipment(equipment_id, db=None):
@@ -842,20 +879,22 @@ def get_equipment(equipment_id, db=None):
 def list_equipment(equipment_type=None, query=None, db=None):
     """Equipment catalog records, optionally filtered by equipment type or text."""
     db = db or connect()
-    q = (query or "").lower()
-    out = []
+    q = query or ""
+    scored = []
     for blob in db.execute("SELECT record FROM equipment"):
         rec = json.loads(blob[0])
         if equipment_type and equipment_type != rec.get("equipment_type"):
             continue
-        hay = " ".join([rec["name"], " ".join(rec.get("aliases", [])), rec.get("description", ""),
-                        " ".join(s["metric"] for s in rec.get("specifications", [])),
-                        " ".join(rec.get("vendors", []))]).lower()
-        if q and q not in hay:
+        text = " ".join([rec.get("description", ""), rec.get("equipment_type", ""),
+                         " ".join(rec.get("applications", [])),
+                         " ".join(s["metric"] for s in rec.get("specifications", [])),
+                         " ".join(rec.get("vendors", [])), " ".join(rec.get("technologies", []))])
+        score = _text_score(q, rec["name"], rec.get("aliases", []), text)
+        if q and not score:
             continue
-        out.append(equipment.summary(rec))
-    out.sort(key=lambda s: s["name"].lower())
-    return out
+        scored.append((score, equipment.summary(rec)))
+    scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+    return [row for _, row in scored]
 
 
 def _equipment_result(row, score, erec):
@@ -899,22 +938,23 @@ def get_product(product_id, db=None):
 
 def list_products(product_type=None, manufacturer=None, query=None, db=None):
     db = db or connect()
-    q = (query or "").lower()
-    out = []
+    q = query or ""
+    scored = []
     for blob in db.execute("SELECT record FROM products"):
         rec = json.loads(blob[0])
         if product_type and product_type != rec.get("product_type"):
             continue
         if manufacturer and manufacturer != rec.get("manufacturer"):
             continue
-        hay = " ".join([rec["name"], " ".join(rec.get("aliases", [])), rec.get("description", ""),
-                        rec.get("manufacturer", ""), " ".join(rec.get("equipment", [])),
-                        " ".join(s["metric"] for s in rec.get("specifications", []))]).lower()
-        if q and q not in hay:
+        text = " ".join([rec.get("description", ""), rec.get("manufacturer", ""),
+                         rec.get("product_type", ""), " ".join(rec.get("equipment", [])),
+                         " ".join(s["metric"] for s in rec.get("specifications", []))])
+        score = _text_score(q, rec["name"], rec.get("aliases", []), text)
+        if q and not score:
             continue
-        out.append(products.summary(rec))
-    out.sort(key=lambda s: s["name"].lower())
-    return out
+        scored.append((score, products.summary(rec)))
+    scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+    return [row for _, row in scored]
 
 
 def get_drawing(drawing_id, db=None):
@@ -925,22 +965,25 @@ def get_drawing(drawing_id, db=None):
 
 def list_drawings(diagram_type=None, sector=None, query=None, db=None):
     db = db or connect()
-    q = (query or "").lower()
-    out = []
+    q = query or ""
+    want_type = re.sub(r"[^a-z0-9]", "", (diagram_type or "").lower())
+    scored = []
     for blob, sectors in db.execute("SELECT record, sectors FROM drawings"):
         rec = json.loads(blob)
-        if diagram_type and diagram_type != rec.get("diagram_type"):
+        have_type = re.sub(r"[^a-z0-9]", "", (rec.get("diagram_type") or "").lower())
+        if want_type and want_type != have_type:
             continue
         if sector and sector not in json.loads(sectors):
             continue
-        hay = " ".join([rec["title"], " ".join(rec.get("aliases", [])), rec.get("description", ""),
-                        rec.get("publisher", ""), " ".join(rec.get("equipment", [])),
-                        " ".join(rec.get("technologies", []))]).lower()
-        if q and q not in hay:
+        text = " ".join([rec.get("description", ""), rec.get("publisher", ""),
+                         rec.get("diagram_type", ""), " ".join(json.loads(sectors)),
+                         " ".join(rec.get("equipment", [])), " ".join(rec.get("technologies", []))])
+        score = _text_score(q, rec["title"], rec.get("aliases", []), text)
+        if q and not score:
             continue
-        out.append(drawings.summary(rec))
-    out.sort(key=lambda s: (s.get("diagram_type", ""), s["title"].lower()))
-    return out
+        scored.append((score, drawings.summary(rec)))
+    scored.sort(key=lambda pair: (-pair[0], pair[1].get("diagram_type", ""), pair[1]["title"].lower()))
+    return [row for _, row in scored]
 
 
 def _material_result(row, score, mrec):
@@ -961,21 +1004,22 @@ def get_material(material_id, db=None):
 
 def list_materials(material_category=None, query=None, db=None):
     db = db or connect()
-    q = (query or "").lower()
-    out = []
+    q = query or ""
+    scored = []
     for blob in db.execute("SELECT record FROM materials"):
         rec = json.loads(blob[0])
         if material_category and material_category != rec.get("material_category"):
             continue
-        hay = " ".join([rec["name"], " ".join(rec.get("aliases", [])), rec.get("description", ""),
-                        rec.get("material_category", ""), " ".join(rec.get("applications", [])),
-                        " ".join(rec.get("standards", [])),
-                        " ".join(s["metric"] for s in rec.get("specifications", []))]).lower()
-        if q and q not in hay:
+        text = " ".join([rec.get("description", ""), rec.get("material_category", ""),
+                         " ".join(rec.get("applications", [])), " ".join(rec.get("standards", [])),
+                         " ".join(rec.get("suppliers", [])), " ".join(rec.get("equipment", [])),
+                         " ".join(s["metric"] for s in rec.get("specifications", []))])
+        score = _text_score(q, rec["name"], rec.get("aliases", []), text)
+        if q and not score:
             continue
-        out.append(materials.summary(rec))
-    out.sort(key=lambda x: x["name"].lower())
-    return out
+        scored.append((score, materials.summary(rec)))
+    scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+    return [row for _, row in scored]
 
 
 def _project_result(row, score, prec):
@@ -999,8 +1043,8 @@ def get_project(project_id, db=None):
 def list_projects(status=None, sector=None, country=None, query=None, db=None):
     """Project catalog records, optionally filtered by status, sector code, country or text."""
     db = db or connect()
-    q = (query or "").lower()
-    out = []
+    q = query or ""
+    scored = []
     for blob in db.execute("SELECT record, sectors FROM projects"):
         rec = json.loads(blob[0])
         if status and status != rec.get("status"):
@@ -1009,13 +1053,18 @@ def list_projects(status=None, sector=None, country=None, query=None, db=None):
             continue
         if not projects.country_matches(rec.get("country"), country):
             continue
-        hay = " ".join([rec["name"], " ".join(rec.get("aliases", [])), rec.get("location", ""),
-                        rec.get("description", ""), rec.get("country", "")]).lower()
-        if q and q not in hay:
+        parties = [p.get("vendor_id") or p.get("name", "") for group in ("owners", "contractors", "offtakers")
+                   for p in rec.get(group, [])]
+        text = " ".join([rec.get("location", ""), rec.get("description", ""),
+                         rec.get("country", ""), rec.get("sector", ""),
+                         " ".join(rec.get("sector_codes", [])), " ".join(parties),
+                         " ".join(rec.get("technologies", []))])
+        score = _text_score(q, rec["name"], rec.get("aliases", []), text)
+        if q and not score:
             continue
-        out.append(projects.summary(rec))
-    out.sort(key=lambda s: s["name"].lower())
-    return out
+        scored.append((score, projects.summary(rec)))
+    scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+    return [row for _, row in scored]
 
 
 def get_source(source_id, db=None, exclude_restricted=False):

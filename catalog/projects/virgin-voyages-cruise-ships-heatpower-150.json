@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "multi-country operation",
+  "country": "XX",
   "status": "operating",
   "description": "900 kW per vessel (six units)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: in service with Lloyd's Register class approval since 2020"
+  "notes": "Status per card source: in service with Lloyd's Register class approval since 2020",
+  "location": "multi-country operation"
 }

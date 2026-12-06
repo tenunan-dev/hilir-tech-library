@@ -1,7 +1,7 @@
 {
   "id": "pf-brent-delta-brent-bravo-brent-charlie-removals",
   "name": "Brent Delta / Brent Bravo / Brent Charlie removals",
-  "country": "UK North Sea",
+  "country": "United Kingdom",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "UK North Sea"
 }

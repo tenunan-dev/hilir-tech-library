@@ -1,7 +1,7 @@
 {
   "id": "wh-asia-pacific-high-pressure-gas-well-hwo-intervention",
   "name": "Asia Pacific high-pressure gas well HWO intervention",
-  "country": "Asia Pacific (country not named)",
+  "country": "XX",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Asia Pacific (country not named)"
 }

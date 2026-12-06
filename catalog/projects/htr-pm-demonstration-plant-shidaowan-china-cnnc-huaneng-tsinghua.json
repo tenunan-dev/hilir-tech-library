@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "world's first high-temperature gas-cooled reactor pebble-bed module plant; two 105 MWe reactor modules; grid-connected December 2021, commercial operation from December 2023; 750 C core-outlet helium, 566 C steam",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "CN"
 }

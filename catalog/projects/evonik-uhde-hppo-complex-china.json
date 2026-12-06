@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "new HPPO plant using Evonik-Uhde hydrogen-peroxide-to-propylene-oxide technology; capacity not stated in the open announcement",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "CN"
 }

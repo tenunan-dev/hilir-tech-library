@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "China's first large-scale sodium-ion BESS; first phase 10 MWh entered operation 11 May 2024; 42 battery containers and 21 PCS units at full build-out (1 July 2024 completion reported)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "CN"
 }

@@ -6,6 +6,39 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.06.2] — 2026-12-06 — MCP acceptance fixes: content, ranking and data hygiene
+
+### Added
+
+- **Glossary** — `CCUS`, `C3MR`, `MRV`, `BECCS`, `904L`, `AP-X`, `UASB`, with related card links.
+- **Standards** — NFPA 59A (LNG), ASME PTC 46 (plant performance), ASME B31.5 and IIAR 2 (ammonia
+  refrigeration).
+- **Projects** — LNG Canada, Kitimat (Phase 1 operating; Phase 2 FID 28 September 2026) and Drax
+  Power Station (four 645 MW biomass units; BECCS retrofit recorded as a gap, not as operating).
+- **Equipment** — steam turbine generator, LNG main cryogenic heat exchanger (MCHE/BAHX) and
+  high-pressure CO2 compressor, each with OEM-printed envelopes, vendor model lines and gaps.
+- **Materials** — urea-grade 316L (Alleima 3R60), urea-grade 2RE69 (UNS S31050) and 904L
+  (UNS N08904). 904L is documented as a severe-acid/chloride grade, **not** a urea-carbamate grade.
+- **Costs** — LNG liquefaction capital cost (OIES, USD/tpa) and marginal cost (GECF, USD/MMBtu),
+  plus BECCS removal-cost ranges from the IEA (USD/t CO2), each with basis and year.
+
+### Changed
+
+- **`agent/library.py`** — `list_vendors`, `list_equipment`, `list_products`, `list_drawings`,
+  `list_materials` and `list_projects` now rank by word-boundary phrase and token coverage instead
+  of substring matching. `list_drawings(diagram_type="pid")` also matches records stored as
+  `P&ID`/`P&ID` variants. This fixes `urea` matching `bureau` and `P&ID` returning zero.
+- **`agent/projects.py`** — the country alias map now covers every code used by the project
+  records, so filters such as `ES`, `DE`, `FR` and `CN` resolve to the canonical names.
+- **Drawing records** — 20 LNG/FLNG drawings gained `GAS` and 5 amine/SMR drawings gained `CCS`;
+  the sector filters now return results instead of zero.
+- **Project data** — 456 country values canonicalised (201 distinct values down to 78), with the
+  original detail preserved in `location`; 23 duplicate project records merged into their canonical
+  records (Kimanis 300 MW, Kimanis Dua, the `ge-` sweep duplicates and Ichthys).
+- **Vendor data** — the `GE / GE Energy` stub merged into `ge-vernova`; the Omterra/Siemens Energy
+  record now carries the steam-turbine portfolio.
+- **README counts** — 1,341 vendors, 536 equipment classes, 1,094 projects, 252 materials.
+
 ## [2026.12.06] — 2026-12-06 — documentation: project-engineer search guide and MCP acceptance findings
 
 ### Added

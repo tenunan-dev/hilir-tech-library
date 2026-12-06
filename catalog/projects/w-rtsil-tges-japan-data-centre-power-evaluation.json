@@ -28,6 +28,9 @@
       "next_action": "Read the project's primary announcement for dated milestones."
     }
   ],
-  "notes": "page_read:true; no capacity, engine count or owner-of-final-plant disclosed",
-  "last_reviewed": "2026-11-24"
+  "notes": "page_read:true; no capacity, engine count or owner-of-final-plant disclosedMerged duplicate record ge-w-rtsil-tges-japan-data-centre-power-evaluation on 2026-12-06.",
+  "last_reviewed": "2026-12-06",
+  "aliases": [
+    "Wärtsilä / TGES Japan data-centre power evaluation"
+  ]
 }

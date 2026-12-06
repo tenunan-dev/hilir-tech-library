@@ -8,8 +8,9 @@
   "licence": "INPEX-controlled; cite source, do not reproduce without permission",
   "reuse_level": "summary-only",
   "sectors": [
-    "UPS",
-    "MID"
+    "GAS",
+    "MID",
+    "UPS"
   ],
   "regions": [
     "global",

@@ -6,7 +6,7 @@
   "sector_codes": [
     "MID"
   ],
-  "country": "JP",
+  "country": "Japan",
   "status": "operating",
   "description": "world's first purpose-built liquid-hydrogen carrier; 1,250 m3 vacuum-insulated tank; brown-coat HESC pilot project",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "JP"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "88 MW, 11 floating turbines, world's largest floating wind farm; first power 13 Nov 2022; powers Snorre and Gullfaks oil and gas platforms",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "NO"
 }

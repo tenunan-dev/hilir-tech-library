@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "proposed",
   "description": "20 Mt/yr crude processing",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: production start announced December 2018"
+  "notes": "Status per card source: production start announced December 2018",
+  "location": "CN"
 }

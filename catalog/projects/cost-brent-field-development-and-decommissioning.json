@@ -1,7 +1,7 @@
 {
   "id": "cost-brent-field-development-and-decommissioning",
   "name": "Brent field (development and decommissioning)",
-  "country": "United Kingdom (East Shetland Basin, North Sea)",
+  "country": "United Kingdom",
   "status": "under-construction",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -28,5 +28,6 @@
     }
   ],
   "notes": "Cost details sourced in the 2026-11-24 project-cost sweep.",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "United Kingdom (East Shetland Basin, North Sea)"
 }

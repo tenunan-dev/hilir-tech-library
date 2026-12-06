@@ -1,7 +1,7 @@
 {
   "id": "cost-yme-field-redevelopment-mopustor-and-yme-new-development",
   "name": "Yme field redevelopment (MOPUstor) and Yme New Development",
-  "country": "Norway (Egersund Basin, North Sea)",
+  "country": "Norway",
   "status": "under-construction",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -28,5 +28,6 @@
     }
   ],
   "notes": "Cost details sourced in the 2026-11-24 project-cost sweep.",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Norway (Egersund Basin, North Sea)"
 }

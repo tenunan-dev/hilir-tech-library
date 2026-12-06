@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "4.3 Mtpa; all main compressors electric",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operating; passed performance test 2011, energy use below guarantee"
+  "notes": "Status per card source: operating; passed performance test 2011, energy use below guarantee",
+  "location": "NO"
 }

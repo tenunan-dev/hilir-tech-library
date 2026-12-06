@@ -1,7 +1,7 @@
 {
   "id": "sys-deepwater-horizon-macondo-prospect-bop-failure-and-capping-response",
   "name": "Deepwater Horizon / Macondo Prospect BOP failure and capping response",
-  "country": "United States (Gulf of Mexico)",
+  "country": "United States",
   "status": "under-construction",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -21,5 +21,6 @@
     }
   ],
   "notes": "Added in the 2026-11-24 all-systems sweep.",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "United States (Gulf of Mexico)"
 }

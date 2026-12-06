@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "NL",
+  "country": "Netherlands",
   "status": "proposed",
   "description": "2.5 Mtpa",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operational expected 2026"
+  "notes": "Status per card source: operational expected 2026",
+  "location": "NL"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "nameplate 140,000 t/yr (300 million lb), world's first and largest PLA plant (doubled to full design capacity by 2009)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "US"
 }

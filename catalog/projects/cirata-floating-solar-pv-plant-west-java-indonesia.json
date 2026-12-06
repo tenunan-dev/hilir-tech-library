@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "ID",
+  "country": "Indonesia",
   "status": "operating",
   "description": "145 MW floating PV, the largest in Southeast Asia at commissioning (planned expansion to up to 500 MW); powers about 50,000 homes",
   "technologies": [
@@ -20,5 +20,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "ID"
 }

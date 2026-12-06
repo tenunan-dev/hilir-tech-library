@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "proposed",
   "description": "30 t/day nominal (after 1 t/day tests)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: DOE project Feb 2022 to Apr 2025; target 95% capture and 95% purity"
+  "notes": "Status per card source: DOE project Feb 2022 to Apr 2025; target 95% capture and 95% purity",
+  "location": "US"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "EG",
+  "country": "Egypt",
   "status": "proposed",
   "description": "three trains expanding to five, 560 MMSCFD total",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: per 2016 datasheet"
+  "notes": "Status per card source: per 2016 datasheet",
+  "location": "EG"
 }

@@ -1,6 +1,6 @@
 # Vendors, suppliers and packagers
 
-1342 vendor records covering 327 technologies. One record per vendor in
+1341 vendor records covering 327 technologies. One record per vendor in
 `catalog/vendors/` (schema `schema/vendor.schema.json`); every record cites the pages it was written from.
 The directory grows sector by sector: batch 1 covers modular power plants and the power sector (PWR).
 
@@ -767,7 +767,6 @@ The directory grows sector by sector: batch 1 covers modular power plants and th
 | [Fuji Electric](https://www.fujielectric.com) | Japan | oem | Geothermal (flash and binary cycle) |
 | [Fulton](https://fulton.com/product-categories/steam-boilers/) | United States | oem | Gas-fired steam and hot-water boilers |
 | G-FRP Venture Marketing Sdn Bhd | — | supplier | Gas engine generator power plant equipment and facilities — supply-chain evidence (7 units, SESB 132/33/11 kV) |
-| GE / GE Energy | — | supplier | Gas engine generator power plant equipment and facilities — supply-chain evidence (7 units, SESB 132/33/11 kV) |
 | [GE Vernova](https://www.gevernova.com) | USA | oem, service | Mobile gas turbine power plants; Heavy-duty gas turbines (H and J class); Aeroderivative and industrial gas turbines; Combined cycle and HRSG; Cogeneration and combined heat and power; Hydropower; HVDC transmission and interconnectors |
 | [GE Vernova Hitachi Nuclear Energy](https://www.gevernova.com/nuclear) | USA | oem | Small modular reactors; Large light-water reactors |
 | [Goldwind](https://www.goldwind.com) | China | oem, service | Onshore wind; Offshore wind (fixed bottom) |

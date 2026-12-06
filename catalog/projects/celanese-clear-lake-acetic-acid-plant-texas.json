@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "1.3 Mt/yr, with a planned expansion to about 2 Mt/yr announced March 2019 - among the world's largest acetic acid units (methanol carbonylation)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "US"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "NZ",
+  "country": "New Zealand",
   "status": "decommissioned",
   "description": "14,500 bpd of synthetic gasoline from Maui natural gas via methanol; the world's first natural-gas-to-gasoline plant, opened February 1985 (Methanex later closed the Taranaki units after 30+ years)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: closed"
+  "notes": "Status per card source: closed",
+  "location": "NZ"
 }

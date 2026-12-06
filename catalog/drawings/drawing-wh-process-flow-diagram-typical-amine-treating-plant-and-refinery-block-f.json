@@ -8,8 +8,9 @@
   "licence": "Wikipedia text CC BY-SA 4.0; check individual Commons file pages for media licences. Page also lists ISO 15519-1/-2 and ISO 10628-1/-2 as governing standards",
   "reuse_level": "summary-only",
   "sectors": [
-    "UPS",
-    "MID"
+    "CCS",
+    "MID",
+    "UPS"
   ],
   "regions": [
     "global",

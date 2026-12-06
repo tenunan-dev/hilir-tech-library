@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "proposed",
   "description": "4.65 Mt LNG, 0.34 Mt LPG, 0.73 Mt condensate per year",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: electrical operation scheduled to start 2028"
+  "notes": "Status per card source: electrical operation scheduled to start 2028",
+  "location": "NO"
 }

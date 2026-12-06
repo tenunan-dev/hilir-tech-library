@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "KZ",
+  "country": "Kazakhstan",
   "status": "operating",
   "description": "multiphase flow meters on unmanned production islands: one MPFM per group of wells on some islands, one per well on others; used for allocation, well testing and virtual-meter calibration",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "KZ"
 }

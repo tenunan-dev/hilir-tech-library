@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "TH",
+  "country": "Thailand",
   "status": "under-construction",
   "description": "75,000 t/yr; construction milestone Feb 2023, production planned from 2025",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: construction"
+  "notes": "Status per card source: construction",
+  "location": "TH"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "107 million lb/yr (projected)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: first commercial-scale pellets June 2023; still ramping: PureFive output was 13.0 million lb in H1 2026 (4.5 million lb in Q2 2026, up from 3.4 million lb in Q2 2025), including an annual maintenance turnaround, and the plant is not yet certified by Leidos Engineering for full-scale commercial operations"
+  "notes": "Status per card source: first commercial-scale pellets June 2023; still ramping: PureFive output was 13.0 million lb in H1 2026 (4.5 million lb in Q2 2026, up from 3.4 million lb in Q2 2025), including an annual maintenance turnaround, and the plant is not yet certified by Leidos Engineering for full-scale commercial operations",
+  "location": "US"
 }

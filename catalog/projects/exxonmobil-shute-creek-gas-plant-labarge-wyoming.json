@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "6-7 Mt/yr CO2 captured from LaBarge gas (about 66% CO2); expansion of up to 1.2 Mt/yr",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operating; expansion FID February 2022, start-up estimated 2025"
+  "notes": "Status per card source: operating; expansion FID February 2022, start-up estimated 2025",
+  "location": "US"
 }

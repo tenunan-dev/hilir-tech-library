@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "SE",
+  "country": "Sweden",
   "status": "proposed",
   "description": "about 7 Mt CO2 avoided over ten years",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: capture targeted late 2028"
+  "notes": "Status per card source: capture targeted late 2028",
+  "location": "SE"
 }

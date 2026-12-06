@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "AE",
+  "country": "United Arab Emirates",
   "status": "operating",
   "description": "four APR1400 units, 5.6 GW total, about 25% of UAE electricity; construction from 2012; Unit 4 grid-connected March 2024; ~40 TWh/yr",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "AE"
 }

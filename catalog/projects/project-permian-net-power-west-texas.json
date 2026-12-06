@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "US",
+  "country": "United States",
   "status": "operating",
   "description": "initial phase now targets 80 MW, using Siemens A35 gas turbines with Entropy post-combustion capture rather than an Allam-Fetvedt cycle plant",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: FID expected second half 2026, commercial operation targeted early 2029 (as of March 2026)"
+  "notes": "Status per card source: FID expected second half 2026, commercial operation targeted early 2029 (as of March 2026)",
+  "location": "US"
 }

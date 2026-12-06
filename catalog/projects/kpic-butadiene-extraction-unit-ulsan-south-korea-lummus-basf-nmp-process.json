@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "KR",
+  "country": "South Korea",
   "status": "under-construction",
   "description": "146,000 t/yr butadiene via BASF BDE NMP extractive distillation, licensed by Lummus (award May 2021)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: construction"
+  "notes": "Status per card source: construction",
+  "location": "KR"
 }

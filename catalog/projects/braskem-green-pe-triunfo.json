@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "BR",
+  "country": "Brazil",
   "status": "proposed",
   "description": "200,000 t/yr",
   "technologies": [
@@ -35,5 +35,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "BR"
 }

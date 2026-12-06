@@ -8,8 +8,9 @@
   "licence": "Open access under Creative Commons (MDPI CC BY 4.0 for this journal); attribution required. Fetch from MDPI was 403 in this session — search-verified only.",
   "reuse_level": "summary-only",
   "sectors": [
-    "PWR",
-    "MID"
+    "GAS",
+    "MID",
+    "PWR"
   ],
   "regions": [
     "global"

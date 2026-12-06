@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "MY",
+  "country": "Malaysia",
   "status": "operating",
   "description": "300 kb/d refinery with 3.3 Mt/yr petrochemical capacity; PETRONAS and Saudi Aramco joint ventures",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: refinery start-up targeted Q1 2019 at time of release"
+  "notes": "Status per card source: refinery start-up targeted Q1 2019 at time of release",
+  "location": "MY"
 }

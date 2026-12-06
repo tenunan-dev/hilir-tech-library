@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "world-scale LNG plant in which, for the first time, all main refrigeration compressors are electrically driven; Equinor investing about USD 1.3 bn to grid-connect and further electrify the plant",
   "technologies": [
@@ -20,5 +20,6 @@
     }
   ],
   "last_reviewed": "2026-11-16",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "NO"
 }

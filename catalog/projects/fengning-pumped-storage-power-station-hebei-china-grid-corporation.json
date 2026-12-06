@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "world's most powerful pumped storage station: 3,600 MW installed (12 units), designed to generate 6.61 billion kWh/yr; fully operational December 2024",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "CN"
 }

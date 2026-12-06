@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "GB",
+  "country": "United Kingdom",
   "status": "proposed",
   "description": "large-scale low-carbon hydrogen for Saltend Chemicals Park, Hull",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: JM announced as technology provider, March 2023"
+  "notes": "Status per card source: JM announced as technology provider, March 2023",
+  "location": "GB"
 }

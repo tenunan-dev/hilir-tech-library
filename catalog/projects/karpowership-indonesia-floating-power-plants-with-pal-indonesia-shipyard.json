@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "ID",
+  "country": "Indonesia",
   "status": "operating",
   "description": "Karpowership Indonesia operates floating power plants; cooperation agreement with state shipbuilder PAL Indonesia to build power ships for Indonesia (2016); per-ship capacity not stated in the source",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "ID"
 }

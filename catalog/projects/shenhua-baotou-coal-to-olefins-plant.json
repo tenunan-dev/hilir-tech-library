@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "CN",
+  "country": "China",
   "status": "operating",
   "description": "1.8 Mt/yr methanol feed, 600,000 t/yr polyethylene and polypropylene (first commercial DMTO)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: started 8 August 2010"
+  "notes": "Status per card source: started 8 August 2010",
+  "location": "CN"
 }

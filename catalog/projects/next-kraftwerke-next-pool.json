@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "Germany (plus seven EU countries)",
+  "country": "Germany",
   "status": "operating",
   "description": "Virtual power plant pooling distributed generation and flexible demand across eight European markets.",
   "technologies": [
@@ -28,5 +28,6 @@
       "date": "2025",
       "event": "start-up / delivery"
     }
-  ]
+  ],
+  "location": "Germany (plus seven EU countries)"
 }

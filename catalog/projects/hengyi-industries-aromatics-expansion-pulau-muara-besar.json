@@ -6,7 +6,7 @@
   "sector_codes": [
     "PCH"
   ],
-  "country": "BN",
+  "country": "Brunei",
   "status": "proposed",
   "description": "2.3 Mtpa Parex; total PX above 3.8 Mtpa",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: Phase 2 commissioning scheduled for 2022 in the article"
+  "notes": "Status per card source: Phase 2 commissioning scheduled for 2022 in the article",
+  "location": "BN"
 }

@@ -1,7 +1,7 @@
 {
   "id": "cost-kashagan-field-development-island-d-artificial-islands",
   "name": "Kashagan field development (Island D artificial islands)",
-  "country": "Kazakhstan (northern Caspian Sea)",
+  "country": "Kazakhstan",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -41,5 +41,6 @@
     }
   ],
   "notes": "Cost details sourced in the 2026-11-24 project-cost sweep.",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Kazakhstan (northern Caspian Sea)"
 }

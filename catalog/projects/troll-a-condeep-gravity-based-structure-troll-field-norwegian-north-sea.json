@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "natural-gas production platform; gravity-based substructure about 472 m total height in about 300 m water depth, about 245,000 m3 concrete, about 683,600 t unballasted weight",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "NO"
 }

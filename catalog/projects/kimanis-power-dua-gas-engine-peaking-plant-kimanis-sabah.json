@@ -24,12 +24,58 @@
     }
   ],
   "technologies": [
-    "pwr-gas-engines"
+    "pwr-gas-engines",
+    "pwr-geg-plant-wbs-supply-chain"
   ],
   "sources": [
     {
       "url": "https://www.ram.com.my/pressrelease?prviewid=7207",
       "source_id": "ram-com-my-www-ram-com-my-pressrelease"
+    },
+    {
+      "url": "https://www.ram.com.my/pressrelease?prviewid=7490",
+      "source_id": "gef-ram-com-my-pressrelease-0eba7bc",
+      "note": "Six Everllence 18V51/60DF dual-fuel engines; Malaysia's first large-scale gas en"
+    },
+    {
+      "url": "https://www.ram.com.my/pressrelease?prviewid=7207",
+      "source_id": "ram-com-my-www-ram-com-my-pressrelease",
+      "note": "18V51/60DF dual-fuel engine sets manufactured by Everllence SE; availability-bas"
+    },
+    {
+      "url": "https://www.seetaoe.com/details/278614.html",
+      "source_id": "gef-seetaoe-com-278614-html-c1433de",
+      "note": "Natural gas main fuel and distillate fuel oil backup; new 132 kV switching stati"
+    },
+    {
+      "url": "https://www.everllence.com/company/press-releases/details/2025/12/04/cumulative-240-mw-bound-for-malaysian-power-plants",
+      "source_id": "everllence-com-04-cumulative-240-mw-bound-for-malaysian-power-plan",
+      "note": "Six Everllence 18V51/60DF engines, total output around 100 MW; customer valued f"
+    },
+    {
+      "url": "https://www.everllence.com/company/press-releases/details/2025/12/04/cumulative-240-mw-bound-for-malaysian-power-plants",
+      "source_id": "everllence-com-04-cumulative-240-mw-bound-for-malaysian-power-plan",
+      "note": "Six Everllence 18V51/60DF engines, total output around 100 MW, dual-fuel switchi"
+    },
+    {
+      "url": "https://www.everllence.com/company/press-releases/details/2025/12/04/cumulative-240-mw-bound-for-malaysian-power-plants",
+      "source_id": "everllence-com-04-cumulative-240-mw-bound-for-malaysian-power-plan"
+    },
+    {
+      "url": "https://webstore.iec.ch/en/publication/63466",
+      "source_id": "geg-webstore-iec-ch-63466-a67c8c0"
+    },
+    {
+      "url": "https://rumahhq.my/ilmu/jadual-kadar-kerja-jkr-2025",
+      "source_id": "geg-rumahhq-my-jadual-kadar-kerja-jkr-2025-6f3e199"
+    },
+    {
+      "url": "https://www.dspecmy.com/projects/portfolio",
+      "source_id": "geg-dspecmy-com-portfolio-d114008"
+    },
+    {
+      "url": "https://pestec-international.com/project-reference/electrical-substations",
+      "source_id": "geg-pestec-international-com-electrical-substati-bc9755e"
     }
   ],
   "gaps": [
@@ -37,8 +83,71 @@
       "what": "Detailed commissioning dates and owner/contractor roles",
       "why": "Not consistently stated on the read page.",
       "next_action": "Read the project's primary announcement for dated milestones."
+    },
+    {
+      "what": "Equipment, Mech, Elec, C&I",
+      "why": "No published unit rate or contract value for mechanical/electrical/C&I installation on a seven-unit gas-engine plant in Sabah; JKKE rates are for small building electrical works only.",
+      "next_action": "Obtain the bidder's EPC price breakdown or a comparable Malaysian gas-engine EPCC contract with civil/mechanical/electrical splits."
+    },
+    {
+      "what": "Equipment, Mech, Elec, C&I",
+      "why": "EPC contractor for this specific line item is not identified in any source read.",
+      "next_action": "Search SESB tender awards or project EPC announcements for the named 7-unit plant."
     }
   ],
-  "notes": "page_read:true (WebFetch 2026-11-24). Corroborated by Everllence release https://www.everllence.com/company/press-releases/details/2025/12/04/cumulative-240-mw-bound-for-malaysian-power-plants (page_read:true).",
-  "last_reviewed": "2026-11-24"
+  "notes": "page_read:true (WebFetch 2026-11-24). Corroborated by Everllence release https://www.everllence.com/company/press-releases/details/2025/12/04/cumulative-240-mw-bound-for-malaysian-power-plants (page_read:true). Merged duplicate record ge-kimanis-power-dua-gas-engine-peaking-plant-kimanis-sabah on 2026-12-06. Merged duplicate record kimanis-power-dua-100-mw-gas-fired-peaking-plant on 2026-12-06. Merged duplicate record kimanis-power-dua-100-mw-peaking-plant-dual-fuel-backup on 2026-12-06. Merged duplicate record 100-mw-dual-fuel-gas-peaking-station-gimli-kimanis-sabah on 2026-12-06. Merged duplicate record 100-mw-gas-engine-plant-for-sabah-state-grid-kimanis on 2026-12-06. Merged duplicate record kimanis-100-mw-gas-engine-power-plant-for-sabah-state-grid on 2026-12-06.",
+  "last_reviewed": "2026-12-06",
+  "capex": [
+    {
+      "metric": "Lighting point, PVC cable in conduit (switch separate)",
+      "year": 2025,
+      "unit": "RM/POINT",
+      "basis": "JKR Jadual Kadar Kerja Elektrik 2025 (JKKE 2025), item I-A1m/s 12; KL base; JKKE approved 28 May 2025, valid to 31 Dec 2026",
+      "value": 85.0,
+      "source": {
+        "url": "https://rumahhq.my/ilmu/jadual-kadar-kerja-jkr-2025",
+        "source_id": "geg-rumahhq-my-jadual-kadar-kerja-jkr-2025-6f3e199"
+      }
+    },
+    {
+      "metric": "MCB single pole up to 32A",
+      "year": 2025,
+      "unit": "RM/NO",
+      "basis": "JKR JKKE 2025, item II-C1m/s 43; KL base",
+      "value": 32.0,
+      "source": {
+        "url": "https://rumahhq.my/ilmu/jadual-kadar-kerja-jkr-2025",
+        "source_id": "geg-rumahhq-my-jadual-kadar-kerja-jkr-2025-6f3e199"
+      }
+    },
+    {
+      "metric": "Insulation and continuity test, single-phase DB",
+      "year": 2025,
+      "unit": "RM/NO",
+      "basis": "JKR JKKE 2025, item VII-E4.1m/s 146; KL base",
+      "value": 719.0,
+      "source": {
+        "url": "https://rumahhq.my/ilmu/jadual-kadar-kerja-jkr-2025",
+        "source_id": "geg-rumahhq-my-jadual-kadar-kerja-jkr-2025-6f3e199"
+      }
+    },
+    {
+      "metric": "EPC contract value, 132/33/11 kV Star1 & Star2 substation incl. GIS building",
+      "year": 2016,
+      "unit": "AED",
+      "basis": "SCAN Electromechanical project page: client SEWA, Down Town Sharjah UAE, year completed 2016, contract value AED183,000,000 - a total contract value, not a unit rate",
+      "value": 183000000,
+      "source": {
+        "url": "https://scanelectromechanical.com/project/scan-project-03",
+        "source_id": "geg-scanelectromechanical-com-scan-project-03-f8abca1"
+      }
+    }
+  ],
+  "aliases": [
+    "100 MW dual-fuel gas peaking station, Gimli/Kimanis Sabah - CNEEC",
+    "100 MW gas engine plant for Sabah state grid, Kimanis",
+    "Kimanis Power (Dua) 100 MW gas-fired peaking plant",
+    "Kimanis Power (Dua) 100 MW peaking plant - dual fuel backup",
+    "Kimanis ~100 MW gas-engine power plant for Sabah state grid"
+  ]
 }

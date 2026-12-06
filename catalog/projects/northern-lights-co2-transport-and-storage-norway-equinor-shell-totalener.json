@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "NO",
+  "country": "Norway",
   "status": "operating",
   "description": "world's first merchant CO2 transport and storage: Phase 1 up to 1.5 Mtpa (operational 2024, first injection August 2025); March 2025 FID on a USD 714 m expansion for 900 kt/yr biogenic CO2 over 15 years; Phase 2 to lift capacity to at least 5 Mtpa from 2028",
   "technologies": [
@@ -20,5 +20,6 @@
     }
   ],
   "last_reviewed": "2026-11-16",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "NO"
 }

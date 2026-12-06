@@ -8,8 +8,9 @@
   "licence": "Publisher/regulator document; cite document and figure number.",
   "reuse_level": "summary-only",
   "sectors": [
-    "UPS",
-    "PWR"
+    "GAS",
+    "PWR",
+    "UPS"
   ],
   "regions": [
     "global",

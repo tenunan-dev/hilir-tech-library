@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "IN",
+  "country": "India",
   "status": "operating",
   "description": "1.24 million bpd combined crude capacity - the world's largest refining complex (first phase 1999, doubled by 2008); Bechtel was the builder",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "IN"
 }

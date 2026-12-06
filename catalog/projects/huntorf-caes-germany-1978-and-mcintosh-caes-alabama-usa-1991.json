@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "DE",
+  "country": "Germany",
   "status": "operating",
   "description": "Huntorf: world's first CAES plant, 290 MW (1978); McIntosh: 110 MW salt-cavern CAES storing air in a 19-million-cubic-foot cavern (1991)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "DE"
 }

@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "CA",
+  "country": "Canada",
   "status": "operating",
   "description": "about 0.6 t/day (contactor and pellet reactor loop)",
   "technologies": [
@@ -27,5 +27,6 @@
       }
     }
   ],
-  "notes": "Status per card source: operating since 2015 (per 2018 paper)"
+  "notes": "Status per card source: operating since 2015 (per 2018 paper)",
+  "location": "CA"
 }

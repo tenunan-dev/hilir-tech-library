@@ -6,7 +6,7 @@
   "sector_codes": [
     "MID"
   ],
-  "country": "GB",
+  "country": "United Kingdom",
   "status": "operating",
   "description": "up to 20% hydrogen by volume blended into existing gas networks; Keele University network trial first, then Winlaton, Gateshead from 2021 supplying 668 houses, a school and small businesses",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "GB"
 }

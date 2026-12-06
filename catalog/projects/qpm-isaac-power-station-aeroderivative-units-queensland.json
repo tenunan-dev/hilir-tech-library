@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "AU",
+  "country": "Australia",
   "status": "under-construction",
   "description": "two GE Vernova LM6000 aeroderivative gas turbines generating up to 112 MW; delivered 2025",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: construction"
+  "notes": "Status per card source: construction",
+  "location": "AU"
 }

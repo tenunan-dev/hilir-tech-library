@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "EE",
+  "country": "Estonia",
   "status": "operating",
   "description": "group shale-oil production 475,000 t in 2023 (including the Enefit 280-2 oil plant), up 11.9% on 2022; record 411,000 t in 2018",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "EE"
 }

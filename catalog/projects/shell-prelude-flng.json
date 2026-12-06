@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "AU",
+  "country": "Australia",
   "status": "operating",
   "description": "488 m long; 3.6 Mtpa LNG, 1.3 Mtpa condensate, 0.4 Mtpa LPG; 475 km NNE of Broome",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: first condensate cargo shipped by March 2019"
+  "notes": "Status per card source: first condensate cargo shipped by March 2019",
+  "location": "AU"
 }

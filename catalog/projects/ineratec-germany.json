@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "DE",
+  "country": "Germany",
   "status": "proposed",
   "description": "2.5 ktpa",
   "technologies": [
@@ -35,5 +35,6 @@
       "why": "reference-plant entry carried no status",
       "next_action": "verify status from the cited source or the operator site"
     }
-  ]
+  ],
+  "location": "DE"
 }

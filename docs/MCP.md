@@ -275,7 +275,7 @@ project → number → gap. Start from these queries, then follow the ids into `
 | Input | What happens | Use instead |
 | --- | --- | --- |
 | Bare `CCUS` | Returns sources/documents, not the capture cards (and may rank unrelated cards first) | `carbon capture` with `sector=CCS` |
-| Acronym in `get_glossary_term` | Of the tested terms, only `HRSG` resolves; `C3MR`, `MRV`, `BECCS`, `904L`, `AP-X` and `UASB` return null | Expand the term, or search the acronym if it is in a card title |
+| Acronym in `get_glossary_term` | `CCUS`, `C3MR`, `MRV`, `BECCS`, `904L`, `AP-X` and `UASB` now resolve; a bare `CCUS` search still ranks sources/documents before the capture cards | Use `carbon capture` with `sector=CCS`; use the glossary for the expansion |
 | `liquifaction` | No LNG result; the typo is not corrected | `liquefaction` |
 | `region=sea` with a technology query | Drops the global cards; regional sources and drawings take over | Use `sector`/`kind` for technology; use `region` only for regional evidence |
 | `discipline=ROT` with a technology query | Can drop the equipment and cards | Prefer `sector` and `kind` |
@@ -287,13 +287,13 @@ project → number → gap. Start from these queries, then follow the ids into `
 
 | Gap | What is missing today | What to do |
 | --- | --- | --- |
-| LNG reference project | No LNG Canada project record | Say the record is absent; use the company/source pages, not a guessed project sheet |
-| Biomass reference project | Drax is a vendor record, not a project record | Use BECCS Stockholm or ADM Columbus as the named reference, or record the gap |
-| Equipment | No steam turbine/generator, LNG MCHE/cryogenic exchanger or CO2 compressor class | Read the technology card's `key_equipment`, then search vendor products; do not invent a class |
-| Urea materials | No urea-grade 316L/904L record | Use the duplex/stainless records that exist and state the material gap |
-| Standards | No NFPA 59A or ASME PTC 46; the standards layer is thin (8 API, 1 ASME, 1 NFPA at the test) | Cite the code from the publisher page; do not imply the library holds it |
-| Costs | LNG liquefaction and BECCS cards have no cost figure | `list_gaps(field="costs")` says so; do not estimate |
-| Data hygiene | Country variants (`MY`/`Malaysia`, `US`/`USA`) and duplicate Kimanis/GE Vernova records | Cross-check counts with `sql_query`; do not sum a filtered list blindly |
+| LNG project detail | LNG Canada now exists, but the process licensor, partner percentages and Phase 2 cost/schedule are recorded gaps | Use the project record and say which field is a gap; do not infer the licensor |
+| Biomass project detail | Drax Power Station now exists, but the BECCS retrofit status/cost/schedule is a recorded gap | Use the operating biomass station; do not present BECCS as operating |
+| Equipment detail | The steam turbine/generator, LNG MCHE and CO2 compressor classes now exist, but their per-model datasheets (steam conditions, per-stream duty, impurity limits) are gaps | Read the class envelope, then the vendor datasheet; do not invent a model rating |
+| Urea materials | Urea-grade 316L (3R60) and 2RE69 now exist; 904L is recorded but is not a urea-carbamate grade | Use 316L UG or 2RE69 for urea service; get the licensor's purchase specification |
+| Standards | NFPA 59A and ASME PTC 46 now exist; the standards layer is still thin (31 entries) | Cite the publisher page for any code not listed |
+| Costs | LNG liquefaction and BECCS costs now exist, but their basis and dollar year vary | Carry the basis and year into the answer; check `list_gaps` for what is still missing |
+| Data hygiene | Country names are normalised to 78 canonical values and duplicate names are merged; some `XX` and multi-country records remain | Cross-check counts with `sql_query`; do not sum a filtered list blindly |
 
 These are tracked as the MCP acceptance follow-up in [ROADMAP.md](ROADMAP.md) §6.
 

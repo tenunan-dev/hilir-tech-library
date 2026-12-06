@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "GB",
+  "country": "United Kingdom",
   "status": "operating",
   "description": "1.3 GW (165 turbines x 8 MW), world's largest offshore wind farm at full commissioning on 31 Aug 2022; powers about 1.4 million UK homes",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "GB"
 }

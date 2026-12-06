@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "ES",
+  "country": "Spain",
   "status": "proposed",
   "description": "1.7 MWth",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: biomass-fired calciner tests reached capture efficiencies above 99% in some periods (2024)"
+  "notes": "Status per card source: biomass-fired calciner tests reached capture efficiencies above 99% in some periods (2024)",
+  "location": "ES"
 }

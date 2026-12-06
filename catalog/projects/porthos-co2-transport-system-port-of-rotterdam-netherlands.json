@@ -6,7 +6,7 @@
   "sector_codes": [
     "MID"
   ],
-  "country": "NL",
+  "country": "Netherlands",
   "status": "under-construction",
   "description": "about 55 km of CO2 pipeline (about 30 km onshore laid, more than 20 km offshore); 10 Mtpa design; transports Rotterdam industry CO2 to depleted North Sea gas fields; under construction (2024-)",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: construction"
+  "notes": "Status per card source: construction",
+  "location": "NL"
 }

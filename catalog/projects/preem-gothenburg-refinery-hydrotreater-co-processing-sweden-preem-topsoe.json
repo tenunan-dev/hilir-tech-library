@@ -6,7 +6,7 @@
   "sector_codes": [
     "REF"
   ],
-  "country": "SE",
+  "country": "Sweden",
   "status": "operating",
   "description": "6,600 bpd hydrotreater co-processing 85% renewable feedstock (achieved May 2021); first company in the world to produce renewable diesel at refinery scale through co-processing",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "SE"
 }

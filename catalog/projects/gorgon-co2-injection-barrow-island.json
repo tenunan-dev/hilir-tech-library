@@ -6,7 +6,7 @@
   "sector_codes": [
     "GAS"
   ],
-  "country": "AU",
+  "country": "Australia",
   "status": "operating",
   "description": "3.4 to 4 Mtpa",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: started up per the August 2019 article after delays from March 2017"
+  "notes": "Status per card source: started up per the August 2019 article after delays from March 2017",
+  "location": "AU"
 }

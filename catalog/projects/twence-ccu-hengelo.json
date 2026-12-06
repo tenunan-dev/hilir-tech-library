@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "NL",
+  "country": "Netherlands",
   "status": "operating",
   "description": "100,000 t/yr CO2 from waste-to-energy (Just Catch)",
   "technologies": [
@@ -18,5 +18,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: delivered"
+  "notes": "Status per card source: delivered",
+  "location": "NL"
 }

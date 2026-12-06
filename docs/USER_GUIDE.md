@@ -163,9 +163,10 @@ See `catalog/index/README.md` for current numbers and [CURRENT-ARCHITECTURE.md](
 | Biomass | `biomass gasification`, `BECCS`, `anaerobic digestion`, `Valmet` |
 | Power | `combined cycle HRSG`, `heavy-duty gas turbine`, `GE Vernova`, `Kimanis` |
 
-Use the expansion rather than the acronym when the acronym is not in the glossary; `CCUS` alone
-does not rank the capture cards, and `C3MR`, `MRV`, `BECCS`, `904L`, `AP-X` and `UASB` are not in
-the glossary yet. The detailed search limits and coverage gaps are in [MCP.md](MCP.md) §4.
+Use the expansion rather than the acronym where possible. The glossary now resolves `CCUS`,
+`C3MR`, `MRV`, `BECCS`, `904L`, `AP-X` and `UASB`, but a bare `CCUS` search still ranks
+sources/documents before the capture cards, so search `carbon capture` with `sector=CCS`.
+The detailed search limits and coverage gaps are in [MCP.md](MCP.md) §4.
 
 ## 4. Keeping your copy current
 

@@ -24,10 +24,15 @@
     {
       "url": "https://www.gevernova.com/gas-power/products/gas-turbines/7ha",
       "note": "GE Vernova 7HA product page (read for card pwr-heavy-duty-gas-turbines)"
+    },
+    {
+      "url": "https://chat.mistral.ai/work/f3d6e0b2-e4f6-443b-bd20-129433cf8409"
     }
   ],
   "last_reviewed": "2026-10-26",
   "aliases": [
+    "GE / GE Energy",
+    "GE Energy",
     "GE Gas Power",
     "GE Vernova Gas Power"
   ],
@@ -42,5 +47,6 @@
   "url": "https://www.gevernova.com",
   "categories": [
     "equipment-oem"
-  ]
+  ],
+  "notes": "Merged the GE / GE Energy stub record on 2026-12-06."
 }

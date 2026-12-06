@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "USA",
+  "country": "United States",
   "status": "proposed",
   "description": "124 MW",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: six MAN 18V51/60G engines with prefabricated assemblies; engine delivery 2026, operation 2027"
+  "notes": "Status per card source: six MAN 18V51/60G engines with prefabricated assemblies; engine delivery 2026, operation 2027",
+  "location": "USA"
 }

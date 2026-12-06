@@ -1,7 +1,7 @@
 {
   "id": "cost-hibernia-oil-field-platform",
   "name": "Hibernia oil field platform",
-  "country": "Canada (Jeanne d'Arc Basin, offshore Newfoundland)",
+  "country": "Canada",
   "status": "operating",
   "project_type": "operating-asset",
   "sector": "UPS",
@@ -28,5 +28,6 @@
     }
   ],
   "notes": "Cost details sourced in the 2026-11-24 project-cost sweep.",
-  "last_reviewed": "2026-11-24"
+  "last_reviewed": "2026-11-24",
+  "location": "Canada (Jeanne d'Arc Basin, offshore Newfoundland)"
 }

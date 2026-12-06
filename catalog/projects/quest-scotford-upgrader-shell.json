@@ -6,7 +6,7 @@
   "sector_codes": [
     "CCS"
   ],
-  "country": "CA",
+  "country": "Canada",
   "status": "operating",
   "description": "1 Mt/yr nameplate; about 80% of CO2 from the hydrogen units",
   "technologies": [
@@ -20,5 +20,6 @@
     }
   ],
   "last_reviewed": "2026-11-16",
-  "notes": "Status per card source: operating; more than 3 Mt captured by early 2019"
+  "notes": "Status per card source: operating; more than 3 Mt captured by early 2019",
+  "location": "CA"
 }

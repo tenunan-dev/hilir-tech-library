@@ -6,7 +6,7 @@
   "sector_codes": [
     "H2"
   ],
-  "country": "DK",
+  "country": "Denmark",
   "status": "operating",
   "description": "initially 500 MW of electrolysers per year; first offtakers First Ammonia (Texas) and Forestal (e-methanol, Spain)",
   "technologies": [
@@ -29,5 +29,6 @@
       }
     }
   ],
-  "notes": "Status per card source: inaugurated November 2025"
+  "notes": "Status per card source: inaugurated November 2025",
+  "location": "DK"
 }

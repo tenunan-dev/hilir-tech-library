@@ -6,7 +6,7 @@
   "sector_codes": [
     "PWR"
   ],
-  "country": "IS",
+  "country": "Iceland",
   "status": "operating",
   "description": "303 MWe plus 200-400 MWth hot-water supply; commissioned in five stages 2006-2011; Iceland's largest geothermal CHP plant",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "IS"
 }

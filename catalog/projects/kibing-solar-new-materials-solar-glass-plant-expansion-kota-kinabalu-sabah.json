@@ -39,6 +39,7 @@
       "next_action": "Read the project's primary announcement for dated milestones."
     }
   ],
-  "notes": "page_read:true; original 65 MW / 4-engine project described at https://man-es.com/company/press-releases/press-details/2023/06/27/65-mw-dual-fuel-engines-bound-for-malaysian-power-plant (search-verified, page_read:false).",
-  "last_reviewed": "2026-11-24"
+  "notes": "page_read:true; original 65 MW / 4-engine project described at https://man-es.com/company/press-releases/press-details/2023/06/27/65-mw-dual-fuel-engines-bound-for-malaysian-power-plant (search-verified, page_read:false). Merged duplicate record ge-kibing-solar-new-materials-solar-glass-plant-expansion-kota-kinabalu-s on 2026-12-06.",
+  "last_reviewed": "2026-12-06",
+  "aliases": []
 }

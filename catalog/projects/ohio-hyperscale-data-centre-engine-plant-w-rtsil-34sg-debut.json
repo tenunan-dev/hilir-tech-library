@@ -1,7 +1,7 @@
 {
   "id": "ohio-hyperscale-data-centre-engine-plant-w-rtsil-34sg-debut",
   "name": "Ohio hyperscale data-centre engine plant (Wärtsilä 34SG debut)",
-  "country": "USA (non-APAC comparator)",
+  "country": "United States",
   "location": "USA (non-APAC comparator)",
   "status": "operating",
   "project_type": "operating-asset",
@@ -39,6 +39,7 @@
       "next_action": "Read the project's primary announcement for dated milestones."
     }
   ],
-  "notes": "page_read:false - WebSearch result marked search-verified; direct page not fetched this session",
-  "last_reviewed": "2026-11-24"
+  "notes": "page_read:false - WebSearch result marked search-verified; direct page not fetched this session Merged duplicate record ge-ohio-hyperscale-data-centre-engine-plant-w-rtsil-34sg-debut on 2026-12-06.",
+  "last_reviewed": "2026-12-06",
+  "aliases": []
 }

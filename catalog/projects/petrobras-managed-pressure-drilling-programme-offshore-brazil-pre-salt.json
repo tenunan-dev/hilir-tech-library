@@ -6,7 +6,7 @@
   "sector_codes": [
     "UPS"
   ],
-  "country": "BR",
+  "country": "Brazil",
   "status": "operating",
   "description": "2 rigs equipped for MPD as of mid-2014, planned expansion to 12 by end-2015 and 16 by 2016; seven wells drilled with MPD at the time",
   "technologies": [
@@ -19,5 +19,6 @@
     }
   ],
   "last_reviewed": "2026-11-11",
-  "notes": "Status per card source: operating"
+  "notes": "Status per card source: operating",
+  "location": "BR"
 }
