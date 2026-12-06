@@ -6,6 +6,24 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.06] — 2026-12-06 — documentation: project-engineer search guide and MCP acceptance findings
+
+### Added
+
+- **`docs/MCP.md`** — project-engineer starter queries for CCUS, urea, LNG, biomass and power, the
+  search limits measured on the live server (acronyms, typo handling, region/discipline filters,
+  `kind="document"`, long `find_figures` phrases), and the coverage gaps an answer must state
+  (LNG Canada, Drax, steam turbine/generator, LNG MCHE, CO2 compressor, urea-grade alloys,
+  NFPA 59A/ASME PTC 46, LNG/BECCS costs).
+- **`docs/USER_GUIDE.md`** — a starter-search table for the same five project types.
+- **`docs/ROADMAP.md` §6** — the MCP acceptance follow-up backlog, ordered by user friction.
+
+### Changed
+
+- **`docs/USER_GUIDE.md`** — the refresh note now says manual-only, matching decision #39.
+- **`README.md`** — corpus count corrected to 253 collected documents (207 open, 46 restricted);
+  the 28 arXiv full texts in `corpus/_inbox/` are staging, not collected.
+
 ## [2026.12.05] — 2026-12-05 — the last Neon residue leaves the tree
 
 The data layer moved to `hilir-postgres-1` on 2026-11-29, but the naming, the scaffolding and one
@@ -654,8 +672,8 @@ metadata-only records filed beside the full text of the same paper. **36 duplica
 ## [2026.11.23.3] — 2026-11-23 — Tool surface: bounded `list_gaps`, a complete `db_catalog`, and routing that names every tool
 
 All 26 tools re-tested live against the 2026-11-19 findings document; the record is
-[docs/MCP-TEST_2026-11-23.md](docs/MCP-TEST_2026-11-23.md) and the response
-[docs/RESPONSE-2026-11-19-tooltest_2026-11-23.md](docs/RESPONSE-2026-11-19-tooltest_2026-11-23.md).
+`docs/MCP-TEST_2026-11-23.md` and the response
+`docs/RESPONSE-2026-11-19-tooltest_2026-11-23.md`.
 
 ### Changed
 
@@ -859,7 +877,7 @@ All 26 tools re-tested live against the 2026-11-19 findings document; the record
 
 ### Verified and deployed
 
-- pytest **1,424 passed, 12 skipped**; backend `npm test` **5/5**; `tsc --noEmit` clean. Neon reloaded (526 sources / 391 cards / 537 vendors / 37 equipment / 295 projects / 406 register / 16,902 vectors). Workers deployed (`og-tech-library-ui` `0cb6c392…`, `og-tech-library-api` `268bb7e4…`); containers shipped and healthy (api `118d022ee121`, ui `142453003dc5`), gate `mygis 303, techlib-origin 403, tlea-origin 403`. Live-verified: XSS escape, both 401 challenges, AUTH.md probe block, the paged document (total_chars 2,138,151, window 20,000), the PUE glossary entry, Honeywell stubs, `db_catalog` schema note, the merged Kasawari record, the ranked amine search, and a stub-flagged Malaysian project. Audit detail: [docs/AUDIT-techlib_2026-11-20.md](docs/AUDIT-techlib_2026-11-20.md).
+- pytest **1,424 passed, 12 skipped**; backend `npm test` **5/5**; `tsc --noEmit` clean. Neon reloaded (526 sources / 391 cards / 537 vendors / 37 equipment / 295 projects / 406 register / 16,902 vectors). Workers deployed (`og-tech-library-ui` `0cb6c392…`, `og-tech-library-api` `268bb7e4…`); containers shipped and healthy (api `118d022ee121`, ui `142453003dc5`), gate `mygis 303, techlib-origin 403, tlea-origin 403`. Live-verified: XSS escape, both 401 challenges, AUTH.md probe block, the paged document (total_chars 2,138,151, window 20,000), the PUE glossary entry, Honeywell stubs, `db_catalog` schema note, the merged Kasawari record, the ranked amine search, and a stub-flagged Malaysian project. Audit detail: `docs/AUDIT-techlib_2026-11-20.md`.
 
 ## [2026.11.18.5] — 2026-11-18 — MCP/data audit after ETS work: `library_stats` gained projects and register; separator vendor list completed
 
@@ -1482,7 +1500,7 @@ All 26 tools re-tested live against the 2026-11-19 findings document; the record
   token with no row answers a **403 "No access here" page**; only the anonymous case still
   redirects to `/login`. Test contract updated (`tests/test_web.py`: 403, no `location` header,
   plus the anonymous-redirect case). Root cause and the hop-timing diagnostic recipe are recorded
-  in [docs/STATUS.md](docs/STATUS.md) (2026-11-07 evening entry) and
+  in `docs/STATUS.md` (2026-11-07 evening entry) and
   [docs/AUTH.md](docs/AUTH.md) (failure signatures).
 
 ### Added
@@ -1992,7 +2010,7 @@ All 26 tools re-tested live against the 2026-11-19 findings document; the record
 ## [2026.10.27.6] — 2026-10-27 — gap closure plan
 
 ### Added
-- [docs/GAP_CLOSURE_PLAN.md](docs/GAP_CLOSURE_PLAN.md): the programme for closing the 1,118 open card gaps — a 13-method toolbox in escalation order (local corpus mining, semantic search, web fetch/search, blocked-host mirrors, alternate reader, search agent, Wayback, browser use, computer use, manual inbox, catalog binding, flash workers, publish ops), seven waves starting with offline mining of the already-collected 2026-10-25 documents, and the flash-worker task contract with build/pytest gates per batch.
+- `docs/GAP_CLOSURE_PLAN.md`: the programme for closing the 1,118 open card gaps — a 13-method toolbox in escalation order (local corpus mining, semantic search, web fetch/search, blocked-host mirrors, alternate reader, search agent, Wayback, browser use, computer use, manual inbox, catalog binding, flash workers, publish ops), seven waves starting with offline mining of the already-collected 2026-10-25 documents, and the flash-worker task contract with build/pytest gates per batch.
 
 ## [2026.10.27.5] — 2026-10-27 — login page no longer discloses account internals
 

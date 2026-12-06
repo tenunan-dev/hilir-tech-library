@@ -79,6 +79,13 @@ a hand-written list, so a code you have not seen before behaves the same way.
 `kind=equipment` returns equipment records rather than whatever survived a global top-k. A query
 with no searchable words returns `[]`.
 
+Keep searches to three or five concepts. Put the domain in `sector` and the entity in `kind`;
+both apply inside the ranking. Query the expansion rather than the acronym — `carbon capture`
+ranks the CCS cards where `CCUS` alone does not — and for a number use
+`find_figures(technology_id=...)` rather than a long metric phrase. `region` is for regional
+sources and projects, not for technology selection: the cards are global and fall out of a
+regional filter.
+
 **`list_by_tag(code=None, region=None, reuse_level=None, source_type=None) → [sources]`**
 Catalogue records by sector/discipline code, Asia Pacific ranked first. The right tool for
 "what sources do we hold on midstream leak detection" — cheaper than search when you want the
@@ -249,7 +256,50 @@ Relations include `cites`, `supplied_by`, `similar_to`, `mentions`, `uses_techno
 
 ---
 
-## 4. Three worked answers
+## 4. Project-engineer starter queries
+
+The same sequence works for every project: process route → licensor → equipment → reference
+project → number → gap. Start from these queries, then follow the ids into `get_technology`,
+`get_vendor`, `get_equipment`, `get_project`, `find_figures` and `list_gaps`.
+
+| Project | First searches (sector) | What should rank first |
+| --- | --- | --- |
+| CCUS | `carbon capture amine solvent`, `CO2 compression dehydration`, `saline aquifer storage`, `Boundary Dam` (`CCS`) | `ccs-amine-post-combustion`, `ccs-co2-compression-dehydration`, `ccs-saline-aquifer-storage`, Boundary Dam |
+| Urea | `ammonia urea`, `urea CO2 stripping`, `Stamicarbon`, `urea plant Indonesia` (`PCH`) | `pch-ammonia-urea`, `urea-co2-stripper`, Stamicarbon, Pupuk Kaltim/Pusri |
+| LNG | `C3MR mixed refrigerant`, `boil-off gas reliquefaction`, `Air Products`, `PFLNG Dua` (`GAS`) | `lng-c3mr-apx`, `gas-boil-off-reliquefaction`, Air Products, PFLNG Dua |
+| Biomass | `biomass gasification`, `BECCS`, `anaerobic digestion`, `Valmet` (`H2`, `CCS`, `WWT`) | `h2-biomass-gasification`, `ccs-beccs`, `wwt-sludge-digestion`, Valmet |
+| Power | `combined cycle HRSG`, `heavy-duty gas turbine`, `GE Vernova`, `Kimanis` (`PWR`) | `pwr-combined-cycle-hrsg`, `pwr-heavy-duty-gas-turbines`, GE Vernova, Kimanis |
+
+**Search limits to design around (measured 2026-12-06).**
+
+| Input | What happens | Use instead |
+| --- | --- | --- |
+| Bare `CCUS` | Returns sources/documents, not the capture cards (and may rank unrelated cards first) | `carbon capture` with `sector=CCS` |
+| Acronym in `get_glossary_term` | Of the tested terms, only `HRSG` resolves; `C3MR`, `MRV`, `BECCS`, `904L`, `AP-X` and `UASB` return null | Expand the term, or search the acronym if it is in a card title |
+| `liquifaction` | No LNG result; the typo is not corrected | `liquefaction` |
+| `region=sea` with a technology query | Drops the global cards; regional sources and drawings take over | Use `sector`/`kind` for technology; use `region` only for regional evidence |
+| `discipline=ROT` with a technology query | Can drop the equipment and cards | Prefer `sector` and `kind` |
+| `kind="document"` | No rows; there is no document kind in `search` | `kind="chunk"` or `list_documents` + `get_document` |
+| A long `find_figures` phrase | Often empty even when the figure exists | `technology_id=...` or a short metric word |
+| A nonsense query | Returns low-score rows; there is no relevance floor | Check `score` and the titles before using a result |
+
+**Coverage gaps to state before promising an answer (measured 2026-12-06).**
+
+| Gap | What is missing today | What to do |
+| --- | --- | --- |
+| LNG reference project | No LNG Canada project record | Say the record is absent; use the company/source pages, not a guessed project sheet |
+| Biomass reference project | Drax is a vendor record, not a project record | Use BECCS Stockholm or ADM Columbus as the named reference, or record the gap |
+| Equipment | No steam turbine/generator, LNG MCHE/cryogenic exchanger or CO2 compressor class | Read the technology card's `key_equipment`, then search vendor products; do not invent a class |
+| Urea materials | No urea-grade 316L/904L record | Use the duplex/stainless records that exist and state the material gap |
+| Standards | No NFPA 59A or ASME PTC 46; the standards layer is thin (8 API, 1 ASME, 1 NFPA at the test) | Cite the code from the publisher page; do not imply the library holds it |
+| Costs | LNG liquefaction and BECCS cards have no cost figure | `list_gaps(field="costs")` says so; do not estimate |
+| Data hygiene | Country variants (`MY`/`Malaysia`, `US`/`USA`) and duplicate Kimanis/GE Vernova records | Cross-check counts with `sql_query`; do not sum a filtered list blindly |
+
+These are tracked as the MCP acceptance follow-up in [ROADMAP.md](ROADMAP.md) §6.
+
+---
+
+## 5. Three worked answers
 
 **"What would it cost to capture CO₂ from a cement plant?"**
 `compare_technologies(sector="CCS", application="cement")` → `get_technology` on the two or three
@@ -268,7 +318,7 @@ the `reason_code` mix — "not_in_sources_read" is a research task, "paid_source
 
 ---
 
-## 5. REST mirror
+## 6. REST mirror
 
 Same functions, same shapes, for clients without MCP:
 
@@ -297,7 +347,7 @@ The OpenAPI document is at `GET /api/openapi.json`.
 
 ---
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 | Symptom | Cause and fix |
 |---|---|

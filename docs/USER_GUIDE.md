@@ -153,6 +153,20 @@ Always cite the `url`. Records marked `unverified` have not had their terms chec
 
 See `catalog/index/README.md` for current numbers and [CURRENT-ARCHITECTURE.md](CURRENT-ARCHITECTURE.md) for the live map. The corpus currently holds metadata and abstracts from OSTI and arXiv; most catalog sources are reference links.
 
+### Starter searches by project
+
+| Project | Searches that work |
+| --- | --- |
+| CCUS | `carbon capture amine`, `CO2 compression`, `saline aquifer storage`, `Boundary Dam` |
+| Urea | `ammonia urea`, `urea CO2 stripping`, `Stamicarbon`, `urea plant Indonesia` |
+| LNG | `C3MR mixed refrigerant`, `boil-off gas reliquefaction`, `Air Products`, `PFLNG Dua` |
+| Biomass | `biomass gasification`, `BECCS`, `anaerobic digestion`, `Valmet` |
+| Power | `combined cycle HRSG`, `heavy-duty gas turbine`, `GE Vernova`, `Kimanis` |
+
+Use the expansion rather than the acronym when the acronym is not in the glossary; `CCUS` alone
+does not rank the capture cards, and `C3MR`, `MRV`, `BECCS`, `904L`, `AP-X` and `UASB` are not in
+the glossary yet. The detailed search limits and coverage gaps are in [MCP.md](MCP.md) §4.
+
 ## 4. Keeping your copy current
 
 ```
@@ -160,7 +174,7 @@ git pull
 python agent/library.py build && python agent/embed.py   # rebuild after each pull
 ```
 
-A scheduled job on GitHub adds new arXiv and OSTI records weekly and checks links monthly.
+GitHub is repo storage only (decision #39): the refresh and link-check recipes are manual. Run them by hand, or run the same commands locally.
 
 ## 5. Troubleshooting
 

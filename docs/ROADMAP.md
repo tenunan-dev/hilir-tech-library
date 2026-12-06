@@ -96,3 +96,19 @@ commit; Postgres publish + deploy bundled when the owner says go):
 | Publish/runbook | docs/DEVELOPMENT.md |
 | Card tracking (batch 1) | `catalog/index/gaps.md` (open gaps) |
 | Decisions | docs/DECISIONS.md |
+
+## 6. MCP acceptance follow-up (2026-12-06)
+
+A live five-project test (CCUS, urea, LNG, biomass and power) exercised the 32-tool MCP surface.
+The search guide is [MCP.md](MCP.md) §4; this is the fix list, ordered by the friction it removes.
+
+| # | Item | Why it matters | Size | Status |
+| --- | --- | --- | --- | --- |
+| 6.1 | Glossary: `CCUS`, `C3MR`, `MRV`, `BECCS`, `904L`, `AP-X`, `UASB` | The first thing an engineer types; `get_glossary_term` returns null today | S | open |
+| 6.2 | Missing project records: LNG Canada, Drax | Two obvious reference plants; searches return other projects | S | open |
+| 6.3 | Missing equipment classes: steam turbine/generator, LNG MCHE/cryogenic exchanger, CO2 compressor | The equipment layer cannot answer three core project questions | M | open |
+| 6.4 | Urea-grade materials (316L/904L) and urea/ammonia standards | Urea searches return cement and no standard | M | open |
+| 6.5 | Standards: NFPA 59A, ASME PTC 46 | LNG and power-plant design checks have no record | S | open |
+| 6.6 | Costs: LNG liquefaction, BECCS | Cards carry explicit cost gaps; do not fill them with estimates | M | open |
+| 6.7 | Search/data hygiene: `list_*` ranking, drawing sector tags, country normalisation, duplicate Kimanis/GE Vernova records | Current results need manual filtering and counts can double | M | open |
+| 6.8 | Documentation: MCP project queries + known limits, user-guide starter searches | Done 2026-12-06 | S | done |
