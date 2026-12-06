@@ -212,33 +212,51 @@
     {
       "url": "https://www.ieabioenergy.com/wp-content/uploads/2020/06/Deployment-of-BECCS-Value-Chains-IEA-Bioenergy-Task-40.pdf",
       "note": "IEA Bioenergy Task 40, Deployment of BECCS value chains, read 2026-11-17"
+    },
+    {
+      "url": "https://www.iea.org/commentaries/driving-down-the-cost-of-carbon-removal-why-innovation-matters",
+      "note": "IEA commentary, 27 October 2025: first-of-a-kind BECCS 75-300 USD/t CO2; biorefineries 40-50; heat/power and pulp/paper 95-120"
     }
   ],
   "last_reviewed": "2026-11-17",
-  "gaps": [
+  "gaps": [],
+  "notes": "Process provenance: the chain follows IEA Bioenergy Task 40 - capture at bioethanol fermentation, pulp and paper recovery boilers and waste-to-energy, CO2 transport by pipeline or ship, storage in deep saline aquifers and depleted fields, then BECCU. Biomass production and procurement are explicitly out of scope there.",
+  "costs": [
     {
-      "field": "costs",
-      "item": "capital cost and operating or unit cost, with dollar year and basis",
-      "reason_code": "not_in_sources_read",
-      "reason": "No open source read so far gives costs for this technology. Web-checked 2026-10-28; BECCS capex case-specific.",
-      "where": [
-        {
-          "hint": "arXiv and open-access journals: techno-economic or review papers (MDPI is blocked by its CDN; use the manual inbox)",
-          "access": "open",
-          "source_id": "arxiv"
-        },
-        {
-          "hint": "Licensor and EPC studies; paid cost databases are catalog-only",
-          "access": "paid"
-        },
-        {
-          "hint": "OSTI.GOV full-text reports from DOE labs: search the technology name plus 'techno-economic'",
-          "access": "open",
-          "source_id": "osti"
-        }
-      ],
-      "action": "Look for an open techno-economic study; record each figure with metric, range, unit, dollar year, basis and source."
+      "metric": "BECCS removal cost, first-of-a-kind projects",
+      "low": 75,
+      "high": 300,
+      "unit": "USD/t CO2",
+      "year": 2025,
+      "basis": "IEA commentary, 27 October 2025: first-of-a-kind BECCS projects currently range from USD 75-300 per tonne of CO2; dollar year not stated in the text, publication year used.",
+      "source": {
+        "url": "https://www.iea.org/commentaries/driving-down-the-cost-of-carbon-removal-why-innovation-matters",
+        "note": "IEA commentary, Driving down the cost of carbon removal, 27 October 2025, BECCS paragraph"
+      }
+    },
+    {
+      "metric": "BECCS removal cost, biorefineries",
+      "low": 40,
+      "high": 50,
+      "unit": "USD/t CO2",
+      "year": 2025,
+      "basis": "IEA commentary, 27 October 2025: removal costs estimated at USD 40-50/t CO2 in biorefineries where CO2 concentrations are higher; dollar year not stated.",
+      "source": {
+        "url": "https://www.iea.org/commentaries/driving-down-the-cost-of-carbon-removal-why-innovation-matters",
+        "note": "IEA commentary, 27 October 2025, BECCS paragraph"
+      }
+    },
+    {
+      "metric": "BECCS removal cost, heat/power and pulp/paper",
+      "low": 95,
+      "high": 120,
+      "unit": "USD/t CO2",
+      "year": 2025,
+      "basis": "IEA commentary, 27 October 2025: USD 95-120/t CO2 for more diluted sources such as heat and power plants or pulp and paper mills; dollar year not stated.",
+      "source": {
+        "url": "https://www.iea.org/commentaries/driving-down-the-cost-of-carbon-removal-why-innovation-matters",
+        "note": "IEA commentary, 27 October 2025, BECCS paragraph"
+      }
     }
-  ],
-  "notes": "Process provenance: the chain follows IEA Bioenergy Task 40 - capture at bioethanol fermentation, pulp and paper recovery boilers and waste-to-energy, CO2 transport by pipeline or ship, storage in deep saline aquifers and depleted fields, then BECCU. Biomass production and procurement are explicitly out of scope there."
+  ]
 }

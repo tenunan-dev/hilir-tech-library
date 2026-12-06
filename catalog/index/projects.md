@@ -1,6 +1,6 @@
 # Projects and operating plants
 
-1116 project records (one per named project or plant, schema `schema/project.schema.json`).
+1118 project records (one per named project or plant, schema `schema/project.schema.json`).
 Seeded from the technology cards' reference plants; every fact cites the page it was read from.
 
 ## CCS: CCUS
@@ -298,6 +298,12 @@ Status: **operating** | Country: MY
 3.3 Mtpa CO2 reinjection — Malaysia's first large-scale CCS project. The Kasawari gas field began production in August 2024; CO2 injection had not started as of April 2026 — PETRONAS said on 1 April 2026 it is looking to bring the first injection forward to as early as 2027, from a previous projection of end-2029/early 2030
 Technologies: gas-high-co2-reinjection, ccs-depleted-field-storage
 Capacity: CO2 reinjection capacity:  Mtpa
+
+### LNG Canada, Kitimat (Phase 1 and Phase 2) (lng-canada-kitimat)
+Status: **operating** | Country: Canada
+Shell-led LNG export facility at Kitimat with two 7 Mtpa trains in Phase 1 (about 14 Mtpa). First cargo loaded in June 2025. The joint venture took FID on Phase 2 on 28 September 2026, adding two trains and doubling capacity to 28 Mtpa.
+Capacity: LNG production capacity, Phase 1: 14 Mtpa; LNG production capacity, Phase 2 total: 28 Mtpa; LNG storage tank: 225000 m3
+Recorded gaps: Liquefaction process licensor and ownership percentages; Phase 2 cost and schedule
 
 ### LNG carrier Quest Kirishima (NYK) (quest-kirishima-lng-carrier)
 Status: **operating** | Country: Japan
@@ -1957,6 +1963,13 @@ Technologies: pwr-geg-plant-wbs-supply-chain
 Status: **operating** | Country: Bangladesh
 102 MW
 Technologies: pwr-modular-engine-plants
+
+### Drax Power Station (biomass conversion) (drax-power-station-biomass)
+Status: **operating** | Country: United Kingdom
+The UK's largest renewable power station: four 645 MW biomass-fired units burning compressed wood pellets, about 14 TWh per year. The two coal units ceased commercial operation in March 2021. A BECCS retrofit has been proposed at the site but is not recorded here as operating.
+Technologies: pwr-biomass-waste-to-energy
+Capacity: biomass power generation capacity: 2580 MW; annual renewable generation: 14 TWh
+Recorded gaps: BECCS retrofit status, capacity, cost and schedule
 
 ### Dresden-Reick CHP plant (dresden-reick-chp)
 Status: **operating** | Country: Germany

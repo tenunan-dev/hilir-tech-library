@@ -1,0 +1,152 @@
+{
+  "id": "lng-main-cryogenic-heat-exchanger",
+  "name": "LNG main cryogenic heat exchanger (MCHE)",
+  "aliases": [
+    "MCHE",
+    "main cryogenic exchanger",
+    "brazed aluminum heat exchanger",
+    "BAHX",
+    "cold box"
+  ],
+  "equipment_type": "cryogenic-heat-exchanger",
+  "sector": "GAS",
+  "sector_codes": [
+    "GAS",
+    "MID"
+  ],
+  "description": "The cryogenic exchanger that liquefies natural gas in an LNG train, usually a brazed aluminum plate-fin heat exchanger (BAHX) or a coil-wound exchanger. Multiple process streams (natural gas, mixed refrigerant, propane) exchange heat in one compact block. Primary source: Chart BAHX brochure and product page.",
+  "applications": [
+    "LNG liquefaction trains",
+    "nitrogen rejection and NGL recovery",
+    "small and mid-scale LNG plants",
+    "air separation and cryogenic gas processing"
+  ],
+  "specifications": [
+    {
+      "metric": "size versus shell-and-tube exchanger",
+      "value": "typically 20% of the size",
+      "unit": "n/a",
+      "basis": "Chart BAHX brochure: a BAHX is typically 20% the size of a shell-and-tube exchanger of comparable performance.",
+      "source": {
+        "url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf",
+        "note": "Chart Brazed Aluminum Heat Exchangers brochure, read 2026-12-06"
+      },
+      "source_url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf"
+    },
+    {
+      "metric": "heat transfer surface area per volume",
+      "low": 6,
+      "high": 10,
+      "unit": "x shell-and-tube",
+      "basis": "Chart brochure: 6 to 10x greater heat transfer surface area per volume.",
+      "source": {
+        "url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf",
+        "note": "Chart BAHX brochure, read 2026-12-06"
+      },
+      "source_url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf"
+    },
+    {
+      "metric": "UA per volume",
+      "low": 10,
+      "high": 20,
+      "unit": "x shell-and-tube",
+      "basis": "Chart brochure: 10 to 20x more UA per volume.",
+      "source": {
+        "url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf",
+        "note": "Chart BAHX brochure, read 2026-12-06"
+      },
+      "source_url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf"
+    },
+    {
+      "metric": "minimum temperature approach",
+      "value": 1,
+      "unit": "°C",
+      "basis": "Chart brochure: temperature approaches as low as 2°F (1°C).",
+      "source": {
+        "url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf",
+        "note": "Chart BAHX brochure, read 2026-12-06"
+      },
+      "source_url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf"
+    },
+    {
+      "metric": "high-pressure BAHX design pressure in service",
+      "value": 159,
+      "unit": "barg",
+      "basis": "Chart brochure: BAHX with design pressure above 2,300 psig (159 barg) in service.",
+      "source": {
+        "url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf",
+        "note": "Chart BAHX brochure high-pressure section, read 2026-12-06"
+      },
+      "source_url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf"
+    },
+    {
+      "metric": "weight reduction versus shell-and-tube",
+      "value": 95,
+      "unit": "% (up to)",
+      "basis": "Chart brochure: up to 95% less weight.",
+      "source": {
+        "url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf",
+        "note": "Chart BAHX brochure, read 2026-12-06"
+      },
+      "source_url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf"
+    },
+    {
+      "metric": "construction",
+      "value": "all brazed and welded compact plate-fin pressure vessel; no mechanical joints",
+      "unit": "n/a",
+      "basis": "Chart product page and brochure: all brazed and welded compact heat exchanger, designed to pressure-vessel codes.",
+      "source": {
+        "url": "https://www.chartindustries.com/Energy/Brazed-Aluminum-Heat-Exchangers",
+        "note": "Chart BAHX product page, read 2026-12-06"
+      },
+      "source_url": "https://www.chartindustries.com/Energy/Brazed-Aluminum-Heat-Exchangers"
+    }
+  ],
+  "vendors": [
+    "chart-industries",
+    "linde-engineering",
+    "air-products"
+  ],
+  "vendor_models": [
+    {
+      "vendor": "chart-industries",
+      "line": "Brazed Aluminum Heat Exchangers (BAHX)",
+      "models": [
+        "BAHX",
+        "Cold Box",
+        "Core-in-Kettle"
+      ],
+      "range": "multi-stream; high-pressure designs above 160 barg",
+      "url": "https://www.chartindustries.com/Energy/Brazed-Aluminum-Heat-Exchangers"
+    }
+  ],
+  "technologies": [
+    "lng-c3mr-apx",
+    "lng-dmr",
+    "lng-mixed-fluid-cascade"
+  ],
+  "sources": [
+    {
+      "url": "https://files.chartindustries.com/Brazed-Aluminum-Heat-Exchangers.pdf",
+      "note": "Chart Brazed Aluminum Heat Exchangers brochure, read 2026-12-06: size, surface area, UA, approach, pressure and weight figures."
+    },
+    {
+      "url": "https://www.chartindustries.com/Energy/Brazed-Aluminum-Heat-Exchangers",
+      "note": "Chart BAHX product page, read 2026-12-06: LNG and cryogenic applications, construction and mercury-tolerant experience."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Per-stream design pressure/temperature, core dimensions, weight, LNG train capacity and refrigerant duty",
+      "why": "The public brochure gives comparative and envelope figures but not a specific MCHE datasheet; those are project- and licensor-specific.",
+      "next_action": "Read a Chart/Linde/Air Products project datasheet or licensor heat-and-material balance before sizing."
+    },
+    {
+      "what": "Coil-wound versus plate-fin MCHE selection envelope",
+      "why": "The pages read cover Chart BAHX (plate-fin) but not a side-by-side comparison with coil-wound MCHEs.",
+      "next_action": "Read a licensor or LNG technology comparison that states the capacity/pressure boundary between BAHX and coil-wound exchangers."
+    }
+  ],
+  "last_reviewed": "2026-12-06",
+  "notes": "Added after the 2026-12-06 MCP acceptance test found no LNG cryogenic exchanger equipment class. The record is a class-level envelope, not a specific train datasheet."
+}

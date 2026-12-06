@@ -1,0 +1,138 @@
+{
+  "id": "stainless-steel-904l",
+  "name": "904L super-austenitic stainless steel (UNS N08904)",
+  "aliases": [
+    "904L",
+    "UNS N08904",
+    "EN 1.4539",
+    "2RK65"
+  ],
+  "material_category": "metals-stainless",
+  "description": "High-alloy austenitic stainless steel for severe corrosion service in sulphuric, phosphoric and acetic acids, neutral chloride solutions and seawater cooling. It is not a urea-carbamate grade; urea service uses 316L UG or 2RE69 instead.",
+  "specifications": [
+    {
+      "metric": "carbon (C), maximum",
+      "unit": "% max",
+      "basis": "Nominal composition, Alleima 2RK65 ('904L') datasheet",
+      "source": {
+        "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+        "note": "Alleima 2RK65 904L datasheet, read 2026-12-06"
+      },
+      "value": 0.02
+    },
+    {
+      "metric": "chromium (Cr), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+        "note": "Alleima 2RK65 datasheet"
+      },
+      "value": 19.5
+    },
+    {
+      "metric": "nickel (Ni), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+        "note": "Alleima 2RK65 datasheet"
+      },
+      "value": 24.5
+    },
+    {
+      "metric": "molybdenum (Mo), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+        "note": "Alleima 2RK65 datasheet"
+      },
+      "value": 4.1
+    },
+    {
+      "metric": "copper (Cu), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+        "note": "Alleima 2RK65 datasheet"
+      },
+      "value": 1.5
+    },
+    {
+      "metric": "0.2% proof strength (Rp0.2)",
+      "unit": "MPa (minimum)",
+      "basis": "At 20°C, solution-annealed condition",
+      "source": {
+        "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+        "note": "Alleima 2RK65 datasheet mechanical properties"
+      },
+      "value": 230
+    },
+    {
+      "metric": "tensile strength (Rm)",
+      "unit": "MPa",
+      "basis": "At 20°C, solution-annealed condition",
+      "source": {
+        "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+        "note": "Alleima 2RK65 datasheet mechanical properties"
+      },
+      "low": 530,
+      "high": 720
+    },
+    {
+      "metric": "elongation (A)",
+      "unit": "% (minimum)",
+      "basis": "At 20°C, solution-annealed condition",
+      "source": {
+        "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+        "note": "Alleima 2RK65 datasheet mechanical properties"
+      },
+      "value": 40
+    },
+    {
+      "metric": "hardness, maximum",
+      "unit": "HB",
+      "basis": "At 20°C, solution-annealed condition",
+      "source": {
+        "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+        "note": "Alleima 2RK65 datasheet mechanical properties"
+      },
+      "value": 230
+    }
+  ],
+  "applications": [
+    "sulphuric acid service",
+    "phosphoric acid service",
+    "acetic acid service",
+    "chloride-bearing process streams",
+    "seawater cooling",
+    "refinery and petrochemical piping"
+  ],
+  "standards": [
+    "EN 10088-3",
+    "ASTM A182 F904L",
+    "UNS N08904",
+    "EN 1.4539"
+  ],
+  "equipment": [],
+  "suppliers": [
+    "alleima"
+  ],
+  "sources": [
+    {
+      "url": "https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/",
+      "note": "Alleima 2RK65 ('904L') datasheet, read 2026-12-06: composition, applications, standards and mechanical properties."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Urea-carbamate service suitability",
+      "why": "The datasheet positions 904L for sulphuric/phosphoric/acetic acid and chloride service, not urea carbamate; no urea licensor approval is printed.",
+      "next_action": "Do not substitute 904L for 316L UG or 2RE69 in urea service without the licensor's written approval."
+    }
+  ],
+  "notes": "Added because the MCP test searched for a 904L urea grade. The correct urea grades are 316L UG and 2RE69; 904L is recorded for its actual severe-acid and chloride applications.",
+  "last_reviewed": "2026-12-06"
+}

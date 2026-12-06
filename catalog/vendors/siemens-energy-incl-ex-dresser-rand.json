@@ -1,23 +1,43 @@
 {
   "id": "siemens-energy-incl-ex-dresser-rand",
   "name": "Siemens Energy (incl. ex-Dresser-Rand)",
-  "country": "—",
+  "country": "Germany",
   "roles": [
     "oem",
+    "service",
     "supplier"
   ],
   "categories": [
     "equipment-oem"
   ],
-  "description": "Siemens Energy (incl. ex-Dresser-Rand) is named as a supplier on a page read during the all-systems sweep.",
+  "description": "Steam turbine, generator and compressor OEM, now branded Omterra; the former Siemens Energy SST steam turbine lines are OIST and OLST. The portfolio spans 2 to 1,900 MW, with more than 8,000 steam turbines in service.",
   "technologies": [
+    "pwr-biomass-waste-to-energy",
+    "pwr-cogeneration-chp",
+    "pwr-combined-cycle-hrsg",
     "ups-subsea-production-systems"
   ],
   "sources": [
     {
       "url": "https://www.iso.org/standard/84215.html"
+    },
+    {
+      "url": "https://www.omterra.com/global/en/home/products/steam-turbines.html",
+      "note": "Omterra steam turbine portfolio page, read 2026-12-06: 2-1,900 MW, utility 90-1,900 MW, industrial 2-250 MW, Dresser-Rand <10 kW to 25 MW, >8,000 units."
     }
   ],
-  "last_reviewed": "2026-11-24",
-  "notes": "Created from a page read in the 2026-11-24 all-systems sweep."
+  "last_reviewed": "2026-12-06",
+  "notes": "Brand note: the Omterra name is shared with the former Siemens Gamesa wind business, so this record keeps the Siemens Energy name to avoid an alias collision; the thermal portfolio page is omterra.com/.../steam-turbines.html.",
+  "aliases": [
+    "Siemens Energy",
+    "Siemens Energy steam turbines",
+    "Dresser-Rand"
+  ],
+  "products": [
+    "OIST industrial steam turbines (2-250 MW)",
+    "OLST large steam turbines (90-1,900 MW)",
+    "Dresser-Rand steam turbines (<10 kW to 25 MW)",
+    "ORC units up to 60 MW"
+  ],
+  "url": "https://www.omterra.com"
 }

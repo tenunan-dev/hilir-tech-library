@@ -1,0 +1,157 @@
+{
+  "id": "steam-turbine-generator",
+  "name": "Steam turbine generator set",
+  "aliases": [
+    "STG",
+    "steam turbo-generator",
+    "steam turbine"
+  ],
+  "equipment_type": "steam-turbine",
+  "sector": "PWR",
+  "sector_codes": [
+    "PWR",
+    "PCH",
+    "H2"
+  ],
+  "description": "Steam turbine driving an electrical generator (or a compressor/pump in mechanical-drive service). Utility machines are condensing/reheat units in combined-cycle, coal, nuclear, biomass and geothermal plants; industrial machines are back-pressure or extraction units for process steam. Primary source: Omterra steam turbine portfolio page.",
+  "applications": [
+    "combined-cycle and HRSG bottoming cycles",
+    "biomass and waste-to-energy plants",
+    "cogeneration and process steam",
+    "ammonia and petrochemical mechanical drives"
+  ],
+  "specifications": [
+    {
+      "metric": "steam turbine power output range",
+      "low": 2,
+      "high": 1900,
+      "unit": "MW",
+      "basis": "Full Omterra steam turbine portfolio, from industrial to large utility machines.",
+      "source": {
+        "url": "https://www.omterra.com/global/en/home/products/steam-turbines.html",
+        "note": "Omterra steam turbine portfolio page, read 2026-12-06"
+      },
+      "source_url": "https://www.omterra.com/global/en/home/products/steam-turbines.html"
+    },
+    {
+      "metric": "utility steam turbine output",
+      "low": 90,
+      "high": 1900,
+      "unit": "MW",
+      "basis": "Utility steam turbines for conventional and combined-cycle power plants.",
+      "source": {
+        "url": "https://www.omterra.com/global/en/home/products/steam-turbines.html",
+        "note": "Omterra utility steam turbine section, read 2026-12-06"
+      },
+      "source_url": "https://www.omterra.com/global/en/home/products/steam-turbines.html"
+    },
+    {
+      "metric": "industrial steam turbine output",
+      "low": 2,
+      "high": 250,
+      "unit": "MW",
+      "basis": "Industrial steam turbines for process and mechanical-drive duties.",
+      "source": {
+        "url": "https://www.omterra.com/global/en/home/products/steam-turbines.html",
+        "note": "Omterra industrial steam turbine section, read 2026-12-06"
+      },
+      "source_url": "https://www.omterra.com/global/en/home/products/steam-turbines.html"
+    },
+    {
+      "metric": "steam turbine efficiency, power generation",
+      "low": 30,
+      "high": 45,
+      "unit": "%",
+      "basis": "State-of-the-art steam turbines; combined-cycle overall efficiency can exceed 60% (Omterra FAQ).",
+      "source": {
+        "url": "https://www.omterra.com/global/en/home/products/steam-turbines.html",
+        "note": "Omterra steam turbine FAQ, read 2026-12-06"
+      },
+      "source_url": "https://www.omterra.com/global/en/home/products/steam-turbines.html"
+    },
+    {
+      "metric": "combined-cycle overall efficiency",
+      "low": 60,
+      "unit": "% (more than)",
+      "basis": "Omterra FAQ: combined-cycle plants can exceed 60% overall efficiency.",
+      "source": {
+        "url": "https://www.omterra.com/global/en/home/products/steam-turbines.html",
+        "note": "Omterra steam turbine FAQ, read 2026-12-06"
+      },
+      "source_url": "https://www.omterra.com/global/en/home/products/steam-turbines.html"
+    },
+    {
+      "metric": "installed steam turbine fleet",
+      "value": 8000,
+      "unit": "units (more than)",
+      "basis": "Omterra page: more than 8,000 steam turbines in service worldwide.",
+      "source": {
+        "url": "https://www.omterra.com/global/en/home/products/steam-turbines.html",
+        "note": "Omterra steam turbine portfolio page, read 2026-12-06"
+      },
+      "source_url": "https://www.omterra.com/global/en/home/products/steam-turbines.html"
+    }
+  ],
+  "vendors": [
+    "siemens-energy-incl-ex-dresser-rand",
+    "ge-vernova",
+    "mitsubishi-power"
+  ],
+  "vendor_models": [
+    {
+      "vendor": "siemens-energy-incl-ex-dresser-rand",
+      "line": "OIST / OLST steam turbines",
+      "models": [
+        "OIST",
+        "OLST"
+      ],
+      "range": "2-1,900 MW; utility 90-1,900 MW; industrial 2-250 MW",
+      "url": "https://www.omterra.com/global/en/home/products/steam-turbines.html"
+    },
+    {
+      "vendor": "ge-vernova",
+      "line": "STF steam turbine family",
+      "models": [
+        "STF-D1050",
+        "STF-A1050",
+        "STF-D850",
+        "STF-A200"
+      ],
+      "note": "Legacy GE Power page; model family only, no printed range on the page read.",
+      "url": "https://www.ge.com/power/steam/steam-turbines"
+    },
+    {
+      "vendor": "mitsubishi-power",
+      "line": "Steam turbines for thermal, industrial, nuclear and geothermal plants",
+      "models": [
+        "thermal power",
+        "industrial",
+        "nuclear",
+        "geothermal"
+      ],
+      "note": "Product lineup page read; no numeric range printed in the page text.",
+      "url": "https://power.mhi.com/products/steamturbines/"
+    }
+  ],
+  "technologies": [
+    "pwr-combined-cycle-hrsg",
+    "pwr-biomass-waste-to-energy",
+    "pwr-cogeneration-chp",
+    "pch-ammonia-urea"
+  ],
+  "sources": [
+    {
+      "url": "https://www.omterra.com/global/en/home/products/steam-turbines.html",
+      "note": "Omterra steam turbine portfolio page, read 2026-12-06: ranges, efficiency and fleet count."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Steam conditions (pressure/temperature) per model, condenser/cooling configuration, generator MVA pairing",
+      "why": "The portfolio pages read give output ranges and efficiency but not the steam-condition or generator-pairing tables.",
+      "next_action": "Read the OIST/OLST product datasheets or a project reference sheet before specifying a machine."
+    }
+  ],
+  "last_reviewed": "2026-12-06",
+  "notes": "Added after the 2026-12-06 MCP acceptance test found no steam turbine/generator equipment class. Vendor model ranges are limited to what the pages read actually printed."
+}

@@ -1,6 +1,6 @@
 # Engineering materials
 
-249 material records (schema `schema/material.schema.json`). Every property carries the source it was read from.
+252 material records (schema `schema/material.schema.json`). Every property carries the source it was read from.
 
 | Material | Category | Properties | Applications |
 | --- | --- | --- | --- |
@@ -162,7 +162,10 @@
 | [Carbon steel line pipe](https://www.technipfmc.com/en/what-we-do/subsea/subsea-systems/subsea-infrastructure/rigid-pipelines/) | metals-pipe | Pipe diameter range | Rigid flowlines and export trunklines |
 | [Alloy 625 (UNS N06625) clamps and polyethylene chemical distribution line](https://jip33.iogp.org/wp-content/uploads/2020/08/Specification-for-Firewater-Pump-Package-S-721v2020-08.pdf) | metals-polymer | Material listed |  |
 | [Mild Steel / SS 304 / SS 316 / FRP / PP / PVC](https://wet-scrubber.com/sox-scrubber) | metals-polymers | SOX scrubber MOC options |  |
+| [904L super-austenitic stainless steel (UNS N08904)](https://www.alleima.com/de/technical-center/material-datasheets/billets/alleima-2rk65/) | metals-stainless | carbon (C), maximum; chromium (Cr), nominal; nickel (Ni), nominal; molybdenum (Mo), nominal; copper (Cu), nominal; 0.2% proof strength (Rp0.2); tensile strength (Rm); elongation (A); hardness, maximum | sulphuric acid service, phosphoric acid service, acetic acid service, chloride-bearing process streams |
 | [Duplex stainless steel UNS S31803](https://www.api.org/products-and-services/standards) | metals-stainless | function | Corrosion-resistant wetted body material for multiphase flowmeter venturi bodies and process wetted parts. |
+| [Urea-grade 2RE69 stainless steel (UNS S31050)](https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/) | metals-stainless | carbon (C), maximum; chromium (Cr), nominal; nickel (Ni), nominal; molybdenum (Mo), nominal; nitrogen (N), nominal; 0.2% proof strength (Rp0.2); tensile strength (Rm); elongation (A) | urea stripper tubes, bimetallic stripper tube outer layer, urea ferrules, carbamate condensers |
+| [Urea-grade 316L stainless steel (Alleima 3R60)](https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/) | metals-stainless | carbon (C), maximum; chromium (Cr), nominal; nickel (Ni), nominal; molybdenum (Mo), nominal; ferrite content, maximum; 0.2% proof strength (Rp0.2); tensile strength (Rm); elongation (A); hardness, maximum | urea carbamate condensers, urea scrubbers, urea decomposers, urea high-pressure piping |
 | [Duplex stainless steel to Inconel](https://www.emerson.com/en/measurement-instrumentation/products/roxar-2600-multiphase-flow-meter) | metals-stainless-nickel-alloy | Material listed |  |
 | [Stainless and high-alloy steel tubes](https://www.api.org/products-and-services/standards) | metals-tubing | function | Hydraulic control and chemical injection conduits in steel tube umbilicals |
 | [Ordinary Portland cement](https://r.jina.ai/https://www.dosm.gov.my/uploads/release-content/file_20260210094823.pdf) | mineral | Ordinary Portland cement, Sabah, December 2025 |  |

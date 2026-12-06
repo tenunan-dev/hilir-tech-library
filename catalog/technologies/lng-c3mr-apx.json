@@ -162,6 +162,14 @@
     {
       "url": "https://ogst.ifpenergiesnouvelles.fr/en/articles/ogst/full_html/2020/01/ogst200035/ogst200035.html",
       "note": "Sabbagh, Fanaei and Arjomand, Techno-economic evolution of an existing operational NGL plant with adding LNG production part, Oil & Gas Science and Technology 75:27 (2020), CC BY 4.0; comparison of own and cited simulation results"
+    },
+    {
+      "url": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2018/10/LNG-Plant-Cost-Reduction-2014%E2%80%9318-NG137.pdf",
+      "note": "OIES NG137, LNG Plant Cost Reduction 2014-18, October 2018, Figure 3 and text (capital cost $600-1,400/tpa)"
+    },
+    {
+      "url": "https://www.gecf.org/Portals/0/xBlog/uploads/2026/5/7/2026-05-04MarginalcostliquefactionECFINAL.pdf",
+      "note": "GECF, Marginal Cost of Liquefaction, May 2026 (existing 2.86, under construction 2.76, proposed 4.25 USD/MMBtu)"
     }
   ],
   "last_reviewed": "2026-10-28",
@@ -178,33 +186,56 @@
         }
       ],
       "action": "Find a TRL table that covers this technology and add trl {low, high, source}."
+    }
+  ],
+  "costs": [
+    {
+      "metric": "liquefaction plant capital cost, 2014-18 projects",
+      "low": 600,
+      "high": 1400,
+      "unit": "USD/tpa",
+      "year": 2018,
+      "basis": "OIES NG137 (October 2018): liquefaction plant capital cost fell from the $2,000/tpa highs to $600-1,400/tpa for plants constructed 2014-18; unit cost of production expressed as $ per tonne per annum, dollar year not stated in the report.",
+      "source": {
+        "url": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2018/10/LNG-Plant-Cost-Reduction-2014%E2%80%9318-NG137.pdf",
+        "note": "OIES NG137, LNG Plant Cost Reduction 2014-18, October 2018, Figure 3 and text"
+      }
     },
     {
-      "field": "costs",
-      "item": "capital cost and levelized or unit cost, with dollar year and basis",
-      "reason_code": "not_in_sources_read",
-      "reason": "No open source read so far gives costs for this technology. Refinery and gas plant unit costs are mostly published in paid sources. Web-checked 2026-10-28: suppliers recorded where applicable; remaining figures sit in vendor-selector, licensor or paywalled-standards material and were not verifiable open.",
-      "where": [
-        {
-          "hint": "Oxford Institute for Energy Studies LNG and gas papers (private copy only)",
-          "source_id": "oxford-oies",
-          "access": "open"
-        },
-        {
-          "hint": "arXiv: open techno-economic and review papers (collector already runs weekly)",
-          "source_id": "arxiv",
-          "access": "open"
-        },
-        {
-          "hint": "Open-access journal techno-economic papers (MDPI Energies, Processes); MDPI is blocked by its CDN, use the manual inbox",
-          "access": "blocked"
-        },
-        {
-          "hint": "Paid cost databases (consultancies, licensor studies): catalog-only until the owner provides access",
-          "access": "paid"
-        }
-      ],
-      "action": "Look for an open techno-economic study; record each figure with metric, range, unit, dollar year, basis and source."
+      "metric": "marginal liquefaction cost, existing global capacity",
+      "unit": "USD/MMBtu",
+      "year": 2026,
+      "basis": "GECF May 2026 global liquefaction cost curve: capacity-weighted average for existing projects, average plant size about 10.3 Mtpa; costs expressed in real terms with inflation and financing normalised, base year not stated.",
+      "source": {
+        "url": "https://www.gecf.org/Portals/0/xBlog/uploads/2026/5/7/2026-05-04MarginalcostliquefactionECFINAL.pdf",
+        "note": "GECF, Marginal Cost of Liquefaction, May 2026, existing-capacity cost curve"
+      },
+      "low": 2.86,
+      "high": 2.86
+    },
+    {
+      "metric": "marginal liquefaction cost, under-construction capacity",
+      "unit": "USD/MMBtu",
+      "year": 2026,
+      "basis": "GECF May 2026: capacity-weighted average for projects under construction; real terms, base year not stated.",
+      "source": {
+        "url": "https://www.gecf.org/Portals/0/xBlog/uploads/2026/5/7/2026-05-04MarginalcostliquefactionECFINAL.pdf",
+        "note": "GECF, Marginal Cost of Liquefaction, May 2026, under-construction cost curve"
+      },
+      "low": 2.76,
+      "high": 2.76
+    },
+    {
+      "metric": "marginal liquefaction cost, proposed capacity",
+      "unit": "USD/MMBtu",
+      "year": 2026,
+      "basis": "GECF May 2026: capacity-weighted average for proposed projects, reflecting higher capital costs and wider dispersion; real terms, base year not stated.",
+      "source": {
+        "url": "https://www.gecf.org/Portals/0/xBlog/uploads/2026/5/7/2026-05-04MarginalcostliquefactionECFINAL.pdf",
+        "note": "GECF, Marginal Cost of Liquefaction, May 2026, proposed-capacity cost curve"
+      },
+      "low": 4.25,
+      "high": 4.25
     }
   ]
 }

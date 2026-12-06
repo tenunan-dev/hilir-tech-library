@@ -884,6 +884,7 @@ The directory grows sector by sector: batch 1 covers modular power plants and th
 | SESB Single Buyer (system owner/operator per Sabah Grid Code) | — | supplier | Gas engine generator power plant equipment and facilities — supply-chain evidence (7 units, SESB 132/33/11 kV) |
 | Shandong Jiahe Intelligent Technology Co., Ltd | — | supplier | Gas engine generator power plant equipment and facilities — supply-chain evidence (7 units, SESB 132/33/11 kV) |
 | Shenyang HTYEL Electric Co., Ltd. | — | supplier | Gas engine generator power plant equipment and facilities — supply-chain evidence (7 units, SESB 132/33/11 kV) |
+| [Siemens Energy (incl. ex-Dresser-Rand)](https://www.omterra.com) | Germany | oem, service, supplier | Biomass and waste-to-energy; Cogeneration and combined heat and power; Combined cycle and HRSG |
 | [Siemens Gamesa](https://www.siemensgamesa.com) | Spain | oem, service | Offshore wind (fixed bottom); Onshore wind |
 | Sieyuan Electric | — | supplier | Gas engine generator power plant equipment and facilities — supply-chain evidence (7 units, SESB 132/33/11 kV) |
 | SKF (SFD dryer) | — | supplier | Gas engine generator power plant equipment and facilities — supply-chain evidence (7 units, SESB 132/33/11 kV) |
@@ -1389,7 +1390,7 @@ The directory grows sector by sector: batch 1 covers modular power plants and th
 | Shell plc | — | supplier | Twenty-year mobile production platform development and cost history (2006–2026) |
 | Shijiazhuang Ruker Oilfield Technology Co., Ltd. | — | oem, supplier | Subsea production systems (trees, manifolds, umbilicals) |
 | [Siemens](https://www.siemens.com) | Germany | oem, integrator | Produced water treatment (hydrocyclones, flotation, membranes) |
-| Siemens Energy (incl. ex-Dresser-Rand) | — | oem, supplier | Subsea production systems (trees, manifolds, umbilicals) |
+| [Siemens Energy (incl. ex-Dresser-Rand)](https://www.omterra.com) | Germany | oem, service, supplier | Subsea production systems (trees, manifolds, umbilicals) |
 | Sika Services AG (turnkey) | — | supplier | Wellhead platform control, safety and communication systems |
 | SLB (Cameron pressure control equipment) | — | oem, supplier | Subsea production systems (trees, manifolds, umbilicals) |
 | SLB / Emerson (equipment qualified to NACE MR0175/ISO 15156) | — | oem, supplier | Subsea production systems (trees, manifolds, umbilicals) |

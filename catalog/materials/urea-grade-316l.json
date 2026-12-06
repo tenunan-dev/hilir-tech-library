@@ -1,0 +1,141 @@
+{
+  "id": "urea-grade-316l",
+  "name": "Urea-grade 316L stainless steel (Alleima 3R60)",
+  "aliases": [
+    "316L UG",
+    "3R60 Urea Grade",
+    "UNS S31603 urea grade"
+  ],
+  "material_category": "metals-stainless",
+  "description": "High-purity 316L variant for urea synthesis service, with a guaranteed maximum ferrite content of 0.6% and low impurities. Used for carbamate condensers, scrubbers, decomposers and high-pressure piping where ordinary 316L is not corrosion-resistant enough.",
+  "specifications": [
+    {
+      "metric": "carbon (C), maximum",
+      "unit": "% max",
+      "basis": "Nominal composition, Alleima 3R60 Urea Grade datasheet",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+        "note": "Alleima 3R60 Urea Grade datasheet, read 2026-12-06"
+      },
+      "value": 0.02
+    },
+    {
+      "metric": "chromium (Cr), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+        "note": "Alleima 3R60 datasheet"
+      },
+      "value": 17.5
+    },
+    {
+      "metric": "nickel (Ni), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+        "note": "Alleima 3R60 datasheet"
+      },
+      "value": 14
+    },
+    {
+      "metric": "molybdenum (Mo), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+        "note": "Alleima 3R60 datasheet"
+      },
+      "value": 2.6
+    },
+    {
+      "metric": "ferrite content, maximum",
+      "unit": "%",
+      "basis": "Guaranteed maximum ferrite content after solution annealing",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+        "note": "Alleima 3R60 datasheet"
+      },
+      "value": 0.6
+    },
+    {
+      "metric": "0.2% proof strength (Rp0.2)",
+      "unit": "MPa (minimum)",
+      "basis": "At 20°C, tube and pipe",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+        "note": "Alleima 3R60 datasheet mechanical properties"
+      },
+      "value": 190
+    },
+    {
+      "metric": "tensile strength (Rm)",
+      "unit": "MPa",
+      "basis": "At 20°C, tube and pipe",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+        "note": "Alleima 3R60 datasheet mechanical properties"
+      },
+      "low": 490,
+      "high": 690
+    },
+    {
+      "metric": "elongation (A)",
+      "unit": "% (minimum)",
+      "basis": "At 20°C, tube and pipe",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+        "note": "Alleima 3R60 datasheet mechanical properties"
+      },
+      "value": 40
+    },
+    {
+      "metric": "hardness, maximum",
+      "unit": "HRB",
+      "basis": "At 20°C, tube and pipe",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+        "note": "Alleima 3R60 datasheet mechanical properties"
+      },
+      "value": 90
+    }
+  ],
+  "applications": [
+    "urea carbamate condensers",
+    "urea scrubbers",
+    "urea decomposers",
+    "urea high-pressure piping"
+  ],
+  "standards": [
+    "ASTM A213",
+    "ASTM A312",
+    "EN 10216-5",
+    "DIN 17458",
+    "UNS S31603",
+    "EN 1.4435"
+  ],
+  "equipment": [
+    "urea-carbamate-condenser",
+    "urea-co2-stripper",
+    "urea-reactor"
+  ],
+  "suppliers": [
+    "alleima"
+  ],
+  "sources": [
+    {
+      "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60-urea-grade/",
+      "note": "Alleima 3R60 Urea Grade datasheet, read 2026-12-06: composition, ferrite limit, applications, standards and mechanical properties."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Licensor-specific composition limits, corrosion allowance and welding procedure qualification",
+      "why": "The datasheet names the urea licensor specifications (Stamicarbon, Snamprogetti, Urea Casale, Kellogg) but does not reproduce each licensor's full purchase specification.",
+      "next_action": "Use the licensor's urea material specification and project welding procedure for the purchase order."
+    }
+  ],
+  "notes": "Urea-grade 316L is not ordinary 316L: the low ferrite and impurity limits are the point. The record is for the Alleima 3R60 variant.",
+  "last_reviewed": "2026-12-06"
+}

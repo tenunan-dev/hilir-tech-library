@@ -1,0 +1,154 @@
+{
+  "id": "co2-compressor",
+  "name": "CO2 compressor (high-pressure)",
+  "aliases": [
+    "CO2 compression train",
+    "dense-phase CO2 compressor",
+    "CO2 booster"
+  ],
+  "equipment_type": "compressor",
+  "sector": "CCS",
+  "sector_codes": [
+    "CCS",
+    "MID",
+    "PCH"
+  ],
+  "description": "Integrally geared centrifugal or reciprocating compressor that raises CO2 to pipeline, storage or urea-synthesis pressure. Interstage cooling, dry gas seals and high-pressure casings handle dense/supercritical CO2. Primary source: Atlas Copco GT-Series and eight-stage 200-bar CO2 compressor pages.",
+  "applications": [
+    "CO2 pipeline transport and storage",
+    "urea and fertilizer synthesis (140-200 bar)",
+    "enhanced oil recovery",
+    "supercritical CO2 power cycles"
+  ],
+  "specifications": [
+    {
+      "metric": "CO2 compressor flow, GT-Series",
+      "value": 500000,
+      "unit": "m3/h (up to)",
+      "basis": "Atlas Copco GT-Series page: flow volumes up to 500,000 m3/h.",
+      "source": {
+        "url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series",
+        "note": "Atlas Copco GT-Series page, read 2026-12-06"
+      },
+      "source_url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series"
+    },
+    {
+      "metric": "CO2 compressor outlet pressure, GT-Series",
+      "value": 205,
+      "unit": "bar(a)",
+      "basis": "Atlas Copco GT-Series page: pressure up to 205 bar; eight-stage CO2 unit outlet 205 bar(a).",
+      "source": {
+        "url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series",
+        "note": "Atlas Copco GT-Series page, read 2026-12-06"
+      },
+      "source_url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series"
+    },
+    {
+      "metric": "compression stages, GT-Series",
+      "value": 8,
+      "unit": "stages (up to)",
+      "basis": "Atlas Copco GT-Series page: configured up to eight stages on a single gearbox.",
+      "source": {
+        "url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series",
+        "note": "Atlas Copco GT-Series page, read 2026-12-06"
+      },
+      "source_url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series"
+    },
+    {
+      "metric": "driver power, GT-Series",
+      "value": 37,
+      "unit": "MW (up to)",
+      "basis": "Atlas Copco GT-Series page: required driver powers up to 37 MW.",
+      "source": {
+        "url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series",
+        "note": "Atlas Copco GT-Series page, read 2026-12-06"
+      },
+      "source_url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series"
+    },
+    {
+      "metric": "eight-stage 200-bar CO2 unit flow",
+      "value": 18000,
+      "unit": "Nm3/h",
+      "basis": "Atlas Copco eight-stage 200-bar CO2 compressor fact sheet: 18,000 Nm3/h (10,594 ncfm).",
+      "source": {
+        "url": "https://shopit.atlascopco.com/content/dam/atlas-copco/compressor-technique/gas-and-process/documents/Atlas%20Copco%20GAP%208%20Stage%20200%20bar%20CO2%20compressor.pdf",
+        "note": "Atlas Copco eight-stage 200-bar CO2 compressor fact sheet, read 2026-12-06"
+      },
+      "source_url": "https://shopit.atlascopco.com/content/dam/atlas-copco/compressor-technique/gas-and-process/documents/Atlas%20Copco%20GAP%208%20Stage%20200%20bar%20CO2%20compressor.pdf"
+    },
+    {
+      "metric": "eight-stage 200-bar CO2 unit power",
+      "value": 5.1,
+      "unit": "MW",
+      "basis": "Atlas Copco fact sheet: 5.1 MW (6,836 HP) for the 18,000 Nm3/h, 205 bar(a) unit.",
+      "source": {
+        "url": "https://shopit.atlascopco.com/content/dam/atlas-copco/compressor-technique/gas-and-process/documents/Atlas%20Copco%20GAP%208%20Stage%20200%20bar%20CO2%20compressor.pdf",
+        "note": "Atlas Copco eight-stage 200-bar CO2 compressor fact sheet, read 2026-12-06"
+      },
+      "source_url": "https://shopit.atlascopco.com/content/dam/atlas-copco/compressor-technique/gas-and-process/documents/Atlas%20Copco%20GAP%208%20Stage%20200%20bar%20CO2%20compressor.pdf"
+    },
+    {
+      "metric": "energy use versus standard single-shaft compressor",
+      "value": 30,
+      "unit": "% lower",
+      "basis": "Atlas Copco fact sheet: interstage cooling means the compressor uses around 30% less energy than a standard single-shaft compressor.",
+      "source": {
+        "url": "https://shopit.atlascopco.com/content/dam/atlas-copco/compressor-technique/gas-and-process/documents/Atlas%20Copco%20GAP%208%20Stage%20200%20bar%20CO2%20compressor.pdf",
+        "note": "Atlas Copco fact sheet, read 2026-12-06"
+      },
+      "source_url": "https://shopit.atlascopco.com/content/dam/atlas-copco/compressor-technique/gas-and-process/documents/Atlas%20Copco%20GAP%208%20Stage%20200%20bar%20CO2%20compressor.pdf"
+    },
+    {
+      "metric": "design code",
+      "value": "API 617 Chapter 3 (gas), API 614 (oil systems)",
+      "unit": "n/a",
+      "basis": "Atlas Copco GT-Series page: full API compliance, API 617 Chapter 3 and API 614.",
+      "source": {
+        "url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series",
+        "note": "Atlas Copco GT-Series page, read 2026-12-06"
+      },
+      "source_url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series"
+    }
+  ],
+  "vendors": [
+    "atlas-copco",
+    "baker-hughes"
+  ],
+  "vendor_models": [
+    {
+      "vendor": "atlas-copco",
+      "line": "GT-Series / eight-stage 200-bar CO2 compressor",
+      "models": [
+        "GT-Series",
+        "8-stage 200-bar CO2 compressor"
+      ],
+      "range": "up to 500,000 m3/h, 205 bar, 37 MW; 18,000 Nm3/h unit at 5.1 MW",
+      "url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series"
+    }
+  ],
+  "technologies": [
+    "ccs-co2-compression-dehydration",
+    "ccs-high-purity-compression",
+    "pch-ammonia-urea",
+    "ccs-co2-shipping"
+  ],
+  "sources": [
+    {
+      "url": "https://www.atlascopco.com/gas-and-process/en/products/centrifugal-compressors/gt-series",
+      "note": "Atlas Copco GT-Series page, read 2026-12-06: flow, pressure, stages, power and API compliance."
+    },
+    {
+      "url": "https://shopit.atlascopco.com/content/dam/atlas-copco/compressor-technique/gas-and-process/documents/Atlas%20Copco%20GAP%208%20Stage%20200%20bar%20CO2%20compressor.pdf",
+      "note": "Atlas Copco eight-stage 200-bar CO2 compressor fact sheet, read 2026-12-06: 18,000 Nm3/h, 205 bar(a), 5.1 MW and the 30% energy claim."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Reciprocating versus centrifugal selection envelope, suction conditions and CO2 impurity limits (water, H2S, oxygen)",
+      "why": "The OEM pages read give the GT-Series envelope and one 200-bar unit, but not the full selection map or impurity limits.",
+      "next_action": "Read the Atlas Copco CO2 CCUS application guide or a pipeline specification before selecting the compressor type."
+    }
+  ],
+  "last_reviewed": "2026-12-06",
+  "notes": "Added after the 2026-12-06 MCP acceptance test found no CO2 compressor equipment class. Covers the high-pressure compression duty shared by CCS, urea and EOR."
+}

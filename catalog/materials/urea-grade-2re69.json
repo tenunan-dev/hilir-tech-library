@@ -1,0 +1,134 @@
+{
+  "id": "urea-grade-2re69",
+  "name": "Urea-grade 2RE69 stainless steel (UNS S31050)",
+  "aliases": [
+    "2RE69",
+    "UNS S31050",
+    "X1CrNiMoN25-22-2"
+  ],
+  "material_category": "metals-stainless",
+  "description": "Fully austenitic, low-carbon stainless steel developed for the severe ammonium carbamate service in urea strippers. It is used for stripper tubes, bimetallic outer layers, ferrules, carbamate condensers, decomposers and reactor coils; Alleima cites a 35-year service life in urea strippers.",
+  "specifications": [
+    {
+      "metric": "carbon (C), maximum",
+      "unit": "% max",
+      "basis": "Nominal composition, Alleima 2RE69 datasheet",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/",
+        "note": "Alleima 2RE69 datasheet, read 2026-12-06"
+      },
+      "value": 0.02
+    },
+    {
+      "metric": "chromium (Cr), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/",
+        "note": "Alleima 2RE69 datasheet"
+      },
+      "value": 25
+    },
+    {
+      "metric": "nickel (Ni), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/",
+        "note": "Alleima 2RE69 datasheet"
+      },
+      "value": 22
+    },
+    {
+      "metric": "molybdenum (Mo), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/",
+        "note": "Alleima 2RE69 datasheet"
+      },
+      "value": 2.1
+    },
+    {
+      "metric": "nitrogen (N), nominal",
+      "unit": "%",
+      "basis": "Nominal composition",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/",
+        "note": "Alleima 2RE69 datasheet"
+      },
+      "value": 0.12
+    },
+    {
+      "metric": "0.2% proof strength (Rp0.2)",
+      "unit": "MPa (minimum)",
+      "basis": "At 20°C, tube and pipe",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/",
+        "note": "Alleima 2RE69 datasheet mechanical properties"
+      },
+      "value": 270
+    },
+    {
+      "metric": "tensile strength (Rm)",
+      "unit": "MPa",
+      "basis": "At 20°C, tube and pipe",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/",
+        "note": "Alleima 2RE69 datasheet mechanical properties"
+      },
+      "low": 580,
+      "high": 780
+    },
+    {
+      "metric": "elongation (A)",
+      "unit": "% (minimum)",
+      "basis": "At 20°C, tube and pipe",
+      "source": {
+        "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/",
+        "note": "Alleima 2RE69 datasheet mechanical properties"
+      },
+      "value": 30
+    }
+  ],
+  "applications": [
+    "urea stripper tubes",
+    "bimetallic stripper tube outer layer",
+    "urea ferrules",
+    "carbamate condensers",
+    "urea decomposers",
+    "reactor coils"
+  ],
+  "standards": [
+    "ASTM A213",
+    "ASTM A312",
+    "EN 10216-5",
+    "SEW 400",
+    "ASME VIII Div 1/2",
+    "UNS S31050",
+    "EN 1.4466"
+  ],
+  "equipment": [
+    "urea-co2-stripper",
+    "urea-carbamate-condenser",
+    "urea-reactor"
+  ],
+  "suppliers": [
+    "alleima"
+  ],
+  "sources": [
+    {
+      "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-2re69/",
+      "note": "Alleima 2RE69 datasheet, read 2026-12-06: composition, applications, standards, mechanical properties and the 35-year stripper service statement."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Price, availability and project welding procedure qualification",
+      "why": "The datasheet covers the metallurgy and approvals, not commercial availability or a project-specific WPS/PQR.",
+      "next_action": "Obtain a mill quote and qualify the welding procedure for the stripper tube-to-tubesheet joint."
+    }
+  ],
+  "notes": "This is the higher-alloy urea grade for the most severe carbamate service; 316L UG is used where the duty is less severe.",
+  "last_reviewed": "2026-12-06"
+}

@@ -1,6 +1,6 @@
 # Equipment catalog
 
-533 equipment records (one per equipment class, schema `schema/equipment.schema.json`).
+536 equipment records (one per equipment class, schema `schema/equipment.schema.json`).
 Each record carries specification ranges with their sources and the directory vendors that
 supply the class. Start of the equipment layer per the owner: boiler first, next families
 follow the registration queue.
@@ -2749,6 +2749,29 @@ Recorded gaps:
 - per-vendor model-line ranges (flow, stage count, discharge pressure) for Siemens Energy STC, Baker Hughes BCL/DBL and PCL, MCO-I and Atlas Copco integrally-geared machines — fetch the OEM compressor family pages (browser session if needed) and add model lines with stated ranges
 - CO2-specific compression train boundaries (inlet, discharge, density effects) — mine the ccs-co2-compression-dehydration card's sources and OEM CO2 compression references
 
+### CO2 compressor (high-pressure) (co2-compressor)
+
+Primary code: CCS: CCUS
+Integrally geared centrifugal or reciprocating compressor that raises CO2 to pipeline, storage or urea-synthesis pressure. Interstage cooling, dry gas seals and high-pressure casings handle dense/supercritical CO2. Primary source: Atlas Copco GT-Series and eight-stage 200-bar CO2 compressor pages.
+Vendors: Atlas Copco, Baker Hughes (1 model lines recorded).
+
+| Specification | Value | Basis |
+| --- | --- | --- |
+| CO2 compressor flow, GT-Series | 500000 m3/h (up to) | Atlas Copco GT-Series page: flow volumes up to 500,000 m3/h. |
+| CO2 compressor outlet pressure, GT-Series | 205 bar(a) | Atlas Copco GT-Series page: pressure up to 205 bar; eight-stage CO2 unit outlet 205 bar(a). |
+| compression stages, GT-Series | 8 stages (up to) | Atlas Copco GT-Series page: configured up to eight stages on a single gearbox. |
+| driver power, GT-Series | 37 MW (up to) | Atlas Copco GT-Series page: required driver powers up to 37 MW. |
+| eight-stage 200-bar CO2 unit flow | 18000 Nm3/h | Atlas Copco eight-stage 200-bar CO2 compressor fact sheet: 18,000 Nm3/h (10,594 ncfm). |
+| eight-stage 200-bar CO2 unit power | 5.1 MW | Atlas Copco fact sheet: 5.1 MW (6,836 HP) for the 18,000 Nm3/h, 205 bar(a) unit. |
+| energy use versus standard single-shaft compressor | 30 % lower | Atlas Copco fact sheet: interstage cooling means the compressor uses around 30% less energy than a standard single-shaft compressor. |
+| design code | API 617 Chapter 3 (gas), API 614 (oil systems) n/a | Atlas Copco GT-Series page: full API compliance, API 617 Chapter 3 and API 614. |
+
+- **Atlas Copco** GT-Series / eight-stage 200-bar CO2 compressor: up to 500,000 m3/h, 205 bar, 37 MW; 18,000 Nm3/h unit at 5.1 MW
+
+Recorded gaps:
+
+- Reciprocating versus centrifugal selection envelope, suction conditions and CO2 impurity limits (water, H2S, oxygen) — Read the Atlas Copco CO2 CCUS application guide or a pipeline specification before selecting the compressor type.
+
 ### Fuel gas booster / compressor for low supply pressure to burners (fuel-gas-booster)
 
 Primary code: PWR: Power and renewables
@@ -3137,6 +3160,31 @@ Recorded gaps:
 - Crane and hoist — Obtain the crane and hoist schedule (capacity, span, duty, quantity) and awarded quotation from project documents; treat the printed vendor guide prices as reference only.
 - Crane and hoist — Obtain the vendor's issued GA/P&ID/SLD drawing sheet and read its publisher page or PDF before recording it.
 - Crane and hoist — Obtain the vendor material certificate or datasheet with printed properties and read it before recording any value.
+
+## cryogenic-heat-exchanger
+
+### LNG main cryogenic heat exchanger (MCHE) (lng-main-cryogenic-heat-exchanger)
+
+Primary code: GAS: Gas processing and LNG
+The cryogenic exchanger that liquefies natural gas in an LNG train, usually a brazed aluminum plate-fin heat exchanger (BAHX) or a coil-wound exchanger. Multiple process streams (natural gas, mixed refrigerant, propane) exchange heat in one compact block. Primary source: Chart BAHX brochure and product page.
+Vendors: Chart Industries, Linde Engineering, Air Products (1 model lines recorded).
+
+| Specification | Value | Basis |
+| --- | --- | --- |
+| size versus shell-and-tube exchanger | typically 20% of the size n/a | Chart BAHX brochure: a BAHX is typically 20% the size of a shell-and-tube exchanger of comparable performance. |
+| heat transfer surface area per volume | 6-10 x shell-and-tube | Chart brochure: 6 to 10x greater heat transfer surface area per volume. |
+| UA per volume | 10-20 x shell-and-tube | Chart brochure: 10 to 20x more UA per volume. |
+| minimum temperature approach | 1 °C | Chart brochure: temperature approaches as low as 2°F (1°C). |
+| high-pressure BAHX design pressure in service | 159 barg | Chart brochure: BAHX with design pressure above 2,300 psig (159 barg) in service. |
+| weight reduction versus shell-and-tube | 95 % (up to) | Chart brochure: up to 95% less weight. |
+| construction | all brazed and welded compact plate-fin pressure vessel; no mechanical joints n/a | Chart product page and brochure: all brazed and welded compact heat exchanger, designed to pressure-vessel codes. |
+
+- **Chart Industries** Brazed Aluminum Heat Exchangers (BAHX): multi-stream; high-pressure designs above 160 barg
+
+Recorded gaps:
+
+- Per-stream design pressure/temperature, core dimensions, weight, LNG train capacity and refrigerant duty — Read a Chart/Linde/Air Products project datasheet or licensor heat-and-material balance before sizing.
+- Coil-wound versus plate-fin MCHE selection envelope — Read a licensor or LNG technology comparison that states the capacity/pressure boundary between BAHX and coil-wound exchangers.
 
 ## daf-units
 
@@ -9168,6 +9216,31 @@ Recorded gaps:
 - Per-model trap capacity tables (kg/h vs differential pressure) and connection sizes — Fetch manufacturer selector tools (TLV Valve Calculator, Spirax datasheets) or request datasheets and record model-specific capacity with differential pressure basis.
 - Trap failure-mode distribution by boiler type (fire-tube vs HRSG vs CFB) — Locate plant-specific steam trap survey reports or EPRI/DOE case studies broken out by boiler type.
 - Monetised annual steam-trap loss with stated dollar year — Find a dated DOE/Armstrong publication and record dollar year and escalation basis.
+
+## steam-turbine
+
+### Steam turbine generator set (steam-turbine-generator)
+
+Primary code: PWR: Power and renewables
+Steam turbine driving an electrical generator (or a compressor/pump in mechanical-drive service). Utility machines are condensing/reheat units in combined-cycle, coal, nuclear, biomass and geothermal plants; industrial machines are back-pressure or extraction units for process steam. Primary source: Omterra steam turbine portfolio page.
+Vendors: Siemens Energy (incl. ex-Dresser-Rand), GE Vernova, Mitsubishi Power (3 model lines recorded).
+
+| Specification | Value | Basis |
+| --- | --- | --- |
+| steam turbine power output range | 2-1900 MW | Full Omterra steam turbine portfolio, from industrial to large utility machines. |
+| utility steam turbine output | 90-1900 MW | Utility steam turbines for conventional and combined-cycle power plants. |
+| industrial steam turbine output | 2-250 MW | Industrial steam turbines for process and mechanical-drive duties. |
+| steam turbine efficiency, power generation | 30-45 % | State-of-the-art steam turbines; combined-cycle overall efficiency can exceed 60% (Omterra FAQ). |
+| combined-cycle overall efficiency | 60-? % (more than) | Omterra FAQ: combined-cycle plants can exceed 60% overall efficiency. |
+| installed steam turbine fleet | 8000 units (more than) | Omterra page: more than 8,000 steam turbines in service worldwide. |
+
+- **Siemens Energy (incl. ex-Dresser-Rand)** OIST / OLST steam turbines: 2-1,900 MW; utility 90-1,900 MW; industrial 2-250 MW
+- **GE Vernova** STF steam turbine family: Legacy GE Power page; model family only, no printed range on the page read.
+- **Mitsubishi Power** Steam turbines for thermal, industrial, nuclear and geothermal plants: Product lineup page read; no numeric range printed in the page text.
+
+Recorded gaps:
+
+- Steam conditions (pressure/temperature) per model, condenser/cooling configuration, generator MVA pairing — Read the OIST/OLST product datasheets or a project reference sheet before specifying a machine.
 
 ## storage
 

@@ -1,0 +1,127 @@
+{
+  "id": "lng-canada-kitimat",
+  "name": "LNG Canada, Kitimat (Phase 1 and Phase 2)",
+  "aliases": [
+    "LNG Canada",
+    "Kitimat LNG",
+    "LNG Canada Phase 2"
+  ],
+  "project_type": "expansion",
+  "sector": "GAS",
+  "sector_codes": [
+    "GAS",
+    "MID"
+  ],
+  "country": "Canada",
+  "location": "Kitimat, British Columbia, Canada",
+  "status": "operating",
+  "description": "Shell-led LNG export facility at Kitimat with two 7 Mtpa trains in Phase 1 (about 14 Mtpa). First cargo loaded in June 2025. The joint venture took FID on Phase 2 on 28 September 2026, adding two trains and doubling capacity to 28 Mtpa.",
+  "capacities": [
+    {
+      "metric": "LNG production capacity, Phase 1",
+      "value": 14,
+      "unit": "Mtpa",
+      "basis": "Two processing trains at 7 Mtpa each; official project page states initial export of about 14 Mtpa.",
+      "source": {
+        "url": "https://www.lngcanada.ca/who-we-are/about-lng-canada/"
+      }
+    },
+    {
+      "metric": "LNG production capacity, Phase 2 total",
+      "value": 28,
+      "unit": "Mtpa",
+      "basis": "Phase 2 adds two trains and doubles capacity from 14 to 28 Mtpa, per the 28 September 2026 FID announcement.",
+      "source": {
+        "url": "https://www.lngcanada.ca/news/lng-canada-announces-phase-2-final-investment-decision/"
+      }
+    },
+    {
+      "metric": "LNG storage tank",
+      "value": 225000,
+      "unit": "m3",
+      "basis": "Single 225,000 m3 storage tank described on the facility page.",
+      "source": {
+        "url": "https://www.lngcanada.ca/what-we-do/facility/"
+      }
+    }
+  ],
+  "owners": [
+    {
+      "name": "Shell",
+      "role": "joint venture participant and operator"
+    },
+    {
+      "name": "PETRONAS",
+      "role": "joint venture participant",
+      "vendor_id": "petronas"
+    },
+    {
+      "name": "PetroChina",
+      "role": "joint venture participant"
+    },
+    {
+      "name": "Mitsubishi Corporation",
+      "role": "joint venture participant"
+    },
+    {
+      "name": "KOGAS",
+      "role": "joint venture participant"
+    }
+  ],
+  "contractors": [
+    {
+      "name": "JGC Fluor Joint Venture (JFJV)",
+      "role": "Phase 1 EPC contractor",
+      "note": "JGC Corporation and Fluor Corporation joint venture."
+    }
+  ],
+  "technologies": [],
+  "milestones": [
+    {
+      "event": "First LNG cargo loaded",
+      "date": "2025-06",
+      "source": {
+        "url": "https://www.lngcanada.ca/who-we-are/about-lng-canada/"
+      }
+    },
+    {
+      "event": "Phase 2 final investment decision",
+      "date": "2026-09-28",
+      "source": {
+        "url": "https://www.lngcanada.ca/news/lng-canada-announces-phase-2-final-investment-decision/"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.lngcanada.ca/who-we-are/about-lng-canada/",
+      "note": "Official About page: five JV participants, first cargo June 2025, initial export about 14 Mtpa, 40-year export licence. Read 2026-12-06."
+    },
+    {
+      "url": "https://www.lngcanada.ca/what-we-do/facility/",
+      "note": "Official facility page: two trains at 7 Mtpa each, 225,000 m3 storage tank, 125 m and 60 m flare stacks. Read 2026-12-06."
+    },
+    {
+      "url": "https://www.lngcanada.ca/news/lng-canada-announces-phase-2-final-investment-decision/",
+      "note": "Official Phase 2 FID release, 28 September 2026: two additional trains, capacity 14 to 28 Mtpa. Read 2026-12-06."
+    },
+    {
+      "url": "https://www.lngcanada.ca/what-we-do/jgc-fluor-joint-venture-jfjv/",
+      "note": "Official JGC Fluor page: Phase 1 EPC contractor. Read 2026-12-06."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Liquefaction process licensor and ownership percentages",
+      "why": "The official pages read name the JV participants, train capacity and EPC contractor, but do not print the process licensor or the percentage interests.",
+      "next_action": "Read the project agreement or a Shell/PETRONAS investor disclosure before recording the licensor or percentages."
+    },
+    {
+      "what": "Phase 2 cost and schedule",
+      "why": "The Phase 2 FID release states the capacity increase and scope but no final cost or completion date in the text read.",
+      "next_action": "Read the Phase 2 FID investor pack or annual report for cost and schedule."
+    }
+  ],
+  "last_reviewed": "2026-12-06",
+  "notes": "Added after the 2026-12-06 MCP acceptance test found no LNG Canada project record. Official pages read; process licensor left as a gap rather than guessed."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "drax-power-station-biomass",
+  "name": "Drax Power Station (biomass conversion)",
+  "aliases": [
+    "Drax",
+    "Drax biomass",
+    "Drax Power Station"
+  ],
+  "project_type": "operating-asset",
+  "sector": "PWR",
+  "sector_codes": [
+    "PWR",
+    "CCS"
+  ],
+  "country": "United Kingdom",
+  "location": "Selby, North Yorkshire, England",
+  "status": "operating",
+  "description": "The UK's largest renewable power station: four 645 MW biomass-fired units burning compressed wood pellets, about 14 TWh per year. The two coal units ceased commercial operation in March 2021. A BECCS retrofit has been proposed at the site but is not recorded here as operating.",
+  "capacities": [
+    {
+      "metric": "biomass power generation capacity",
+      "value": 2580,
+      "unit": "MW",
+      "basis": "Four 645 MW biomass-fired units, per the station page updated September 2026.",
+      "source": {
+        "url": "https://www.drax.com/uk/what-we-do/drax-power-station/"
+      }
+    },
+    {
+      "metric": "annual renewable generation",
+      "value": 14,
+      "unit": "TWh",
+      "basis": "About 14 TWh, enough electricity for the equivalent of five million homes, per the station page.",
+      "source": {
+        "url": "https://www.drax.com/uk/what-we-do/drax-power-station/"
+      }
+    }
+  ],
+  "owners": [
+    {
+      "name": "Drax Group",
+      "role": "owner and operator",
+      "vendor_id": "drax"
+    }
+  ],
+  "technologies": [
+    "pwr-biomass-waste-to-energy"
+  ],
+  "milestones": [
+    {
+      "event": "Two coal units ceased commercial operation",
+      "date": "2021-03",
+      "source": {
+        "url": "https://www.drax.com/uk/what-we-do/drax-power-station/"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.drax.com/uk/what-we-do/drax-power-station/",
+      "note": "Official Drax Power Station page, updated September 2026: 4 x 645 MW biomass units, about 14 TWh, coal units ceased March 2021. Read 2026-12-06."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "BECCS retrofit status, capacity, cost and schedule",
+      "why": "Drax promotes BECCS at the site, but the dated official pages read do not state whether the retrofit is operating, under construction or paused.",
+      "next_action": "Read Drax Group's latest annual report or a dated BECCS press release before recording the retrofit as a project."
+    }
+  ],
+  "last_reviewed": "2026-12-06",
+  "notes": "Added after the 2026-12-06 MCP acceptance test found no Drax project record. The record covers the operating biomass station; BECCS remains a recorded gap."
+}
