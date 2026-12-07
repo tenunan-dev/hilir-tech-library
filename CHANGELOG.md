@@ -39,15 +39,20 @@ detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DEC
 ### Verified
 
 - Build: 2,375 records valid, 409 technology cards, 1,342 vendor records, 536 equipment records,
-  1,095 projects, 458 products, 345 drawings and 252 materials.
+  1,096 projects, 458 products, 345 drawings and 252 materials.
 - Gap queue: **696 missing inputs on 339 cards; 0 register technologies with no card**.
 - Tests: **3,824 passed, 16 skipped**. The two /register and /gaps page tests now inject synthetic
   entries instead of depending on a register entry that has no card, since none remains.
+- Live database: 409 technologies; `list_technology_register` returns 417 entries with **0 without a
+  card**; `search("fuel cell power for data centres")` and `get_technology("idc-fuel-cell-power")`
+  return the new card; the Fluenta vendor is present; the Tietgenbyen project makes 1,096 records.
+- Live gate: site **303**, PRM **200**, `POST /mcp` without a token **401**.
 
-### Not published
+### Published
 
-- The Postgres reload was not run in this session; the card, vendor and blocked_by changes are in the
-  repository only until the next data publish.
+- Postgres reload: **2,375 sources, 253 documents, 11,876 chunks, 409 technology cards, 1,342
+  vendors, 417 register entries, 536 equipment classes, 1,096 projects, 458 products, 345 drawings,
+  252 materials, 10,371 graph nodes, 36,089 edges and 18,689 vectors**. Data-only: no image change.
 
 ## [2026.12.07.7] — 2026-12-07 — Gap-queue triage
 
