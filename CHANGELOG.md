@@ -6,6 +6,31 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.08] — 2026-12-08 — Deployment and tagging hygiene
+
+### Changed
+
+- **`deploy/local-images.sh`**:
+  - a build refuses a dirty worktree (`git status --porcelain`), because the image bakes the whole
+    repository; `--dry-run` only warns so it can always print the plan;
+  - the image is tagged and labelled with the Git SHA (`org.opencontainers.image.revision`, plus
+    `org.opencontainers.image.source`) in addition to `:latest`;
+  - the image ships as `docker save | gzip` to a local tar, `scp` to `/tmp` on the box,
+    `sha256sum -c` there, `sudo vps load < tar`, then the remote copy is deleted and the local copy
+    by an EXIT trap;
+  - the script no longer banks or ships a `:rollback` tag. `vps up` on Leaseweb auto-tags the
+    outgoing running image, and a stale workstation `:rollback` could overwrite the real revert
+    target;
+  - `--help` prints the header comment block up to `set -euo pipefail` instead of a fixed line range.
+- **`docs/HOSTING.md`** and **`AGENTS.md`** updated to the new transfer and rollback behaviour.
+
+### Verified
+
+- `bash -n` passes; `--help` and `--dry-run` run; a real `--build-only` on a dirty tree exits 1
+  before any docker command.
+- The `scp` → `sha256sum -c` → remote cleanup sequence was exercised with a dummy file on the box.
+- No image was built or shipped in this session.
+
 ## [2026.12.07.8] — 2026-12-07 — IDC register close-out and gap triage
 
 ### Added

@@ -32,8 +32,8 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo /usr/local/bin/vps up techlib
 ## 5. Multi-Agent Rules
 - Follow guardrails `G-01`–`G-08`; never commit `catalog/.DS_Store` or restricted private docs; see `tenunan-dev/leaseweb-vps` for Postgres & DR.
 
-## Open Deployment & Tagging Hygiene (2026-12-08)
-- Harden `deploy/local-images.sh`: add a clean-worktree (`git status --porcelain`) check before building, switch from streamed `docker save | gzip -1 | ssh` to `scp` + `sha256sum` + remote `/tmp` cleanup, and add Git-SHA image labels/tags. (Note: `vps up` on Leaseweb now also auto-tags `:rollback` from the running container, so `:rollback` no longer depends on the workstation still holding the previous `:latest`.)
+## Deployment & Tagging Hygiene (2026-12-08)
+- `deploy/local-images.sh` refuses a dirty worktree, tags/labels the image with the Git SHA (`org.opencontainers.image.revision`), and ships with `scp` + `sha256sum -c` + remote `/tmp` cleanup instead of a streamed `docker save | ssh`. On Leaseweb, `vps up` auto-tags `:rollback` from the running container, so the script neither banks nor ships a rollback tag.
 
 ## Multi-Agent Handoff Protocol
 - **On Start:** Read this file + `docs/CURRENT-ARCHITECTURE.md`, run `git status` and `git log -n 5 --oneline`, and verify baseline tests (plus `vps status` if touching VPS infra) before editing.
