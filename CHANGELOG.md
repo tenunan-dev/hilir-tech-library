@@ -6,6 +6,41 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.07] — 2026-12-07 — MCP acceptance data and image publish
+
+### Changed
+
+- **`agent/textmatch.py`** — shared word-boundary/token ranking used by both `agent/library.py`
+  (SQLite) and `agent/pg.py` (Postgres). The live `list_*` tools now behave like the local ones:
+  `urea` no longer matches `bureau`, and `list_drawings(diagram_type="pid")` matches `P&ID`.
+- **`agent/pg.py`** — vendor stubs (`"named as a supplier on a page read"`) receive a relevance
+  penalty so real licensors and operators rank above sweep placeholders.
+
+### Published
+
+- Postgres reload: **2,375 sources, 253 documents, 11,876 chunks, 18,679 vectors, 402 technology
+  cards, 1,341 vendors, 536 equipment classes, 1,094 projects, 458 products, 345 drawings and 252
+  materials**.
+- Image **`0c69f165904e`** (`sha256:0c69f165904e25ac7f2f7feeb71c140feb57da612d6d74767281749352495bdf`)
+  activated; `techlib-app-1` and `hilir-postgres-1` both healthy. The previous image is banked as
+  `127.0.0.1:5000/hilir-techlib:rollback`.
+
+### Verified
+
+- Live gate: site **303**, PRM **200**, `POST /mcp` without a token **401**.
+- The deployed image carries **81 glossary entries** and **31 standards**; `C3MR` and `NFPA 59A`
+  resolve from the image.
+- Live database checks: `vendors urea` ranks Casale, CF Industries, Covestro, Koch and Stamicarbon
+  above the stubs; `equipment steam` ranks the steam turbine generator first; `drawings pid` returns
+  15; `drawings GAS` 20; `drawings CCS` 5; `projects ES` 2; `projects Kimanis` 4.
+
+### Fixed
+
+- The live `techlib.env` is the read-only DSN, and `techlib_owner` does not own the sequences. The
+  loader now runs as `postgres` (password in `/mnt/vault/secrets/postgres.env`); the operational
+  rule and the idle-`og_mcp_read` lock cleanup are documented in `docs/POSTGRES.md` and
+  `docs/DEVELOPMENT.md` §5a.
+
 ## [2026.12.06.2] — 2026-12-06 — MCP acceptance fixes: content, ranking and data hygiene
 
 ### Added
