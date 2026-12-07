@@ -121,3 +121,10 @@ the five partner interests, the Phase 2 EPC award, the announced CAD 33 billion 
 contracted CO2 transport and storage route, and the Power BECCS support model. The station record's
 CfD terms are now closed: GBP 109.90/MWh (2012 real) for April 2027 to March 2031, about GBP 470
 million a year on the government estimate, with no BECCS support in the contract.
+
+On 2026-12-07 the four remaining project gaps were reviewed and classified as external: the Drax
+BECCS FID, cost and schedule; a signed CO2 transport and storage agreement for Drax; the Power BECCS
+support model from DESNZ; and LNG Canada's Phase 2 completion date. Each depends on a third-party
+publication, so each stays recorded in the record's `gaps` field with its trigger rather than being
+tracked as open work. No scheduled watch was installed. The catalog side of 6.2 is complete: LNG
+Canada and Drax Power Station have no gaps, and `drax-beccs` holds only these external gaps.
