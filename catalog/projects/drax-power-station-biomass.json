@@ -15,7 +15,7 @@
   "country": "United Kingdom",
   "location": "Selby, North Yorkshire, England",
   "status": "operating",
-  "description": "The UK's largest renewable power station: four 645 MW biomass-fired units burning compressed wood pellets, about 14 TWh per year. The two coal units ceased commercial operation in March 2021. A BECCS retrofit has been proposed at the site but is not recorded here as operating.",
+  "description": "The UK's largest renewable power station: four 645 MW biomass-fired units burning compressed wood pellets, about 14 TWh per year. The two coal units ceased commercial operation in March 2021. A proposed carbon capture retrofit on up to two of the units is recorded separately as drax-beccs; it is suspended, not operating.",
   "capacities": [
     {
       "metric": "biomass power generation capacity",
@@ -59,15 +59,19 @@
     {
       "url": "https://www.drax.com/uk/what-we-do/drax-power-station/",
       "note": "Official Drax Power Station page, updated September 2026: 4 x 645 MW biomass units, about 14 TWh, coal units ceased March 2021. Read 2026-12-06."
+    },
+    {
+      "url": "https://www.drax.com/what-we-do/support-mechanism-for-dps/",
+      "note": "Drax page on the low-carbon dispatchable CfD signed with the UK Government: covers all four biomass units from April 2027 to March 2031; describes the mechanism as keeping a BECCS conversion option open. Read 2026-12-07."
     }
   ],
   "gaps": [
     {
-      "what": "BECCS retrofit status, capacity, cost and schedule",
-      "why": "Drax promotes BECCS at the site, but the dated official pages read do not state whether the retrofit is operating, under construction or paused.",
-      "next_action": "Read Drax Group's latest annual report or a dated BECCS press release before recording the retrofit as a project."
+      "what": "CfD strike price and annual support value",
+      "why": "The Drax page states the term and that Baringa found a net consumer saving of GBP 1.6-3.1 billion, but does not print the strike price or the annual support paid to the station.",
+      "next_action": "Read the DESNZ written statement and the CMA referral of the proposed subsidy for the strike price and annual value."
     }
   ],
-  "last_reviewed": "2026-12-06",
-  "notes": "Added after the 2026-12-06 MCP acceptance test found no Drax project record. The record covers the operating biomass station; BECCS remains a recorded gap."
+  "last_reviewed": "2026-12-07",
+  "notes": "Operating station record. The BECCS retrofit proposal has its own consent, permit and status and is recorded separately as drax-beccs (suspended). Added after the 2026-12-06 MCP acceptance test found no Drax project record; station detail confirmed 2026-12-07."
 }

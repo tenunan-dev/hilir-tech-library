@@ -15,7 +15,7 @@
   "country": "Canada",
   "location": "Kitimat, British Columbia, Canada",
   "status": "operating",
-  "description": "Shell-led LNG export facility at Kitimat with two 7 Mtpa trains in Phase 1 (about 14 Mtpa). First cargo loaded in June 2025. The joint venture took FID on Phase 2 on 28 September 2026, adding two trains and doubling capacity to 28 Mtpa.",
+  "description": "Shell-led LNG export facility at Kitimat with two 7 Mtpa trains in Phase 1 (about 14 Mtpa), which loaded its first cargo in June 2025. The joint venture took FID on Phase 2 on 28 September 2026, adding two trains, a second storage tank and a loading berth to double capacity to 28 Mtpa; commercial operations are expected in the early 2030s.",
   "capacities": [
     {
       "metric": "LNG production capacity, Phase 1",
@@ -36,46 +36,96 @@
       }
     },
     {
-      "metric": "LNG storage tank",
+      "metric": "LNG storage tank, Phase 1",
       "value": 225000,
       "unit": "m3",
       "basis": "Single 225,000 m3 storage tank described on the facility page.",
       "source": {
         "url": "https://www.lngcanada.ca/what-we-do/facility/"
       }
+    },
+    {
+      "metric": "LNG storage tank, Phase 2 (additional)",
+      "low": 225000,
+      "high": 255000,
+      "unit": "m3",
+      "basis": "Sources disagree on the Phase 2 tank. The Prime Minister's 29 September 2026 release and tank contractor VINCI (November 2026) both state 225,000 m3; the Canada Major Projects Office project page states 255,000 m3. Both values are kept rather than choosing one.",
+      "source": {
+        "url": "https://www.pm.gc.ca/en/news/news-releases/2026/09/29/prime-minister-carney-welcomes-lng-canada-phase-2-second-largest"
+      }
+    }
+  ],
+  "capex": [
+    {
+      "metric": "Phase 1 project cost at sanction",
+      "value": 40,
+      "unit": "CAD billion",
+      "year": 2018,
+      "basis": "CBC reported a CAD 40 billion project when the Phase 1 partners approved it in 2018. Announced at sanction, not a final cost.",
+      "source": {
+        "url": "https://www.cbc.ca/news/canada/british-columbia/kitimat-lng-canada-1.4845831"
+      }
+    },
+    {
+      "metric": "Phase 2 private-sector investment",
+      "value": 33,
+      "unit": "CAD billion",
+      "year": 2026,
+      "basis": "The Prime Minister's release of 29 September 2026 calls Phase 2 a 'transformative $33-billion private sector investment'; the Major Projects Office page says the project is expected to attract $33 billion in private-sector capital. Announced investment, not a final cost.",
+      "source": {
+        "url": "https://www.pm.gc.ca/en/news/news-releases/2026/09/29/prime-minister-carney-welcomes-lng-canada-phase-2-second-largest"
+      }
     }
   ],
   "owners": [
     {
       "name": "Shell",
-      "role": "joint venture participant and operator"
+      "role": "joint venture participant (40%) and operator",
+      "note": "Shell Canada holds 40% and operates the facility."
     },
     {
       "name": "PETRONAS",
-      "role": "joint venture participant",
+      "role": "joint venture participant (25%)",
       "vendor_id": "petronas"
     },
     {
       "name": "PetroChina",
-      "role": "joint venture participant"
+      "role": "joint venture participant (15%)"
     },
     {
       "name": "Mitsubishi Corporation",
-      "role": "joint venture participant"
+      "role": "joint venture participant (15%)"
     },
     {
       "name": "KOGAS",
-      "role": "joint venture participant"
+      "role": "joint venture participant (5%)"
+    },
+    {
+      "name": "MNT Investments LP (Gitga'at, Gitxaała, Haisla, Kitselas and Kitsumkalum Nations)",
+      "role": "option to invest up to CAD 1 billion for majority ownership of the Phase 2 LNG storage tank through a special purpose entity",
+      "note": "Sale-leaseback structure enabled by the Phase 2 FID; one of the largest Indigenous ownership positions in major Canadian infrastructure."
     }
   ],
   "contractors": [
     {
       "name": "JGC Fluor Joint Venture (JFJV)",
       "role": "Phase 1 EPC contractor",
-      "note": "JGC Corporation and Fluor Corporation joint venture."
+      "note": "JGC Corporation and Fluor Corporation joint venture; delivered engineering, procurement, fabrication management, construction and commissioning of the two Phase 1 trains and associated infrastructure."
+    },
+    {
+      "name": "JGC Fluor BC LNG II Joint Venture",
+      "role": "Phase 2 EPC contractor",
+      "note": "Canadian joint venture of Fluor Canada Ltd (50%) and JGC Constructors (No2) BC Ltd (50%), providing engineering, procurement, fabrication, construction and commissioning. Mostly lump-sum turnkey with some cost-plus scopes; Fluor and JGC each recognise a US$7.5 billion share. Notice to proceed issued 29 September 2026."
+    },
+    {
+      "name": "VINCI Construction",
+      "role": "Phase 2 LNG tank EPC contractor",
+      "note": "Awarded by the JGC Fluor BC LNG II joint venture to engineer, procure and build the Phase 2 LNG tank; contract about EUR 400 million (November 2026)."
     }
   ],
-  "technologies": [],
+  "technologies": [
+    "lng-dmr"
+  ],
   "milestones": [
     {
       "event": "First LNG cargo loaded",
@@ -90,6 +140,21 @@
       "source": {
         "url": "https://www.lngcanada.ca/news/lng-canada-announces-phase-2-final-investment-decision/"
       }
+    },
+    {
+      "event": "Phase 2 notice to proceed to the JGC Fluor BC LNG II joint venture",
+      "date": "2026-09-29",
+      "source": {
+        "url": "https://www.jgc.com/en/news/2026/20260929_01.html"
+      }
+    },
+    {
+      "event": "Expected first LNG from Phase 2 (IEA tracker assumption; Shell says commercial operations in the early 2030s)",
+      "date": "2031",
+      "source": {
+        "url": "https://www.iea.org/data-and-statistics/data-tools/global-lng-capacity-tracker",
+        "note": "Global LNG Capacity Tracker, post-FID projects table: LNG Canada Phase 2, under construction, FID 2026, expected first LNG 2031, 14.0 Mtpa nameplate"
+      }
     }
   ],
   "sources": [
@@ -103,25 +168,70 @@
     },
     {
       "url": "https://www.lngcanada.ca/news/lng-canada-announces-phase-2-final-investment-decision/",
-      "note": "Official Phase 2 FID release, 28 September 2026: two additional trains, capacity 14 to 28 Mtpa. Read 2026-12-06."
+      "note": "Official Phase 2 FID release, 28 September 2026: two additional trains, capacity 14 to 28 Mtpa, additional storage tank, condensate tank, loading berth, five Coastal GasLink compressor stations, MNT Investments equity option, equity-lifting offtake structure. Read 2026-12-07."
+    },
+    {
+      "url": "https://www.lngcanada.ca/who-we-are/joint-venture-participants/",
+      "note": "Official JV participants page: names Shell, PETRONAS, PetroChina, Mitsubishi Corporation and KOGAS; prints no percentage interests. Read 2026-12-07."
     },
     {
       "url": "https://www.lngcanada.ca/what-we-do/jgc-fluor-joint-venture-jfjv/",
       "note": "Official JGC Fluor page: Phase 1 EPC contractor. Read 2026-12-06."
+    },
+    {
+      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/09/29/prime-minister-carney-welcomes-lng-canada-phase-2-second-largest",
+      "note": "Prime Minister's release, 29 September 2026: JV interests Shell Canada 40%, PETRONAS 25%, PetroChina 15%, Mitsubishi 15%, KOGAS 5%; CAD 33 billion private investment; Phase 2 tank 225,000 m3; TC Energy FID on Coastal GasLink Phase 2. Read 2026-12-07."
+    },
+    {
+      "url": "https://www.canada.ca/en/privy-council/major-projects-office/projects/national/lng-canada.html",
+      "note": "Canada Major Projects Office project page, modified 29 September 2026: additional 14 Mtpa, CAD 33 billion, Phase 2 tank stated as 255,000 m3, five new compressor stations, First Nations tank equity option. Read 2026-12-07."
+    },
+    {
+      "url": "https://www.shell.com/business-customers/catalysts-technologies/licensed-technologies/lng-technology.html",
+      "note": "Shell licensed LNG technology page: states that LNG Canada in Kitimat uses Shell's dual mixed refrigerant (DMR) technology. Read 2026-12-07."
+    },
+    {
+      "url": "https://www.shell.com/news-and-insights/newsroom/news-and-media-releases/2026/shell-takes-final-investment-decision-to-double-lng-canada-capacity.html",
+      "note": "Shell FID release on doubling LNG Canada capacity: Phase 2 adds two trains; commercial operations expected to begin in the early 2030s. Body is JavaScript-rendered; the schedule statement was read from the indexed page text. Read 2026-12-07."
+    },
+    {
+      "url": "https://www.jgc.com/en/news/2026/20260929_01.html",
+      "note": "JGC release, 29 September 2026: notice to proceed to the JGC Fluor joint venture, US$7.5 billion JGC share, mostly lump-sum turnkey with cost-plus portions. Read 2026-12-07."
+    },
+    {
+      "url": "https://newsroom.fluor.com/news-releases/news-details/2026/Fluor-Joint-Venture-Selected-for-LNG-Canada-Phase-2-Expansion-Following-Final-Investment-Decision/default.aspx",
+      "note": "Fluor release, 29 September 2026: JGC Fluor BC LNG II JV of Fluor Canada 50% and JGC Constructors (No2) BC 50%; Fluor share US$7.5 billion; repeats the ownership percentages. Read from the indexed release text 2026-12-07 (the page refuses non-browser clients)."
+    },
+    {
+      "url": "https://www.vinci.com/en/newsroom/press-releases/vinci-wins-contract-build-lng-tank-canada",
+      "note": "VINCI release, November 2026: contract from JGC Fluor BC LNG II JV for a 225,000 m3 LNG tank, about EUR 400 million, as part of Phase 2. Read 2026-12-07."
+    },
+    {
+      "url": "https://www.iea.org/data-and-statistics/data-tools/global-lng-capacity-tracker",
+      "note": "IEA Global LNG Capacity Tracker: LNG Canada Phase 2 listed as under construction, FID 2026, expected first LNG 2031, 14.0 Mtpa. Read 2026-12-07."
+    },
+    {
+      "url": "https://www.cbc.ca/news/canada/british-columbia/kitimat-lng-canada-1.4845831",
+      "note": "CBC report of the 2018 go-ahead (headline: '$40B LNG project in northern B.C. gets go-ahead'). The headline and report summary were read through the search index on 2026-12-07; the article page itself timed out."
     }
   ],
   "gaps": [
     {
-      "what": "Liquefaction process licensor and ownership percentages",
-      "why": "The official pages read name the JV participants, train capacity and EPC contractor, but do not print the process licensor or the percentage interests.",
-      "next_action": "Read the project agreement or a Shell/PETRONAS investor disclosure before recording the licensor or percentages."
+      "what": "Phase 2 LNG storage tank capacity",
+      "why": "Two Government of Canada pages and the tank contractor disagree: the Prime Minister's release and VINCI say 225,000 m3, the Major Projects Office page says 255,000 m3.",
+      "next_action": "Read the Phase 2 tank specification or the JGC Fluor / VINCI contract scope before narrowing the record to one figure."
     },
     {
-      "what": "Phase 2 cost and schedule",
-      "why": "The Phase 2 FID release states the capacity increase and scope but no final cost or completion date in the text read.",
-      "next_action": "Read the Phase 2 FID investor pack or annual report for cost and schedule."
+      "what": "Phase 2 completion date",
+      "why": "The FID release gives no completion date; Shell says commercial operations in the early 2030s and the IEA tracker assumes first LNG in 2031, but no dated execution schedule was read.",
+      "next_action": "Read LNG Canada's Phase 2 execution schedule or the JV participants' investor disclosures for a dated completion."
+    },
+    {
+      "what": "Phase 1 final cost",
+      "why": "The record holds the CAD 40 billion cost reported at the 2018 sanction, not the final cost after the COVID-19 delay and cost increase.",
+      "next_action": "Read Shell's or LNG Canada's cost-to-complete disclosures for the final Phase 1 cost."
     }
   ],
-  "last_reviewed": "2026-12-06",
-  "notes": "Added after the 2026-12-06 MCP acceptance test found no LNG Canada project record. Official pages read; process licensor left as a gap rather than guessed."
+  "notes": "Ownership percentages are printed in the Prime Minister's 29 September 2026 release and repeated in the Fluor release: Shell 40%, PETRONAS 25%, PetroChina 15%, Mitsubishi 15%, KOGAS 5%. Phase 1 EPC was JGC Fluor; Phase 2 EPC is the JGC Fluor BC LNG II joint venture. The project uses an equity-lifting structure: each participant takes its proportionate share of LNG. Shell's LNG technology page names LNG Canada as a DMR user. Coastal GasLink Phase 2 adds five compressor stations to the existing 670 km pipeline, with LNG Canada acting as execution manager. Added after the 2026-12-06 MCP acceptance test found no LNG Canada record; enriched 2026-12-07.",
+  "last_reviewed": "2026-12-07"
 }

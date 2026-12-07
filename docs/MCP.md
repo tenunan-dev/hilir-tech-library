@@ -283,12 +283,12 @@ project → number → gap. Start from these queries, then follow the ids into `
 | A long `find_figures` phrase | Often empty even when the figure exists | `technology_id=...` or a short metric word |
 | A nonsense query | Returns low-score rows; there is no relevance floor | Check `score` and the titles before using a result |
 
-**Coverage gaps to state before promising an answer (measured 2026-12-06).**
+**Coverage gaps to state before promising an answer (measured 2026-12-06, updated 2026-12-07).**
 
 | Gap | What is missing today | What to do |
 | --- | --- | --- |
-| LNG project detail | LNG Canada now exists, but the process licensor, partner percentages and Phase 2 cost/schedule are recorded gaps | Use the project record and say which field is a gap; do not infer the licensor |
-| Biomass project detail | Drax Power Station now exists, but the BECCS retrofit status/cost/schedule is a recorded gap | Use the operating biomass station; do not present BECCS as operating |
+| LNG project detail | LNG Canada now carries the Shell DMR process, the five partner interests (Shell 40%, PETRONAS 25%, PetroChina 15%, Mitsubishi 15%, KOGAS 5%), the Phase 2 EPC award and the announced CAD 33 billion Phase 2 investment; open items are the Phase 2 tank size (225,000 or 255,000 m3, sources disagree) and a dated completion | Use the project record and state the tank-size conflict rather than picking one; treat 2031 as the IEA tracker's assumption, not a committed date |
+| Biomass project detail | Drax Power Station is the operating station; the BECCS retrofit is a separate `drax-beccs` record, status suspended (DCO January 2024, permit variation August 2026, no FID) | Use the station record for operations and `drax-beccs` for the retrofit; do not present BECCS as operating |
 | Equipment detail | The steam turbine/generator, LNG MCHE and CO2 compressor classes now exist, but their per-model datasheets (steam conditions, per-stream duty, impurity limits) are gaps | Read the class envelope, then the vendor datasheet; do not invent a model rating |
 | Urea materials | Urea-grade 316L (3R60) and 2RE69 now exist; 904L is recorded but is not a urea-carbamate grade | Use 316L UG or 2RE69 for urea service; get the licensor's purchase specification |
 | Standards | NFPA 59A and ASME PTC 46 now exist; the standards layer is still thin (31 entries) | Cite the publisher page for any code not listed |

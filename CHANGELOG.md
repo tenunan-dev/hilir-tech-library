@@ -6,6 +6,44 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.07.2] — 2026-12-07 — LNG Canada and Drax BECCS detail
+
+### Added
+
+- **`drax-beccs` project record** — the BECCS retrofit is now a record of its own rather than a gap on
+  the station: status **suspended**, about 8 Mt CO2/yr across up to two units, development consent
+  granted 16 January 2024, Environment Agency permit variation 14 August 2026, investment paused in
+  March 2023, and GBP 47.6 million of development costs impaired in the FY25 results (26 February
+  2026). The record keeps three open items: FID/cost/schedule, the CO2 transport and storage route,
+  and the carbon-removal support mechanism.
+- **LNG Canada detail** — Shell DMR process (`lng-dmr`), the five partner interests (Shell 40%,
+  PETRONAS 25%, PetroChina 15%, Mitsubishi 15%, KOGAS 5%), the Phase 2 EPC award to the JGC Fluor
+  BC LNG II joint venture and the VINCI tank contract, the announced CAD 33 billion Phase 2
+  investment, the CAD 40 billion Phase 1 cost reported at sanction, the MNT Investments tank equity
+  option, and expected first LNG in 2031 (IEA tracker assumption; Shell says early 2030s).
+
+### Changed
+
+- **`drax-power-station-biomass`** — the description points to `drax-beccs`; the stale "BECCS status
+  unknown" gap is replaced by the CfD strike-price gap.
+- **`tools/build.py`** — `project_page` now renders `low`–`high` capacity ranges instead of a blank
+  value; this also fixes the generated index for the other project records that use ranges.
+- **Docs** — `docs/MCP.md` coverage rows, `docs/ROADMAP.md` §6 note and the README project count.
+
+### Published
+
+- Postgres reload: **2,375 sources, 253 documents, 11,876 chunks, 402 technology cards, 1,341
+  vendors, 536 equipment classes, 1,095 projects, 458 products, 345 drawings, 252 materials and
+  18,680 vectors**. Data-only: no image change.
+
+### Verified
+
+- Build: 2,375 records valid. Tests: **3,815 passed, 16 skipped**.
+- Live database: `project_list("LNG Canada")` returns the record first; `project_list("Drax")` returns
+  `drax-beccs` and the station; `get_project("lng-canada-kitimat")` returns `lng-dmr`, the
+  225,000–255,000 m3 Phase 2 tank range and both capex entries; all 1,095 projects are embedded.
+- Live gate: site **303**, PRM **200**, `POST /mcp` without a token **401**.
+
 ## [2026.12.07] — 2026-12-07 — MCP acceptance data and image publish
 
 ### Changed

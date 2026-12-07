@@ -1,6 +1,6 @@
 # Projects and operating plants
 
-1094 project records (one per named project or plant, schema `schema/project.schema.json`).
+1095 project records (one per named project or plant, schema `schema/project.schema.json`).
 Seeded from the technology cards' reference plants; every fact cites the page it was read from.
 
 ## CCS: CCUS
@@ -211,6 +211,13 @@ Status: **proposed** | Country: United States
 30 t/day nominal (after 1 t/day tests)
 Technologies: ccs-cryogenic
 
+### Drax BECCS (bioenergy with carbon capture and storage) retrofit (drax-beccs)
+Status: **suspended** | Country: United Kingdom
+Post-combustion carbon capture retrofit proposed for up to two of the four biomass units at Drax Power Station, sized at about 8 Mt CO2 a year. Development consent was granted in January 2024 and the Environment Agency granted the permit variation in August 2026, but Drax paused investment in March 2023 and its FY25 results say the project is unlikely to proceed in the short to medium term. No final investment decision has been taken.
+Technologies: ccs-beccs
+Capacity: CO2 capture capacity, two-unit retrofit: 8 Mt CO2/yr
+Recorded gaps: Final investment decision, cost and schedule; CO2 transport and storage route; Support mechanism for carbon removals
+
 ### Chevron Kern River oil field (chevron-kern-river-oil-field)
 Status: **under-construction** | Country: United States
 25 t/day engineering-scale
@@ -297,13 +304,14 @@ Technologies: gas-mercury-removal, ups-subsea-production-systems
 Status: **operating** | Country: Malaysia
 3.3 Mtpa CO2 reinjection — Malaysia's first large-scale CCS project. The Kasawari gas field began production in August 2024; CO2 injection had not started as of April 2026 — PETRONAS said on 1 April 2026 it is looking to bring the first injection forward to as early as 2027, from a previous projection of end-2029/early 2030
 Technologies: gas-high-co2-reinjection, ccs-depleted-field-storage
-Capacity: CO2 reinjection capacity:  Mtpa
+Capacity: CO2 reinjection capacity: 3.3-? Mtpa
 
 ### LNG Canada, Kitimat (Phase 1 and Phase 2) (lng-canada-kitimat)
 Status: **operating** | Country: Canada
-Shell-led LNG export facility at Kitimat with two 7 Mtpa trains in Phase 1 (about 14 Mtpa). First cargo loaded in June 2025. The joint venture took FID on Phase 2 on 28 September 2026, adding two trains and doubling capacity to 28 Mtpa.
-Capacity: LNG production capacity, Phase 1: 14 Mtpa; LNG production capacity, Phase 2 total: 28 Mtpa; LNG storage tank: 225000 m3
-Recorded gaps: Liquefaction process licensor and ownership percentages; Phase 2 cost and schedule
+Shell-led LNG export facility at Kitimat with two 7 Mtpa trains in Phase 1 (about 14 Mtpa), which loaded its first cargo in June 2025. The joint venture took FID on Phase 2 on 28 September 2026, adding two trains, a second storage tank and a loading berth to double capacity to 28 Mtpa; commercial operations are expected in the early 2030s.
+Technologies: lng-dmr
+Capacity: LNG production capacity, Phase 1: 14 Mtpa; LNG production capacity, Phase 2 total: 28 Mtpa; LNG storage tank, Phase 1: 225000 m3; LNG storage tank, Phase 2 (additional): 225000-255000 m3
+Recorded gaps: Phase 2 LNG storage tank capacity; Phase 2 completion date; Phase 1 final cost
 
 ### LNG carrier Quest Kirishima (NYK) (quest-kirishima-lng-carrier)
 Status: **operating** | Country: Japan
@@ -324,13 +332,13 @@ Technologies: gas-bio-lng
 Status: **operating** | Country: Malaysia
 1.5 Mtpa LNG in 1,300 m water depth; first cargo 24 March 2021; first floating LNG reference for BASF OASE acid gas removal
 Technologies: lng-flng, gas-amine-agr
-Capacity: LNG production capacity:  Mtpa
+Capacity: LNG production capacity: 1.5-? Mtpa
 
 ### PETRONAS PFLNG Satu (PFLNG 1), Kanowit then Kebabangan, offshore Malaysia (petronas-pflng-satu)
 Status: **operating** | Country: Malaysia
 world's first operational floating LNG vessel: 360 m long, 1.2 Mtpa; first gas November 2016 at Kanowit, 180 km offshore Bintulu; redeployed to the Kebabangan (KBB) field, offshore Sabah, in 2019; 50th cargo delivered by October 2021; acid gas removal designed by PETRONAS and UOP (Amine Guard FS) for floating service
 Technologies: lng-flng, gas-amine-agr
-Capacity: LNG production capacity:  Mtpa
+Capacity: LNG production capacity: 1.2-? Mtpa
 
 ### Ras Laffan LNG trains (ras-laffan-lng-trains)
 Status: **operating** | Country: Qatar
@@ -877,7 +885,7 @@ Recorded gaps: Contract price for Microsoft/Crane, Meta/Clinton, Vistra/Comanche
 Status: **operating** | Country: United States
 Equinix's decade-long partnership with Bloom Energy, expanded in 2025, deploying more than 100 MW of natural-gas solid-oxide fuel cells at about 19 data centres as on-site generation that bypasses grid interconnection queues and improves power reliability for colocation customers.
 Technologies: idc-smr-fuel-cell-ppa
-Capacity: fuel-cell capacity deployed:  MW
+Capacity: fuel-cell capacity deployed: 100 MW
 Recorded gaps: site-by-site capacity list
 
 ### Equinix–Bloom on-site fuel cell programme (US portfolio) (equinix-bloom-on-site-fuel-cell-programme-us-portfolio)
@@ -1297,7 +1305,7 @@ Recorded gaps: Global (non-US) data-centre genset fleet counts; Failure-rate sta
 Status: **under-construction** | Country: Malaysia
 AirTrunk's Malaysian hyperscale platform: four campuses in Johor Bahru (Iskandar Puteri) totalling more than 700 MW of IT capacity and about USD 6.8 billion (MYR 27 billion) of committed investment — the anchor data-centre supply for the Johor-Singapore AI corridor. JHB1 (150+ MW, 20 data halls, 132 kV, design PUE 1.15) opened 30 July 2024 with one of the world's largest direct-to-chip liquid-cooling deployments and its remaining ~100 MW of phases began construction August 2024 (initial tranche mid-2025); JHB2 (scalable to 270+ MW, 275 kV, announced 12 February 2025) carries USD 2.325 billion of green financing raised July 2026 (largest single-asset data-centre green financing in Malaysia, first IFC financing, 30 lenders); JHB3 (138+ MW) and JHB4 (142+ MW) were announced 30 April 2026 under a MYR 12 billion (USD 3 billion) investment, powered by 275 kV dual feeds from JHB2. JHB1 and JHB2 (420+ MW combined) were reported almost 100% contracted at the JHB3/JHB4 announcement.
 Technologies: idc-siting-power-procurement, idc-direct-to-chip-liquid-cooling
-Capacity: platform IT capacity:  MW; JHB1 campus:  MW; JHB2 campus:  MW; JHB3 campus:  MW; JHB4 campus:  MW
+Capacity: platform IT capacity: 700-? MW; JHB1 campus: 150-? MW; JHB2 campus: 270-? MW; JHB3 campus: 138-? MW; JHB4 campus: 142-? MW
 Recorded gaps: contracted offtakers (customers) per campus and per-building go-live dates
 
 ### Lancium Abilene AI campus substations (lancium-abilene-campus)
@@ -1942,10 +1950,10 @@ Technologies: pwr-modular-engine-plants
 
 ### Drax Power Station (biomass conversion) (drax-power-station-biomass)
 Status: **operating** | Country: United Kingdom
-The UK's largest renewable power station: four 645 MW biomass-fired units burning compressed wood pellets, about 14 TWh per year. The two coal units ceased commercial operation in March 2021. A BECCS retrofit has been proposed at the site but is not recorded here as operating.
+The UK's largest renewable power station: four 645 MW biomass-fired units burning compressed wood pellets, about 14 TWh per year. The two coal units ceased commercial operation in March 2021. A proposed carbon capture retrofit on up to two of the units is recorded separately as drax-beccs; it is suspended, not operating.
 Technologies: pwr-biomass-waste-to-energy
 Capacity: biomass power generation capacity: 2580 MW; annual renewable generation: 14 TWh
-Recorded gaps: BECCS retrofit status, capacity, cost and schedule
+Recorded gaps: CfD strike price and annual support value
 
 ### Dresden-Reick CHP plant (dresden-reick-chp)
 Status: **operating** | Country: Germany
@@ -2342,7 +2350,7 @@ Technologies: civ-floating-structures-fpso
 Status: **operating** | Country: Japan
 ANDRITZ PowerFluid CFB reference with two stated steam conditions of 148/137 t/h at 543/543 C and 136.5/34 bar(a).
 Technologies: pwr-biomass-waste-to-energy, pwr-gas-fired-boilers
-Capacity: steam production:  t/h
+Capacity: steam production: 137-148 t/h
 
 ### Ohio hyperscale data-centre engine plant (Wärtsilä 34SG debut) (ohio-hyperscale-data-centre-engine-plant-w-rtsil-34sg-debut)
 Status: **operating** | Country: United States
@@ -5896,22 +5904,22 @@ Recorded gaps: Dollar year not stated for some published costs
 Status: **operating** | Country: Singapore
 One of Singapore's two used-water reclamation plants serving the NEWater scheme: treats used water with deep-tunnel conveyance (DTSS Phase 1 came online 2019 moving flows underground to Changi) and supplies effluent to NEWater factories; Phase 2 will co-locate with a Tuas biogas energy facility under the integrated Tuas WRP development.
 Technologies: wwt-activated-sludge, wwt-uf-pretreatment, wwt-potable-reuse-schemes
-Capacity: design treatment capacity:  m3/d (x1000)
+Capacity: design treatment capacity: 237-240 m3/d (x1000)
 
 ### Pantai 2 Sewage Treatment Plant, Kuala Lumpur (pantai-2-stp-kuala-lumpur)
 Status: **operating** | Country: Malaysia
 SEA's largest underground sewage treatment plant: built by Indah Water Konsortium (IWK) under the Greater KL sewage project, replacing an old open plant with a multi-storey underground facility beneath a public park; serves ~1.4 million population equivalent with a membrane-type advanced process; completed under the 11th Malaysia Plan programme.
 Technologies: wwt-membrane-bioreactor, wwt-activated-sludge, wwt-uv-disinfection
-Capacity: population equivalent served:  PE
+Capacity: population equivalent served: 1300000-1400000 PE
 
 ### Pengerang Integrated Complex effluent and utility systems (pengerang-integrated-complex-effluent)
 Status: **operating** | Country: Malaysia
 The industrial-effluent and water-utility systems of PETRONAS' Refinery and Petrochemical Integrated Development (RAPID) complex at Pengerang: integrated effluent treatment serving the refinery and petrochemical trains, plus supplied industrial water; anchors the WWT sector's industrial-relevance link to the REF sector.
 Technologies: ups-produced-water-treatment, wwt-daf, wwt-activated-sludge
-Capacity: refinery capacity:  bbl/d
+Capacity: refinery capacity: 300000 bbl/d
 
 ### Tuas Water Reclamation Park, Singapore (tuas-water-reclamation-park)
 Status: **under-construction** | Country: Singapore
 Singapore's next-generation co-located water-reclamation and energy facility under DTSS Phase 2: used water from the deep tunnel is treated at Tuas with an integrated used-water treatment, NEWater production and biogas energy recovery complex; designed with membrane bioreactors and up to ~2 MW-scale solar on site. PUB positions Tuas WRP as the world's most energy-efficient WRP concept (pre-cooling of digesters, co-location with IWMF waste-to-energy).
 Technologies: wwt-membrane-bioreactor, wwt-sludge-digestion, wwt-potable-reuse-schemes, wwt-uv-disinfection
-Capacity: design capacity:  m3/d (x1000)
+Capacity: design capacity: 800-825 m3/d (x1000)

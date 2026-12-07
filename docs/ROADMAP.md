@@ -112,3 +112,8 @@ The search guide is [MCP.md](MCP.md) §4. All items below were closed on 2026-12
 | 6.6 | Costs: LNG liquefaction, BECCS | Both cards now carry sourced cost ranges with basis and year | M | **done 2026-12-06** |
 | 6.7 | Search/data hygiene: `list_*` ranking, drawing sector tags, country normalisation, duplicate records | `list_*` now uses word-boundary/token scoring; GAS/CCS and P&ID filters work; countries canonicalised; duplicate names merged | M | **done 2026-12-06** |
 | 6.8 | Documentation: MCP project queries + known limits, user-guide starter searches | Done 2026-12-06 | S | done |
+
+The 6.2 project records were enriched on 2026-12-07: LNG Canada now records the Shell DMR process,
+the five partner interests, the Phase 2 EPC award and the announced CAD 33 billion investment; the
+Drax BECCS retrofit is a separate `drax-beccs` record (suspended) rather than a gap on the station
+record. The remaining LNG and BECCS gaps are listed on the records themselves.

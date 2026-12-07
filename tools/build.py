@@ -450,6 +450,18 @@ def drawing_page(drawings, equipment_names, card_names):
     return "\n".join(lines)
 
 
+def capacity_value(cap):
+    """The value column of one capacity row: single value or a low-high range."""
+    if "value" in cap:
+        val = cap["value"]
+    elif "low" in cap or "high" in cap:
+        low, high = cap.get("low", "?"), cap.get("high", "?")
+        val = f"{low}" if low == high else f"{low}-{high}"
+    else:
+        return ""
+    return f"{val} {cap['unit']}".strip() if cap.get("unit") else f"{val}"
+
+
 def project_page(projects, labels):
     """catalog/index/projects.md: the project catalog grouped by sector, then status."""
     by_sector = collections.defaultdict(list)
@@ -470,8 +482,7 @@ def project_page(projects, labels):
             techs = ", ".join(rec.get("technologies", []))
             if techs:
                 lines.append(f"Technologies: {techs}")
-            caps = "; ".join(f"{c['metric']}: {c.get('value', '')}{(' ' + c['unit']) if c.get('unit') else ''}"
-                             for c in rec.get("capacities", []))
+            caps = "; ".join(f"{c['metric']}: {capacity_value(c)}" for c in rec.get("capacities", []))
             if caps:
                 lines.append(f"Capacity: {caps}")
             gaps = rec.get("gaps", [])
