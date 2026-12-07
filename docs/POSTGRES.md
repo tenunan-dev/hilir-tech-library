@@ -138,7 +138,8 @@ Two operational rules on `hilir-postgres-1`:
   ```
 
   The app reconnects on the next request; the terminated session is a leaked transaction, not
-  application data.
+  application data. The role also carries `idle_in_transaction_session_timeout = 5min`, so a future
+  leak is reaped automatically without waiting for the next publish.
 The schema itself is applied once with `psql -f db/schema.sql` (idempotent — safe to re-run); the
 loader only truncates and refills. Rules the load keeps:
 
