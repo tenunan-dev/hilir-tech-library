@@ -189,23 +189,19 @@ deploy/local-images.sh            # build one image for linux/amd64 → load →
 ```
 
 The script builds `deploy/docker/Dockerfile.frontend` with the tag `/srv/hilir/techlib` references
-(`127.0.0.1:5000/hilir-techlib:latest`), streams it in one
-`docker save | gzip | ssh 'gunzip | sudo vps load'`, then activates with `sudo vps up techlib`
-(health-gated, digest logged). **Never `sudo vps deploy techlib` after it** — that pulls `:latest`
-from a registry and overwrites what was just loaded. `--build-only`, `--ship-only` and `--dry-run`
-are documented in its header.
+(`127.0.0.1:5000/hilir-techlib:latest`), also tags it with the Git SHA and bakes that SHA as a label,
+saves it to a local tar.gz, copies it with `scp`, verifies it with `sha256sum -c` on the box, loads it
+with `sudo vps load`, then activates with `sudo vps up techlib` (health-gated, digest logged). A build
+refuses a dirty worktree because the image bakes the repository. **Never `sudo vps deploy techlib`
+after it** — that pulls `:latest` from a registry and overwrites what was just loaded. `--build-only`,
+`--ship-only` and `--dry-run` are documented in its header.
 
-**Rollback is banked by the script.** Before each build it tags the current `:latest` as
-`:rollback` and includes that tag in the same archive, so after a ship the box holds `:latest` (new)
-and `:rollback` (previous). The shared `vps` verb records the outgoing image id but never tags it,
-and the agent cannot `docker tag` on the box (sudo is `vps *` only), which is why this lives here.
-Revert:
+**Rollback is tagged on the box.** `sudo vps up` auto-tags the outgoing running image as `:rollback`
+before activating the new one, so after a ship the box holds `:latest` (new) and `:rollback`
+(previous). The script neither banks nor ships a rollback tag: a stale workstation `:rollback` could
+overwrite the box's real revert target. Revert on the box, as the owner:
 
 ```bash
-# from this workstation
-docker tag 127.0.0.1:5000/hilir-techlib:rollback 127.0.0.1:5000/hilir-techlib:latest
-deploy/local-images.sh --ship-only
-# or on the box, as the owner
 sudo docker tag 127.0.0.1:5000/hilir-techlib:rollback 127.0.0.1:5000/hilir-techlib:latest && sudo vps up techlib
 ```
 

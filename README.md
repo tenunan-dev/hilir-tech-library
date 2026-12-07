@@ -45,7 +45,7 @@ It holds **2,375 catalog sources** across 10 sectors (the eight energy sectors, 
 | `agent/` | Search index, MCP server, REST API and web interface (see `agent/README.md`) |
 | `db/` | Postgres schema (`schema.sql`), admin layer (`library.sql`) and the read-only role (`readonly.sql`) |
 | `deploy/frontend/` · `deploy/backend/` | The two live Workers: UI/sign-in, and the API/MCP door |
-| `deploy/docker/` | The consolidated container image (`Dockerfile.frontend`), built on the owner's workstation and streamed to the VPS by `deploy/local-images.sh` |
+| `deploy/docker/` | The consolidated container image (`Dockerfile.frontend`), built on the owner's workstation and copied to the VPS by `deploy/local-images.sh` |
 | `tools/check_links.py` | Checks every catalog url and writes `catalog/index/link-check.md` |
 | `tools/build.py` | Validates every record and regenerates the generated files |
 | `tools/load_postgres.py` | Reloads the `hilir-postgres-1` Postgres layer from the same files |

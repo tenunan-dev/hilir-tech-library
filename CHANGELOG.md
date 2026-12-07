@@ -22,7 +22,8 @@ detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DEC
     outgoing running image, and a stale workstation `:rollback` could overwrite the real revert
     target;
   - `--help` prints the header comment block up to `set -euo pipefail` instead of a fixed line range.
-- **`docs/HOSTING.md`** and **`AGENTS.md`** updated to the new transfer and rollback behaviour.
+- **Docs** — `AGENTS.md`, `docs/HOSTING.md`, `docs/DEVELOPMENT.md` §5c, `docs/ARCHITECTURE.md` and
+  `README.md` updated to the new transfer and rollback behaviour.
 
 ### Verified
 

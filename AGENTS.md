@@ -22,9 +22,8 @@ Single source of truth for any AI coding agent or engineer taking over **`hilir-
 ## 4. Local Dev, Test & Deploy (mini-pc WSL workstation)
 ```bash
 .venv/bin/python -m pytest tests/test_server_http.py tests/test_web.py -q
-docker buildx build --platform linux/amd64 --provenance=false --sbom=false --load -f deploy/docker/Dockerfile.frontend -t 127.0.0.1:5000/hilir-techlib:latest .
-docker save 127.0.0.1:5000/hilir-techlib:latest | gzip -1 | ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'gunzip | sudo /usr/local/bin/vps load'
-ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo /usr/local/bin/vps up techlib'
+deploy/local-images.sh            # build amd64 image → scp → sha256sum -c → sudo vps load → sudo vps up techlib → gate
+ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo /usr/local/bin/vps status'
 ```
 - **Data publish (no deploy):** build the index and embeddings locally, then run `tools/load_postgres.py --embeddings sqlite` with the owner DSN read transiently from the VPS vault via the `deploy` key (`ssh leaseweb-vps`); never write that DSN to disk or a commit. See `docs/DEVELOPMENT.md` §5a.
 - **Verify Live:** `curl -sS -o /dev/null -w '%{http_code}\n' https://techlib.hilir.app/` (`303`), `curl -sS https://techlib-api.hilir.app/.well-known/oauth-protected-resource` (`200`), `POST https://techlib-api.hilir.app/mcp` without auth (`401`).

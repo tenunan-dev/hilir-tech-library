@@ -260,8 +260,8 @@ exhausted. The recipes are kept so they remain readable and runnable by hand.
   listed in the file header). Manual only.
 - The superseded `images.yml` registry workflow was removed. The live path is
   `deploy/local-images.sh`: the consolidated image (`deploy/docker/Dockerfile.frontend`) builds on
-  the owner's Mac for `linux/amd64` and ships to the VPS (`docker save | gzip | ssh 'gunzip | sudo
-  vps load'` → `sudo vps up techlib`), so ghcr is not in the path. The 4 GB VPS never builds it.
+  the owner's workstation for `linux/amd64` and ships to the VPS (`scp` → `sha256sum -c` →
+  `sudo vps load` → `sudo vps up techlib`), so ghcr is not in the path. The 4 GB VPS never builds it.
 
 ## Design choices
 
