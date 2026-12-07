@@ -6,6 +6,26 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.07.6] — 2026-12-07 — Roadmap re-measurement
+
+### Changed
+
+- **`docs/ROADMAP.md`** — re-measured the two open items whose figures had gone stale.
+  Item 1.2 (document coverage) is unchanged at **27 sources holding 289 documents**
+  (`corpus/manifest.jsonl`), but the catalog now holds **2,375 sources**, so **2,348 (98.8%) have
+  no document**; the roadmap still said 483 of 510. Item 2.2a (cost fills): `catalog/index/gaps.md`
+  now records **688 missing inputs on 332 cards** (243 costs, 257 TRL, 91 reference plants,
+  97 other), replacing the 2026-11-16 figure of 275 cost gaps.
+
+### Verified
+
+- Build: 2,375 records valid, 402 technology cards, 1,341 vendors, 536 equipment records,
+  1,095 projects, 458 products, 345 drawings, 252 materials; regenerated indexes unchanged
+  (`git status` clean after `tools/build.py`).
+- Tests: **3,815 passed, 16 skipped**.
+- Live gate: site **303**, PRM **200**, `POST /mcp` without a token **401**.
+- No catalog record, database row or image was changed by this entry.
+
 ## [2026.12.07.5] — 2026-12-07 — Gap classification and image inventory
 
 ### Changed
