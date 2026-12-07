@@ -53,6 +53,13 @@
       "source": {
         "url": "https://www.drax.com/uk/what-we-do/drax-power-station/"
       }
+    },
+    {
+      "event": "Signed low-carbon dispatchable CfD with the Low Carbon Contracts Company for April 2027 to March 2031 at a strike price of GBP 109.90/MWh (2012 real)",
+      "date": "2025-11-05",
+      "source": {
+        "url": "https://www.drax.com/press_release/low-carbon-dispatchable-cfd-contract-agreement/"
+      }
     }
   ],
   "sources": [
@@ -63,15 +70,21 @@
     {
       "url": "https://www.drax.com/what-we-do/support-mechanism-for-dps/",
       "note": "Drax page on the low-carbon dispatchable CfD signed with the UK Government: covers all four biomass units from April 2027 to March 2031; describes the mechanism as keeping a BECCS conversion option open. Read 2026-12-07."
-    }
-  ],
-  "gaps": [
+    },
     {
-      "what": "CfD strike price and annual support value",
-      "why": "The Drax page states the term and that Baringa found a net consumer saving of GBP 1.6-3.1 billion, but does not print the strike price or the annual support paid to the station.",
-      "next_action": "Read the DESNZ written statement and the CMA referral of the proposed subsidy for the strike price and annual value."
+      "url": "https://www.drax.com/press_release/low-carbon-dispatchable-cfd-contract-agreement/",
+      "note": "Drax Group RNS 1955G, 5 November 2025: CfD signed with the Low Carbon Contracts Company for April 2027 to March 2031, strike price GBP 109.90/MWh (2012 real) on all four biomass units, 6 TWh/year generation collar with merchant generation allowed above it, and strike price lower than the GBP 113/MWh Heads of Terms because of favourable exchange-rate movements; Baringa estimates consumer savings of up to GBP 3.1 billion over the four-year term. Read 2026-12-07."
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/68c1461feeb238b20672a912/Final_report.pdf",
+      "note": "CMA Subsidy Advice Unit report on the Low-Carbon Dispatchable Contracts for Difference to Drax Power Limited: DESNZ estimated Drax would receive about GBP 470 million per year for four years from 1 April 2027 to 31 March 2031, which made it a Subsidy of Particular Interest; the CfD caps eligible output at a maximum 27% load factor and includes an Excess Returns Mechanism. Read 2026-12-07."
+    },
+    {
+      "url": "https://ember-energy.org/latest-insights/1bn-but-falling-record-subsidy-for-uk-biomass-burning-enters-final-year/",
+      "note": "Ember analysis, 16 April 2026: Drax received GBP 999 million of public subsidy in 2025 (GBP 728 million under the Renewables Obligation for units 2-4 and GBP 271 million under the CfD for unit 1); the new capped CfD from Q2 2027 is expected to be about GBP 460 million per year at a strike price of GBP 157/MWh in 2024 prices, a 10% increase, with subsidised generation capped at a 27% capacity factor. Read 2026-12-07."
     }
   ],
+  "gaps": [],
   "last_reviewed": "2026-12-07",
-  "notes": "Operating station record. The BECCS retrofit proposal has its own consent, permit and status and is recorded separately as drax-beccs (suspended). Added after the 2026-12-06 MCP acceptance test found no Drax project record; station detail confirmed 2026-12-07."
+  "notes": "Operating station record. The BECCS retrofit proposal has its own consent, permit and status and is recorded separately as drax-beccs (suspended). Support after March 2027 is a low-carbon dispatchable CfD signed with the Low Carbon Contracts Company on 5 November 2025, covering all four biomass units from April 2027 to March 2031 at a strike price of GBP 109.90/MWh (2012 real), down from GBP 113/MWh in the February 2025 Heads of Terms because of favourable exchange-rate movements; it carries a 6 TWh/year generation collar with unrestricted merchant generation above the collar, a maximum 27% load factor on subsidised output and an Excess Returns Mechanism. DESNZ estimated the support at about GBP 470 million per year for four years in its Subsidy of Particular Interest assessment, and Ember independently estimates about GBP 460 million per year from 2027, against GBP 999 million of total subsidy in 2025. Drax cites Baringa analysis of a net consumer saving of GBP 1.6-3.1 billion over the term, and its release quotes up to GBP 3.1 billion. The CfD keeps a BECCS conversion option open but contains no BECCS support; the retrofit is not part of this contract. Added after the 2026-12-06 MCP acceptance test found no Drax project record; station detail confirmed 2026-12-07."
 }

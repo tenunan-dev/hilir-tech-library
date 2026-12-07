@@ -1952,7 +1952,6 @@ Status: **operating** | Country: United Kingdom
 The UK's largest renewable power station: four 645 MW biomass-fired units burning compressed wood pellets, about 14 TWh per year. The two coal units ceased commercial operation in March 2021. A proposed carbon capture retrofit on up to two of the units is recorded separately as drax-beccs; it is suspended, not operating.
 Technologies: pwr-biomass-waste-to-energy
 Capacity: biomass power generation capacity: 2580 MW; annual renewable generation: 14 TWh
-Recorded gaps: CfD strike price and annual support value
 
 ### Dresden-Reick CHP plant (dresden-reick-chp)
 Status: **operating** | Country: Germany

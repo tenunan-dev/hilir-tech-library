@@ -118,4 +118,6 @@ the five partner interests, the Phase 2 EPC award, the announced CAD 33 billion 
 225,000 m3 Phase 2 tank; the final Phase 1 cost is not publicly disclosed and the company gives only
 "early 2030s" for Phase 2 start-up. The Drax BECCS retrofit is a separate `drax-beccs` record
 (suspended) rather than a gap on the station record; its remaining gaps are FID/cost/schedule, the
-contracted CO2 transport and storage route, and the Power BECCS support model.
+contracted CO2 transport and storage route, and the Power BECCS support model. The station record's
+CfD terms are now closed: GBP 109.90/MWh (2012 real) for April 2027 to March 2031, about GBP 470
+million a year on the government estimate, with no BECCS support in the contract.

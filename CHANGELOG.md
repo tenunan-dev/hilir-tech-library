@@ -6,6 +6,35 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.07.4] — 2026-12-07 — Drax CfD terms
+
+### Changed
+
+- **Drax Power Station (biomass)** — the last open gap on the station record is closed with primary
+  sources. The low-carbon dispatchable CfD was signed with the Low Carbon Contracts Company on
+  5 November 2025 for April 2027 to March 2031 at a strike price of **GBP 109.90/MWh (2012 real)** on
+  all four biomass units, down from GBP 113/MWh in the February 2025 Heads of Terms because of
+  favourable exchange-rate movements. The contract carries a 6 TWh/year generation collar with
+  unrestricted merchant generation above it, a maximum 27% load factor on subsidised output and an
+  Excess Returns Mechanism. DESNZ estimated about **GBP 470 million a year** for four years in the
+  Subsidy of Particular Interest assessment; Ember independently estimates about GBP 460 million a
+  year from 2027 against GBP 999 million of total subsidy in 2025. The CfD keeps a BECCS conversion
+  option open but contains no BECCS support.
+
+### Published
+
+- Postgres reload: **2,375 sources, 253 documents, 11,876 chunks, 402 technology cards, 1,341
+  vendors, 536 equipment classes, 1,095 projects, 458 products, 345 drawings, 252 materials and
+  18,680 vectors**. Data-only: no image change.
+
+### Verified
+
+- Build: 2,375 records valid, 1,095 projects. Tests: **3,815 passed, 16 skipped**.
+- Live database: `project_row("drax-power-station-biomass")` returns no gaps, the CfD milestone and
+  the strike price and annual value in its notes; `project_rows("Drax")` still ranks `drax-beccs`
+  and the station first; the `drax-beccs` gaps are unchanged.
+- Live gate: site **303**, PRM **200**, `POST /mcp` without a token **401**.
+
 ## [2026.12.07.3] — 2026-12-07 — LNG Canada and Drax BECCS gap closure
 
 ### Changed
