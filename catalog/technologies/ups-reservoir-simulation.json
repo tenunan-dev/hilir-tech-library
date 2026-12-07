@@ -133,7 +133,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the reservoir-simulation workflow - static model and grid construction with PVT and rock-fluid data, dynamic simulation, history matching to production and pressure, and scenario forecasting.",

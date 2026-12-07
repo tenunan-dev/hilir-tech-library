@@ -197,7 +197,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents an integrated residue-upgrading sequence - vacuum residue visbroken, visbroken residue to a ROSE solvent-deasphalting unit, asphaltenes to IGCC - plus the solvent-contact and supercritical solvent-recovery principle; equipment detail is at scheme level rather than itemised."

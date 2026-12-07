@@ -167,7 +167,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the drone-assisted survey procedure - two trained surveyors work as a team, one flying a UAV carrying an HD camera with lighting for dark enclosed spaces while the other views the live recording on a tablet, with conventional close-up survey required where damage is found."

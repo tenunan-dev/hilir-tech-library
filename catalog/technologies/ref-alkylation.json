@@ -137,7 +137,8 @@
           "access": "open"
         }
       ],
-      "action": "Find a TRL table that covers this technology and add trl {low, high, source}."
+      "action": "Find a TRL table that covers this technology and add trl {low, high, source}.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     },
     {
       "field": "costs",

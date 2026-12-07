@@ -135,7 +135,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the FWI method sequence - initial subsurface model, forward modelling of the wave equation per source, residual/misfit evaluation against recorded data, iterative gradient-based model update (steepest descent, Gauss-Newton, stochastic or WRI), repeated until the mismatch is acceptable; notes cycle skipping with poor starting models and missing low frequencies.",

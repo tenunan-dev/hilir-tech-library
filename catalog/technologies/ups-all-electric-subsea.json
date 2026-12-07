@@ -164,7 +164,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: the equipment chain follows OneSubsea's description - electrification replaces hydraulic or multiplexed electrohydraulic control, eliminating hydraulic failure modes and fluid releases, with power umbilicals and cables, a subsea power hub, subsea substation and junction box carrying power. No integrated bill of materials for tree, template and control module; subsea actuators are presented as R&D."

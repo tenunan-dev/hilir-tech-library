@@ -171,7 +171,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: the workflow follows the article - grey/white/black-box model or digital twin, trained and embedded in online optimisation, virtual/soft sensors for unmeasured quality, optimised targets translated into MPC moves handling dead time and interactions, executed through PID tuning and procedural automation, with models refreshed from operating data. No benefit-tracking methodology."

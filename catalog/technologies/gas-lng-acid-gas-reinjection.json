@@ -175,7 +175,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the LNG plant's three acid gas removal units, each with a dedicated CO2 injection unit of two 50% CO2 compressors, with acid gas combined in a common header, piped about 7 km and routed to injection wells at three drill centres."

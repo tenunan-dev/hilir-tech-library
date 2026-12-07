@@ -107,7 +107,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Add post-2020 pilot data."
+      "action": "Add post-2020 pilot data.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "reference_plants": [

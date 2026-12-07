@@ -147,7 +147,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the in-well separation sequence - packers isolate the producing zone and seal the DOWS intake, produced fluids enter the intake, a hydrocyclone separates the stream, the oil/gas-rich stream is lifted while the water-rich stream is injected into a separate disposal zone via ESP or reservoir pressure."

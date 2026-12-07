@@ -126,7 +126,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the Mobil selective toluene disproportionation demonstration - a converted cold-wall downflow reactor with internal insulation holding 3,700 kg of selectivated ZSM-5 at L/D 0.85, dry heat-up and offsite decoking, with stabilised product routed to BTX fractionation.",

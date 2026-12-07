@@ -154,7 +154,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: the workflow follows the Sleipner case described by CMG - 4D seismic inverted to CO2-probability volumes, deep-learning plume picking, depth conversion onto the simulation grid, then spatial history matching of simulated saturation against the seismic plume before forecasting. A CO2-storage case rather than an oil field, and no porosity-permeability update loop or AI method detail is given."

@@ -153,7 +153,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: the workflow is the one USGS sets out - 1-D burial history at wells, compaction and porosity/permeability through time, thermal calibration against vitrinite reflectance and DST temperatures, kinetic kerogen transformation, then 2-D/3-D generation, migration flowpaths and catchments, PVT and accumulation timing relative to trap formation. PetroMod-centric and 2006-vintage; no unstructured-mesh or basin-inversion methods."

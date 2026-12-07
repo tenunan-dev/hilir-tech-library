@@ -125,7 +125,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Republished ASME Section V panel papers document the code's NDE methods and what each examination entails - radiographic (Articles 2 and 3), ultrasonic, liquid penetrant, magnetic particle, eddy current, visual and leak testing - including procedure and personnel qualification, calibration and reporting.",

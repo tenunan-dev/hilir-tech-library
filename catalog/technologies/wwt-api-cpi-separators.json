@@ -223,7 +223,8 @@
           "access": "open"
         }
       ],
-      "action": "Add only when an agency publishes one; do not infer from 'commercial'."
+      "action": "Add only when an agency publishes one; do not infer from 'commercial'.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ]
 }

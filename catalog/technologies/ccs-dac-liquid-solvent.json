@@ -210,7 +210,8 @@
           "access": "open"
         }
       ],
-      "action": "After January 2027, record start-up date and any reported tonnes captured."
+      "action": "After January 2027, record start-up date and any reported tonnes captured.",
+      "blocked_by": "Waiting on the event date; re-check then"
     }
   ]
 }

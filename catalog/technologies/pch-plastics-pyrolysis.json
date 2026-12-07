@@ -176,7 +176,8 @@
           "source_id": "nexant-chemsystems"
         }
       ],
-      "action": "Look for an open techno-economic study; record each figure with metric, range, unit, dollar year, basis and source."
+      "action": "Look for an open techno-economic study; record each figure with metric, range, unit, dollar year, basis and source.",
+      "blocked_by": "Only paid or commercial sources hold this figure"
     }
   ],
   "sources": [

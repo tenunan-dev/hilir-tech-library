@@ -156,7 +156,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: the gravel-pack description follows SPE PetroWiki - a screen or slotted liner run across the interval with gravel placed concentrically around it, sized about 5-6x the median formation sand, so the screen retains the gravel and forms a permeable filter; stand-alone options are slotted liners and wire-wrapped screens sized to D10, with resin consolidation and resin-coated gravel as alternatives. The page does not cover frac packing, premium/expandable screens or pumping procedures."

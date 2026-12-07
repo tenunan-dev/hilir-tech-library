@@ -115,7 +115,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL."
+      "action": "Find a TRL.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     },
     {
       "field": "reference_plants",

@@ -281,7 +281,8 @@
           "access": "open"
         }
       ],
-      "action": "Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity."
+      "action": "Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "The SGT-A45 TR is treated as historical: it launched in 2017 but no longer appears on the Siemens Energy portfolio page read on 26 October 2026. The PE6000 is a single-lift skid package rather than trailer-mounted; it sits between the trailer-mobile TM2500 class and permanent plant packages. APR Energy's live website was unreachable (HTTP 522) on 26 October 2026; figures come from a 15 July 2026 Wayback capture. Process provenance: the deployment sequence follows GE Vernova's brochure - a two-trailer package moved by land, sea or air, parked and connected to fuel, control house and switchgear with exhaust and generator connections, under 30 days from park-trailer to commissioning (about three weeks on the ground) and a 5-minute cold start. Vendor envelope, not an engineering procedure; permitting, foundations and protection settings are not covered.",

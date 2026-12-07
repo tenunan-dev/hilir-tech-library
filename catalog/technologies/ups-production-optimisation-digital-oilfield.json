@@ -161,7 +161,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the digital-oilfield closed loop on the drilling side - downhole and fibre-optic sensing, analytics/interpretation, decision, and actuation through rig controls and downhole tools, overseen from an onshore real-time centre."

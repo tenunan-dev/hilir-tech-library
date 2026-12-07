@@ -204,7 +204,8 @@
           "source_id": "honeywell-uop"
         }
       ],
-      "action": "Find a TRL table that lists on-purpose propylene, or leave the commercial claim resting on the installed capacity."
+      "action": "Find a TRL table that lists on-purpose propylene, or leave the commercial claim resting on the installed capacity.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     },
     {
       "field": "costs",
@@ -228,7 +229,8 @@
           "source_id": "nexant-chemsystems"
         }
       ],
-      "action": "Look for an open techno-economic study; record each figure with metric, range, unit, dollar year, basis and source."
+      "action": "Look for an open techno-economic study; record each figure with metric, range, unit, dollar year, basis and source.",
+      "blocked_by": "Only paid or commercial sources hold this figure"
     }
   ],
   "sources": [

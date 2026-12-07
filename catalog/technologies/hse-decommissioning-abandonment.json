@@ -136,7 +136,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: the barrier logic follows NORSOK D-010 Chapter 9 - one barrier where there is no flow potential, two independent barriers across hydrocarbon-bearing or abnormally pressured zones, each extending over the full well cross-section; plug length, tagging, pressure testing to 70 bar above leak-off and section milling where casing cement is unverified are as the chapter summary states. This is the editors' Rev 4 summary, not the paid Rev 5 text, so Rev 5 clause detail is unverified."

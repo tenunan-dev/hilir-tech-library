@@ -170,7 +170,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents rod-lift and PCP equipment and operation - a surface pumping unit driving a sucker-rod string and downhole plunger pump with travelling/standing valves, and a rotor/stator PCP driven from surface or downhole that moves fluid in sequential cavities."

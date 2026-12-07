@@ -47,8 +47,8 @@ flowchart LR
 - substation site work including grounding: 403539 USD per acre (2023$); MISO 2023 USD: substation site work is $403,539/acre and explicitly covers clearing, grading, grounding and physical security. This is a bundled rate, not the price of an earthing system on its own - no standalone per-substation earthing figure was published in any source loaded.. [source](https://cdn.misoenergy.org/20240131%20PSC%20Item%2005%20Transmission%20Cost%20Estimation%20Guide%20for%20MTEP24%20-%20Redline631529.pdf)
 
 **Missing inputs:**
-- cost per substation earthing system (grid, rods, bonding), with dollar year (costs): Only a bundled site-work rate that includes grounding is published ($403,539/acre, 2023 USD); no source prices the earthing system alone. Searched 2026-11-16. Where: Ask the owner for a Malaysian contractor benchmark. Next: Leave open until a source states this exact metric and scope.
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- cost per substation earthing system (grid, rods, bonding), with dollar year (costs): Only a bundled site-work rate that includes grounding is published ($403,539/acre, 2023 USD); no source prices the earthing system alone. Searched 2026-11-16. Where: Ask the owner for a Malaysian contractor benchmark. Next: Leave open until a source states this exact metric and scope. Blocked by: Needs an owner benchmark; no published rate exists.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.hse.gov.uk/electricity/), [2](https://www.dehn-international.com/en), [3](https://www.iec.ch/standards), [4](https://www.tnb.com.my/), [5](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -77,8 +77,8 @@ flowchart LR
 - material cost, self-regulating heat trace cable: 10.66 USD per m; Derived from a retail price of $3.25/ft for 8 W/ft self-regulating cable (500 ft spool $1,625), converted at 3.28084 ft/m. Cable only: add fixings, insulation and cladding, connection kits, controls and labour for an installed per-metre cost. Undated retail list, so dollar year not stated.. [source](https://www.flotraceusa.com/products/8-watt-heat-trace)
 
 **Missing inputs:**
-- installed cost per metre of traced pipe, with dollar year (costs): Cable material cost is recorded ($10.66/m derived from $3.25/ft). Insulation, cladding, fixings, controls and labour are not priced in any loaded source; searched 2026-11-16. Where: Ask the owner for a Malaysian contractor benchmark. Next: Leave open until a source states this exact metric and scope.
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- installed cost per metre of traced pipe, with dollar year (costs): Cable material cost is recorded ($10.66/m derived from $3.25/ft). Insulation, cladding, fixings, controls and labour are not priced in any loaded source; searched 2026-11-16. Where: Ask the owner for a Malaysian contractor benchmark. Next: Leave open until a source states this exact metric and scope. Blocked by: Needs an owner benchmark; no published rate exists.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.chromalox.com/), [2](https://www.nvent.com/), [3](https://www.tnb.com.my/), [4](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -110,7 +110,7 @@ flowchart LR
 - total installed cost, diesel standby generator: 310-560 USD per kVA (2026$); Derived from a vendor pricing survey stated per kW ($250-450/kW total installed for US large industrial) at 0.8 power factor; a 500 kW unit is quoted at $135,000-600,000 depending on channel. Vendor blog, not an agency study, and no open UPS-specific $/kVA benchmark was found - treat as an order-of-magnitude range for standby gensets.. [source](https://zccpower.com/commercial-standby-generator-cost)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.iec.ch/standards), [2](https://www.hse.gov.uk/electricity/), [3](https://www.tnb.com.my/), [4](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -142,8 +142,8 @@ flowchart LR
 - interconnection milestone payment: 8000 USD per MW (2024$); MISO raised its M2 milestone payment from $4,000/MW to $8,000/MW at the queue application deadline. This is a refundable-at-risk DEPOSIT tied to capacity, not the cost of performing a connection study - recorded because no study fee is published anywhere.. [source](https://www.energy.gov/sites/default/files/2024-08/0724_MISO_IQ_reform_and_2023_cycle_policy_note_draft_FINAL.pdf)
 
 **Missing inputs:**
-- study cost per MW connected, with a Malaysian consultant benchmark (costs): No published study fee exists: regulators publish deposits and milestone payments, not consultant fees. The MISO M2 milestone ($8,000/MW, 2024) is recorded as adjacent data with that caveat. Commercial study fees are quoted privately; searched 2026-11-16. Where: Ask the owner for a benchmarked study cost. Next: Leave open until a source states this exact metric and scope.
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- study cost per MW connected, with a Malaysian consultant benchmark (costs): No published study fee exists: regulators publish deposits and milestone payments, not consultant fees. The MISO M2 milestone ($8,000/MW, 2024) is recorded as adjacent data with that caveat. Commercial study fees are quoted privately; searched 2026-11-16. Where: Ask the owner for a benchmarked study cost. Next: Leave open until a source states this exact metric and scope. Blocked by: Needs an owner benchmark; no published rate exists.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -176,7 +176,7 @@ flowchart LR
 - installed cost, HV switchgear bay: 837306-1.5169e+06 EUR per bay; ACER/PwC 2023 EUR, 220-275 kV busbar class (closest published class to 245 kV): mean EUR 1,206,055/bay, median 1,133,288, interquartile range shown, n=48, 2014-2021 data. No 145 kV subcategory is published and protection/control/civil are not broken out - this is a total-cost-per-bay indicator.. [source](https://www.acer.europa.eu/sites/default/files/documents/Reports/UIC_report_2023.pdf)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.iec.ch/standards), [2](https://www.hitachienergy.com/products-and-solutions/transformers), [3](https://www.tnb.com.my/), [4](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -205,7 +205,7 @@ flowchart LR
 - equipment cost premium, Ex-rated over standard: 150-300 percent; Industry cost commentary gives component multipliers: enclosures 2.5-4x standard (+150% to +300%), cable glands 2-3x, sealing systems 1.5-2x, internal control circuits 3-5x, and installation labour 25-40% above standard. Widens with zone and EPL severity; excludes certification and notified-body fees. Vendor/industry commentary, not a regulator study - an order-of-magnitude factor.. [source](https://www.waromgroup.com/explosion-proof-equipment-cost-understanding-investment-drivers)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.iecex.com/), [2](https://www.iec.ch/standards), [3](https://www.hse.gov.uk/electricity/), [4](https://www.tnb.com.my/), [5](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -242,7 +242,7 @@ flowchart LR
 
 **Missing inputs:**
 - installed cost per outgoing way (MCC section or switchboard way), with dollar year (costs): Board-level replacement costs are now recorded (INR 0.280-1.195 lakh per board, 2024-25 rates), but no loaded source prices a per-outgoing-way or per-MCC-section rate; searched 2026-11-16. Where: Electrical contractor schedule of rates for LV distribution. Next: Leave open until a source states this exact metric and scope.
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.tnb.com.my/). Last reviewed 2026-11-16.
 
@@ -282,7 +282,7 @@ flowchart LR
 - installed cost, new 33/11 kV substation package: 20.4-28.5 INR lakh per MVA; MSEDCL 2024-25: a new 33/11 kV substation with 2 x 10 MVA costs INR 407.463 lakh at tender (569.047 lakh DPR) for 20 MVA, i.e. about INR 20.4-28.5 lakh/MVA for the whole package including transformers, both voltage levels and civil works.. [source](https://www.mahadiscom.in/supplier/wp-content/uploads/2024/11/Activity_Rates.pdf)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.tnb.com.my/). Last reviewed 2026-11-16.
 
@@ -313,8 +313,8 @@ flowchart LR
 - list price, variable-frequency drive (hardware only): 41.6-61.8 USD per kW; Published price list for one low-cost brand, 380-480 V three-phase: 7.5 kW $463.25 ($61.8/kW), 45 kW $2,193.10 ($48.7/kW), 90 kW $3,741.60 ($41.6/kW). Drive only - no motor, filters, cabling or installation - and the list is undated, so dollar year not stated. A floor, not a budget figure.. [source](https://www.ato.com/variable-frequency-drive-price-list)
 
 **Missing inputs:**
-- installed cost per kW by motor size and voltage, with dollar year (costs): A single-brand hardware price list is recorded ($41.6-61.8/kW, undated, drive only). Installed cost and a size/voltage split need a Western-brand or agency source; searched 2026-11-16. Where: Ask the owner for a Malaysian contractor benchmark. Next: Leave open until a source states this exact metric and scope.
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- installed cost per kW by motor size and voltage, with dollar year (costs): A single-brand hardware price list is recorded ($41.6-61.8/kW, undated, drive only). Installed cost and a size/voltage split need a Western-brand or agency source; searched 2026-11-16. Where: Ask the owner for a Malaysian contractor benchmark. Next: Leave open until a source states this exact metric and scope. Blocked by: Needs an owner benchmark; no published rate exists.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.energy.gov/eere/amo/motors), [2](https://www.iec.ch/standards), [3](https://www.tnb.com.my/), [4](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -347,7 +347,7 @@ flowchart LR
 - overnight capital cost, combined cycle: 868-921 USD per kW (2023$); EIA / Sargent & Lundy, 2023 price level: 2x2x1 H-class 1,227 MW $868/kW; 1x1x1 single-shaft 627 MW $921/kW. Overnight capital cost, no financing; 2024$ equivalents are $824/kW multi-shaft and $875/kW single-shaft.. [source](https://www.eia.gov/analysis/studies/powerplants/capitalcost/pdf/capital_cost_AEO2025.pdf)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.siemens-energy.com/global/en/home.html), [2](https://www.mhi.com/), [3](https://www.eia.gov/electricity/), [4](https://www.tnb.com.my/), [5](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -381,7 +381,7 @@ flowchart LR
 - total installed cost, new single-circuit overhead line: 1.3e+06-3e+06 USD per km (2023$); MISO 2023 USD, $/mile converted: 230 kV $2.1-2.5M/mile (~$1.3-1.6M/km), 345 kV $3.4-3.9M/mile (~$2.1-2.4M/km), 500 kV $4.2-4.8M/mile (~$2.6-3.0M/km). Total installed, excludes land. Terrain is priced as adders, not in the base: forested clearing $5,995/acre, mountainous $794/acre, wetland $69,975/acre plus $56,132/acre mitigation. A terrain-priced cross-check from Western Power (330 kV, A$1.17M/km rural to A$2.24M/km urban) sits in the same order.. [source](https://cdn.misoenergy.org/20240131%20PSC%20Item%2005%20Transmission%20Cost%20Estimation%20Guide%20for%20MTEP24%20-%20Redline631529.pdf)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.tnb.com.my/). Last reviewed 2026-11-16.
 
@@ -413,7 +413,7 @@ flowchart LR
 - indicative cost, 11 kV and 33 kV underground cable per km (tender-derived): 8100-44000 USD per km (2025$); Indian utility tender cost data: 33 kV 1Cx630 mm2 aluminium XLPE about USD 8,100/km; 33 kV 1Cx400 mm2 copper about USD 44,000/km; 11 kV 3x185 mm2 about USD 11,000/km; 11 kV 3x300 mm2 about USD 14,500/km. Tender-derived and useful for magnitude only.. [source](https://www.tstransco.in/)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.prysmian.com/), [2](https://www.nexans.com/), [3](https://www.iec.ch/standards), [4](https://www.tnb.com.my/), [5](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -446,7 +446,7 @@ flowchart LR
 - installed cost, power transformer: 5615-8891 USD per MVA (2023$); MISO 2023 USD, material, shipping, foundation and installation included (excludes civil, switchgear and land): 230 kV high side $5,615/MVA; 345 kV $6,895/MVA; 500 kV $8,891/MVA. The 230 to 345 kV step alone adds about 23%; 765 kV reaches $12,510/MVA.. [source](https://cdn.misoenergy.org/20240131%20PSC%20Item%2005%20Transmission%20Cost%20Estimation%20Guide%20for%20MTEP24%20-%20Redline631529.pdf)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.hitachienergy.com/products-and-solutions/transformers), [2](https://www.iec.ch/standards), [3](https://www.tnb.com.my/), [4](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -476,7 +476,7 @@ flowchart LR
 - substation relay room including SCADA and communications: 3.53e+06 AUD per substation; Western Power 2024 estimate for a new three-bay 330 kV terminal station: AUD 3,530,000 for the relay room including new SCADA and communications facilities, before escalation to 2027/28. A protection/control/RTU/comms building package, not a software licence price.. [source](https://www.erawa.com.au/sites/default/files/24397/BRCP-2025-Total-transmission-cost-estimate-for-the-BRCP-for-2027-28-Western-Power.PDF)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.gevernova.com/), [2](https://www.iec.ch/standards), [3](https://www.tnb.com.my/), [4](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -509,7 +509,7 @@ flowchart LR
 - indicative cost, full IEC 61850 bay-controller IED (export price list): 4000-12000 USD per unit (2026$); Same price guide: the spread reaches USD 12,000+ for a full IEC 61850 bay controller from Schweitzer Engineering Laboratories or GE Grid Solutions. Function class, brand tier and certification drive the 30x spread the source documents.. [source](https://www.sourcebyspec.com/news/microprocessor-protection-relay-price-cost-guide-2026.html)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.selinc.com/products/), [2](https://www.hse.gov.uk/electricity/), [3](https://www.tnb.com.my/), [4](https://www.gso.org.my/). Last reviewed 2026-11-16.
 
@@ -535,7 +535,7 @@ flowchart LR
 - average installed umbilical cost: 1e+06 USD per km (2024$); 'Average umbilical costs are roughly $1 million per kilometer' (OTC-35318-MS, 2024), used there as the counterfactual avoided by an autonomous power system. Order of magnitude only: not a vendor quote and not split by diameter, voltage or water depth. Dollar year not stated - the paper is dated 2024. Granular benchmarks sit in paid offshore cost databases.. [source](https://www.osti.gov/servlets/purl/2567462)
 
 **Missing inputs:**
-- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.
+- TRL with a cited source (trl): No agency TRL exists for most electrical hardware; the guide rates UHV, HVDC and SF6-free switchgear only. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.nexans.com/), [2](https://www.siemens-energy.com/global/en/home.html), [3](https://www.tnb.com.my/), [4](https://www.gso.org.my/). Last reviewed 2026-11-16.
 

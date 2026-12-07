@@ -187,7 +187,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the PVC chain - brine electrolysis to chlorine and caustic soda, chlorine reaction with ethylene to ethylene dichloride, conversion of EDC to vinyl chloride monomer, suspension or emulsion polymerisation to PVC resin, then compounding."

@@ -179,7 +179,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Describes the BASF-Dow HPPO design in equipment terms - a fixed bed of TS-1 titanium silicalite in a tubular reactor with methanol solvent, a two-step reactor concept below 90 C and 30 bar, distillation to strip propylene oxide, a finishing reactor, and methanol recovery."

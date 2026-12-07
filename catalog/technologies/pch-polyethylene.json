@@ -147,7 +147,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table, or rely on decades of commercial operation."
+      "action": "Find a TRL table, or rely on decades of commercial operation.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     },
     {
       "field": "costs",
@@ -171,7 +172,8 @@
           "source_id": "nexant-chemsystems"
         }
       ],
-      "action": "Look for an open techno-economic study; record each figure with metric, range, unit, dollar year, basis and source."
+      "action": "Look for an open techno-economic study; record each figure with metric, range, unit, dollar year, basis and source.",
+      "blocked_by": "Only paid or commercial sources hold this figure"
     }
   ],
   "sources": [

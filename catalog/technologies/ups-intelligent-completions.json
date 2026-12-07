@@ -174,7 +174,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents intelligent-completion flow control architecture - downhole interval control valves (HS-ICV, Accu-Pulse, SmartPlex II, eMotion) operated by electro-hydraulic or all-electric control lines (Turing manages up to 12 ICVs on three lines) and linked to manual or automated surface control for remote zonal choke adjustment and interventionless actuation. Packers and sensor details are not covered."

@@ -180,7 +180,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: the route follows HPCL's description - direct catalytic conversion of crude to light olefins and BTX in a single unit, explicitly avoiding the fractionation and hydroprocessing steps of the naphtha steam-cracking route. Feed pretreatment, the downstream separation train, catalyst and yields are not described."

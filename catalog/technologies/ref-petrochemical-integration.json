@@ -212,7 +212,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Sets out the integrated configuration as three linked blocks - conversion (H-Oil, HyK, Solvahl/FLEXICOKING, Hyvahl), aromatics (Aromizing/ParamaX on heavy naphtha) and olefins (steam cracking or HS-FCC) - with resid-to-naphtha and resid-to-olefins routing."

@@ -148,7 +148,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Guidance on evaluating the effectiveness of fire, combustible-gas and toxic-gas detection systems in process plants - detector coverage, voting, and the detection-to-mitigation sequence."

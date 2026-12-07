@@ -204,7 +204,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the DEH circuit and installation sequence - topside power feeds a riser cable and seabed feeder, a piggyback cable runs along the flowline and is grounded to the pipe at the far end, with return current split between steel and seawater; anodes designed for the current-transfer zones; reel-lay installation, field-proven in 40+ installations."

@@ -255,7 +255,8 @@
           "source_id": "doaj"
         }
       ],
-      "action": "Find an independent review that lists field projects, and read the original Daqing study."
+      "action": "Find an independent review that lists field projects, and read the original Daqing study.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     },
     {
       "field": "costs",

@@ -202,7 +202,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Documents the electric-drive LNG refrigeration train (main compressors on synchronous motors with VFD/LCI, transformers, GIS, E-houses) and the construction, cable-pulling, energisation, alignment and commissioning sequence for converting mechanical-drive trains to e-drive."

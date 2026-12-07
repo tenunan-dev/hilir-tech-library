@@ -224,7 +224,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Describes the HPC loop with equipment - CO2 absorbed in the absorber by hot K2CO3 solution, rich solution to a stripper where pressure reduction and steam release CO2, lean solution returned, plus two-stage configurations with a semi-lean flash vessel."

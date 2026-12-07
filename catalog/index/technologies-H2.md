@@ -329,7 +329,7 @@ flowchart LR
 - FirstElement Fuel heavy-duty hydrogen station, Oakland, United States: 18,000 kg/day design; opened May 2024. [source](https://www.truckinginfo.com/news/high-capacity-hydrogen-truck-fueling-station-opens-in-oakland-california)
 
 **Missing inputs:**
-- TRL with a cited source (trl): The IEA ETP Clean Energy Technology Guide has no matching entry. no open TRL table found (IEA ETP guide checked 2026-10-28). Where: IEA ETP Clean Energy Technology Guide (collected): search for the technology name (catalog: iea-reports, open). Next: Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.
+- TRL with a cited source (trl): The IEA ETP Clean Energy Technology Guide has no matching entry. no open TRL table found (IEA ETP guide checked 2026-10-28). Where: IEA ETP Clean Energy Technology Guide (collected): search for the technology name (catalog: iea-reports, open). Next: Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://iea.blob.core.windows.net/assets/a6c466dd-b6f0-44bd-a60a-6940eccfb1c3/GlobalHydrogenReview2025.pdf), [2](https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/21002-hydrogen-fueling-station-cost.pdf), [3](https://en.wikipedia.org/wiki/Hydrogen_station). Last reviewed 2026-11-16.
 
@@ -1190,7 +1190,7 @@ flowchart LR
 - minimum fuel selling price: 2.46-18.6 USD/gge; 2015 state of the art USD 18.60; 2022 DOE projection USD 4.72 at 25 g/m2/day; end-of-project estimate USD 2.46 at 36 g/m2/day; year of dollars not stated. [source](https://www.energy.gov/sites/default/files/2021-04/beto-17-peer-review-2021-algae-schideman.pdf)
 
 **Missing inputs:**
-- TRL (trl): No IEA entry for algal fuels. IEA ETP Guide (July 2026) has no matching entry (searched algal, algae, microalgae, biofuel, hydrothermal liquefaction); 2026-10-28 no open TRL source found (IEA ETP guide checked 2026-10-28; no algae entry). Where: IEA ETP Clean Energy Technology Guide (collected): search for the technology name (catalog: iea-reports, open). Next: Find a TRL.
+- TRL (trl): No IEA entry for algal fuels. IEA ETP Guide (July 2026) has no matching entry (searched algal, algae, microalgae, biofuel, hydrothermal liquefaction); 2026-10-28 no open TRL source found (IEA ETP guide checked 2026-10-28; no algae entry). Where: IEA ETP Clean Energy Technology Guide (collected): search for the technology name (catalog: iea-reports, open). Next: Find a TRL. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 - named plants or projects with capacity and year (reference_plants): The sources read name no specific plant. Web-checked 2026-10-28; algal-fuel pilot pages unverifiable. Where: Licensor and operator press releases for the suppliers listed (open). Next: Add one or two plants with country, capacity and start-up year.
 
 Sources: [1](https://www.energy.gov/sites/default/files/2021-04/beto-17-peer-review-2021-algae-schideman.pdf), [2](https://ohioline.osu.edu/factsheet/AEX-651-11). Last reviewed 2026-11-17.

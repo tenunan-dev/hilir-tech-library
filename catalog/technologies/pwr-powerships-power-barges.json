@@ -323,7 +323,8 @@
           "access": "open"
         }
       ],
-      "action": "Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity."
+      "action": "Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Waller Marine's own website returned HTTP 403 on 26 October 2026, so its record rests on the MarineLink and Power Engineering reports cited above. The joint 80-180 MW engine-barge design is by Power Barge Corporation with BWSC and Vard, with ABS approval in principle (gCaptain, read 26 October 2026). Wikipedia is cited only as a secondary source for industry scale. Process provenance: the connection sequence follows Karpowership's own description - moored at a coastal site with no land-based infrastructure, connected directly to the national grid and commissioned in under 30 days, with a one-stop sequence of contract, in-house design and construction, site preparation, grid integration, then O&M and fuel management. Cable routing, voltage, switchgear and protection settings are not published.",

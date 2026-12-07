@@ -139,7 +139,8 @@
           "source_id": "iea-reports"
         }
       ],
-      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card."
+      "action": "Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card.",
+      "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
   "notes": "Process provenance: Its manufacturing chapter describes ethylene oligomerisation routes chain-length by chain-length, including Chevron Phillips' one-step Ziegler process, INEOS' modified Ziegler, Shell SHOP, Idemitsu, SABLIN and others."
