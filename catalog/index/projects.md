@@ -1,6 +1,6 @@
 # Projects and operating plants
 
-1095 project records (one per named project or plant, schema `schema/project.schema.json`).
+1096 project records (one per named project or plant, schema `schema/project.schema.json`).
 Seeded from the technology cards' reference plants; every fact cites the page it was read from.
 
 ## CCS: CCUS
@@ -1198,6 +1198,13 @@ Status: **operating** | Country: Canada
 Each 140 MW combined-cycle block has dual-path SCR (high-temperature zeolite and low-temperature vanadium catalyst grids), ammonia injection and a bypass-stack SCR path; SCR catalyst is treated as hazardous material in the decommissioning estimate.
 Technologies: idc-datacentre-power-and-modular-gas-ten-year-retrospective
 Recorded gaps: Incremental SCR capital and operating cost per turbine, and NOx CEMS cost; Emissions compliance cost specific to data-centre engine fleets
+
+### Tietgenbyen Energy Centre (Meta Odense surplus heat) (tietgenbyen-energy-centre-odense)
+Status: **operating** | Country: Denmark
+District heating energy centre recovering surplus heat from Meta's Tietgenbyen data centre. Ammonia heat pumps raise the recovered heat to 70-75 C for Fjernvarme Fyn's Odense network; total heat production is about 45 MW. The centre was ready for operation in late 2019 and Ramboll was owner's engineer.
+Technologies: idc-district-heating-tie-ins
+Capacity: heat production to district heating: 45 MW
+Recorded gaps: capital cost of the heat pump plant and energy centre
 
 ### Tokyo Gas Yokohama Techno Station methanation CHP (tokyo-gas-yokohama-techno-station-methanation-chp)
 Status: **operating** | Country: Japan

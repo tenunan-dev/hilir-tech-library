@@ -1,0 +1,68 @@
+{
+  "id": "tietgenbyen-energy-centre-odense",
+  "name": "Tietgenbyen Energy Centre (Meta Odense surplus heat)",
+  "aliases": [
+    "Meta Odense data centre heat recovery"
+  ],
+  "project_type": "greenfield",
+  "sector": "IDC",
+  "country": "Denmark",
+  "location": "Odense",
+  "status": "operating",
+  "description": "District heating energy centre recovering surplus heat from Meta's Tietgenbyen data centre. Ammonia heat pumps raise the recovered heat to 70-75 C for Fjernvarme Fyn's Odense network; total heat production is about 45 MW. The centre was ready for operation in late 2019 and Ramboll was owner's engineer.",
+  "capacities": [
+    {
+      "metric": "heat production to district heating",
+      "value": 45,
+      "unit": "MW",
+      "basis": "Approximate total heat production stated by Ramboll.",
+      "source": {
+        "url": "https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating",
+        "note": "Ramboll project page, read 2026-12-07"
+      }
+    }
+  ],
+  "owners": [
+    {
+      "name": "Meta",
+      "role": "data centre heat source"
+    },
+    {
+      "name": "Fjernvarme Fyn",
+      "role": "district heating utility and client"
+    }
+  ],
+  "contractors": [
+    {
+      "name": "Ramboll",
+      "role": "owner's engineer"
+    }
+  ],
+  "technologies": [
+    "idc-district-heating-tie-ins"
+  ],
+  "milestones": [
+    {
+      "date": "2019",
+      "event": "Energy centre ready for operation",
+      "source": {
+        "url": "https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating",
+        "note": "Ramboll project page, read 2026-12-07"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating",
+      "note": "Ramboll project page: 45 MW, 70-75 C, 215,000 MWh recovered, operational 2019, read 2026-12-07"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "capital cost of the heat pump plant and energy centre",
+      "why": "No investment cost was read on the project page.",
+      "next_action": "Add the investment cost with dollar year from Fjernvarme Fyn annual reports or Danish Energy Agency case studies."
+    }
+  ],
+  "last_reviewed": "2026-12-07"
+}

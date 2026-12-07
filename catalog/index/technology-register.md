@@ -1,6 +1,6 @@
 # Technology register
 
-417 technologies across oil, gas, petrochemicals and new energy; 410 have a technology card so far.
+417 technologies across oil, gas, petrochemicals and new energy; 417 have a technology card so far.
 Drafted from general industry knowledge and not yet verified against sources: maturity and examples are indicative.
 Cards (linked) are verified and cite their sources. Source: `catalog/technology-register.yaml`.
 Entries without a card, and the inputs each card still lacks, are listed in [gaps.md](gaps.md).
@@ -452,7 +452,7 @@ Entries without a card, and the inputs each card still lacks, are listed in [gap
 | Power supply | Utility feed and on-site substation for data centres | commercial | ABB, Hitachi Energy, Eaton, Schneider Electric | [card](technologies-IDC.md#idc-utility-feed-substation) |
 | Power supply | Behind-the-meter gas generation for data centres | commercial | GE Vernova, Caterpillar, Cummins, Solar Turbines | [card](technologies-IDC.md#idc-behind-the-meter-gas) |
 | Power supply | SMR and fuel-cell power purchase for data centres | demonstration | Kairos Power (Google PPA), Bloom Energy (Equinix), Oklo, Westinghouse eVinci, X-energy | [card](technologies-IDC.md#idc-smr-fuel-cell-ppa) |
-| Power supply | Fuel-cell power for data centres | demonstration | Bloom Energy (Equinix), Plug Power |  |
+| Power supply | Fuel-cell power for data centres | demonstration | Bloom Energy (Equinix), Plug Power | [card](technologies-IDC.md#idc-fuel-cell-power) |
 | Power supply | On-site solar plus battery storage for data centres | commercial | SunPower, Sungrow, CATL, Tesla Energy | [card](technologies-IDC.md#idc-onsite-solar-storage) |
 | Power distribution | Data centre UPS systems (double-conversion, lithium, flywheel) | commercial | Vertiv, Schneider Electric, Eaton, ABB, Legrand | [card](technologies-IDC.md#idc-ups-systems) |
 | Power distribution | Medium-voltage switchgear and busway in the data hall | commercial | ABB, Eaton, Schneider Electric, Anord Mardix | [card](technologies-IDC.md#idc-mv-switchgear-busway) |
@@ -462,13 +462,13 @@ Entries without a card, and the inputs each card still lacks, are listed in [gap
 | Cooling | Immersion cooling | pilot | GRC, LiquidStack, Submer, Asperitas | [card](technologies-IDC.md#idc-immersion-cooling) |
 | Cooling | Rear-door heat exchangers | demonstration | Vertiv, nVent, Rittal | [card](technologies-IDC.md#idc-rear-door-heat-exchangers) |
 | Cooling | Free cooling and economisers | commercial | Vertiv, Schneider Electric, Munters | [card](technologies-IDC.md#idc-free-cooling-economisers) |
-| Heat reuse | District heating tie-ins from data centres | commercial | Nordic operators (Fortum, Vattenfall, Halmstad), Meta Odense |  |
+| Heat reuse | District heating tie-ins from data centres | commercial | Nordic operators (Fortum, Vattenfall, Halmstad), Meta Odense | [card](technologies-IDC.md#idc-district-heating-tie-ins) |
 | Grid interaction | Data centre demand response and flexible load | commercial | Enel X, Centrica, National Grid ESO programmes | [card](technologies-IDC.md#idc-grid-interaction) |
-| Grid interaction | Battery storage for data centre load smoothing | commercial | CATL, Sungrow, Fluence, Tesla Energy |  |
-| Construction and delivery | Modular and prefabricated data halls | commercial | Vertiv, Schneider Electric (Smart Bunker), Huawei |  |
-| Construction and delivery | Data centre commissioning and integrated systems testing | commercial | Commissioning agents (Cushman & Wakefield, EYP/Leidos) |  |
-| Digital | DCIM and digital twins for data centres | commercial | Schneider Electric (EcoStruxure), Vertiv, Sunbird, Rigado |  |
-| Digital | Liquid-cooling leak detection and monitoring | demonstration | Vertiv, RLE Technologies, Aquilar |  |
+| Grid interaction | Battery storage for data centre load smoothing | commercial | CATL, Sungrow, Fluence, Tesla Energy | [card](technologies-IDC.md#idc-battery-load-smoothing) |
+| Construction and delivery | Modular and prefabricated data halls | commercial | Vertiv, Schneider Electric (Smart Bunker), Huawei | [card](technologies-IDC.md#idc-modular-data-halls) |
+| Construction and delivery | Data centre commissioning and integrated systems testing | commercial | Commissioning agents (Cushman & Wakefield, EYP/Leidos) | [card](technologies-IDC.md#idc-commissioning-ist) |
+| Digital | DCIM and digital twins for data centres | commercial | Schneider Electric (EcoStruxure), Vertiv, Sunbird, Rigado | [card](technologies-IDC.md#idc-dcim-digital-twins) |
+| Digital | Liquid-cooling leak detection and monitoring | demonstration | Vertiv, RLE Technologies, Aquilar | [card](technologies-IDC.md#idc-liquid-cooling-leak-detection) |
 
 ## WWT: Wastewater treatment / Effluent treatment (WWT/ETS)
 

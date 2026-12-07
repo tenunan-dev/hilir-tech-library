@@ -5,7 +5,7 @@
 | Technology | Category | Maturity | TRL | Suppliers | Cost figures |
 | --- | --- | --- | --- | --- | --- |
 | [Decommissioning and well abandonment](#hse-decommissioning-abandonment) | Health, safety and environment | commercial |  |  | UKCS total decommissioning expenditure: 44.5 GBP billion |
-| [Flare management and gas recovery](#hse-flare-management-recovery) | Flaring and emissions | commercial | 9 | John Zink Hamworthy (flares and flare gas recovery); Zeeco (flare systems); Flare Ventures (flare metering) |  |
+| [Flare management and gas recovery](#hse-flare-management-recovery) | Flaring and emissions | commercial | 9 | John Zink Hamworthy (flares and flare gas recovery); Zeeco (flare systems); Fluenta (ultrasonic flare gas metering (FGM 160)) |  |
 | [Gas and flame detection](#hse-gas-flame-detection) | Health, safety and environment | commercial |  | J-W Instruments (catalytic combustion sensors (founded 1928)) |  |
 | [Methane detection and LDAR programmes](#hse-methane-detection-ldar) | Emissions management | commercial | 9 | FLIR (Teledyne) (OGI cameras); GHGSat (satellite methane detection); Project Canary (continuous monitoring) |  |
 | [NOx control (SCR, SNCR, low-NOx burners)](#hse-nox-control) | Health, safety and environment | commercial |  | IHI Corporation (first large-scale SCR installation (1978)); Engelhard Corporation (ammonia SCR patent (1957)) |  |
@@ -63,7 +63,7 @@ flowchart LR
 
 TRL source: [IEA ETP Clean Energy Technology Guide public dataset, row 'Flare gas recovery' TRL 2025; read 2026-11-16](https://www.iea.org/files/57136415-72b6-4548-9deb-f81fc9a6048d/IEACleanTechGuidepublicdataset.csv)
 
-Sources: [1](https://www.api.org/products-and-services/standards), [2](https://www.johnzink.com/), [3](https://www.zeeco.com/). Last reviewed 2026-11-16.
+Sources: [1](https://www.api.org/products-and-services/standards), [2](https://www.johnzink.com/), [3](https://www.zeeco.com/), [4](https://www.fluenta.com/). Last reviewed 2026-11-16.
 
 ## Gas and flame detection
 <a id="hse-gas-flame-detection"></a>
@@ -137,9 +137,11 @@ flowchart LR
 - SNCR temperature window: 760-1090 degC; stated operating window. [source](https://en.wikipedia.org/wiki/Selective_non-catalytic_reduction)
 - SCR catalyst life in gas-fired plants: up to 80000 hours (up to); stated. [source](https://en.wikipedia.org/wiki/Selective_catalytic_reduction)
 
+**Reference plants:**
+- GS Caltex Yeosu SOLEX burner retrofit, South Korea: ; operating. [source](https://johnzink.com/products/powerburners/ecojet-edge-plus)
+
 **Missing inputs:**
 - SCR and SNCR capital and operating costs (costs): None on the pages. Web-checked 2026-10-28: suppliers recorded where applicable; remaining figures sit in vendor-selector, licensor or paywalled-standards material and were not verifiable open. Where: US EPA control cost manual (open). Next: Add costs with dollar year.
-- named plants or projects with capacity and year (reference_plants): The sources read name no specific plant. Web-checked 2026-10-28: suppliers recorded where applicable; remaining figures sit in vendor-selector, licensor or paywalled-standards material and were not verifiable open. Where: Licensor and operator press releases for the suppliers listed (open). Next: Add one or two plants with country, capacity and start-up year.
 - TRL with a cited source (trl): The IEA ETP Clean Energy Technology Guide has no matching entry. IEA ETP Guide (July 2026) has no matching entry (searched 'NOx', 'SCR', 'SNCR', 'selective catalytic reduction', 'low-NOx'); 2026-10-28 Where: IEA ETP Clean Energy Technology Guide (collected): search for the technology name (catalog: iea-reports, open). Next: Find a TRL table that lists this technology, or leave maturity resting on the evidence on the card. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://en.wikipedia.org/wiki/Selective_catalytic_reduction), [2](https://en.wikipedia.org/wiki/Selective_non-catalytic_reduction). Last reviewed 2026-10-29.

@@ -1,0 +1,32 @@
+{
+  "id": "fluenta",
+  "name": "Fluenta",
+  "aliases": [
+    "Fluenta AS"
+  ],
+  "country": "Norway",
+  "roles": [
+    "oem",
+    "supplier"
+  ],
+  "categories": [
+    "equipment-oem"
+  ],
+  "description": "Norwegian ultrasonic flare gas measurement specialist, founded in 1985, making the FGM 160 flare gas meter, FlarePhase transducers and the FlareSens CEMS. Its customers include Petronas (installing from 2020), Kuwait Oil Company and the Dangote refinery.",
+  "products": [
+    "FGM 160 flare gas meter",
+    "FlarePhase transducers",
+    "FlareSens CEMS"
+  ],
+  "technologies": [
+    "hse-flare-management-recovery"
+  ],
+  "url": "https://www.fluenta.com/",
+  "sources": [
+    {
+      "url": "https://www.fluenta.com/",
+      "note": "Fluenta home page: ultrasonic flare gas measurement, founded in Norway in 1985, Petronas installation from 2020, and the KOC and Dangote case studies, read 2026-12-07"
+    }
+  ],
+  "last_reviewed": "2026-12-07"
+}

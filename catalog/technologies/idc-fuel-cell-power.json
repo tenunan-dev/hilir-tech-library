@@ -1,0 +1,171 @@
+{
+  "id": "idc-fuel-cell-power",
+  "name": "Fuel-cell power for data centres",
+  "aliases": [
+    "data centre fuel cells",
+    "SOFC data centre power",
+    "on-site fuel cell generation"
+  ],
+  "sector": "IDC",
+  "category": "Power supply",
+  "applications": [
+    "on-site primary power",
+    "grid-independent operation",
+    "backup power replacement",
+    "biogas and hydrogen-blend power"
+  ],
+  "maturity": "commercial",
+  "principle": "Solid-oxide fuel cells generate electricity electrochemically from natural gas, biogas or hydrogen blends, without combustion or rotating machinery, and deliver DC power that inverters convert to the AC critical bus. Equinix and Bloom Energy grew from a 1 MW biogas installation at SV5 in 2015 to 19 IBX data centres by February 2025: Bloom reported about 75 MW operating and 30 MW under construction, while Equinix reported 72 MW deployed and 104 MW contracted. Newer New Jersey installations are designed for black start, islanding and grid-independent operation, so the fuel cells can stand in for diesel generators as the resilient supply.",
+  "process_steps": [
+    {
+      "id": "FUEL",
+      "name": "Fuel is supplied and conditioned",
+      "equipment": [
+        "gas supply and clean-up",
+        "biogas or hydrogen blend"
+      ],
+      "to": [
+        "STACK"
+      ]
+    },
+    {
+      "id": "STACK",
+      "name": "Solid-oxide stacks convert chemical energy to DC electricity",
+      "equipment": [
+        "SOFC stacks",
+        "power modules"
+      ],
+      "to": [
+        "INVERT"
+      ]
+    },
+    {
+      "id": "INVERT",
+      "name": "Inverters produce the AC critical supply",
+      "equipment": [
+        "inverters",
+        "voltage and frequency control"
+      ],
+      "to": [
+        "BUS"
+      ]
+    },
+    {
+      "id": "BUS",
+      "name": "Critical bus is fed by fuel cells and/or the utility",
+      "equipment": [
+        "switchgear",
+        "transfer and protection"
+      ],
+      "to": []
+    }
+  ],
+  "key_equipment": [
+    "solid-oxide fuel cell stacks and power modules",
+    "inverters and grid-forming controls",
+    "fuel supply and reforming",
+    "heat recovery (optional)"
+  ],
+  "suppliers": [
+    {
+      "name": "Bloom Energy",
+      "product": "solid-oxide fuel cell servers for data centres (Equinix fleet)"
+    },
+    {
+      "name": "Plug Power",
+      "product": "fuel cell systems and hydrogen supply"
+    }
+  ],
+  "performance": [
+    {
+      "metric": "Equinix fuel-cell capacity deployed",
+      "unit": "MW",
+      "low": 72,
+      "high": 72,
+      "basis": "Equinix reported 72 MW deployed globally and 104 MW contracted as of February 2025; Bloom reported about 75 MW operating and 30 MW under construction at 19 IBX data centres in six US states.",
+      "source": {
+        "url": "https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/",
+        "note": "POWER, 1 December 2026, read 2026-12-07"
+      },
+      "year": 2025
+    },
+    {
+      "metric": "system electrical efficiency, Carteret NJ installation",
+      "unit": "%",
+      "low": 53.3,
+      "high": 53.3,
+      "basis": "19 Bloom units, 5.95 MW, designed for grid-independent operation with 49.5 GWh projected annual generation; the article cites the New Jersey regulatory filing.",
+      "source": {
+        "url": "https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/",
+        "note": "POWER, 1 December 2026, read 2026-12-07"
+      },
+      "year": 2024
+    },
+    {
+      "metric": "system electrical efficiency, Secaucus NJ installation",
+      "unit": "%",
+      "low": 47.9,
+      "high": 47.9,
+      "basis": "950 kW project with black-start and islanding capability, approved with a USD 1 million incentive.",
+      "source": {
+        "url": "https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/",
+        "note": "POWER, 1 December 2026, read 2026-12-07"
+      },
+      "year": 2023
+    }
+  ],
+  "advantages": [
+    "On-site power avoids interconnection queues and delivers baseload-level availability",
+    "Very low NOx, SOx and particulate emissions compared with combustion generators; no water use in steady state (Bloom claim)",
+    "Modular units can be serviced while the rest keep generating",
+    "Can run grid-independent with black start"
+  ],
+  "limitations": [
+    "Natural gas remains the predominant fuel and electrochemical conversion still produces CO2",
+    "Hydrogen blending is limited (Equinix reports up to 50%) and hydrogen supply is the constraint",
+    "Capital cost, stack lifetime and replacement cost are the open commercial questions"
+  ],
+  "sources": [
+    {
+      "url": "https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/",
+      "note": "POWER: Bloom Energy and Equinix, a decade of distributed fuel cell power (1 MW in 2015, 19 IBX sites, 72 MW deployed and 104 MW contracted, Carteret 53.3% efficiency, Secaucus 47.9%, availability 99.9-99.999%), read 2026-12-07"
+    }
+  ],
+  "last_reviewed": "2026-12-07",
+  "gaps": [
+    {
+      "field": "costs",
+      "item": "capital cost per kW of installed fuel-cell capacity, with dollar year and basis",
+      "reason_code": "not_in_sources_read",
+      "reason": "The article gives project totals (USD 7.13 million for 950 kW at Secaucus; nearly USD 40 million for 5.95 MW at Carteret) but no stated dollar year or scope breakdown, so a per-kW cost is not recorded.",
+      "where": [
+        {
+          "hint": "Bloom Energy and Equinix SEC filings; New Jersey BPU filings",
+          "access": "open"
+        }
+      ],
+      "action": "Add a per-kW figure with dollar year and scope once a filing states it."
+    },
+    {
+      "field": "performance",
+      "item": "electrical efficiency across the load range, and stack degradation over life",
+      "reason_code": "not_in_sources_read",
+      "reason": "Only two point efficiency values from regulatory filings are public; no load curve or stack-degradation rate was read.",
+      "where": [
+        {
+          "hint": "Bloom Energy technical disclosures; EPRI and Gas Technology Institute test reports",
+          "access": "open"
+        }
+      ],
+      "action": "Add a load curve or degradation figure with a source."
+    }
+  ],
+  "trl": {
+    "low": 9,
+    "high": 9,
+    "source": {
+      "url": "https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/",
+      "note": "Commercial fleet operating for a decade across 19 data centres (TRL 9); the register's demonstration class reflects market share, not readiness"
+    }
+  }
+}

@@ -152,21 +152,6 @@
       ]
     },
     {
-      "field": "reference_plants",
-      "item": "named reference projects with structure type, scale and country",
-      "reason_code": "not_in_sources_read",
-      "reason": "The card cites no named project, so the technology rests on method description alone. Its reference-plant register was empty at the 2026-11-14 audit.",
-      "action": "Add two or three named projects with country, scale, status and source.",
-      "where": [
-        {
-          "hint": "Named projects with structure type, capacity and country (the projects layer carries 239 records)"
-        },
-        {
-          "hint": "Operator and contractor press releases for awarded structures"
-        }
-      ]
-    },
-    {
       "field": "trl",
       "item": "TRL with a cited source",
       "reason_code": "not_in_sources_read",
@@ -306,6 +291,38 @@
       },
       "low": 238000,
       "high": 238000
+    }
+  ],
+  "reference_plants": [
+    {
+      "name": "Thunder Horse PDQ dry transport (not floating installation)",
+      "country": "United States",
+      "status": "operating",
+      "project_id": "pf-thunder-horse-pdq-dry-transport-not-floating-installation",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Heavy-lift_ship",
+        "note": "project record pf-thunder-horse-pdq-dry-transport-not-floating-installation in catalog/projects/"
+      }
+    },
+    {
+      "name": "Thunder Horse PDQ transport",
+      "country": "United States",
+      "status": "operating",
+      "project_id": "pf-thunder-horse-pdq-transport",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Heavy-lift_ship",
+        "note": "project record pf-thunder-horse-pdq-transport in catalog/projects/"
+      }
+    },
+    {
+      "name": "Johan Sverdrup riser platform",
+      "country": "Norway",
+      "status": "operating",
+      "project_id": "pf-johan-sverdrup-riser-platform",
+      "source": {
+        "url": "https://news.cision.com/aker-solutions-asa/r/aker-solutions-delivers-large-johan-sverdrup-module,c3380312",
+        "note": "project record pf-johan-sverdrup-riser-platform in catalog/projects/"
+      }
     }
   ]
 }

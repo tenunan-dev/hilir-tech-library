@@ -1,0 +1,169 @@
+{
+  "id": "idc-commissioning-ist",
+  "name": "Data centre commissioning and integrated systems testing",
+  "aliases": [
+    "data centre IST",
+    "Level 5 commissioning",
+    "integrated systems test",
+    "commissioning and performance validation"
+  ],
+  "sector": "IDC",
+  "category": "Construction and delivery",
+  "applications": [
+    "new data centre handover",
+    "expansion and retrofit cutover",
+    "reliability assurance before go-live"
+  ],
+  "maturity": "commercial",
+  "principle": "Commissioning is the staged verification that a data centre works as designed before it carries load. After a Level 0 design review, it runs through Level 1 factory acceptance testing, Level 2 installation checks, Level 3 individual equipment tests, Level 4 system tests, and Level 5 integrated systems testing (IST), where power, cooling and IT run together while failures are injected. A typical IST simulates a utility outage: the UPS transfers to battery, generators start, and the load transfers without downtime. Worst-case combinations (a UPS failure during an outage, chiller loss) are scripted, measured and closed out before handover.",
+  "process_steps": [
+    {
+      "id": "L0",
+      "name": "Design review",
+      "equipment": [
+        "design documents",
+        "owner requirements"
+      ],
+      "to": [
+        "L1"
+      ]
+    },
+    {
+      "id": "L1",
+      "name": "Factory acceptance tests",
+      "equipment": [
+        "power analyzers",
+        "memory recorders"
+      ],
+      "to": [
+        "L2"
+      ]
+    },
+    {
+      "id": "L2",
+      "name": "Installation checks before power-on",
+      "equipment": [
+        "micro-ohmmeters",
+        "inspection checklists"
+      ],
+      "to": [
+        "L3"
+      ]
+    },
+    {
+      "id": "L3",
+      "name": "Individual equipment tests",
+      "equipment": [
+        "load banks",
+        "power quality analyzers"
+      ],
+      "to": [
+        "L4"
+      ]
+    },
+    {
+      "id": "L4",
+      "name": "System tests, one system at a time",
+      "equipment": [
+        "UPS",
+        "generators",
+        "chillers"
+      ],
+      "to": [
+        "L5"
+      ]
+    },
+    {
+      "id": "L5",
+      "name": "Integrated systems test with failure scenarios",
+      "equipment": [
+        "full-facility load",
+        "fault-injection scripts",
+        "measurement instruments"
+      ],
+      "to": []
+    }
+  ],
+  "key_equipment": [
+    "load banks",
+    "power quality analyzers and memory recorders",
+    "micro-ohmmeters and four-terminal resistance meters",
+    "commissioning scripts and Cx software"
+  ],
+  "suppliers": [
+    {
+      "name": "Cushman & Wakefield",
+      "product": "data centre commissioning and IST services"
+    },
+    {
+      "name": "EYP Mission Critical Facilities (Leidos)",
+      "product": "commissioning and integrated systems testing"
+    },
+    {
+      "name": "Hioki",
+      "product": "power quality analyzers, memory recorders and resistance meters used during commissioning"
+    },
+    {
+      "name": "Trystar",
+      "product": "load banks and testing equipment for critical facilities"
+    }
+  ],
+  "performance": [
+    {
+      "metric": "AI rack power density that commissioning must exercise",
+      "unit": "kW per rack",
+      "low": 10,
+      "high": 20,
+      "basis": "Hioki notes many AI racks now draw 10-20 kW or more, which drives the high-performance power delivery and test scenarios used at Level 5.",
+      "source": {
+        "url": "https://www.hioki.com/id-id/industries-solutions/facilities/data-center-commissioning-levels.html",
+        "note": "Hioki, Data Center Commissioning and 5 Levels of Testing, read 2026-12-07"
+      },
+      "year": 2026
+    }
+  ],
+  "advantages": [
+    "Proves the whole facility, not just each system, before revenue load arrives",
+    "Scripted failure injection surfaces combined-mode failures",
+    "Closes issues while the contractor is still on site"
+  ],
+  "limitations": [
+    "Level definitions and test content vary by owner and commissioning provider",
+    "IST needs full IT load or load banks, which costs both time and fuel",
+    "Schedule pressure often pushes IST late, where a failure is expensive to fix"
+  ],
+  "sources": [
+    {
+      "url": "https://www.hioki.com/id-id/industries-solutions/facilities/data-center-commissioning-levels.html",
+      "note": "Hioki, Data Center Commissioning and 5 Levels of Testing (Level 0 design review through Level 5 IST, outage and failure scenarios, measurement instruments), read 2026-12-07"
+    }
+  ],
+  "last_reviewed": "2026-12-07",
+  "gaps": [
+    {
+      "field": "costs",
+      "item": "commissioning and IST cost as a share of project capex, with basis",
+      "reason_code": "not_in_sources_read",
+      "reason": "The source explains the test levels but no cost was read.",
+      "where": [
+        {
+          "hint": "Commissioning provider proposals; Uptime Institute and AFCOM cost surveys",
+          "access": "open"
+        }
+      ],
+      "action": "Add a cost range with scope (levels covered, duration) and year."
+    },
+    {
+      "field": "trl",
+      "item": "TRL with a cited source",
+      "reason_code": "general_knowledge_only",
+      "reason": "Commissioning is a service process, not a technology with a TRL; the register classes it commercial, which the operating practice supports.",
+      "where": [
+        {
+          "hint": "No agency TRL applies; keep maturity commercial"
+        }
+      ],
+      "action": "Do not infer a TRL; leave the field empty."
+    }
+  ]
+}

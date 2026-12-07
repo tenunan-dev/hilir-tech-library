@@ -1,23 +1,30 @@
 # IDC technology options
 
-17 technologies, from commercial to lab stage. Generated from catalog/technologies/; every figure links to its source.
+24 technologies, from commercial to lab stage. Generated from catalog/technologies/; every figure links to its source.
 
 | Technology | Category | Maturity | TRL | Suppliers | Cost figures |
 | --- | --- | --- | --- | --- | --- |
 | [AI-training and inference load profiles](#idc-ai-load-profiles) | Siting and demand | commercial |  | NVIDIA (accelerator platforms that set rack power envelopes); Vertiv (power and cooling built around accelerated rack densities); Schneider Electric (data centre physical infrastructure for AI halls) | IT equipment cost per kW of AI capacity: 21188 USD per kW of IT capacity (2026$) |
 | [Air cooling (CRAH/CRAC, hot/cold aisle containment)](#idc-air-cooling) | Cooling | commercial |  | Vertiv (Liebert CRAH/CRAC and in-row cooling); Schneider Electric (Uniflair and room cooling); Rittal (rack and room cooling); Stulz (precision air conditioning) |  |
+| [Battery storage for data centre load smoothing](#idc-battery-load-smoothing) | Grid interaction | commercial |  | CATL (LFP battery cells and containers); Sungrow (battery storage and power conversion); Fluence (grid-scale battery storage); Tesla Energy (Megapack battery storage) |  |
 | [Behind-the-meter gas generation for data centres](#idc-behind-the-meter-gas) | Power supply | commercial | 9 | GE Vernova (gas turbines for data centres: TM2500 mobile (about 14-day install), LM6000, LM2500XPRESS, 7HA.03 (430 MW)); Caterpillar (10 MW-class gas gensets; USD 725 million large-engine capacity expansion); Solar Turbines (Caterpillar) (medium gas turbines for industrial and campus power) |  |
+| [DCIM and digital twins for data centres](#idc-dcim-digital-twins) | Digital | commercial | 9 | Schneider Electric (EcoStruxure IT Expert and IT Advisor with digital-twin modelling); Sunbird Software (DCIM with a 3D digital twin and power-capacity analytics); Vertiv (former DCIM platform (discontinued); migration tooling for Trellis users); Rigado (edge sensors and IoT gateways for data centre monitoring) |  |
 | [Data centre UPS systems (double-conversion, lithium, modular)](#idc-ups-systems) | Power distribution | commercial | 9 | Vertiv (Liebert EXL S1 (100-1200 kW, scalable in parallel), Liebert GXT/ITA edge UPS); Schneider Electric (Galaxy VX/VL large UPS for data centres); Eaton (93PM modular UPS and grid-interactive UPS programmes) | equipment cost, three-phase data-centre UPS: 800 USD per kW |
+| [Data centre commissioning and integrated systems testing](#idc-commissioning-ist) | Construction and delivery | commercial |  | Cushman & Wakefield (data centre commissioning and IST services); EYP Mission Critical Facilities (Leidos) (commissioning and integrated systems testing); Hioki (power quality analyzers, memory recorders and resistance meters used during commissioning); Trystar (load banks and testing equipment for critical facilities) |  |
 | [Data centre energy and water benchmarking (PUE/WUE)](#idc-energy-water-benchmarking) | Siting and demand | commercial |  | Uptime Institute (survey benchmark and PUE guidance); Schneider Electric (EcoStruxure metering and reporting); Vertiv (power and thermal telemetry) |  |
 | [Data centre grid interaction (demand response and frequency services)](#idc-grid-interaction) | Grid interaction | commercial | 8-9 | Enel X (demand response and frequency services for data centres (Digital Realty, Microsoft programmes)); GridBeyond (demand-side response for data centres with zero downtime); Vertiv (grid-interactive UPS whitepaper and sizing guidance) |  |
 | [Data centre siting and power procurement](#idc-siting-power-procurement) | Siting and demand | commercial | 9 | GE Vernova (onsite and BTM generation configurations (25 MW to 3 GW)); AirTrunk (hyperscale campuses across APAC including the 700 MW+ Malaysia platform); Equinix (colocation + interconnection with long-term clean-power contracting) |  |
+| [District heating tie-ins from data centres](#idc-district-heating-tie-ins) | Heat reuse | commercial | 9 | Meta (hyperscale data centre supplying surplus heat (Odense)); Fjernvarme Fyn (district heating utility offtaking the heat (Odense)); Ramboll (owner's engineer for the heat pump installation and energy centre); Alfa Laval (heat exchangers for the data centre heat recovery loop); Fortum (Nordic district heating operator); Vattenfall (Nordic district heating operator) |  |
 | [Free cooling and economisers](#idc-free-cooling-economisers) | Cooling | commercial |  | Vertiv (Liebert DSE free-cooling system (50-165 kW)); Schneider Electric (Uniflair free-cooling units); Munters (evaporative and indirect cooling) |  |
+| [Fuel-cell power for data centres](#idc-fuel-cell-power) | Power supply | commercial | 9 | Bloom Energy (solid-oxide fuel cell servers for data centres (Equinix fleet)); Plug Power (fuel cell systems and hydrogen supply) |  |
 | [Medium-voltage switchgear and busway in the data hall](#idc-mv-switchgear-busway) | Power distribution | commercial |  | ABB (medium-voltage switchgear, including SF6-free 6-24 kV); Starline Power (busway (Track, Series-S, high-power ranges)); Schneider Electric (MV switchgear and busway for data centres); Eaton (MV distribution and busway) |  |
+| [Modular and prefabricated data halls](#idc-modular-data-halls) | Construction and delivery | commercial | 9 | Vertiv (SmartMod, SmartMod Max, MegaMod and MegaMod Plus prefabricated modular data centres); Schneider Electric (prefabricated modular data centre solutions (register example: Smart Bunker)); Huawei (prefabricated modular data centre (FusionModule family)) |  |
 | [On-site solar plus battery storage for data centres](#idc-onsite-solar-storage) | Power supply | commercial | 9 | Sungrow (solar inverters and battery storage); CATL (LFP battery cells and containers); Tesla Energy (Megapack battery storage); Fluence (grid-scale battery storage) | installed cost, battery storage in a PV+battery hybrid: 709 USD per kWh (2023$) |
 | [Rack power distribution (PDU, 48 V DC and 415 V AC architectures)](#idc-rack-power-distribution) | Power distribution | commercial |  | Server Technology (rack PDUs including 415 V and -48 V DC ranges); Vertiv (rack PDUs and power management); Raritan (Legrand) (intelligent rack PDUs); Schneider Electric (rack PDUs and metering) |  |
 | [Ten-year data centre power and modular gas generation retrospective (2016–2026)](#idc-datacentre-power-and-modular-gas-ten-year-retrospective) | Data centre and modular power | commercial |  |  | Price — up-front utility works (substations) capex, 1 GW AI data centre model: 164 USD MILLION (2026$)<br>Price — annual energy cost, 1 GW AI data centre model: 594 USD MILLION PER YEAR (2026$)<br>Price — up-front network infrastructure capex, 1 GW AI data centre model: 4925 USD MILLION (2026$)<br>Price — modelled electricity price input, 1 GW AI data centre: 0.0834 USD PER KWH (2024$)<br>Price — up-front capital expenditure, 1 GW AI data centre model: 37883 USD MILLION (2026$)<br>Price — annualised total cost of ownership, 1 GW AI data centre model: 7-12 USD BILLION PER YEAR (RANGE REFLECTS 3- TO 7-YEAR IT LIFESPAN) (2026$)<br>Price — share of respondents whose most recent major outage cost more than USD 100,000: 57 % OF RESPONDENTS<br>Price — share of respondents whose most recent impactful outage cost more than USD 1 million: 20 % OF RESPONDENTS<br>Price — total installed cost, 35 kW rich-burn CHP: 4250 USD/KW (2020$)<br>Price — total installed cost, 4.5 MW lean-burn CHP: 2000 USD/KW (2020$)<br>Price — total installed SCR cost, 500 kW to 4.5 MW: 130-375 USD/KW (2020$)<br>Price — non-fuel O&M cost: 1.3-3 USD CENTS/KWH (2020$)<br>Price — SCR installed cost at 500 kW lean-burn CHP: 375 USD/KW (2020$)<br>Price — Projected contribution to Pennsylvania state GDP: 1.6e+10 USD (2024$)<br>Price — Projected state and federal tax revenue: 3e+09 USD million (as printed) (2024$)<br>Price — Philanthropic commitment over five years: 1e+06 USD (2024$)<br>Price — Construction permit fee: 400 USD (2025$)<br>Price — Publication fee: 250 USD (2025$)<br>Price — NSPS regulations fee: 900 USD (2025$)<br>Price — Amazon investment in Pennsylvania data centres: 2e+10 USD (2025$)<br>Price — Constellation new investment: 4.3e+09 USD million (as printed) (2026$)<br>Price — Estimated annual fuel savings across installed capacity: 3e+08 USD million (as printed) (2025$)<br>Price — Expected ratepayer benefits from Georgia Power uprate agreement: 9e+08 USD million (as printed) (2026$)<br>Price — Brookfield financing framework for Bloom AI power projects: 5e+09-2.5e+10 USD million (as printed) (2026$)<br>Price — Brookfield AI Infrastructure Fund target: 1e+11 USD million (as printed) (2025$)<br>Price — Brookfield capital already invested in digital infrastructure and clean power: 1e+11 USD million (as printed) (2026$)<br>Price — Mankato plant expansion project cost: 2.4e+07 USD (2026$)<br>Price — Caterpillar sales and revenues: 6.48e+10 USD (2024$)<br>Price — Shreveport transformer plant expansion investment: 3.45e+07 USD (2026$)<br>Price — NTT Group annual R&D investment: 3e+09 USD million (as printed) (2026$)<br>Price — Brookfield assets under management: 1e+12 USD (2026$)<br>Price — all-in capital cost, gas-fired reciprocating engine for BTM data centre (~2.5 MW class): 1700-2000 USD/KW (2026$)<br>Price — recip engine EPC / installed plant cost, grade A-C median: 1292-4149 USD/KW (2026$)<br>Price — recip engine package plus balance of plant, median: 1450-1550 USD/KW (2026$)<br>Price — recip engine package price, owner-reported: 1000 USD/KW (2026$)<br>Price — capacity-weighted average construction cost, internal combustion engine installed 2024: 1522 USD/KW (2024$)<br>Price — CAPEX, internal combustion engine, UK data-centre on-site power: 390000 GBP/MW<br>Price — indicative CAPEX, reciprocating gas engine plant for data centre: 700000-1.2e+06 USD/MW (2025$)<br>Price — implied installed cost, Meta El Paso modular engine plant (analyst arithmetic): 1290 USD/KW (2026$)<br>Price — combustion turbine, aeroderivative, base overnight cost: 1294 USD/KW (2021$) (2021$)<br>Price — combustion turbine, industrial frame, base overnight cost: 785 USD/KW (2021$) (2021$)<br>Price — combined-cycle single shaft, base overnight cost: 1201 USD/KW (2021$) (2021$)<br>Price — combustion turbine, aeroderivative, total overnight cost: 1428 USD/KW (2022$) (2022$)<br>Price — combined-cycle single shaft, total overnight cost: 1330 USD/KW (2022$) (2022$)<br>Price — aeroderivative simple-cycle plant, overnight cost: 1606 USD/KW (2023$) (2023$)<br>Price — H-class simple-cycle plant, overnight cost: 836 USD/KW (2023$) (2023$)<br>Price — 2x2x1 combined-cycle plant, overnight cost: 868 USD/KW (2023$) (2023$)<br>Price — gas peaking plant, total capital cost: 700-1150 USD/KW (2024$)<br>Price — gas combined-cycle plant, total capital cost: 850-1300 USD/KW (2024$)<br>Price — gas peaking plant, total capital cost: 1150-1450 USD/KW (2025$)<br>Price — gas combined-cycle plant, total capital cost: 1200-1600 USD/KW (2025$)<br>Price — CCGT projects with 2026 and 2027 completion: 1116-1427 USD/KW (2026$)<br>Price — newest combined-cycle plant proposals: 2500 USD/KW (2026$)<br>Price — new combined-cycle plant capital cost: 2.3e+09-2.5e+09 USD PER GW (2026$)<br>Price — installed cost, behind-the-meter gas turbine plant: 1.2e+06-2.5e+06 USD/MW (2026$)<br>Price — total estimated cost of McCloud generation facilities: 4.998e+08 USD (2026$)<br>Price — cash construction cost including 10% contingency: 4.73e+08 USD (2026$)<br>Price — allowance for funds used during construction: 2.68e+07 USD (2026$)<br>Price — EPE capital cost estimate including interconnection and AFUDC: 5.518e+08 USD/kW (as printed) (2026$)<br>Price — capital cost per kW, McCloud: 1609 USD/KW (2026$)<br>Price — generic combustion turbine capital cost, EPE 2025 IRP: 1264 USD/KW (2025$)<br>Price — recently approved Entergy Texas gas plants, capital cost per kW: 1764-2122 USD/KW (2025$)<br>Price — fixed operations and maintenance, McCloud: 59 USD/KW-YEAR (2026$)<br>Price — estimated fuel cost, McCloud: 41.75 USD/MWH (2026$)<br>Price — heat rate, McCloud: 12000 BTU/KWH<br>Price — HD Hyundai engine supply for Corban data centre (derived $/kW): 680 USD/KW (2026$)<br>Price — HD Hyundai / Corban disclosed deal value: 6.76e+08 USD (2026$)<br>Price — Alphabet acquisition of Intersect Power: 4.75e+09 USD (2025$)<br>Price — Amazon purchase of Talen Cumulus campus: 6.5e+08 USD (2024$)<br>Price — equipment price, gas turbines of GE 7HA.03 simple-cycle plant: 409 USD/KW (2025$) (2025$)<br>Price — installed cost, Rest of RTO frame turbine plant: 1674 USD/KW (NOMINAL 2028$) (2028$)<br>Price — combustion turbine cost increase since 2022 PJM CONE study: 225-409 USD/KW (2025$) (2025$)<br>Price — scope adder, equipment to package: 20 PERCENT<br>Price — scope adder, package to package plus balance of plant: 300-550 USD/KW (2026$)<br>Price — scope adder, package plus BOP to installed plant: 900 USD/KW (2026$)<br>Price — major owner-furnished equipment share, EIA H-class simple-cycle case: 27.4-46 PERCENT OF OVERNIGHT COST<br>Price — named escalation index used by HTR for generation cost normalisation: 3.4 PERCENT (2025 TO 2026 FACTOR 1.034)<br>Price — central AC UPS content per kW of IT load: 1200 USD/KW OF IT LOAD (2026$)<br>Price — solid-state transformer, 800 V DC: 1000-1500 USD/KW OF IT LOAD (2026$)<br>Price — 800 V DC sidecar / power rack: 500 USD/KW OF IT LOAD (2026$)<br>Price — rack battery backup: 200 USD/KW OF IT LOAD (2026$)<br>Price — total data-centre electrical content across 800 V DC transition: 3600-4800 USD/KW OF IT LOAD (2026$)<br>Price — utility-scale battery storage power-related cost: 372 USD/KW (2024$) (2024$)<br>Price — capacity-weighted average construction cost, battery storage installed 2024: 1469 USD/KW (2024$)<br>Price — levelised cost of storage, utility-scale standalone 100 MW 4-hour, unsubsidised: 95-129 USD/MWH (2025$)<br>Price — levelised cost of storage, C&I standalone 1 MW 2-hour, unsubsidised: 506-860 USD/MWH (2025$)<br>Price — levelised cost of storage, utility-scale standalone 100 MW 4-hour, unsubsidised: 156-222 USD/MWH (2024$)<br>Price — generator step-up transformer, 38 MVA, 2026 equipment price: 51 USD/KVA (2025$)<br>Price — medium-voltage switchgear, 15 kV metal-clad lineups: 540000-770000 USD (2024$)<br>Price — electrical equipment added per kW for 15-20 MW block: 90-110 USD/KW (2026$)<br>Price — behind-the-meter gas generation for data centres: 100-165 USD/MWH (2026$)<br>Price — grid-connected alternative for data centres: 90-95 USD/MWH (2026$)<br>Price — on-site electricity cost, analyst range: 100-165 USD/MWH (2026$)<br>Price — Microsoft / Constellation Crane PPA implied price: 98-115 USD/MWH (2024$)<br>Price — Amazon / Talen Susquehanna PPA implied flat-equivalent price: 82-94 USD/MWH (2025$)<br>Price — Meta / Constellation Clinton PPA implied price: 70 USD/MWH (2025$)<br>Price — Pennsylvania average industrial retail price, September 2025: 91.2 USD/MWH (2025$)<br>Price — Texas average industrial retail price, September 2025: 67.5 USD/MWH (2025$)<br>Price — PJM Western Hub wholesale price, 2025: 58.51 USD/MWH (2025$)<br>Price — PJM capacity auction clearing price, 2027/28 delivery year: 333.44 USD/MW-DAY (2025$) |
 | [Utility feed and on-site substation for data centres](#idc-utility-feed-substation) | Power supply | commercial |  | ABB (medium- and high-voltage switchgear, transformers); Hitachi Energy (transformers and substation equipment); Siemens Energy (substation and grid connection equipment) | utility works and substation cost, 1 GW AI campus: 164000 USD per MW of interconnection capacity (2026$) |
 | [Direct-to-chip liquid cooling (cold plates and CDUs)](#idc-direct-to-chip-liquid-cooling) | Cooling | demonstration | 7-8 | Vertiv (CoolChip CDU 70/121/600/1350/2300 (direct-to-chip and RDHx)); CoolIT Systems (cold plates and rack CDUs); Boyd (liquid cooling loops and cold plates); Motivair (CDUs and facility chillers for high-density cooling); Rittal (LCP rack cooling units) | installed cost, direct-to-chip cooling: 6000-9500 USD per kW of IT load (2025$) |
+| [Liquid-cooling leak detection and monitoring](#idc-liquid-cooling-leak-detection) | Cooling | demonstration | 7-8 | Vertiv (leak detection integrated in CoolChip CDUs); RLE Technologies (SeaHawk rope leak detection and monitoring); Aquilar (leak detection systems and water sensors) |  |
 | [Rear-door heat exchangers](#idc-rear-door-heat-exchangers) | Cooling | demonstration |  | Vertiv (rear-door heat exchangers); nVent (rear-door heat exchangers); Rittal (rear-door cooling units) | installed cost, rear-door heat exchanger: 1800-3200 USD per kW of cooling capacity (2026$) |
 | [SMR and fuel-cell power purchase for data centres](#idc-smr-fuel-cell-ppa) | Power supply | demonstration | 6-9 | Kairos Power (KP-FHR advanced reactors under master plant development agreements); Bloom Energy (solid-oxide fuel cells for on-site data centre power); Oklo (Aurora fast microreactor PPAs); Westinghouse Electric Company (eVinci microreactor programme) |  |
 | [Immersion cooling](#idc-immersion-cooling) | Cooling | pilot |  | Submer (immersion cooling systems); GRC (Green Revolution Cooling) (immersion cooling systems); LiquidStack (immersion and direct-to-chip cooling); Asperitas (immersion cooling) | installed capital cost, single-phase immersion: 4500-6800 USD per kW of IT load (2026$) |
@@ -86,6 +93,33 @@ flowchart LR
 
 Sources: [1](https://www.vertiv.com/en-asia/insights/articles/educational-articles/how-rear-door-heat-exchangers-rdhx-support-high-density-rack-cooling), [2](https://www.vertiv.com/en-us/products-catalog/thermal-management/room-cooling/liebert-dse-free-cooling-system-50-165kw). Last reviewed 2026-11-14.
 
+## Battery storage for data centre load smoothing
+<a id="idc-battery-load-smoothing"></a>
+
+A battery energy storage system absorbs power when the facility's load falls and injects it when the load spikes, so the utility sees a flatter profile than the IT equipment actually draws. AI workloads create rapid, hard-to-forecast swings, so storage is layered: chip-level buffers on a sub-millisecond timescale, rack or server battery backup units over milliseconds to seconds, facility UPS or grid-interactive UPS over seconds to minutes, and grid-scale BESS over minutes to hours. The same inverters can provide fast frequency response, which is why the UPS fleet - idle for more than 99 percent of its lifetime - is increasingly used as a grid asset rather than a passive backup.
+
+```mermaid
+flowchart LR
+    SENSE["Metering and the energy management system measure load and grid frequency<br/><small>revenue and power meters, EMS controller</small>"]
+    DECIDE["Dispatch decides charge, discharge or frequency response<br/><small>dispatch algorithm, market or utility signal</small>"]
+    CONVERT["Power conversion moves energy between battery and bus<br/><small>battery modules, power conversion system (PCS), BMS</small>"]
+    BUS["The site bus sees a smoothed net profile<br/><small>switchgear, protection</small>"]
+    SENSE --> DECIDE
+    DECIDE --> CONVERT
+    CONVERT --> BUS
+```
+
+**Key equipment:** lithium-ion battery modules (LFP), power conversion system, battery management system, energy management and dispatch controller, protection and metering.
+
+**Performance:**
+- fast frequency response time, grid-interactive UPS: 0.5-10 s; Review of energy storage in AI data centres: GiUPS can provide fast frequency response within 0.5 to 10 seconds after a grid event.. [source](https://arxiv.org/html/2603.00415)
+
+**Missing inputs:**
+- installed cost per kWh and per kW of data-centre BESS, with dollar year and basis (costs): The review discusses cost and sizing as an open topic but states no installed-cost figure; the LBNL battery cost in the library is for a utility-scale PV+battery hybrid, not a data-centre BESS. Where: LBNL Utility-Scale Solar (battery cost) and data-centre BESS vendor quotes (open). Next: Record a data-centre BESS cost with scope and dollar year when a source states it.
+- TRL with a cited source (trl): No agency TRL row for data-centre BESS was read; the arXiv review does not assign a TRL. Where: IEA ETP Clean Energy Technology Guide: battery storage row (open). Next: Add the TRL from an agency table, or leave maturity resting on the evidence on the card.
+
+Sources: [1](https://arxiv.org/html/2603.00415). Last reviewed 2026-12-07.
+
 ## Behind-the-meter gas generation for data centres
 <a id="idc-behind-the-meter-gas"></a>
 
@@ -114,6 +148,36 @@ TRL source: [Commercial gas-turbine technology deployed at scale (7F fleet about
 - installed cost per kW for BTM gas capacity, with dollar year (costs): Vendor pages carry no prices. Where: EIA/industry cost studies; disclosed project filings (open). Next: Add cost figures with dollar year and basis.
 
 Sources: [1](https://www.gevernova.com/gas-power/industries/data-centers), [2](https://www.chevron.com/newsroom/2025/q1/power-solutions-for-us-data-centers), [3](https://www.wartsila.com/energy/engine-power-plant-solutions/flexible-baseload-power-plants/data-center-power-solutions), [4](https://www.jenbacher.com/en/energy-solutions/industries/data-center/), [5](https://download.se.com/files?amp%3Bp_enDocType=White+Paper&p_Doc_Ref=SPD_286_EN), [6](https://www.cummins.com/sites/default/files/2024-08/t035-Gas-Power-Plant-application-manual.pdf), [7](https://uptimeinstitute.com/tiers). Last reviewed 2026-11-24.
+
+## DCIM and digital twins for data centres
+<a id="idc-dcim-digital-twins"></a>
+
+DCIM software collects data from IT and facilities equipment, consolidates it, and reports in real time so that capacity, power, cooling, space and assets can be managed and planned. A digital twin extends that from a database to a modelled representation of the hall: Schneider Electric's EcoStruxure IT Advisor uses digital-twin modelling for asset management and capacity planning, Sunbird provides a 3D twin of infrastructure assets and their physical connections, and FNT Command is positioned as an infrastructure digital twin. The market was about USD 3.02 billion in 2025 and is projected to reach USD 5.01 billion by 2029 (MarketsandMarkets, as cited by TechTarget).
+
+```mermaid
+flowchart LR
+    SENSE["Meters, PDUs, sensors and BMS feed live data<br/><small>intelligent rack PDUs, environmental sensors, building management system</small>"]
+    MODEL["Assets and connections are modelled in the digital twin<br/><small>DCIM database, 3D or single-line model</small>"]
+    ANALYSE["Capacity, power, cooling and efficiency are analysed<br/><small>capacity planning, PUE and energy analytics, predictive alerts</small>"]
+    ACT["Operators place assets, rebalance load or change cooling<br/><small>workflow and change management</small>"]
+    SENSE --> MODEL
+    MODEL --> ANALYSE
+    ANALYSE --> ACT
+```
+
+**Key equipment:** intelligent rack PDUs and meters, environmental sensors, DCIM software and digital-twin models, integration connectors to ITSM, BMS and virtualisation.
+
+**Performance:**
+- cooling energy reduction reported by EkkoSense across installations: 30 %; Vendor claim: average cooling energy reduction measured at multiple installations, with up to 60% of stranded cooling capacity released.. [source](https://www.techtarget.com/it-infrastructure/feature/Top-data-center-infrastructure-management-software-in-2026)
+- stranded power capacity reclaimed, reported by Sunbird customers: 40 %; Vendor claim: Sunbird states customers report reclaiming up to 40% of stranded power capacity using its power-budget algorithm.. [source](https://www.techtarget.com/it-infrastructure/feature/Top-data-center-infrastructure-management-software-in-2026)
+
+TRL source: [Commercial software products in wide use (TRL 9)](https://www.techtarget.com/it-infrastructure/feature/Top-data-center-infrastructure-management-software-in-2026)
+
+**Missing inputs:**
+- licence cost per rack or per site, with basis (costs): Vendors quote per-rack or per-user licensing privately; the roundup gives no prices. Where: Vendor price lists and reseller quotes; Gartner or Uptime comparisons (registration). Next: Add a published licence range with scope when one is available.
+- independently verified PUE or capacity gain from DCIM deployment (performance): Only vendor-reported savings were read; no independent measurement was found. Where: Uptime Institute or ASHRAE case studies with metered before/after data (open). Next: Add a measured case with method and site scope.
+
+Sources: [1](https://www.techtarget.com/it-infrastructure/feature/Top-data-center-infrastructure-management-software-in-2026). Last reviewed 2026-12-07.
 
 ## Data centre UPS systems (double-conversion, lithium, modular)
 <a id="idc-ups-systems"></a>
@@ -145,6 +209,37 @@ TRL source: [Mature commercial product line shipping since 2017 — TRL 9, read 
 - installed cost per kW (equipment cost is now recorded) (costs): Equipment cost is recorded ($800/kW, undated); installation and battery costs were not found. Where: Uptime Institute / industry surveys (open). Next: Leave open until a source states this metric and scope.
 
 Sources: [1](https://www.vertiv.com/en-emea/campaigns/liebert-exl-s1), [2](https://www.vertiv.com/48ed43/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert-exl-s1-brochure-sl-706452.pdf). Last reviewed 2026-11-17.
+
+## Data centre commissioning and integrated systems testing
+<a id="idc-commissioning-ist"></a>
+
+Commissioning is the staged verification that a data centre works as designed before it carries load. After a Level 0 design review, it runs through Level 1 factory acceptance testing, Level 2 installation checks, Level 3 individual equipment tests, Level 4 system tests, and Level 5 integrated systems testing (IST), where power, cooling and IT run together while failures are injected. A typical IST simulates a utility outage: the UPS transfers to battery, generators start, and the load transfers without downtime. Worst-case combinations (a UPS failure during an outage, chiller loss) are scripted, measured and closed out before handover.
+
+```mermaid
+flowchart LR
+    L0["Design review<br/><small>design documents, owner requirements</small>"]
+    L1["Factory acceptance tests<br/><small>power analyzers, memory recorders</small>"]
+    L2["Installation checks before power-on<br/><small>micro-ohmmeters, inspection checklists</small>"]
+    L3["Individual equipment tests<br/><small>load banks, power quality analyzers</small>"]
+    L4["System tests, one system at a time<br/><small>UPS, generators, chillers</small>"]
+    L5["Integrated systems test with failure scenarios<br/><small>full-facility load, fault-injection scripts, measurement instruments</small>"]
+    L0 --> L1
+    L1 --> L2
+    L2 --> L3
+    L3 --> L4
+    L4 --> L5
+```
+
+**Key equipment:** load banks, power quality analyzers and memory recorders, micro-ohmmeters and four-terminal resistance meters, commissioning scripts and Cx software.
+
+**Performance:**
+- AI rack power density that commissioning must exercise: 10-20 kW per rack; Hioki notes many AI racks now draw 10-20 kW or more, which drives the high-performance power delivery and test scenarios used at Level 5.. [source](https://www.hioki.com/id-id/industries-solutions/facilities/data-center-commissioning-levels.html)
+
+**Missing inputs:**
+- commissioning and IST cost as a share of project capex, with basis (costs): The source explains the test levels but no cost was read. Where: Commissioning provider proposals; Uptime Institute and AFCOM cost surveys (open). Next: Add a cost range with scope (levels covered, duration) and year.
+- TRL with a cited source (trl): Commissioning is a service process, not a technology with a TRL; the register classes it commercial, which the operating practice supports. Where: No agency TRL applies; keep maturity commercial. Next: Do not infer a TRL; leave the field empty.
+
+Sources: [1](https://www.hioki.com/id-id/industries-solutions/facilities/data-center-commissioning-levels.html). Last reviewed 2026-12-07.
 
 ## Data centre energy and water benchmarking (PUE/WUE)
 <a id="idc-energy-water-benchmarking"></a>
@@ -232,6 +327,38 @@ TRL source: [Established commercial practice across every major market — TRL 9
 
 Sources: [1](https://www.jaredwatkins.com/research/datacenters/behind-meter-power), [2](https://airtrunk.com/). Last reviewed 2026-11-17.
 
+## District heating tie-ins from data centres
+<a id="idc-district-heating-tie-ins"></a>
+
+Data centres reject large amounts of low-grade heat. Heat exchangers in the cooling loop transfer it to a water circuit, large heat pumps raise the temperature to the 70-75 C a district heating network needs, and distribution pumps feed it into the city system. The Tietgenbyen Energy Centre in Odense, designed by Ramboll as owner's engineer for Fjernvarme Fyn, has operated since late 2019 recovering surplus heat from Meta's Tietgenbyen data centre: about 45 MW of total heat production, with electrically driven ammonia heat pumps lifting the temperature to 70-75 C. The business case depends on the data centre sitting close to a district heating network.
+
+```mermaid
+flowchart LR
+    COLLECT["Heat exchangers take heat from the data centre cooling loop<br/><small>heat exchangers, secondary water circuit</small>"]
+    UPGRADE["Heat pumps raise the temperature to network supply level<br/><small>ammonia heat pumps, buffer storage</small>"]
+    DISTRIBUTE["Distribution pumps feed the district heating network<br/><small>distribution pumps, network heat exchangers</small>"]
+    COLLECT --> UPGRADE
+    UPGRADE --> DISTRIBUTE
+```
+
+**Key equipment:** data centre heat exchangers, large industrial heat pumps, thermal buffer storage, district heating distribution pumps.
+
+**Performance:**
+- total heat production, Tietgenbyen Energy Centre: 45 MW; Approximate total heat delivered into Odense's district heating network from Meta's data centre surplus heat.. [source](https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating)
+- district heating supply temperature after heat pumps: 70-75 C; Ammonia heat pumps raise the recovered heat to the temperature suitable for Odense's district heating network.. [source](https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating)
+- annual energy recovered from the data centre: 215000 MWh/yr; Ramboll states the plant recovers 215,000 MWh of energy from Meta's Tietgenbyen data centre; Meta has separately said about 165,000 MWh of heating and Fjernvarme Fyn has confirmed the output is equivalent to warming about 11,000 households in 2025.. [source](https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating)
+
+**Reference plants:**
+- Tietgenbyen Energy Centre (Meta Odense data centre and Fjernvarme Fyn), Denmark: about 45 MW heat; operational since 2019. [source](https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating)
+
+TRL source: [Operating commercially since 2019 at city scale (TRL 9)](https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating)
+
+**Missing inputs:**
+- recovered energy and households served, as one consistent figure (performance): Sources disagree: Ramboll 215,000 MWh and 12,000 homes (2023), Meta about 165,000 MWh, Alfa Laval 100,000 MWh and 7,000 homes, Fjernvarme Fyn about 11,000 households (2025). Where: Fjernvarme Fyn annual report and metered heat data (open). Next: Record the metered annual figure from the utility rather than a project-page estimate.
+- capital cost of the heat pump plant and energy centre, with dollar year (costs): The project page describes the design but no cost was read. Where: Fjernvarme Fyn annual reports; Danish Energy Agency case studies (open). Next: Add the investment cost and the heat pump COP with a source.
+
+Sources: [1](https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating), [2](https://www.techradar.com/pro/finally-some-good-usage-this-danish-data-center-is-providing-heat-to-power-thousands-of-household-radiators). Last reviewed 2026-12-07.
+
 ## Free cooling and economisers
 <a id="idc-free-cooling-economisers"></a>
 
@@ -261,6 +388,37 @@ flowchart LR
 
 Sources: [1](https://www.vertiv.com/en-us/products-catalog/thermal-management/room-cooling/liebert-dse-free-cooling-system-50-165kw), [2](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf). Last reviewed 2026-11-17.
 
+## Fuel-cell power for data centres
+<a id="idc-fuel-cell-power"></a>
+
+Solid-oxide fuel cells generate electricity electrochemically from natural gas, biogas or hydrogen blends, without combustion or rotating machinery, and deliver DC power that inverters convert to the AC critical bus. Equinix and Bloom Energy grew from a 1 MW biogas installation at SV5 in 2015 to 19 IBX data centres by February 2025: Bloom reported about 75 MW operating and 30 MW under construction, while Equinix reported 72 MW deployed and 104 MW contracted. Newer New Jersey installations are designed for black start, islanding and grid-independent operation, so the fuel cells can stand in for diesel generators as the resilient supply.
+
+```mermaid
+flowchart LR
+    FUEL["Fuel is supplied and conditioned<br/><small>gas supply and clean-up, biogas or hydrogen blend</small>"]
+    STACK["Solid-oxide stacks convert chemical energy to DC electricity<br/><small>SOFC stacks, power modules</small>"]
+    INVERT["Inverters produce the AC critical supply<br/><small>inverters, voltage and frequency control</small>"]
+    BUS["Critical bus is fed by fuel cells and/or the utility<br/><small>switchgear, transfer and protection</small>"]
+    FUEL --> STACK
+    STACK --> INVERT
+    INVERT --> BUS
+```
+
+**Key equipment:** solid-oxide fuel cell stacks and power modules, inverters and grid-forming controls, fuel supply and reforming, heat recovery (optional).
+
+**Performance:**
+- Equinix fuel-cell capacity deployed: 72 MW; Equinix reported 72 MW deployed globally and 104 MW contracted as of February 2025; Bloom reported about 75 MW operating and 30 MW under construction at 19 IBX data centres in six US states.. [source](https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/)
+- system electrical efficiency, Carteret NJ installation: 53.3 %; 19 Bloom units, 5.95 MW, designed for grid-independent operation with 49.5 GWh projected annual generation; the article cites the New Jersey regulatory filing.. [source](https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/)
+- system electrical efficiency, Secaucus NJ installation: 47.9 %; 950 kW project with black-start and islanding capability, approved with a USD 1 million incentive.. [source](https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/)
+
+TRL source: [Commercial fleet operating for a decade across 19 data centres (TRL 9); the register's demonstration class reflects market share, not readiness](https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/)
+
+**Missing inputs:**
+- capital cost per kW of installed fuel-cell capacity, with dollar year and basis (costs): The article gives project totals (USD 7.13 million for 950 kW at Secaucus; nearly USD 40 million for 5.95 MW at Carteret) but no stated dollar year or scope breakdown, so a per-kW cost is not recorded. Where: Bloom Energy and Equinix SEC filings; New Jersey BPU filings (open). Next: Add a per-kW figure with dollar year and scope once a filing states it.
+- electrical efficiency across the load range, and stack degradation over life (performance): Only two point efficiency values from regulatory filings are public; no load curve or stack-degradation rate was read. Where: Bloom Energy technical disclosures; EPRI and Gas Technology Institute test reports (open). Next: Add a load curve or degradation figure with a source.
+
+Sources: [1](https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/). Last reviewed 2026-12-07.
+
 ## Medium-voltage switchgear and busway in the data hall
 <a id="idc-mv-switchgear-busway"></a>
 
@@ -288,6 +446,40 @@ flowchart LR
 - TRL with a cited source (trl): No TRL table was read. Where: IEA Energy Technology Guide. Next: Add a TRL reference.
 
 Sources: [1](https://new.abb.com/medium-voltage/switchgear), [2](https://www.starlinepower.com/products/busway). Last reviewed 2026-11-14.
+
+## Modular and prefabricated data halls
+<a id="idc-modular-data-halls"></a>
+
+A modular data hall is a pre-engineered facility whose power, cooling, racks and management software are assembled, integrated and tested in a factory before shipment. Form factors scale from a single module to a full hall: Vertiv's SmartMod holds up to 14 racks and 100 kW, SmartMod Max reaches 26 racks and 200 kW, MegaMod holds 256 racks in a 1 MW IT space, and hybrid prefabricated blocks reach up to 50 MW IT with 450-1,500 racks. Shifting integration and testing off site can shorten deployment by up to 50% compared with conventional construction, at the cost of transport emissions and factory lead times.
+
+```mermaid
+flowchart LR
+    FACTORY["Modules are assembled and integrated in the factory<br/><small>power modules, cooling modules, IT racks, management software</small>"]
+    TEST["Factory testing before shipment<br/><small>load banks, controls</small>"]
+    SHIP["Modules are transported to site<br/><small>heavy transport</small>"]
+    ASSEMBLE["Modules are assembled into the hall<br/><small>steel shell, interconnections</small>"]
+    COMMISSION["Site commissioning proves the integrated system<br/><small>commissioning agents, testing equipment</small>"]
+    FACTORY --> TEST
+    TEST --> SHIP
+    SHIP --> ASSEMBLE
+    ASSEMBLE --> COMMISSION
+```
+
+**Key equipment:** prefabricated power modules, prefabricated cooling and CDU modules, IT rack modules, steel enclosure and interconnections, DCIM and controls.
+
+**Performance:**
+- single-module IT capacity, Vertiv SmartMod: 100 kW; Up to 14 racks in one module.. [source](https://www.vertiv.com/en-us/insights/articles/educational-articles/what-is-a-modular-data-center/)
+- multi-module IT capacity, Vertiv MegaMod: 1 MW; Up to 256 racks in a 1 MW IT space; MegaMod Plus offers up to 25% more racks and cooling capacity with separate IT hall and cooling modules.. [source](https://www.vertiv.com/en-us/insights/articles/educational-articles/what-is-a-modular-data-center/)
+- custom prefabricated lead time: 6-12 months; Custom prefabricated solutions; hybrid modular deployments typically take 9-14 months, depending on complexity.. [source](https://www.vertiv.com/en-us/insights/articles/educational-articles/what-is-a-modular-data-center/)
+- potential deployment time reduction versus conventional construction: 50 %; Up to 50% for certain prefabricated modular solutions, depending on project scope and conditions (vendor claim).. [source](https://www.vertiv.com/en-us/insights/articles/educational-articles/what-is-a-modular-data-center/)
+
+TRL source: [Commercial product families shipping at scale (TRL 9)](https://www.vertiv.com/en-us/insights/articles/educational-articles/what-is-a-modular-data-center/)
+
+**Missing inputs:**
+- capital cost per MW or per kW of prefabricated modular capacity, with dollar year (costs): The Vertiv article describes capacities and lead times but gives no prices. Where: Vendor budgetary quotes; colocation capex disclosures; Uptime Institute cost surveys (open). Next: Add a cost per MW with scope and dollar year when a source states it.
+- verified Schneider Electric Smart Bunker product data (suppliers): The register names Smart Bunker, but a targeted search returned no Schneider Electric or Smart Bunker material. Where: Schneider Electric prefabricated data centre product pages (open). Next: Verify the product name and specs, or correct the register example.
+
+Sources: [1](https://www.vertiv.com/en-us/insights/articles/educational-articles/what-is-a-modular-data-center/). Last reviewed 2026-12-07.
 
 ## On-site solar plus battery storage for data centres
 <a id="idc-onsite-solar-storage"></a>
@@ -642,6 +834,35 @@ TRL source: [Production product family shipping for AI deployments (vendor catal
 - cost per kW of cooling capacity (per kW of IT load is now recorded) (costs): Costs are recorded per kW of IT load; a per-kW-of-cooling-capacity figure would need the design delta-T, which no source pairs with a price. Where: Uptime Institute and industry cost surveys; vendor budgetary quotes (open). Next: Leave open until a source states this metric and scope.
 
 Sources: [1](https://www.vertiv.com/en-in/products-catalog/thermal-management/high-density-solutions/vertiv-coolchip-cdu), [2](https://www.vertiv.com/en-emea/about/news-and-events/news-releases/2026/vertiv-expands-liquid-cooling-portfolio-in-emea-to-accelerate-ai-ready-data-centre-deployments). Last reviewed 2026-11-17.
+
+## Liquid-cooling leak detection and monitoring
+<a id="idc-liquid-cooling-leak-detection"></a>
+
+Liquid-cooled servers put coolant under pressure inside the rack, so a leak can reach electronics. Detection is layered: rope or cable sensors run along the floor and around manifolds and detect conductive liquid anywhere along their length; point sensors sit at specific joints; flow and pressure monitoring watches the loop as a whole; and the CDU or building system can isolate the loop or shut off the pump. RLE's SeaHawk rope can detect propylene glycol-water blends up to 35% propylene glycol, which matters because those blends are the most common cooling liquids. Rope sensors are cheap and broad but can be bulky, give false positives, and do not say where the leak is; the Open Compute Project published a Rope Leak Sensor Base Specification 1.0.0, effective 2 February 2026, to standardise them.
+
+```mermaid
+flowchart LR
+    SENSE["Rope, point and flow sensors detect liquid or loss of loop integrity<br/><small>rope leak cable, point sensors, flow and pressure transmitters</small>"]
+    LOCATE["Zone or distance measurement narrows the leak location<br/><small>zone controllers, distance measurement</small>"]
+    ISOLATE["Valves and pumps isolate the affected loop<br/><small>loop isolation valves, pump controls</small>"]
+    ALARM["Alarm, log and operator response<br/><small>BMS or DCIM, notification</small>"]
+    SENSE --> LOCATE
+    LOCATE --> ISOLATE
+    ISOLATE --> ALARM
+```
+
+**Key equipment:** rope leak detection cable and controllers, point leak sensors, flow and pressure monitoring, isolation valves and CDU controls, BMS/DCIM integration.
+
+**Performance:**
+- propylene glycol concentration detectable by RLE SeaHawk rope cable: 35 % propylene glycol in water; RLE states its cable detects propylene glycol-water blends containing up to 35% propylene glycol; higher concentrations were not claimed.. [source](https://rletech.com/)
+
+TRL source: [Product families exist and ship (RLE SeaHawk), and the OCP specification is now published; the library's judgement is TRL 7-8 for data-centre liquid-cooling use](https://rletech.com/)
+
+**Missing inputs:**
+- false-positive rate, response time and minimum detectable volume (performance): Vendor and patent text describes the mechanisms but no measured false-alarm or response figures were read. Where: OCP Rope Leak Sensor specification; vendor datasheets; third-party test reports (open). Next: Record measured detection latency and false-alarm rate with test conditions.
+- cost per metre of rope and per monitored loop, with dollar year (costs): No price was read; the patent literature calls rope sensors costly relative to point sensors but gives no figure. Where: Leak-detection vendor price lists and integrator quotes (open). Next: Add a per-metre and per-controller cost with basis.
+
+Sources: [1](https://rletech.com/), [2](https://www.opencompute.org/documents/rope-leak-sensor-base-specification-r1-0-0-final-pdf/), [3](https://www.watts.com/datacenters/looplock). Last reviewed 2026-12-07.
 
 ## Rear-door heat exchangers
 <a id="idc-rear-door-heat-exchangers"></a>

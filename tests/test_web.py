@@ -268,12 +268,21 @@ def test_standards_page_lists_and_filters(c):
     assert search.status_code == 200
 
 
-def test_gaps_page_shows_register_entries_without_a_card(c):
+def test_gaps_page_shows_register_entries_without_a_card(c, monkeypatch):
     # these rows were filtered out of /gaps while it passed include_no_card=False, which hid the
     # library's biggest structural hole from the only page meant to show it.
     # admin(c) explicitly: the client is module-scoped, so this test must not depend on whichever
     # header an earlier test happened to leave behind (it 401'd when run alone).
+    # The live register now has no uncovered entries, so the synthetic row keeps the guard alive.
     admin(c)
+    row = {"card": None, "technology": "Synthetic uncovered", "sector": "PWR", "field": "costs",
+           "item": "synthetic item", "reason_code": "no_card_yet", "reason": "synthetic reason",
+           "where": [], "action": "synthetic action", "blocked_by": None}
+
+    def fake_list_gaps(sector=None, field=None, reason_code=None, include_no_card=False, db=None):
+        return [] if field and field != row["field"] else [row]
+
+    monkeypatch.setattr(library, "list_gaps", fake_list_gaps)
     r = c.get("/gaps")
     assert r.status_code == 200
     assert "register entries with no card" in r.text
@@ -283,7 +292,11 @@ def test_gaps_page_shows_register_entries_without_a_card(c):
     assert "gaps — 0 on cards" in only.text
 
 
-def test_register_marks_and_filters_entries_without_a_card(c):
+def test_register_marks_and_filters_entries_without_a_card(c, monkeypatch):
+    entry = {"code": "PWR", "area": "Grid", "name": "Synthetic uncovered",
+             "maturity": "commercial", "examples": "nobody"}
+    entries = [dict(entry, card=None), dict(entry, name="Synthetic covered", card="idc-grid-interaction")]
+    monkeypatch.setattr(server, "list_technology_register", lambda *a, **k: list(entries))
     r = c.get("/register", params={"card": "no"})
     assert r.status_code == 200
     assert 'name="card"' in r.text

@@ -6,6 +6,49 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.07.8] — 2026-12-07 — IDC register close-out and gap triage
+
+### Added
+
+- **Seven IDC technology cards**, closing the register hole: fuel-cell power for data centres, district
+  heating tie-ins from data centres, battery storage for data centre load smoothing, modular and
+  prefabricated data halls, data centre commissioning and integrated systems testing, DCIM and digital
+  twins for data centres, and liquid-cooling leak detection and monitoring. Each is sourced, and each
+  records what it could not verify as gaps. Cards: 402 → 409; `catalog/index/gaps.md` now reports
+  **0 register technologies with no card**.
+- **Fluenta vendor record** (Norway, ultrasonic flare gas metering) and the **Tietgenbyen Energy Centre
+  (Meta Odense surplus heat)** project record that the district heating card's reference plant links to.
+
+### Changed
+
+- **`blocked_by` on 263 gap rows across 250 cards** for the classes that cannot be closed from open
+  sources: 246 accepted TRL rows (no public TRL table), 11 paid-only, 5 owner benchmarks and 2
+  date-triggered. `catalog/index/gaps.md` prints a Blockers summary and the MCP/web surfaces show it
+  per gap.
+- **`hse-flare-management-recovery`** — the supplier "Flare Ventures" was replaced with **Fluenta**:
+  no company called Flare Ventures was found, and the fluenta.com page read supports ultrasonic
+  flare metering (FGM 160).
+- **`dig-osdu`** — the licence gap was closed; the Apache-2.0 licence of the OSDU Data Platform is
+  recorded in the card notes.
+- **Reference plants** — 11 plants added across 5 cards (ups-subsea-production-systems,
+  civ-floating-structures-fpso, civ-offshore-platform-structures, rot-fired-heaters-low-nox-burners,
+  hse-nox-control) by linking existing project records.
+- **`docs/ROADMAP.md`** — 2.1a vendor tail corrected, 2.2b progress recorded, 2.2d marked closed and
+  2.2e re-measured.
+
+### Verified
+
+- Build: 2,375 records valid, 409 technology cards, 1,342 vendor records, 536 equipment records,
+  1,095 projects, 458 products, 345 drawings and 252 materials.
+- Gap queue: **696 missing inputs on 339 cards; 0 register technologies with no card**.
+- Tests: **3,824 passed, 16 skipped**. The two /register and /gaps page tests now inject synthetic
+  entries instead of depending on a register entry that has no card, since none remains.
+
+### Not published
+
+- The Postgres reload was not run in this session; the card, vendor and blocked_by changes are in the
+  repository only until the next data publish.
+
 ## [2026.12.07.7] — 2026-12-07 — Gap-queue triage
 
 ### Changed

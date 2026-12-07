@@ -1,0 +1,151 @@
+{
+  "id": "idc-battery-load-smoothing",
+  "name": "Battery storage for data centre load smoothing",
+  "aliases": [
+    "data centre BESS",
+    "load smoothing batteries",
+    "behind-the-meter battery storage for data centres",
+    "peak shaving for data centres"
+  ],
+  "sector": "IDC",
+  "category": "Grid interaction",
+  "applications": [
+    "smoothing AI training load swings",
+    "peak shaving and demand-charge reduction",
+    "fast frequency response",
+    "integrating on-site renewable generation",
+    "backup energy"
+  ],
+  "maturity": "commercial",
+  "principle": "A battery energy storage system absorbs power when the facility's load falls and injects it when the load spikes, so the utility sees a flatter profile than the IT equipment actually draws. AI workloads create rapid, hard-to-forecast swings, so storage is layered: chip-level buffers on a sub-millisecond timescale, rack or server battery backup units over milliseconds to seconds, facility UPS or grid-interactive UPS over seconds to minutes, and grid-scale BESS over minutes to hours. The same inverters can provide fast frequency response, which is why the UPS fleet - idle for more than 99 percent of its lifetime - is increasingly used as a grid asset rather than a passive backup.",
+  "process_steps": [
+    {
+      "id": "SENSE",
+      "name": "Metering and the energy management system measure load and grid frequency",
+      "equipment": [
+        "revenue and power meters",
+        "EMS controller"
+      ],
+      "to": [
+        "DECIDE"
+      ]
+    },
+    {
+      "id": "DECIDE",
+      "name": "Dispatch decides charge, discharge or frequency response",
+      "equipment": [
+        "dispatch algorithm",
+        "market or utility signal"
+      ],
+      "to": [
+        "CONVERT"
+      ]
+    },
+    {
+      "id": "CONVERT",
+      "name": "Power conversion moves energy between battery and bus",
+      "equipment": [
+        "battery modules",
+        "power conversion system (PCS)",
+        "BMS"
+      ],
+      "to": [
+        "BUS"
+      ]
+    },
+    {
+      "id": "BUS",
+      "name": "The site bus sees a smoothed net profile",
+      "equipment": [
+        "switchgear",
+        "protection"
+      ],
+      "to": []
+    }
+  ],
+  "key_equipment": [
+    "lithium-ion battery modules (LFP)",
+    "power conversion system",
+    "battery management system",
+    "energy management and dispatch controller",
+    "protection and metering"
+  ],
+  "suppliers": [
+    {
+      "name": "CATL",
+      "product": "LFP battery cells and containers"
+    },
+    {
+      "name": "Sungrow",
+      "product": "battery storage and power conversion"
+    },
+    {
+      "name": "Fluence",
+      "product": "grid-scale battery storage"
+    },
+    {
+      "name": "Tesla Energy",
+      "product": "Megapack battery storage"
+    }
+  ],
+  "performance": [
+    {
+      "metric": "fast frequency response time, grid-interactive UPS",
+      "unit": "s",
+      "low": 0.5,
+      "high": 10,
+      "basis": "Review of energy storage in AI data centres: GiUPS can provide fast frequency response within 0.5 to 10 seconds after a grid event.",
+      "source": {
+        "url": "https://arxiv.org/html/2603.00415",
+        "note": "Mohammadi et al., Grid Integration of AI Data Centers: A Critical Review of Energy Storage Solutions, arXiv 2603.00415, read 2026-12-07"
+      },
+      "year": 2026
+    }
+  ],
+  "advantages": [
+    "Flattens the utility-facing profile without changing the IT load",
+    "Cuts demand charges and can defer utility upgrades",
+    "The same hardware can earn frequency-response revenue",
+    "Supports on-site renewables and improves grid stability"
+  ],
+  "limitations": [
+    "Battery degradation from cycling trades against the backup mission",
+    "Fire code, insurance and permitting add cost and time",
+    "Optimal sizing across chip, rack, UPS and grid layers is still an open research question"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2603.00415",
+      "note": "Mohammadi et al., Grid Integration of AI Data Centers: A Critical Review of Energy Storage Solutions, arXiv 2603.00415 (hierarchical ESS taxonomy, GiUPS 0.5-10 s FFR, UPS batteries idle >99% of lifetime, 1,500 MW load drop after a Virginia transmission fault), read 2026-12-07"
+    }
+  ],
+  "last_reviewed": "2026-12-07",
+  "gaps": [
+    {
+      "field": "costs",
+      "item": "installed cost per kWh and per kW of data-centre BESS, with dollar year and basis",
+      "reason_code": "not_in_sources_read",
+      "reason": "The review discusses cost and sizing as an open topic but states no installed-cost figure; the LBNL battery cost in the library is for a utility-scale PV+battery hybrid, not a data-centre BESS.",
+      "where": [
+        {
+          "hint": "LBNL Utility-Scale Solar (battery cost) and data-centre BESS vendor quotes",
+          "access": "open"
+        }
+      ],
+      "action": "Record a data-centre BESS cost with scope and dollar year when a source states it."
+    },
+    {
+      "field": "trl",
+      "item": "TRL with a cited source",
+      "reason_code": "not_in_sources_read",
+      "reason": "No agency TRL row for data-centre BESS was read; the arXiv review does not assign a TRL.",
+      "where": [
+        {
+          "hint": "IEA ETP Clean Energy Technology Guide: battery storage row",
+          "access": "open"
+        }
+      ],
+      "action": "Add the TRL from an agency table, or leave maturity resting on the evidence on the card."
+    }
+  ]
+}

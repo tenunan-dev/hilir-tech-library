@@ -1,0 +1,161 @@
+{
+  "id": "idc-liquid-cooling-leak-detection",
+  "name": "Liquid-cooling leak detection and monitoring",
+  "aliases": [
+    "liquid cooling leak detection",
+    "rope leak sensor",
+    "data centre water leak detection"
+  ],
+  "sector": "IDC",
+  "category": "Cooling",
+  "applications": [
+    "direct-to-chip cooling loops",
+    "immersion cooling",
+    "CDU and manifold monitoring",
+    "facility water systems"
+  ],
+  "maturity": "demonstration",
+  "principle": "Liquid-cooled servers put coolant under pressure inside the rack, so a leak can reach electronics. Detection is layered: rope or cable sensors run along the floor and around manifolds and detect conductive liquid anywhere along their length; point sensors sit at specific joints; flow and pressure monitoring watches the loop as a whole; and the CDU or building system can isolate the loop or shut off the pump. RLE's SeaHawk rope can detect propylene glycol-water blends up to 35% propylene glycol, which matters because those blends are the most common cooling liquids. Rope sensors are cheap and broad but can be bulky, give false positives, and do not say where the leak is; the Open Compute Project published a Rope Leak Sensor Base Specification 1.0.0, effective 2 February 2026, to standardise them.",
+  "process_steps": [
+    {
+      "id": "SENSE",
+      "name": "Rope, point and flow sensors detect liquid or loss of loop integrity",
+      "equipment": [
+        "rope leak cable",
+        "point sensors",
+        "flow and pressure transmitters"
+      ],
+      "to": [
+        "LOCATE"
+      ]
+    },
+    {
+      "id": "LOCATE",
+      "name": "Zone or distance measurement narrows the leak location",
+      "equipment": [
+        "zone controllers",
+        "distance measurement"
+      ],
+      "to": [
+        "ISOLATE"
+      ]
+    },
+    {
+      "id": "ISOLATE",
+      "name": "Valves and pumps isolate the affected loop",
+      "equipment": [
+        "loop isolation valves",
+        "pump controls"
+      ],
+      "to": [
+        "ALARM"
+      ]
+    },
+    {
+      "id": "ALARM",
+      "name": "Alarm, log and operator response",
+      "equipment": [
+        "BMS or DCIM",
+        "notification"
+      ],
+      "to": []
+    }
+  ],
+  "key_equipment": [
+    "rope leak detection cable and controllers",
+    "point leak sensors",
+    "flow and pressure monitoring",
+    "isolation valves and CDU controls",
+    "BMS/DCIM integration"
+  ],
+  "suppliers": [
+    {
+      "name": "Vertiv",
+      "product": "leak detection integrated in CoolChip CDUs"
+    },
+    {
+      "name": "RLE Technologies",
+      "product": "SeaHawk rope leak detection and monitoring"
+    },
+    {
+      "name": "Aquilar",
+      "product": "leak detection systems and water sensors"
+    }
+  ],
+  "performance": [
+    {
+      "metric": "propylene glycol concentration detectable by RLE SeaHawk rope cable",
+      "unit": "% propylene glycol in water",
+      "low": 35,
+      "high": 35,
+      "basis": "RLE states its cable detects propylene glycol-water blends containing up to 35% propylene glycol; higher concentrations were not claimed.",
+      "source": {
+        "url": "https://rletech.com/",
+        "note": "RLE Technologies product information, read via search summary 2026-12-07"
+      },
+      "year": 2026
+    }
+  ],
+  "advantages": [
+    "Rope cable covers a large area at low cost",
+    "Loop-level flow and pressure monitoring catches leaks the rope cannot see",
+    "CDU-integrated detection can isolate the loop automatically"
+  ],
+  "limitations": [
+    "Rope sensors can false-alarm and do not identify the leak point",
+    "Detection depends on the liquid being conductive enough",
+    "Sensor standards only emerged in 2026 (OCP specification)",
+    "Alarm-only systems still rely on operator response"
+  ],
+  "sources": [
+    {
+      "url": "https://rletech.com/",
+      "note": "RLE Technologies (SeaHawk detects propylene glycol blends up to 35%), read via search summary 2026-12-07"
+    },
+    {
+      "url": "https://www.opencompute.org/documents/rope-leak-sensor-base-specification-r1-0-0-final-pdf/",
+      "note": "Open Compute Project, Rope Leak Sensor Base Specification, Revision 1.0.0, effective 2 February 2026; the PDF itself could not be fetched, read via search summary 2026-12-07"
+    },
+    {
+      "url": "https://www.watts.com/datacenters/looplock",
+      "note": "Watts LoopLock flow-based leak detection and automatic shut-off, read via search summary 2026-12-07"
+    }
+  ],
+  "last_reviewed": "2026-12-07",
+  "gaps": [
+    {
+      "field": "performance",
+      "item": "false-positive rate, response time and minimum detectable volume",
+      "reason_code": "not_in_sources_read",
+      "reason": "Vendor and patent text describes the mechanisms but no measured false-alarm or response figures were read.",
+      "where": [
+        {
+          "hint": "OCP Rope Leak Sensor specification; vendor datasheets; third-party test reports",
+          "access": "open"
+        }
+      ],
+      "action": "Record measured detection latency and false-alarm rate with test conditions."
+    },
+    {
+      "field": "costs",
+      "item": "cost per metre of rope and per monitored loop, with dollar year",
+      "reason_code": "not_in_sources_read",
+      "reason": "No price was read; the patent literature calls rope sensors costly relative to point sensors but gives no figure.",
+      "where": [
+        {
+          "hint": "Leak-detection vendor price lists and integrator quotes",
+          "access": "open"
+        }
+      ],
+      "action": "Add a per-metre and per-controller cost with basis."
+    }
+  ],
+  "trl": {
+    "low": 7,
+    "high": 8,
+    "source": {
+      "url": "https://rletech.com/",
+      "note": "Product families exist and ship (RLE SeaHawk), and the OCP specification is now published; the library's judgement is TRL 7-8 for data-centre liquid-cooling use"
+    }
+  }
+}

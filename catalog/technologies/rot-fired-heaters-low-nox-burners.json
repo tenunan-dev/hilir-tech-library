@@ -136,19 +136,6 @@
       "action": "Look for an open techno-economic study; record each figure with metric, range, unit, dollar year, basis and source."
     },
     {
-      "field": "reference_plants",
-      "item": "named plants or projects with capacity and year",
-      "reason_code": "not_in_sources_read",
-      "reason": "The sources read name no specific plant. Web-checked 2026-10-28; ubiquitous equipment.",
-      "where": [
-        {
-          "hint": "Licensor and operator press releases for the suppliers listed",
-          "access": "open"
-        }
-      ],
-      "action": "Add one or two plants with country, capacity and start-up year."
-    },
-    {
       "field": "trl",
       "item": "TRL with a cited source",
       "reason_code": "not_in_sources_read",
@@ -164,5 +151,17 @@
       "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
-  "notes": "Process provenance: API RP 535 gives the burner types and the selection and evaluation basis - including low-NOx burners - where the burner interacts with fired-heater design."
+  "notes": "Process provenance: API RP 535 gives the burner types and the selection and evaluation basis - including low-NOx burners - where the burner interacts with fired-heater design.",
+  "reference_plants": [
+    {
+      "name": "GS Caltex Yeosu SOLEX burner retrofit",
+      "country": "South Korea",
+      "status": "operating",
+      "project_id": "gs-caltex-yeosu-solex-burners",
+      "source": {
+        "url": "https://johnzink.com/products/powerburners/ecojet-edge-plus",
+        "note": "project record gs-caltex-yeosu-solex-burners in catalog/projects/"
+      }
+    }
+  ]
 }

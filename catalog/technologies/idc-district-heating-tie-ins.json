@@ -1,0 +1,192 @@
+{
+  "id": "idc-district-heating-tie-ins",
+  "name": "District heating tie-ins from data centres",
+  "aliases": [
+    "data centre waste heat to district heating",
+    "surplus heat recovery",
+    "data centre heat reuse"
+  ],
+  "sector": "IDC",
+  "category": "Heat reuse",
+  "applications": [
+    "city district heating",
+    "campus heat networks",
+    "greenhouse and industrial heat"
+  ],
+  "maturity": "commercial",
+  "principle": "Data centres reject large amounts of low-grade heat. Heat exchangers in the cooling loop transfer it to a water circuit, large heat pumps raise the temperature to the 70-75 C a district heating network needs, and distribution pumps feed it into the city system. The Tietgenbyen Energy Centre in Odense, designed by Ramboll as owner's engineer for Fjernvarme Fyn, has operated since late 2019 recovering surplus heat from Meta's Tietgenbyen data centre: about 45 MW of total heat production, with electrically driven ammonia heat pumps lifting the temperature to 70-75 C. The business case depends on the data centre sitting close to a district heating network.",
+  "process_steps": [
+    {
+      "id": "COLLECT",
+      "name": "Heat exchangers take heat from the data centre cooling loop",
+      "equipment": [
+        "heat exchangers",
+        "secondary water circuit"
+      ],
+      "to": [
+        "UPGRADE"
+      ]
+    },
+    {
+      "id": "UPGRADE",
+      "name": "Heat pumps raise the temperature to network supply level",
+      "equipment": [
+        "ammonia heat pumps",
+        "buffer storage"
+      ],
+      "to": [
+        "DISTRIBUTE"
+      ]
+    },
+    {
+      "id": "DISTRIBUTE",
+      "name": "Distribution pumps feed the district heating network",
+      "equipment": [
+        "distribution pumps",
+        "network heat exchangers"
+      ],
+      "to": []
+    }
+  ],
+  "key_equipment": [
+    "data centre heat exchangers",
+    "large industrial heat pumps",
+    "thermal buffer storage",
+    "district heating distribution pumps"
+  ],
+  "suppliers": [
+    {
+      "name": "Meta",
+      "product": "hyperscale data centre supplying surplus heat (Odense)"
+    },
+    {
+      "name": "Fjernvarme Fyn",
+      "product": "district heating utility offtaking the heat (Odense)"
+    },
+    {
+      "name": "Ramboll",
+      "product": "owner's engineer for the heat pump installation and energy centre"
+    },
+    {
+      "name": "Alfa Laval",
+      "product": "heat exchangers for the data centre heat recovery loop"
+    },
+    {
+      "name": "Fortum",
+      "product": "Nordic district heating operator"
+    },
+    {
+      "name": "Vattenfall",
+      "product": "Nordic district heating operator"
+    }
+  ],
+  "performance": [
+    {
+      "metric": "total heat production, Tietgenbyen Energy Centre",
+      "unit": "MW",
+      "low": 45,
+      "high": 45,
+      "basis": "Approximate total heat delivered into Odense's district heating network from Meta's data centre surplus heat.",
+      "source": {
+        "url": "https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating",
+        "note": "Ramboll project page, read 2026-12-07"
+      },
+      "year": 2019
+    },
+    {
+      "metric": "district heating supply temperature after heat pumps",
+      "unit": "C",
+      "low": 70,
+      "high": 75,
+      "basis": "Ammonia heat pumps raise the recovered heat to the temperature suitable for Odense's district heating network.",
+      "source": {
+        "url": "https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating",
+        "note": "Ramboll project page, read 2026-12-07"
+      },
+      "year": 2019
+    },
+    {
+      "metric": "annual energy recovered from the data centre",
+      "unit": "MWh/yr",
+      "low": 215000,
+      "high": 215000,
+      "basis": "Ramboll states the plant recovers 215,000 MWh of energy from Meta's Tietgenbyen data centre; Meta has separately said about 165,000 MWh of heating and Fjernvarme Fyn has confirmed the output is equivalent to warming about 11,000 households in 2025.",
+      "source": {
+        "url": "https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating",
+        "note": "Ramboll project page, read 2026-12-07; conflicting figures from the search summary of TechRadar, 2025"
+      },
+      "year": 2019
+    }
+  ],
+  "advantages": [
+    "Uses heat that would otherwise be rejected to the atmosphere",
+    "Displaces fossil generation in the district heating network",
+    "Improves the social licence and business case of large data centres near cities"
+  ],
+  "limitations": [
+    "Requires a district heating network close to the data centre",
+    "Heat pump electricity consumption and capital cost gate the business case",
+    "Household-equivalent figures vary widely between sources, so they are poor sizing numbers"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating",
+      "note": "Ramboll project page for Meta surplus heat to district heating in Odense (45 MW, 70-75 C, 215,000 MWh, 12,000 homes in 2023), read 2026-12-07"
+    },
+    {
+      "url": "https://www.techradar.com/pro/finally-some-good-usage-this-danish-data-center-is-providing-heat-to-power-thousands-of-household-radiators",
+      "note": "TechRadar summary of the Odense scheme (Fjernvarme Fyn about 11,000 households, Alfa Laval 7,000 homes and 100,000 MWh, Meta about 165,000 MWh), read via search summary 2026-12-07"
+    }
+  ],
+  "reference_plants": [
+    {
+      "name": "Tietgenbyen Energy Centre (Meta Odense data centre and Fjernvarme Fyn)",
+      "country": "Denmark",
+      "capacity": "about 45 MW heat",
+      "status": "operational since 2019",
+      "year": 2019,
+      "project_id": "tietgenbyen-energy-centre-odense",
+      "source": {
+        "url": "https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating",
+        "note": "Ramboll project page, read 2026-12-07"
+      }
+    }
+  ],
+  "last_reviewed": "2026-12-07",
+  "gaps": [
+    {
+      "field": "performance",
+      "item": "recovered energy and households served, as one consistent figure",
+      "reason_code": "conflicting_sources",
+      "reason": "Sources disagree: Ramboll 215,000 MWh and 12,000 homes (2023), Meta about 165,000 MWh, Alfa Laval 100,000 MWh and 7,000 homes, Fjernvarme Fyn about 11,000 households (2025).",
+      "where": [
+        {
+          "hint": "Fjernvarme Fyn annual report and metered heat data",
+          "access": "open"
+        }
+      ],
+      "action": "Record the metered annual figure from the utility rather than a project-page estimate."
+    },
+    {
+      "field": "costs",
+      "item": "capital cost of the heat pump plant and energy centre, with dollar year",
+      "reason_code": "not_in_sources_read",
+      "reason": "The project page describes the design but no cost was read.",
+      "where": [
+        {
+          "hint": "Fjernvarme Fyn annual reports; Danish Energy Agency case studies",
+          "access": "open"
+        }
+      ],
+      "action": "Add the investment cost and the heat pump COP with a source."
+    }
+  ],
+  "trl": {
+    "low": 9,
+    "high": 9,
+    "source": {
+      "url": "https://www.ramboll.com/en-gb/technology/projects/energy/meta-surplus-heat-to-district-heating",
+      "note": "Operating commercially since 2019 at city scale (TRL 9)"
+    }
+  }
+}

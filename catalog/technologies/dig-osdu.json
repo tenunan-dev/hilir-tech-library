@@ -82,19 +82,6 @@
   "last_reviewed": "2026-11-17",
   "gaps": [
     {
-      "field": "other",
-      "item": "licence of the OSDU platform code",
-      "reason_code": "not_in_sources_read",
-      "reason": "Not stated on the page. RESOLVED 2026-10-28: the OSDU Data Platform source code is released under the Apache License 2.0 (all OSDU community repositories on community.opengroup.org carry Apache-2.0; the OSDU Data Platform Standard Version 1.0 was released 10 Jun 2026).",
-      "where": [
-        {
-          "hint": "OSDU GitLab repository licence file",
-          "access": "open"
-        }
-      ],
-      "action": "Closed for the platform code; The Open Group trademark/branding terms still apply to the OSDU name."
-    },
-    {
       "field": "costs",
       "item": "capital cost and operating or unit cost, with dollar year and basis",
       "reason_code": "not_in_sources_read",
@@ -146,5 +133,5 @@
       "blocked_by": "No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL"
     }
   ],
-  "notes": "Process provenance: Describes the vendor-neutral OSDU Standard, the open-source data platform and its test suite for subsurface and wells data."
+  "notes": "Process provenance: Describes the vendor-neutral OSDU Standard, the open-source data platform and its test suite for subsurface and wells data. The OSDU Data Platform source code is released under the Apache License 2.0 (verified 2026-10-28); The Open Group trademark and branding terms still apply to the OSDU name."
 }

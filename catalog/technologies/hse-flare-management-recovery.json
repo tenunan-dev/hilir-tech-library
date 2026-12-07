@@ -68,8 +68,8 @@
       "product": "flare systems"
     },
     {
-      "name": "Flare Ventures",
-      "product": "flare metering"
+      "name": "Fluenta",
+      "product": "ultrasonic flare gas metering (FGM 160)"
     }
   ],
   "sources": [
@@ -85,6 +85,10 @@
     {
       "url": "https://www.zeeco.com/",
       "note": "Zeeco flare systems, read 2026-11-08"
+    },
+    {
+      "url": "https://www.fluenta.com/",
+      "note": "Fluenta ultrasonic flare gas measurement (FGM 160), read 2026-12-07"
     }
   ],
   "last_reviewed": "2026-11-16",

@@ -64,9 +64,13 @@ flowchart LR
 **Performance:**
 - MODEC FPSO project experience: 59 units in 20 countries; MODEC FPSO Projects experience page states 59 units in 20 countries (delivered/operated fleet). [source](https://www.modec.com/)
 
+**Reference plants:**
+- Singapore/Malaysia tank construction service footprint, Singapore: ; operating. [source](https://www.l-vision.com/services/cid/6449/sid/55671/api-650-tank-construction-erection-in-singapore-malaysia-equipment-design-and-fabrication)
+- Lumut Maritime Terminal 2 (LMT2), Batu Undan, Perak, Malaysia, Malaysia: ; operating. [source](https://shibata-fender.team/en/news/news-detail/optimizing-the-fender-design-for-lmt2-at-port-of-lumut-malaysia.html)
+- Kebabangan Northern Hub (Sabah, Malaysia), Malaysia: ; operating. [source](https://vantrisenergy.com/services/engineering-construction/track-record)
+
 **Missing inputs:**
 - conversion and new-build capex for an FPSO hull and topside structure, with dollar year and basis (costs): No source read so far gives a cost figure for this construction technology; the card was authored from standards-body and vendor material that describes method, not price. Where: Published FPSO contract award values from operators and shipyards; SBM Offshore and MODEC annual reports. Next: Add a figure with metric, range, unit, dollar year, basis and source.
-- named reference projects with structure type, scale and country (reference_plants): The card cites no named project, so the technology rests on method description alone. Its reference-plant register was empty at the 2026-11-14 audit. Where: Named projects with structure type, capacity and country (the projects layer carries 239 records); Operator and contractor press releases for awarded structures. Next: Add two or three named projects with country, scale, status and source.
 - TRL with a cited source (trl): No agency TRL exists for civil and structural works. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://www.sbmoffshore.com/), [2](https://www.offshore-mag.com/). Last reviewed 2026-11-16.
@@ -105,9 +109,13 @@ flowchart LR
 - FPSO marine installation contract value (14 suction anchors, mooring pre-install, tow-out and hook-up): 3e+08 NOK (source quotes USD 55.1724 million); DOF Subsea Norway contract from Eni Norge, July 2011-December 2013: fabrication and installation of 14 suction anchors, pre-installation of bottom chain, polyester line and buoyancy elements, temporary mooring outside Hammerfest, final tow-out and field hook-up.  Dollar year not stated.. [source](https://www.offshore-energy.biz/2011/07/11/norway-dof-subsea-gets-contract-for-goliat-fpso-marine-installation-activities)
 - Suction bucket, reference design (92 t, 40 mm wall), fabrication cost: 238000 EUR; Reference suction bucket with wall thickness 40 mm and weight 92 t; cost benchmark for comparison in EUDP project on industrial-scale suction buckets.  Dollar year not stated.. [source](https://eudp.dk/files/slutrapporter/64015-0625_slutrapport_rev2018-08-28.pdf)
 
+**Reference plants:**
+- Thunder Horse PDQ dry transport (not floating installation), United States: ; operating. [source](https://en.wikipedia.org/wiki/Heavy-lift_ship)
+- Thunder Horse PDQ transport, United States: ; operating. [source](https://en.wikipedia.org/wiki/Heavy-lift_ship)
+- Johan Sverdrup riser platform, Norway: ; operating. [source](https://news.cision.com/aker-solutions-asa/r/aker-solutions-delivers-large-johan-sverdrup-module,c3380312)
+
 **Missing inputs:**
 - jacket and topside fabrication cost per tonne, with dollar year and basis (costs): No source read so far gives a cost figure for this construction technology; the card was authored from standards-body and vendor material that describes method, not price. Where: Published EPC contract award values for fixed platforms; Fabrication yard public order books. Next: Add a figure with metric, range, unit, dollar year, basis and source.
-- named reference projects with structure type, scale and country (reference_plants): The card cites no named project, so the technology rests on method description alone. Its reference-plant register was empty at the 2026-11-14 audit. Where: Named projects with structure type, capacity and country (the projects layer carries 239 records); Operator and contractor press releases for awarded structures. Next: Add two or three named projects with country, scale, status and source.
 - TRL with a cited source (trl): No agency TRL exists for civil and structural works. Checked 2026-11-16. Where: IEA ETP Clean Energy Technology Guide (already searched, 634 rows) (open); Sector regulator or industry body publishing a TRL for this class (open). Next: Add the TRL only when an agency publishes one for this technology; do not infer it from 'commercial' maturity. Blocked by: No public TRL table exists for this technology (IEA ETP guide and agency tables checked); do not infer a TRL.
 
 Sources: [1](https://en.wikipedia.org/wiki/Oil_platform), [2](https://www.offshore-mag.com/). Last reviewed 2026-11-24.

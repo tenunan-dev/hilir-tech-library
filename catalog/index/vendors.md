@@ -1,6 +1,6 @@
 # Vendors, suppliers and packagers
 
-1341 vendor records covering 327 technologies. One record per vendor in
+1342 vendor records covering 328 technologies. One record per vendor in
 `catalog/vendors/` (schema `schema/vendor.schema.json`); every record cites the pages it was written from.
 The directory grows sector by sector: batch 1 covers modular power plants and the power sector (PWR).
 
@@ -388,6 +388,7 @@ The directory grows sector by sector: batch 1 covers modular power plants and th
 | --- | --- | --- | --- |
 | [ALZETA](https://alzeta.com/ultra-low-nox-burners) | United States | oem | NOx control (SCR, SNCR, low-NOx burners) |
 | [Engelhard Corporation](https://www.basf.com) | USA | oem | NOx control (SCR, SNCR, low-NOx burners) |
+| [Fluenta](https://www.fluenta.com/) | Norway | oem, supplier | Flare management and gas recovery |
 | [IHI Corporation](https://www.ihi.co.jp) | Japan | oem | NOx control (SCR, SNCR, low-NOx burners) |
 | [J-W Instruments](https://www.jwinstruments.com) | USA | oem | Gas and flame detection |
 
@@ -1532,7 +1533,7 @@ Compound entries are split on '/' and matched part by part; descriptive phrases 
 company names are listed as card notes below. Adding a record for a queue entry is the next
 batch of this directory.
 
-- **HSE** (1): Flare Ventures
+- **IDC** (12): Aquilar; Cushman & Wakefield; EYP Mission Critical Facilities (Leidos); Fjernvarme Fyn; Fortum; Hioki; Huawei; Ramboll; Rigado; RLE Technologies; Sunbird Software; Vattenfall
 - **REF** (1): Foster Wheeler (Amec)
 - **WWT** (1): Monroe Environmental
 
@@ -1546,4 +1547,4 @@ These cards describe their suppliers generically; the strings are not company na
 - **REF** (1): EPC contractors (process designed by refiner or contractor)
 - **UPS** (7): Cementing service contractors (none named in the sources read); Major drilling contractors; Operators; Operators and service companies; Research groups; Research groups and small service companies; Various vendors
 
-370 of 402 cards list at least one directory vendor.
+377 of 409 cards list at least one directory vendor.

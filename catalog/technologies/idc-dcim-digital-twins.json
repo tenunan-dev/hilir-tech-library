@@ -1,0 +1,170 @@
+{
+  "id": "idc-dcim-digital-twins",
+  "name": "DCIM and digital twins for data centres",
+  "aliases": [
+    "data centre infrastructure management",
+    "DCIM software",
+    "data centre digital twin",
+    "capacity planning software"
+  ],
+  "sector": "IDC",
+  "category": "Digital",
+  "applications": [
+    "asset and capacity management",
+    "power and cooling monitoring",
+    "what-if planning",
+    "energy efficiency and ESG reporting"
+  ],
+  "maturity": "commercial",
+  "principle": "DCIM software collects data from IT and facilities equipment, consolidates it, and reports in real time so that capacity, power, cooling, space and assets can be managed and planned. A digital twin extends that from a database to a modelled representation of the hall: Schneider Electric's EcoStruxure IT Advisor uses digital-twin modelling for asset management and capacity planning, Sunbird provides a 3D twin of infrastructure assets and their physical connections, and FNT Command is positioned as an infrastructure digital twin. The market was about USD 3.02 billion in 2025 and is projected to reach USD 5.01 billion by 2029 (MarketsandMarkets, as cited by TechTarget).",
+  "process_steps": [
+    {
+      "id": "SENSE",
+      "name": "Meters, PDUs, sensors and BMS feed live data",
+      "equipment": [
+        "intelligent rack PDUs",
+        "environmental sensors",
+        "building management system"
+      ],
+      "to": [
+        "MODEL"
+      ]
+    },
+    {
+      "id": "MODEL",
+      "name": "Assets and connections are modelled in the digital twin",
+      "equipment": [
+        "DCIM database",
+        "3D or single-line model"
+      ],
+      "to": [
+        "ANALYSE"
+      ]
+    },
+    {
+      "id": "ANALYSE",
+      "name": "Capacity, power, cooling and efficiency are analysed",
+      "equipment": [
+        "capacity planning",
+        "PUE and energy analytics",
+        "predictive alerts"
+      ],
+      "to": [
+        "ACT"
+      ]
+    },
+    {
+      "id": "ACT",
+      "name": "Operators place assets, rebalance load or change cooling",
+      "equipment": [
+        "workflow and change management"
+      ],
+      "to": []
+    }
+  ],
+  "key_equipment": [
+    "intelligent rack PDUs and meters",
+    "environmental sensors",
+    "DCIM software and digital-twin models",
+    "integration connectors to ITSM, BMS and virtualisation"
+  ],
+  "suppliers": [
+    {
+      "name": "Schneider Electric",
+      "product": "EcoStruxure IT Expert and IT Advisor with digital-twin modelling"
+    },
+    {
+      "name": "Sunbird Software",
+      "product": "DCIM with a 3D digital twin and power-capacity analytics"
+    },
+    {
+      "name": "Vertiv",
+      "product": "former DCIM platform (discontinued); migration tooling for Trellis users"
+    },
+    {
+      "name": "Rigado",
+      "product": "edge sensors and IoT gateways for data centre monitoring"
+    }
+  ],
+  "performance": [
+    {
+      "metric": "cooling energy reduction reported by EkkoSense across installations",
+      "unit": "%",
+      "low": 30,
+      "high": 30,
+      "basis": "Vendor claim: average cooling energy reduction measured at multiple installations, with up to 60% of stranded cooling capacity released.",
+      "source": {
+        "url": "https://www.techtarget.com/it-infrastructure/feature/Top-data-center-infrastructure-management-software-in-2026",
+        "note": "TechTarget, Top data center infrastructure management software in 2026, published 27 January 2026, read 2026-12-07"
+      },
+      "year": 2026
+    },
+    {
+      "metric": "stranded power capacity reclaimed, reported by Sunbird customers",
+      "unit": "%",
+      "low": 40,
+      "high": 40,
+      "basis": "Vendor claim: Sunbird states customers report reclaiming up to 40% of stranded power capacity using its power-budget algorithm.",
+      "source": {
+        "url": "https://www.techtarget.com/it-infrastructure/feature/Top-data-center-infrastructure-management-software-in-2026",
+        "note": "TechTarget, Top data center infrastructure management software in 2026, published 27 January 2026, read 2026-12-07"
+      },
+      "year": 2026
+    }
+  ],
+  "advantages": [
+    "Turns scattered asset and power data into capacity decisions",
+    "Digital-twin what-if planning avoids deploying first and discovering limits later",
+    "Supports ESG and EU energy-efficiency reporting",
+    "Integrates with ITSM and building systems"
+  ],
+  "limitations": [
+    "Data quality is the bottleneck: the model is only as good as manual asset entry and sensor coverage",
+    "Vendor savings claims are self-reported and rarely independently verified",
+    "Consolidation is real - Vertiv exited the DCIM platform market",
+    "Security of cloud-hosted DCIM and connected PDUs is a live risk"
+  ],
+  "sources": [
+    {
+      "url": "https://www.techtarget.com/it-infrastructure/feature/Top-data-center-infrastructure-management-software-in-2026",
+      "note": "TechTarget, Top data center infrastructure management software in 2026 (six products, market size USD 3.02 billion to USD 5.01 billion by 2029, Schneider digital twin, Sunbird 3D twin, Vertiv DCIM discontinued, EkkoSense and Sunbird savings claims), read 2026-12-07"
+    }
+  ],
+  "last_reviewed": "2026-12-07",
+  "gaps": [
+    {
+      "field": "costs",
+      "item": "licence cost per rack or per site, with basis",
+      "reason_code": "not_in_sources_read",
+      "reason": "Vendors quote per-rack or per-user licensing privately; the roundup gives no prices.",
+      "where": [
+        {
+          "hint": "Vendor price lists and reseller quotes; Gartner or Uptime comparisons",
+          "access": "registration"
+        }
+      ],
+      "action": "Add a published licence range with scope when one is available."
+    },
+    {
+      "field": "performance",
+      "item": "independently verified PUE or capacity gain from DCIM deployment",
+      "reason_code": "not_in_sources_read",
+      "reason": "Only vendor-reported savings were read; no independent measurement was found.",
+      "where": [
+        {
+          "hint": "Uptime Institute or ASHRAE case studies with metered before/after data",
+          "access": "open"
+        }
+      ],
+      "action": "Add a measured case with method and site scope."
+    }
+  ],
+  "trl": {
+    "low": 9,
+    "high": 9,
+    "source": {
+      "url": "https://www.techtarget.com/it-infrastructure/feature/Top-data-center-infrastructure-management-software-in-2026",
+      "note": "Commercial software products in wide use (TRL 9)"
+    }
+  }
+}
