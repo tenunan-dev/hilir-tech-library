@@ -26,6 +26,15 @@
         "url": "https://biomassmagazine.com/articles/uk-government-approves-plans-for-drax-beccs-project",
         "note": "Biomass Magazine reproduction of the Drax Group release, 16 January 2024"
       }
+    },
+    {
+      "metric": "CO2 capture capacity, single BECCS unit",
+      "value": 4,
+      "unit": "Mt CO2/yr",
+      "basis": "Drax's March 2024 release on the Viking CCS memorandum says one BECCS unit at Drax could remove four million tonnes of CO2 a year, 80% of the UK Government's 5 Mt engineered removals ambition for 2030; the two-unit retrofit is therefore about 8 Mt/yr.",
+      "source": {
+        "url": "https://www.drax.com/uk/press_release/drax-signs-mou-with-harbour-energy-and-bp-to-explore-options-to-transport-and-store-co2/"
+      }
     }
   ],
   "owners": [
@@ -52,6 +61,13 @@
       "date": "2024-01-16",
       "source": {
         "url": "https://www.gov.uk/government/news/drax-bioenergy-with-carbon-capture-and-storage-project-development-consent-decision-announced"
+      }
+    },
+    {
+      "event": "Non-binding memorandum of understanding with Viking CCS (Harbour Energy and bp) to study a CO2 pipeline connection to the southern North Sea",
+      "date": "2024-03-11",
+      "source": {
+        "url": "https://www.drax.com/uk/press_release/drax-signs-mou-with-harbour-energy-and-bp-to-explore-options-to-transport-and-store-co2/"
       }
     },
     {
@@ -92,6 +108,18 @@
       "note": "Drax page on the low-carbon dispatchable CfD: covers all four biomass units from April 2027 to March 2031; describes the mechanism as maintaining an option for BECCS rather than supporting it. Read 2026-12-07."
     },
     {
+      "url": "https://www.drax.com/uk/press_release/drax-signs-mou-with-harbour-energy-and-bp-to-explore-options-to-transport-and-store-co2/",
+      "note": "Drax release, 11 March 2024: non-binding MoU with Viking CCS (Harbour Energy with non-operated partner bp) to assess options and run an early pipeline study connecting Drax Power Station to the depleted Viking gas fields in the southern North Sea; one BECCS unit could remove 4 Mt CO2/yr. Read 2026-12-07."
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/independent-review-on-greenhouse-gas-removals-government-response/independent-review-on-greenhouse-gas-removals-government-response",
+      "note": "DESNZ, 'Independent review on greenhouse gas removals: government response', 17 July 2026: the GGR Business Model provides a top-up payment to an agreed credit price and covers CCUS transport and storage costs; the government says it is still developing a business model for large-scale Power BECCS. Read 2026-12-07."
+    },
+    {
+      "url": "https://cms.ccsassociation.org/wp-content/uploads/2026/07/CCSA-Position-Paper-Capturing-the-GGR-Opportunity.pdf",
+      "note": "CCSA position paper, July 2026: the GGR business model was published in August 2025; for large-scale BECCS progress has significantly slowed because the bespoke Power BECCS business model has not been updated since December 2023, with volume-risk treatment unresolved. Read 2026-12-07."
+    },
+    {
       "url": "https://biomassmagazine.com/articles/uk-government-approves-plans-for-drax-beccs-project",
       "note": "Biomass Magazine reproduction of Drax Group's 16 January 2024 release: approximately 8 million tonnes of CO2 removals per year when fully operational. Read 2026-12-07."
     },
@@ -107,16 +135,16 @@
       "next_action": "Re-read Drax's annual report and investor materials if the project is revived; until then the record stays at the consent and permit stage."
     },
     {
-      "what": "CO2 transport and storage route",
-      "why": "Drax's BECCS page names National Grid Ventures and Equinor as partners with offshore transport and storage experience, but no dated transport and storage agreement or cluster allocation for this project was found in the sources read.",
-      "next_action": "Read the Humber industrial cluster and National Gas / Equinor transport and storage documents for a contracted route and capacity."
+      "what": "Contracted CO2 transport and storage route",
+      "why": "Drax signed a non-binding memorandum of understanding with Viking CCS (Harbour Energy with bp) on 11 March 2024 to study an early pipeline connection from Drax Power Station to the depleted Viking gas fields in the southern North Sea. No transport and storage agreement, capacity reservation or cluster allocation for the project was found.",
+      "next_action": "Read Viking CCS (Harbour Energy) project documents and Drax's annual report for a signed transport and storage agreement or a confirmed cluster allocation."
     },
     {
       "what": "Support mechanism for carbon removals",
-      "why": "The dispatchable CfD for April 2027 to March 2031 covers the four biomass units and provides no BECCS support; the UK greenhouse gas removals business model that would pay for negative emissions is not settled in the sources read.",
-      "next_action": "Read the latest DESNZ greenhouse gas removals business model and any Drax response for the support terms the project needs."
+      "why": "The UK GGR Business Model was published in August 2025, but the bespoke Power BECCS business model has not been updated since December 2023. The government's 17 July 2026 response to the GGR review says it is still developing a business model for large-scale Power BECCS; the CCSA reported in July 2026 that progress has significantly slowed and that volume-risk treatment is unresolved.",
+      "next_action": "Read the Power BECCS business model when DESNZ publishes it and update the record with the support terms; until then the project has no settled revenue support."
     }
   ],
-  "notes": "The BECCS retrofit is recorded separately from the operating station (drax-power-station-biomass) because it has its own consent, permit and status. The February 2026 FY25 announcement describes up to about GBP 2 billion of growth investment across the Drax site, FlexGen (including about GBP 0.5 billion of battery storage commitments) and other flexible or renewable generation; Politico reports, citing those financial documents, that the GBP 2 billion initially earmarked for carbon capture will go to battery storage and systems management. Drax's BECCS page still described BECCS as coming online 'as soon as 2027' when Politico reported in April 2026; no construction start was found.",
+  "notes": "The BECCS retrofit is recorded separately from the operating station (drax-power-station-biomass) because it has its own consent, permit and status. The February 2026 FY25 announcement describes up to about GBP 2 billion of growth investment across the Drax site, FlexGen (including about GBP 0.5 billion of battery storage commitments) and other flexible or renewable generation; Politico reports, citing those financial documents, that the GBP 2 billion initially earmarked for carbon capture will go to battery storage and systems management. Drax's BECCS page still described BECCS as coming online 'as soon as 2027' when Politico reported in April 2026; no construction start was found. Drax signed a non-binding memorandum of understanding with Viking CCS (Harbour Energy with bp) on 11 March 2024 to study a pipeline connection from the station to the depleted Viking gas fields in the southern North Sea; no transport and storage contract or cluster allocation was found. The UK GGR Business Model was published in August 2025, but the bespoke Power BECCS business model has not been updated since December 2023; the government's 17 July 2026 response to the GGR review says the Power BECCS model is still being developed, and the CCSA's July 2026 position paper reports that progress has significantly slowed and volume-risk treatment is unresolved.",
   "last_reviewed": "2026-12-07"
 }

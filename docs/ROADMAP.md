@@ -114,6 +114,8 @@ The search guide is [MCP.md](MCP.md) §4. All items below were closed on 2026-12
 | 6.8 | Documentation: MCP project queries + known limits, user-guide starter searches | Done 2026-12-06 | S | done |
 
 The 6.2 project records were enriched on 2026-12-07: LNG Canada now records the Shell DMR process,
-the five partner interests, the Phase 2 EPC award and the announced CAD 33 billion investment; the
-Drax BECCS retrofit is a separate `drax-beccs` record (suspended) rather than a gap on the station
-record. The remaining LNG and BECCS gaps are listed on the records themselves.
+the five partner interests, the Phase 2 EPC award, the announced CAD 33 billion investment and a
+225,000 m3 Phase 2 tank; the final Phase 1 cost is not publicly disclosed and the company gives only
+"early 2030s" for Phase 2 start-up. The Drax BECCS retrofit is a separate `drax-beccs` record
+(suspended) rather than a gap on the station record; its remaining gaps are FID/cost/schedule, the
+contracted CO2 transport and storage route, and the Power BECCS support model.

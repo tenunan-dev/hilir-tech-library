@@ -6,6 +6,41 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.07.3] — 2026-12-07 — LNG Canada and Drax BECCS gap closure
+
+### Changed
+
+- **LNG Canada** — the Phase 2 tank is now recorded as **225,000 m3**, not a range. VINCI's November
+  2026 EPC contract and the October 2014 project description (two 225,000 m3 tanks at full build-out,
+  the second built in the build-out) agree, and the Prime Minister's 29 September 2026 release gives
+  the same figure; the Major Projects Office page's 255,000 m3 is noted as the outlier. Phase 2
+  start-up is recorded as "early 2030s" with no company year, and the IEA tracker's 2031 is labelled
+  an assumption. The final Phase 1 cost is recorded as not publicly disclosed (IEEFA, September
+  2026), with Coastal GasLink delivered at CAD 14.5 billion against an initial CAD 6.2 billion. The
+  three LNG gaps are closed.
+- **Drax BECCS** — added the 11 March 2024 non-binding MoU with Viking CCS (Harbour Energy and bp) to
+  study a pipeline connection to the southern North Sea and the single-unit 4 Mt CO2/yr figure. The
+  transport and storage gap is narrowed to the absence of a signed agreement, and the support gap to
+  the Power BECCS business model (not updated since December 2023; the 17 July 2026 government
+  response says it is still in development; the CCSA's July 2026 paper reports progress has
+  significantly slowed).
+- **Docs** — `docs/MCP.md` coverage rows and the `docs/ROADMAP.md` §6 note.
+
+### Published
+
+- Postgres reload: **2,375 sources, 253 documents, 11,876 chunks, 402 technology cards, 1,341
+  vendors, 536 equipment classes, 1,095 projects, 458 products, 345 drawings, 252 materials and
+  18,680 vectors**. Data-only: no image change.
+
+### Verified
+
+- Build: 2,375 records valid, 1,095 projects. Tests: **3,815 passed, 16 skipped**.
+- Live database: `get_project("lng-canada-kitimat")` returns a single 225,000 m3 Phase 2 tank, no
+  gaps and the final-cost note; `get_project("drax-beccs")` returns both capacity rows, the Viking
+  MoU milestone and the three narrowed gaps; `project_list("LNG Canada")` and `project_list("Drax")`
+  rank the expected records first; all 1,095 projects are embedded.
+- Live gate: site **303**, PRM **200**, `POST /mcp` without a token **401**.
+
 ## [2026.12.07.2] — 2026-12-07 — LNG Canada and Drax BECCS detail
 
 ### Added

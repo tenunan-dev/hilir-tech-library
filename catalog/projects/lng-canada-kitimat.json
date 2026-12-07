@@ -46,12 +46,11 @@
     },
     {
       "metric": "LNG storage tank, Phase 2 (additional)",
-      "low": 225000,
-      "high": 255000,
+      "value": 225000,
       "unit": "m3",
-      "basis": "Sources disagree on the Phase 2 tank. The Prime Minister's 29 September 2026 release and tank contractor VINCI (November 2026) both state 225,000 m3; the Canada Major Projects Office project page states 255,000 m3. Both values are kept rather than choosing one.",
+      "basis": "VINCI's November 2026 contract is to engineer, procure and build a 225,000 m3 tank; the original project description specifies up to two 225,000 m3 LNG tanks at full build-out, with the second built in the build-out, and the Prime Minister's 29 September 2026 release also states 225,000 m3. The Major Projects Office page states 255,000 m3, which the EPC contract and project description do not support.",
       "source": {
-        "url": "https://www.pm.gc.ca/en/news/news-releases/2026/09/29/prime-minister-carney-welcomes-lng-canada-phase-2-second-largest"
+        "url": "https://www.vinci.com/en/newsroom/press-releases/vinci-wins-contract-build-lng-tank-canada"
       }
     }
   ],
@@ -61,7 +60,7 @@
       "value": 40,
       "unit": "CAD billion",
       "year": 2018,
-      "basis": "CBC reported a CAD 40 billion project when the Phase 1 partners approved it in 2018. Announced at sanction, not a final cost.",
+      "basis": "CBC reported a CAD 40 billion project when the Phase 1 partners approved it in 2018. Announced at sanction, not a final cost; IEEFA (September 2026) reports that the final Phase 1 construction cost for most components is not publicly available.",
       "source": {
         "url": "https://www.cbc.ca/news/canada/british-columbia/kitimat-lng-canada-1.4845831"
       }
@@ -208,30 +207,22 @@
     },
     {
       "url": "https://www.iea.org/data-and-statistics/data-tools/global-lng-capacity-tracker",
-      "note": "IEA Global LNG Capacity Tracker: LNG Canada Phase 2 listed as under construction, FID 2026, expected first LNG 2031, 14.0 Mtpa. Read 2026-12-07."
+      "note": "IEA Global LNG Capacity Tracker: LNG Canada Phase 2 listed as under construction, FID 2026, expected first LNG 2031, 14.0 Mtpa. The tracker also notes that LNG Canada indicated a planned first LNG date in the early 2030s without specifying the year. Read 2026-12-07."
+    },
+    {
+      "url": "https://ieefa.org/sites/default/files/2026-09/09-29_LNG%20Canada%20Phase%202_September%202026.pdf",
+      "note": "IEEFA, 'LNG Canada Phase 2: After FID key questions remain', September 2026: Phase 1 estimated at about CAD 40 billion at FID, including the liquefaction facility, marine terminal, Coastal GasLink and upstream investment; the final construction cost for most components is not publicly available; Coastal GasLink was delivered at CAD 14.5 billion against an initial CAD 6.2 billion. Read 2026-12-07."
+    },
+    {
+      "url": "https://www.jbic.go.jp/ja/business-areas/environment/projects/image/62412_2.pdf",
+      "note": "LNG Canada Export Terminal environmental assessment certificate application, Section 2 Project Overview, October 2014: at full build-out up to two 225,000 m3 LNG storage tanks for 450,000 m3 total, with one tank in Phase 1 and the second in the build-out. Read 2026-12-07."
     },
     {
       "url": "https://www.cbc.ca/news/canada/british-columbia/kitimat-lng-canada-1.4845831",
       "note": "CBC report of the 2018 go-ahead (headline: '$40B LNG project in northern B.C. gets go-ahead'). The headline and report summary were read through the search index on 2026-12-07; the article page itself timed out."
     }
   ],
-  "gaps": [
-    {
-      "what": "Phase 2 LNG storage tank capacity",
-      "why": "Two Government of Canada pages and the tank contractor disagree: the Prime Minister's release and VINCI say 225,000 m3, the Major Projects Office page says 255,000 m3.",
-      "next_action": "Read the Phase 2 tank specification or the JGC Fluor / VINCI contract scope before narrowing the record to one figure."
-    },
-    {
-      "what": "Phase 2 completion date",
-      "why": "The FID release gives no completion date; Shell says commercial operations in the early 2030s and the IEA tracker assumes first LNG in 2031, but no dated execution schedule was read.",
-      "next_action": "Read LNG Canada's Phase 2 execution schedule or the JV participants' investor disclosures for a dated completion."
-    },
-    {
-      "what": "Phase 1 final cost",
-      "why": "The record holds the CAD 40 billion cost reported at the 2018 sanction, not the final cost after the COVID-19 delay and cost increase.",
-      "next_action": "Read Shell's or LNG Canada's cost-to-complete disclosures for the final Phase 1 cost."
-    }
-  ],
-  "notes": "Ownership percentages are printed in the Prime Minister's 29 September 2026 release and repeated in the Fluor release: Shell 40%, PETRONAS 25%, PetroChina 15%, Mitsubishi 15%, KOGAS 5%. Phase 1 EPC was JGC Fluor; Phase 2 EPC is the JGC Fluor BC LNG II joint venture. The project uses an equity-lifting structure: each participant takes its proportionate share of LNG. Shell's LNG technology page names LNG Canada as a DMR user. Coastal GasLink Phase 2 adds five compressor stations to the existing 670 km pipeline, with LNG Canada acting as execution manager. Added after the 2026-12-06 MCP acceptance test found no LNG Canada record; enriched 2026-12-07.",
+  "gaps": [],
+  "notes": "Ownership percentages are printed in the Prime Minister's 29 September 2026 release and repeated in the Fluor release: Shell 40%, PETRONAS 25%, PetroChina 15%, Mitsubishi 15%, KOGAS 5%. Phase 1 EPC was JGC Fluor; Phase 2 EPC is the JGC Fluor BC LNG II joint venture. The project uses an equity-lifting structure: each participant takes its proportionate share of LNG. Shell's LNG technology page names LNG Canada as a DMR user. Coastal GasLink Phase 2 adds five compressor stations to the existing 670 km pipeline, with LNG Canada acting as execution manager. The Phase 2 tank is recorded as 225,000 m3: VINCI's November 2026 EPC contract and the original project description (two 225,000 m3 tanks at full build-out, the second built in the build-out) agree, and the Prime Minister's release gives the same figure; the Major Projects Office page's 255,000 m3 is the outlier. LNG Canada and Shell give commercial operations in the early 2030s without a year, and the IEA tracker's 2031 is the tracker's assumption, not a company date. The final Phase 1 cost is not publicly disclosed; IEEFA (September 2026) reports that only the CAD 40 billion sanction estimate is public, and that Coastal GasLink was delivered at CAD 14.5 billion against an initial CAD 6.2 billion. Added after the 2026-12-06 MCP acceptance test found no LNG Canada record; enriched 2026-12-07.",
   "last_reviewed": "2026-12-07"
 }

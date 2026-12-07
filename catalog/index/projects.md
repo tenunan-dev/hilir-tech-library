@@ -215,8 +215,8 @@ Technologies: ccs-cryogenic
 Status: **suspended** | Country: United Kingdom
 Post-combustion carbon capture retrofit proposed for up to two of the four biomass units at Drax Power Station, sized at about 8 Mt CO2 a year. Development consent was granted in January 2024 and the Environment Agency granted the permit variation in August 2026, but Drax paused investment in March 2023 and its FY25 results say the project is unlikely to proceed in the short to medium term. No final investment decision has been taken.
 Technologies: ccs-beccs
-Capacity: CO2 capture capacity, two-unit retrofit: 8 Mt CO2/yr
-Recorded gaps: Final investment decision, cost and schedule; CO2 transport and storage route; Support mechanism for carbon removals
+Capacity: CO2 capture capacity, two-unit retrofit: 8 Mt CO2/yr; CO2 capture capacity, single BECCS unit: 4 Mt CO2/yr
+Recorded gaps: Final investment decision, cost and schedule; Contracted CO2 transport and storage route; Support mechanism for carbon removals
 
 ### Chevron Kern River oil field (chevron-kern-river-oil-field)
 Status: **under-construction** | Country: United States
@@ -310,8 +310,7 @@ Capacity: CO2 reinjection capacity: 3.3-? Mtpa
 Status: **operating** | Country: Canada
 Shell-led LNG export facility at Kitimat with two 7 Mtpa trains in Phase 1 (about 14 Mtpa), which loaded its first cargo in June 2025. The joint venture took FID on Phase 2 on 28 September 2026, adding two trains, a second storage tank and a loading berth to double capacity to 28 Mtpa; commercial operations are expected in the early 2030s.
 Technologies: lng-dmr
-Capacity: LNG production capacity, Phase 1: 14 Mtpa; LNG production capacity, Phase 2 total: 28 Mtpa; LNG storage tank, Phase 1: 225000 m3; LNG storage tank, Phase 2 (additional): 225000-255000 m3
-Recorded gaps: Phase 2 LNG storage tank capacity; Phase 2 completion date; Phase 1 final cost
+Capacity: LNG production capacity, Phase 1: 14 Mtpa; LNG production capacity, Phase 2 total: 28 Mtpa; LNG storage tank, Phase 1: 225000 m3; LNG storage tank, Phase 2 (additional): 225000 m3
 
 ### LNG carrier Quest Kirishima (NYK) (quest-kirishima-lng-carrier)
 Status: **operating** | Country: Japan
