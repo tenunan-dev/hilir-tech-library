@@ -21,6 +21,7 @@ import json
 import os
 import re
 import urllib.parse
+from textmatch import text_score
 
 DSN_ENV = "DATABASE_URL"
 
@@ -404,8 +405,7 @@ def figure_rows(kind: str = "both", sector: str | None = None, technology_id: st
 
 def vendor_rows(role: str | None = None, sector: str | None = None, query: str | None = None) -> list[dict]:
     """Vendor rows shaped exactly like library.list_vendors (vendors.summary over the full
-    og.vendor.record), filtered the same way: role, sector via the cards' sectors, text over
-    name/aliases/description/products/country."""
+    og.vendor.record), with the same word-boundary/token ranking."""
 
     def work(cur):
         import vendors as vendor_records
@@ -413,19 +413,25 @@ def vendor_rows(role: str | None = None, sector: str | None = None, query: str |
         records = [_jsonb(r[0]) for r in cur.fetchall()]
         cur.execute("SELECT id, sector FROM technology")
         sector_of = dict(cur.fetchall())
-        out = []
+        scored = []
         for v in records:
             if role and role not in v.get("roles", []):
                 continue
             sectors = {sector_of[t] for t in v.get("technologies", []) if t in sector_of}
             if sector and sector not in sectors:
                 continue
-            hay = " ".join([v["name"], " ".join(v.get("aliases", [])), v.get("description", ""),
-                            " ".join(v.get("products", [])), v.get("country", "")]).lower()
-            if query and query.lower() not in hay:
+            text = " ".join([v.get("description", ""), " ".join(v.get("products", [])),
+                             v.get("country", ""), " ".join(v.get("roles", [])),
+                             " ".join(v.get("categories", [])), " ".join(v.get("technologies", []))])
+            score = text_score(query, v["name"], v.get("aliases", []), text)
+            desc = (v.get("description") or "").lower()
+            if "named as a supplier on a page read" in desc or "named on a page read" in desc:
+                score -= 15.0
+            if query and score <= 0:
                 continue
-            out.append(vendor_records.summary(v))
-        return out
+            scored.append((score, vendor_records.summary(v)))
+        scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+        return [row for _, row in scored]
 
     return _execute(work)
 
@@ -675,25 +681,26 @@ def register_row(entry_id: str) -> dict | None:
 
 
 def equipment_rows(equipment_type: str | None = None, query: str | None = None) -> list[dict]:
-    """Equipment rows shaped exactly like library.list_equipment (equipment.summary over the full
-    og.equipment.record), filtered the same way: type match, text over name/aliases/description/
-    spec metrics/vendors."""
+    """Equipment rows shaped exactly like library.list_equipment, with the same ranking."""
 
     def work(cur):
         import equipment as equipment_records
         cur.execute("SELECT record FROM equipment ORDER BY name")
-        out = []
+        scored = []
         for r in cur.fetchall():
             rec = _jsonb(r[0])
             if equipment_type and equipment_type != rec.get("equipment_type"):
                 continue
-            hay = " ".join([rec["name"], " ".join(rec.get("aliases", [])), rec.get("description", ""),
-                            " ".join(s["metric"] for s in rec.get("specifications", [])),
-                            " ".join(rec.get("vendors", []))]).lower()
-            if query and query.lower() not in hay:
+            text = " ".join([rec.get("description", ""), rec.get("equipment_type", ""),
+                             " ".join(rec.get("applications", [])),
+                             " ".join(s["metric"] for s in rec.get("specifications", [])),
+                             " ".join(rec.get("vendors", [])), " ".join(rec.get("technologies", []))])
+            score = text_score(query, rec["name"], rec.get("aliases", []), text)
+            if query and not score:
                 continue
-            out.append(equipment_records.summary(rec))
-        return out
+            scored.append((score, equipment_records.summary(rec)))
+        scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+        return [row for _, row in scored]
 
     return _execute(work)
 
@@ -711,23 +718,25 @@ def equipment_row(equipment_id: str) -> dict | None:
 
 
 def material_rows(material_category: str | None = None, query: str | None = None) -> list[dict]:
-    """list_materials-shaped rows from og.material.record, filtered like the SQLite path."""
+    """list_materials-shaped rows from og.material.record, with the same ranking."""
     def work(cur):
         import materials as material_records
         cur.execute("SELECT record FROM material ORDER BY name")
-        out = []
+        scored = []
         for r in cur.fetchall():
             rec = _jsonb(r[0])
             if material_category and material_category != rec.get("material_category"):
                 continue
-            hay = " ".join([rec["name"], " ".join(rec.get("aliases", [])), rec.get("description", ""),
-                            rec.get("material_category", ""), " ".join(rec.get("applications", [])),
-                            " ".join(rec.get("standards", [])),
-                            " ".join(sp["metric"] for sp in rec.get("specifications", []))]).lower()
-            if query and query.lower() not in hay:
+            text = " ".join([rec.get("description", ""), rec.get("material_category", ""),
+                             " ".join(rec.get("applications", [])), " ".join(rec.get("standards", [])),
+                             " ".join(rec.get("suppliers", [])), " ".join(rec.get("equipment", [])),
+                             " ".join(sp["metric"] for sp in rec.get("specifications", []))])
+            score = text_score(query, rec["name"], rec.get("aliases", []), text)
+            if query and not score:
                 continue
-            out.append(material_records.summary(rec))
-        return out
+            scored.append((score, material_records.summary(rec)))
+        scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+        return [row for _, row in scored]
     return _execute(work)
 
 
@@ -742,24 +751,26 @@ def material_row(material_id: str) -> dict | None:
 
 def product_rows(product_type: str | None = None, manufacturer: str | None = None,
                  query: str | None = None) -> list[dict]:
-    """list_products-shaped rows from og.product.record, filtered like the SQLite path."""
+    """list_products-shaped rows from og.product.record, with the same ranking."""
     def work(cur):
         import products as product_records
         cur.execute("SELECT record FROM product ORDER BY name")
-        out = []
+        scored = []
         for r in cur.fetchall():
             rec = _jsonb(r[0])
             if product_type and product_type != rec.get("product_type"):
                 continue
             if manufacturer and manufacturer != rec.get("manufacturer"):
                 continue
-            hay = " ".join([rec["name"], " ".join(rec.get("aliases", [])), rec.get("description", ""),
-                            rec.get("manufacturer", ""), " ".join(rec.get("equipment", [])),
-                            " ".join(sp["metric"] for sp in rec.get("specifications", []))]).lower()
-            if query and query.lower() not in hay:
+            text = " ".join([rec.get("description", ""), rec.get("manufacturer", ""),
+                             rec.get("product_type", ""), " ".join(rec.get("equipment", [])),
+                             " ".join(sp["metric"] for sp in rec.get("specifications", []))])
+            score = text_score(query, rec["name"], rec.get("aliases", []), text)
+            if query and not score:
                 continue
-            out.append(product_records.summary(rec))
-        return out
+            scored.append((score, product_records.summary(rec)))
+        scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+        return [row for _, row in scored]
     return _execute(work)
 
 
@@ -774,23 +785,28 @@ def product_row(product_id: str) -> dict | None:
 
 def drawing_rows(diagram_type: str | None = None, sector: str | None = None,
                  query: str | None = None) -> list[dict]:
-    """list_drawings-shaped rows from og.drawing.record, filtered like the SQLite path."""
+    """list_drawings-shaped rows from og.drawing.record, with the same ranking."""
     def work(cur):
         import drawings as drawing_records
         cur.execute("SELECT record, sectors FROM drawing ORDER BY title")
-        out = []
+        want_type = re.sub(r"[^a-z0-9]", "", (diagram_type or "").lower())
+        scored = []
         for r in cur.fetchall():
             rec = _jsonb(r[0])
-            if diagram_type and diagram_type != rec.get("diagram_type"):
+            have_type = re.sub(r"[^a-z0-9]", "", (rec.get("diagram_type") or "").lower())
+            if want_type and want_type != have_type:
                 continue
             if sector and sector not in (r[1] or []):
                 continue
-            hay = " ".join([rec["title"], " ".join(rec.get("aliases", [])), rec.get("description", ""),
-                            rec.get("publisher", ""), " ".join(rec.get("equipment", []))]).lower()
-            if query and query.lower() not in hay:
+            text = " ".join([rec.get("description", ""), rec.get("publisher", ""),
+                             rec.get("diagram_type", ""), " ".join(r[1] or []),
+                             " ".join(rec.get("equipment", [])), " ".join(rec.get("technologies", []))])
+            score = text_score(query, rec["title"], rec.get("aliases", []), text)
+            if query and not score:
                 continue
-            out.append(drawing_records.summary(rec))
-        return out
+            scored.append((score, drawing_records.summary(rec)))
+        scored.sort(key=lambda pair: (-pair[0], pair[1].get("diagram_type", ""), pair[1]["title"].lower()))
+        return [row for _, row in scored]
     return _execute(work)
 
 
@@ -805,14 +821,12 @@ def drawing_row(drawing_id: str) -> dict | None:
 
 def project_rows(status: str | None = None, sector: str | None = None, country: str | None = None,
                  query: str | None = None) -> list[dict]:
-    """Project rows shaped exactly like library.list_projects (projects.summary over the full
-    og.project.record), filtered the same way: status, sector code, country, text over name/
-    aliases/location/description/country."""
+    """Project rows shaped exactly like library.list_projects, with the same ranking."""
 
     def work(cur):
         import projects as project_records
         cur.execute("SELECT record, sector_codes FROM project ORDER BY name")
-        out = []
+        scored = []
         for r in cur.fetchall():
             rec = _jsonb(r[0])
             if status and status != rec.get("status"):
@@ -821,12 +835,18 @@ def project_rows(status: str | None = None, sector: str | None = None, country: 
                 continue
             if not project_records.country_matches(rec.get("country"), country):
                 continue
-            hay = " ".join([rec["name"], " ".join(rec.get("aliases", [])), rec.get("location", ""),
-                            rec.get("description", ""), rec.get("country", "")]).lower()
-            if query and query.lower() not in hay:
+            parties = [p.get("vendor_id") or p.get("name", "") for group in ("owners", "contractors", "offtakers")
+                       for p in rec.get(group, [])]
+            text = " ".join([rec.get("location", ""), rec.get("description", ""),
+                             rec.get("country", ""), rec.get("sector", ""),
+                             " ".join(rec.get("sector_codes", [])), " ".join(parties),
+                             " ".join(rec.get("technologies", []))])
+            score = text_score(query, rec["name"], rec.get("aliases", []), text)
+            if query and not score:
                 continue
-            out.append(project_records.summary(rec))
-        return out
+            scored.append((score, project_records.summary(rec)))
+        scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))
+        return [row for _, row in scored]
 
     return _execute(work)
 

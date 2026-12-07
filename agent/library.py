@@ -27,6 +27,7 @@ import drawings
 import materials
 import bm25
 from urlnorm import url_key
+from textmatch import text_score as _text_score
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "corpus"
@@ -812,41 +813,6 @@ def get_vendor(vendor_id, db=None):
     return json.loads(row[0]) if row else None
 
 
-_WORD_RE = re.compile(r"[a-z0-9]+")
-
-
-def _word_tokens(text):
-    return _WORD_RE.findall((text or "").lower())
-
-
-def _text_score(query, name, aliases=(), text=""):
-    """Rank one listing row against a browse query.
-
-    Word-boundary phrase match first, then token coverage. Deliberately not a
-    substring test: "urea" must not match "bureau" (the old list_* bug).
-    """
-    q = (query or "").strip().lower()
-    if not q:
-        return 0.0
-    name_text = " ".join([name or "", " ".join(aliases or [])]).lower()
-    hay = " ".join([name_text, text or ""]).lower()
-    q_tokens = _word_tokens(q)
-    if not q_tokens:
-        return 0.0
-    name_tokens = set(_word_tokens(name_text))
-    hay_tokens = set(_word_tokens(hay))
-    score = 0.0
-    if re.search(rf"(?<![a-z0-9]){re.escape(q)}(?![a-z0-9])", name_text):
-        score += 100
-    name_hits = sum(1 for token in q_tokens if token in name_tokens)
-    hay_hits = sum(1 for token in q_tokens if token in hay_tokens)
-    if name_hits == len(q_tokens):
-        score += 40
-    score += 30 * name_hits / len(q_tokens)
-    score += 20 * hay_hits / len(q_tokens)
-    return score
-
-
 def list_vendors(role=None, sector=None, query=None, db=None):
     """Vendor directory records, optionally filtered by role, sector code or text."""
     db = db or connect()
@@ -862,7 +828,10 @@ def list_vendors(role=None, sector=None, query=None, db=None):
                          v.get("country", ""), " ".join(v.get("roles", [])),
                          " ".join(v.get("categories", [])), " ".join(v.get("technologies", []))])
         score = _text_score(q, v["name"], v.get("aliases", []), text)
-        if q and not score:
+        desc = (v.get("description") or "").lower()
+        if "named as a supplier on a page read" in desc or "named on a page read" in desc:
+            score -= 15.0
+        if q and score <= 0:
             continue
         scored.append((score, vendors.summary(v)))
     scored.sort(key=lambda pair: (-pair[0], pair[1]["name"].lower()))

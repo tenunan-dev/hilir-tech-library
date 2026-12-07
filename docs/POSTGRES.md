@@ -120,6 +120,25 @@ Against the self-hosted instance, load with the **loader** DSN; the read-only DS
 server afterwards (see the next section). The load replaces every table in one transaction and runs
 inside a psycopg pipeline, which batches the round trips: it finishes in about half a minute, where
 per-row round trips took 13+ minutes and the connection usually died first.
+
+Two operational rules on `hilir-postgres-1`:
+
+- **Run the load as the role that owns the tables and sequences.** The live tables are owned by
+  `postgres`; `techlib_owner` can read and write rows but cannot advance `technology_gap_id_seq`
+  (the loader fails with `must be owner of sequence ...`). Use the `postgres` password from
+  `/mnt/vault/secrets/postgres.env`, not the container's `techlib.env`.
+- **Clear idle read transactions first.** A connection left `idle in transaction` as `og_mcp_read`
+  holds `AccessShareLock` on every `og` table and blocks `TRUNCATE` indefinitely. Run this as
+  `postgres` before the load:
+
+  ```sql
+  SELECT pg_terminate_backend(pid)
+  FROM pg_stat_activity
+  WHERE datname = 'techlib' AND usename = 'og_mcp_read' AND state = 'idle in transaction';
+  ```
+
+  The app reconnects on the next request; the terminated session is a leaked transaction, not
+  application data.
 The schema itself is applied once with `psql -f db/schema.sql` (idempotent — safe to re-run); the
 loader only truncates and refills. Rules the load keeps:
 
