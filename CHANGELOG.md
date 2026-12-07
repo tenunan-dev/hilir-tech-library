@@ -6,6 +6,21 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.07.7] — 2026-12-07 — Gap-queue triage
+
+### Changed
+
+- **`docs/ROADMAP.md` §2.2e (new)** — the 688 missing inputs were classified from the card files:
+  420 chaseable, 245 accepted (no public TRL table), 11 paid-only, 5 owner benchmarks, 2 waiting on
+  a date, 2 blocked fetches, 1 conflicting source and 2 resolved rows to close. UPS carries 143 of
+  the chaseable rows (71 performance, 45 costs, 24 reference plants), REF 35 and PCH 30.
+
+### Verified
+
+- The classification read all 402 card files and found 688 gap rows, matching the
+  `catalog/index/gaps.md` summary line exactly.
+- No catalog record, database row or image was changed by this entry.
+
 ## [2026.12.07.6] — 2026-12-07 — Roadmap re-measurement
 
 ### Changed
