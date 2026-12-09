@@ -19,7 +19,7 @@ Single source of truth for any AI coding agent or engineer taking over **`hilir-
 - **App Admin Role:** Stored in `library.account.role` (`"admin"` required for `/admin` account management; Access `admin` alone does not grant techlib admin).
 - **Env Vars (names only, in `/mnt/vault/secrets/techlib.env`):** `DATABASE_URL`, `USER_STORE_URL`, `HILIR_CLIENT_ID`, `HILIR_CLIENT_SECRET`, `HILIR_AUDIENCE`, `HILIR_ISSUER`.
 
-## 4. Local Dev, Test & Deploy (mini-pc WSL workstation)
+## 4. Local Dev, Test & Deploy (Mini PC)
 ```bash
 .venv/bin/python -m pytest tests/test_server_http.py tests/test_web.py -q
 deploy/local-images.sh            # build amd64 image → scp → sha256sum -c → sudo vps load → sudo vps up techlib → gate
@@ -29,6 +29,7 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo /usr/local/bin/vps status'
 - **Verify Live:** `curl -sS -o /dev/null -w '%{http_code}\n' https://techlib.hilir.app/` (`303`), `curl -sS https://techlib-api.hilir.app/.well-known/oauth-protected-resource` (`200`), `POST https://techlib-api.hilir.app/mcp` without auth (`401`).
 
 ## 5. Multi-Agent Rules
+- **No GitHub deployments:** Do not configure or use GitHub Actions deployment pipelines, GitHub-hosted deploy triggers, or GitHub-based release workflows. GitHub is source control only — all builds, verification checks, and deployments run directly from the Mini PC.
 - Follow guardrails `G-01`–`G-08`; never commit `catalog/.DS_Store` or restricted private docs; see `tenunan-dev/leaseweb-vps` for Postgres & DR.
 
 ## Deployment & Tagging Hygiene (2026-12-08)
