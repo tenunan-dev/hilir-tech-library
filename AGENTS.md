@@ -29,7 +29,7 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo /usr/local/bin/vps status'
 - **Verify Live:** `curl -sS -o /dev/null -w '%{http_code}\n' https://techlib.hilir.app/` (`303`), `curl -sS https://techlib-api.hilir.app/.well-known/oauth-protected-resource` (`200`), `POST https://techlib-api.hilir.app/mcp` without auth (`401`).
 
 ## 5. Multi-Agent Rules
-- **No GitHub deployments:** Do not configure or use GitHub Actions deployment pipelines, GitHub-hosted deploy triggers, or GitHub-based release workflows. GitHub is source control only — all builds, verification checks, and deployments run directly from the Mini PC.
+- **No GitHub CI or deployments:** Do not configure or run anything on GitHub Actions (no CI, tests, builds, scheduled jobs, releases, or deployments). GitHub is strictly for code and docs repository storage only — all builds, tests, verification checks, and deployments run directly from the Mini PC.
 - Follow guardrails `G-01`–`G-08`; never commit `catalog/.DS_Store` or restricted private docs; see `tenunan-dev/leaseweb-vps` for Postgres & DR.
 
 ## Deployment & Tagging Hygiene (2026-12-08)
