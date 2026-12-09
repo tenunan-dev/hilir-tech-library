@@ -38,3 +38,7 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo /usr/local/bin/vps status'
 ## Multi-Agent Handoff Protocol
 - **On Start:** Read this file + `docs/CURRENT-ARCHITECTURE.md`, run `git status` and `git log -n 5 --oneline`, and verify baseline tests (plus `vps status` if touching VPS infra) before editing.
 - **Before Finishing:** (1) run tests & verify live health if deployed, (2) update `AGENTS.md` / `docs/CURRENT-ARCHITECTURE.md` **in place** if architecture, env var names, scopes, or commands changed (never create dated `HANDOFF-*.md` files), (3) sync `tenunan-dev/leaseweb-vps` if compose/Caddy/tunnel/backup configs changed, (4) stage only your task files (never secrets or unrelated WIP), commit with a clear message, and `git push`, and (5) end with a 3-line summary: **Done + Commit SHA (deployed or local-only)**, **Verified**, **Next/Open**.
+
+## Public datasheet on www.hilir.app
+- `https://www.hilir.app/techlib` is this service's public page: a datasheet when signed out; signed in → straight to this service's web UI. The estate sheet at `https://www.hilir.app/` links here.
+- Its facts — MCP URL, scopes, tool count, web UI, headline capabilities and stated limits — live in `tenunan-dev/hilir-landing` → `src/apps.ts` (entry `techlib`). When you change any of them here, update that entry in the same session and redeploy hilir-landing from the Mini PC (`npm run deploy`).
