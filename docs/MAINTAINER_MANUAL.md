@@ -10,7 +10,7 @@ pip install -r requirements.txt -r requirements-collect.txt -r requirements-agen
 python tools/build.py && pytest -q tests
 ```
 
-Network note: collection needs direct access to publisher sites. Some cloud sandboxes block them through a proxy; run collectors on a normal machine or in GitHub Actions instead.
+Network note: collection needs direct access to publisher sites. Some cloud sandboxes block them through a proxy; run collectors on the Mini PC, which has direct access.
 
 ## 1. Add a source
 

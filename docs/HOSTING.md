@@ -42,9 +42,9 @@ cd ".../hilir-tech-library/deploy/frontend" && npx wrangler deploy
 cd ".../hilir-tech-library/deploy/backend"  && npx wrangler deploy
 ```
 
-Containers (**workstation build → VPS load**, 2026-11-16; one image since 2026-11-29). GitHub is
-repo storage only — its Actions quota is exhausted, so the `images` workflow no longer builds and
-ghcr is out of the deploy path. The consolidated image is built here for `linux/amd64` with the tag
+Containers (**Mini PC build → VPS load**, 2026-11-16; one image since 2026-11-29). GitHub is
+repo storage only (owner policy, decision #48): there are no Actions workflows, and ghcr is out of
+the deploy path. The consolidated image is built here for `linux/amd64` with the tag
 the VPS compose references, then copied in and activated from the local image:
 
 ```bash

@@ -144,7 +144,7 @@ The schema itself is applied once with `psql -f db/schema.sql` (idempotent — s
 loader only truncates and refills. Rules the load keeps:
 
 - Only text with an open licence (`reuse_level: full-text-open`) is loaded. Restricted documents get a metadata row and no passages, because a hosted database may be read by others. `--include-restricted` is for a database that nobody else can reach.
-- Embeddings come from the local index `build/library.db` when it has them — run `python agent/library.py build && python agent/embed.py` **before** the load (on the mini-pc WSL workstation, where fastembed is installed). `--embeddings fastembed` computes them during the load instead. Without either, the database still works with keyword search and the graph; load again once embeddings exist.
+- Embeddings come from the local index `build/library.db` when it has them — run `python agent/library.py build && python agent/embed.py` **before** the load (on the Mini PC, where fastembed is installed). `--embeddings fastembed` computes them during the load instead. Without either, the database still works with keyword search and the graph; load again once embeddings exist.
 - No secrets in the repository: the connection string stays in `DATABASE_URL` or a password manager.
 
 ## Read-only access for the MCP server and the web UI

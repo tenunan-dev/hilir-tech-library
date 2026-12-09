@@ -132,8 +132,8 @@ Data changes and code changes publish differently. Decide which one you have.
 
 ### 5a. Data only (cards, corpus, vendors, equipment, sources) — no deploy
 
-From the repository root, with `DATABASE_URL` exported as the **loader** DSN. On the mini-pc WSL
-workstation, read it transiently from the VPS vault with the `deploy` key (`ssh leaseweb-vps`); never
+From the repository root, with `DATABASE_URL` exported as the **loader** DSN. On the Mini PC,
+read it transiently from the VPS vault with the `deploy` key (`ssh leaseweb-vps`); never
 write the DSN to a file or a commit. On `hilir-postgres-1` the load runs as **`postgres`** (the
 table and sequence owner) using `POSTGRES_PASSWORD` from `/mnt/vault/secrets/postgres.env`; the
 container's `techlib.env` is the read-only DSN and `techlib_owner` cannot advance the sequences.

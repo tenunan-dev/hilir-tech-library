@@ -248,20 +248,15 @@ answering. `x-origin-token` gates Caddy. It reads `DATABASE_URL`/`USER_STORE_URL
 compose env — the former per-request `x-user-store-dsn` header was retired 2026-11-07.
 
 
-### Automation (`.github/workflows/`)
+### Automation
 
-GitHub is **repo storage only** (decision #39, 2026-11-16): every workflow is manual
-(`workflow_dispatch`) and none may run on a push, a tag or a schedule — the owner's Actions quota is
-exhausted. The recipes are kept so they remain readable and runnable by hand.
-
-- `validate.yml`: build, tests, and a check that generated files are committed. Manual only.
-- `refresh.yml`: collects new arXiv and OSTI records, optionally `tools/check_links.py`, commits as
-  github-actions[bot]. The crons are gone; run it by hand, or run the same commands locally (they are
-  listed in the file header). Manual only.
-- The superseded `images.yml` registry workflow was removed. The live path is
-  `deploy/local-images.sh`: the consolidated image (`deploy/docker/Dockerfile.frontend`) builds on
-  the owner's workstation for `linux/amd64` and ships to the VPS (`scp` → `sha256sum -c` →
-  `sudo vps load` → `sudo vps up techlib`), so ghcr is not in the path. The 4 GB VPS never builds it.
+There are no GitHub Actions workflows (owner policy, decision #48, 2026-12-09): GitHub stores the
+repository only. Builds, tests, verification and deploys run on the Mini PC.
+`deploy/local-images.sh` handles the container path: it builds the consolidated image
+(`deploy/docker/Dockerfile.frontend`) for `linux/amd64`, copies it with `scp`, checks `sha256sum`
+on the box, loads it with `sudo vps load` and activates it with `sudo vps up techlib`; ghcr is not in
+the path and the 4 GB VPS never builds it. Collection commands that used to live in `refresh.yml`
+are run by hand on the Mini PC.
 
 ## Design choices
 

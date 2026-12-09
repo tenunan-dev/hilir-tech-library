@@ -6,6 +6,23 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.09] — 2026-12-09 — No GitHub CI; the Mini PC is the deploy host
+
+### Changed
+
+- **Policy (owner, decision #48)** — no GitHub Actions workflows of any kind; GitHub is code and
+  docs storage only, and all builds, tests, verification and deployments run on the Mini PC.
+- **`.github/workflows/` removed** (`refresh.yml`, `validate.yml`; `images.yml` had already gone).
+- **Docs reconciled to the policy** — `AGENTS.md` (Mini PC heading and the no-CI rule),
+  `docs/ARCHITECTURE.md` (automation section), `docs/HOSTING.md`, `docs/DEVELOPMENT.md` §5a,
+  `docs/POSTGRES.md` and `docs/MAINTAINER_MANUAL.md` no longer mention GitHub Actions or a
+  "mini-pc WSL workstation".
+
+### Verified
+
+- `ls .github/workflows` fails: no workflow files remain.
+- Docs-only change; no catalog record, database row or image was touched.
+
 ## [2026.12.08] — 2026-12-08 — Deployment and tagging hygiene
 
 ### Changed
