@@ -18,6 +18,7 @@ It holds **2,375 catalog sources** across 10 sectors (the eight energy sectors, 
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the parts fit together |
 | [docs/MAINTAINER_MANUAL.md](docs/MAINTAINER_MANUAL.md) | Adding sources, verifying terms, collecting, refreshing |
 | [docs/HOSTING.md](docs/HOSTING.md) | Topology, publishing, and the post-deploy verification (current-state section at the top) |
+| [docs/RUNTIME-USAGE.md](docs/RUNTIME-USAGE.md) | Point-in-time VPS runtime footprint by container (cgroup sample; dated, not a trend) |
 | [docs/CURRENT-ARCHITECTURE.md](docs/CURRENT-ARCHITECTURE.md) | The current estate map |
 | [CHANGELOG.md](CHANGELOG.md) | What shipped in each release |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Owner decisions and the rules they set |

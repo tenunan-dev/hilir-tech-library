@@ -71,13 +71,13 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 "sudo vps status && sudo vps health
 `docker compose pull` over the `mygis_deploy` key) is superseded: agents are not in the docker group
 and sudo is allowlisted to `vps *`.
 
-### Image inventory and retention (2026-12-07)
+### Image inventory and retention (updated 2026-12-09)
 
-The app keeps exactly two tagged images per side, both 874 MB: `:latest` and `:rollback`. On the
-workstation the pair was `0c69f165904e` and `32261166cafe`, plus two dangling builds of the same
-size (`3d4a2f6f0fcb` and `6deedc3e1292`, superseded on 3 and 6 December). On Leaseweb the same two
-tagged images are present, with `0c69f165904e` running `techlib-app-1` and `32261166cafe` held as
-the revert target.
+The app keeps exactly two tagged images per side, both 874 MB: `:latest` and `:rollback`. On
+Leaseweb they are `0c69f165904e` (`:latest`, running `techlib-app-1`) and `32261166cafe`
+(`:rollback`, the revert target), unchanged since the 2026-12-07 inventory; the workstation
+pair and its two dangling builds are as recorded then. Runtime footprint figures (cgroup
+anon/file/peak per container) are in [RUNTIME-USAGE.md](RUNTIME-USAGE.md).
 
 Retention rule: the Leaseweb pair is protected — `:latest` is production and `:rollback` is the
 documented revert — and nothing else for this app is stored there. The two dangling local builds
@@ -85,9 +85,11 @@ are safe to delete. Since 2026-12-08 `vps up` on Leaseweb auto-tags the outgoing
 `:rollback`, and `deploy/local-images.sh` neither banks nor ships a rollback tag: shipping a stale
 workstation `:rollback` could overwrite the box's real revert target.
 
-The box holds 52 images in total, with 22.33 GB reclaimable across all stacks; none of that is
-techlib. Inspect images with `sudo vps disk` (read-only: `docker system df`, the 15 largest images,
-volumes, containerd layers). A full `docker images` census is not available to an agent, because
+Box-wide state on 2026-12-09 (`sudo vps disk`): root filesystem 44% used with 106 GB free;
+Docker holds 26 images (18 active), 24.99 GB in total with 8.177 GB reclaimable, including a
+3.69 GB dangling image from 5 days earlier. Earlier counts (52 images, 22.33 GB reclaimable,
+55% root on 2026-12-07) are superseded. Inspect images with `sudo vps disk` (read-only:
+`docker system df`, the 15 largest images, volumes, containerd layers). A full `docker images` census is not available to an agent, because
 sudo on the box is allowlisted to `vps *` and the `vps` script has no image-list verb.
 
 Data changes need none of this: `tools/build.py` → `agent/library.py build` →

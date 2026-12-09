@@ -6,6 +6,31 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.09.2] — 2026-12-09 — Runtime usage record and inventory refresh
+
+### Added
+
+- **`docs/RUNTIME-USAGE.md`** — the 2026-12-09 ~06:15 UTC cgroup sample for `techlib-app-1`
+  (734 MiB live heap, 1,486 MiB historical peak, no OOM kills) and the ten-app estate table,
+  with units corrected to MiB and a 07:17 UTC re-sample addendum: techlib heap 867 MiB with
+  `memory.events` `max 0`; `conteng` peak equal to its 2,048 MiB cap with `max 391` throttle
+  events and no OOM kills; `tlea-api-1` peak at 98% of cap with `max 0`.
+
+### Changed
+
+- **`docs/HOSTING.md`** — image inventory refreshed from the 2026-12-09 `vps disk` read (root
+  44%, 106 GB free; 26 images, 8.177 GB reclaimable) and linked to `RUNTIME-USAGE.md`;
+  the techlib `:latest`/`:rollback` pair is unchanged.
+- **`README.md`** — docs table gained the `RUNTIME-USAGE.md` row.
+
+### Verified
+
+- Estate totals re-summed from the table rows: 5,713 MiB anon and 21.37% CPU (stated 21.4%);
+  every "% of cap" matches its row.
+- Live re-sample 07:17–07:18 UTC and `memory.events` read at 07:27 UTC; `vps status`/`health`
+  all healthy; reboot-required packages (`dbus`, `libc6`) are owner action — the agent sudo
+  allowlist is `vps *` only and has no reboot or upgrade verb.
+
 ## [2026.12.09] — 2026-12-09 — No GitHub CI; the Mini PC is the deploy host
 
 ### Changed
