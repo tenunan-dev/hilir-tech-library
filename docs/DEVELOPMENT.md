@@ -148,6 +148,10 @@ python agent/embed.py --incremental          # vectors cached by (kind, ref) + t
 python tools/load_postgres.py --embeddings sqlite
 ```
 
+The same sequence, with the DSN read and dropped inside one process and row counts printed after the
+load, is one line: `tools/publish_data.sh` (it prints no secret; the operator runs it, since it reads the
+vault).
+
 Expect a few minutes, not a deploy. The container reads `hilir-postgres-1` live, so the change is
 visible on the UI and the API as soon as the load commits. This is the normal path and the reason
 the database exists (decision #34). Verify with a search on both doors **and a row count** —
