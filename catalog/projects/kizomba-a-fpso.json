@@ -52,7 +52,7 @@
     {
       "metric": "Kizomba A FPSO build cost",
       "year": 2004,
-      "unit": "USD",
+      "unit": "USD million",
       "basis": "dollar year not stated; \"more than $800m\" for the FPSO built by Hyundai Heavy Industries; first oil 2004",
       "value": 800,
       "low": 800,

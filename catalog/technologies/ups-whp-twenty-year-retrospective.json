@@ -1192,7 +1192,7 @@
     },
     {
       "metric": "Price — Central processing platform EPCIC contract",
-      "unit": "USD",
+      "unit": "USD million",
       "basis": "Offshore Technology: MMHE received $226.7m EPCIC contract for CPP in April 2017; dollar year not stated.",
       "source": {
         "url": "https://www.offshore-technology.com/projects/bokor-phase-3-redevelopment-project/",
@@ -1204,7 +1204,7 @@
     },
     {
       "metric": "Price — Brooke CPP EPC contract (SK405B Sirung/Chenda)",
-      "unit": "MYR",
+      "unit": "MYR billion",
       "basis": "The Star 1 Jun 2026: RM1bil EPC contract awarded by PTTEP Sarawak Oil Ltd; largest EPC contract secured by Brooke in O&G.",
       "source": {
         "url": "https://www.thestar.com.my/business/business-news/2026/06/01/brooke-holdings-wins-rm1bil-oil-and-gas-job",
@@ -1216,7 +1216,7 @@
     },
     {
       "metric": "Price — Expected local procurement",
-      "unit": "MYR",
+      "unit": "MYR million",
       "basis": "The Star 2026: nearly RM480 million channelled through local procurement (100% locally sourced materials and engineering items).",
       "source": {
         "url": "https://www.thestar.com.my/business/business-news/2026/06/01/brooke-holdings-wins-rm1bil-oil-and-gas-job",
@@ -1287,7 +1287,7 @@
     },
     {
       "metric": "Price — Contingent consideration cap",
-      "unit": "USD",
+      "unit": "USD million",
       "basis": "EnQuest RNS: up to $90m subject to FID on three Balingian projects.",
       "source": {
         "url": "https://www.enquest.com/fileadmin/content/press_release_pdfs/2026/Malaysia_FOA_RNS_Announcement_10.06.26_-_vF.pdf",
@@ -1454,7 +1454,7 @@
     },
     {
       "metric": "Price — EPC contract value - Patricia & Serendah substructures/template (RM as printed)",
-      "unit": "RM",
+      "unit": "RM million",
       "basis": "'approximately RM101 million' reported 23 Feb 2012; publication year used, no explicit dollar base year stated.",
       "source": {
         "url": "https://www.offshore-energy.biz/2012/02/23/kencana-lands-epc-deal-for-project-offshore-malaysia",
@@ -1478,7 +1478,7 @@
     },
     {
       "metric": "Price — EPCC contract value - PT-SA + SN-AA topsides (RM range, source A)",
-      "unit": "RM",
+      "unit": "RM million",
       "basis": "Estimated between RM250 million and RM300 million; article dated 26 July 2012; no explicit dollar base year stated. Conflicting figure retained separately below.",
       "source": {
         "url": "https://www.offshore-energy.biz/2012/07/26/malaysia-sapurakencana-gets-epcc-contracts-for-pt-sa-and-sn-aa-topsides",
@@ -1502,7 +1502,7 @@
     },
     {
       "metric": "Price — EPCC contract value - SA-SA topside (RM as printed)",
-      "unit": "RM",
+      "unit": "RM million",
       "basis": "'RM149 million (US$39.9 million) EPCC contract' reported 30 June 2015; publication year used, no explicit price-level base year stated.",
       "source": {
         "url": "https://www.shipandoffshore.net/news/offshore/detail/news/epcc-contract-for-malaysian-yard-brooke-dockyard.html",
@@ -1526,7 +1526,7 @@
     },
     {
       "metric": "Price — Pipeline EPCI and pre-commissioning contract - Tembikai TNAG",
-      "unit": "USD",
+      "unit": "USD million",
       "basis": "'$59m contract' to AMRB with Cortez Subsea for EPCI and pre-commissioning of the TNAG pipeline system, awarded April 2019; page dated 13 December 2019; no explicit dollar base year stated.",
       "source": {
         "url": "https://www.offshore-technology.com/projects/tembikai-non-associated-gas-development/",
@@ -1550,7 +1550,7 @@
     },
     {
       "metric": "Price — Corporate acquisition consideration - Tarpon Malaysia + TSIL assets/IP (RM, first source)",
-      "unit": "RM",
+      "unit": "RM million",
       "basis": "'approximately RM 5.5 million' as printed on DIALOG press release, 15 November 2023.",
       "source": {
         "url": "https://www.dialogasia.com/news/acquisition-of-entire-equity-interest-in-tarpon-platform-systems-malaysia-sdn-bhd",
@@ -1598,7 +1598,7 @@
     },
     {
       "metric": "Price — Vessel charter contract value (RM, 125 days)",
-      "unit": "RM",
+      "unit": "RM million",
       "basis": "'RM139.5 million' as printed with US45 million; 125-day charter from 18 August 2012.",
       "source": {
         "url": "https://theedgemalaysia.com/article/sapurakencana-jv-clinches-charter-contract-worth-rm1395-million-mexico",
@@ -1634,7 +1634,7 @@
     },
     {
       "metric": "Price — Malaysian subsidiary sale consideration (RM, not WHP capex)",
-      "unit": "RM",
+      "unit": "RM billion",
       "basis": "'RM8.62 billion' as printed beside US$2.127 billion; March 2019; no conversion applied.",
       "source": {
         "url": "https://theedgemalaysia.com/article/murphy-oil-exits-malaysia-after-two-decades-us2bil-divestment-deal",

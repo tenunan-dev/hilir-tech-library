@@ -46,7 +46,7 @@
       "year": 2019,
       "basis": "'$59m contract' to AMRB with Cortez Subsea for EPCI and pre-commissioning of the TNAG pipeline system, awarded April 2019; page dated 13 December 2019; no explicit dollar base year stated.",
       "value": 59,
-      "unit": "USD",
+      "unit": "USD million",
       "source": {
         "url": "https://www.offshore-technology.com/projects/tembikai-non-associated-gas-development/",
         "source_id": "retro-offshore-technology-com-da28718"

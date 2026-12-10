@@ -1196,7 +1196,7 @@
     },
     {
       "metric": "Price — FSO construction subcontract",
-      "unit": "KRW",
+      "unit": "USD",
       "basis": "dollar year not stated; KRW 70bn (article-stated ~$64m) construction subcontract to Sungdong, reported in the 2013 Offshore Technology profile",
       "source": {
         "url": "https://www.offshore-technology.com/projects/bien-dong-nam-con-son-basin-vietnam",
@@ -1488,7 +1488,7 @@
     },
     {
       "metric": "Price — ABB subsea EPC order",
-      "unit": "KRW million",
+      "unit": "USD million",
       "basis": "ABB won $180m order for EPC of all subsea equipment; dollar year not stated (dollar year not stated)",
       "source": {
         "url": "https://www.offshore-technology.com/projects/bonga/",
@@ -1845,7 +1845,7 @@
     },
     {
       "metric": "Price — Kizomba A FPSO build cost",
-      "unit": "USD",
+      "unit": "USD million",
       "basis": "dollar year not stated; \"more than $800m\" for the FPSO built by Hyundai Heavy Industries; first oil 2004",
       "source": {
         "url": "https://www.offshore-technology.com/projects/kizomba-offshore-field-deepwater-project/",

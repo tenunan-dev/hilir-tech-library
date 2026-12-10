@@ -6,6 +6,23 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.11] — 2026-12-11 — Money figures: scale and currency labels corrected (33 records)
+
+### Fixed
+- 33 money figures in project `capex` and technology-card `costs` stored a number printed in millions or
+  billions under a bare currency unit, so an agent read "226.7 USD" for a US$226.7 m contract. The number
+  was right and the label wrong. Only `unit` changed; every value stays as printed:
+  - `USD` → `USD million` for $90m (EnQuest Balingian, four records), $226.7m (Bokor CPP), $800m (Kizomba A
+    and B FPSOs) and $59m (AMRB TNAG pipeline);
+  - `RM` / `MYR` → `RM million`, `RM billion`, `MYR million` or `MYR billion` for RM 5.5 m (DIALOG Tarpon),
+    RM 8.62 bn (Murphy Malaysia), RM 139.5 m (Sapura 3000 charter), RM 1 bn and RM 480 m (Brooke SK405B),
+    RM 250–300 m (PT-SA/SN-AA topsides), RM 101 m (Patricia/Serendah) and RM 149 m (SA-SA topside);
+  - currency: Hai Thach's 64,000,000 was the article's "~$64m" filed as `KRW` (now `USD`); ABB's Bonga
+    subsea order of $180m was filed as `KRW million` (now `USD million`).
+- Found from 5M Resources while answering an offshore platform cost question; corrected on the owner's word
+  (2026-12-11). A scan of every catalog money figure (bare currency unit, a basis printing "m"/"bn", value
+  under 100,000; or a KRW unit on a dollar figure) now finds none.
+
 ## [2026.12.10.4] — 2026-12-10 — Document-set interface, phase 3 (database pages)
 
 ### Changed

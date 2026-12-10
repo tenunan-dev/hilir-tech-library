@@ -31,7 +31,7 @@
       "basis": "Estimated between RM250 million and RM300 million; article dated 26 July 2012; no explicit dollar base year stated. Conflicting figure retained separately below.",
       "low": 250,
       "high": 300,
-      "unit": "RM",
+      "unit": "RM million",
       "source": {
         "url": "https://www.offshore-energy.biz/2012/07/26/malaysia-sapurakencana-gets-epcc-contracts-for-pt-sa-and-sn-aa-topsides",
         "source_id": "retro-offshore-energy-biz-malaysia-sapurakencana-get-f43f5ce"
