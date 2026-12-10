@@ -191,6 +191,17 @@ introspection at Access with the `techlib-api` client credentials (60 s cache, f
 `catalog:read` scope is the precondition; each tool is still free to apply its own rules.
 
 
+### HTML interface (`agent/web.py`)
+
+Server-rendered pages, one inline stylesheet (the estate Flare Triad tokens plus techlib's
+petroleum-gold `--client` accent), no framework and no external requests. `_page()` is the frame
+every page renders in: a top bar (brand, one search, account), the index rail (`RAIL_GROUPS`;
+a `<details>` menu below 960 px, no JS) and an optional tab row (`subnav`, used by `/database/*`).
+The technology card is a datasheet (`_technology_datasheet`): its block diagram is drawn by
+`_process_svg` from `technologies.edges(card)` — layers by longest path, top to bottom, recycles
+dashed through the right gutter — so it renders offline; card gaps render as HOLD notes. The MCP
+and REST surfaces still return `block_diagram_mermaid` for agents.
+
 ### Authentication and authorization (`deploy/`, `agent/auth.py`, `agent/web.py`)
 
 Access (`https://access.hilir.app`) owns identity; this repository owns authorization. Full model

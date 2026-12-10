@@ -102,11 +102,17 @@ keeps you signed in; **Sign out** visits Access's end-session endpoint. Any page
 session redirects to sign-in. Your role (which only decides whether you can manage account rows on
 `/admin`) comes from your row in `library.account`.
 
+Every page has the same frame: a top bar with one search box, and an index rail on the left that
+groups the library the way an engineer looks for things — **Technologies** (cards, compare,
+register, gaps), **Supply chain** (vendors, equipment, products, materials), **Evidence** (sources,
+documents, standards, drawings, glossary), **Deployment** (projects) and **Database**. On a phone
+the rail folds into the **Menu** button.
+
 | Page | Shows |
 | --- | --- |
-| `/` | Counts, search box, sector grid |
-| `/search?q=...` | Ranked sources, passages, technology cards, vendor records and equipment classes |
-| `/technologies`, `/technologies/{id}` | Comparison table; one card in full: block diagram, figures with unit/year/basis/source, suppliers, reference plants, gaps, sources |
+| `/` | One search box, card counts by sector and by discipline, cards by maturity, and the library's holdings |
+| `/search?q=...` | Results grouped by kind as register tables — technology cards, vendors, equipment, projects, products, drawings, materials, sources — then matching passages, with jump links between the groups |
+| `/technologies`, `/technologies/{id}` | Comparison table; one card as a datasheet: a numbered section index, the process drawn as a block diagram (SVG built from the card's own steps, no external script), the figures schedule (value, year, basis and source for every performance and cost figure), reference plants, suppliers, advantages and limitations, **holds** (the card's gaps: what the sources could not confirm, why, and what would close it) and sources |
 | `/vendors` | The vendor directory (596 records, categories included); the coverage queue stays empty unless a new card names a supplier the directory lacks, and generic card descriptions are listed as notes |
 | `/equipment`, `/equipment/{id}` | The equipment catalog: specification tables with basis and source, vendor model lines, applications, gaps |
 | `/products`, `/products/{id}` | Vendor product catalog: product lines with the specifications printed on the manufacturer page |

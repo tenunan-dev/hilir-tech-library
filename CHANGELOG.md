@@ -6,6 +6,41 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.10] — 2026-12-10 — Document-set interface, phase 1 (shell, home, search, technology card)
+
+### Changed
+
+- **Every page renders in a new frame** (`agent/web.py` `_page`): one search box in the top bar and an
+  index rail grouped as Technologies · Supply chain · Evidence · Deployment · Database · Account,
+  replacing the two-level header whose 15 links wrapped onto two rows (and took ~340 px of a phone
+  screen before any content). Below 960 px the rail is a `<details>` Menu — no JavaScript.
+- **Technology card = datasheet**: header with category, TRL, last reviewed and counts of figures,
+  plants, sources and holds; a sticky numbered section index; the **process drawn as SVG on the
+  server** from the card's own steps (`_process_svg`); one **figures schedule** with value, year, basis
+  and source for every performance and cost figure; applications/equipment and advantages/limitations
+  side by side; **gaps as numbered HOLD notes**.
+- **Search results are register tables** grouped by kind with jump links, then passages; the
+  agent-facing "Call get_technology for…" hint no longer shows to people.
+- **Home**: one search (the header search is suppressed there), card counts per sector and per
+  discipline with bars, cards by maturity, and the holdings table.
+
+### Fixed
+
+- The home page printed the stats' text fields (`backend`, `note`, `fallback_reason`, `semantic_search`)
+  as giant statistics; only counts are shown now, with a one-line note when the built index answers.
+- The "cards by sector and discipline" chart collapsed to one unlabelled bar on the fallback path
+  (summary rows carry no sector); counts now come from the cards themselves.
+- Block diagrams depended on Mermaid from `cdn.jsdelivr.net` (an external request, against the
+  estate rule) and showed as raw code when it did not load; the CDN script is gone.
+
+### Verified
+
+- `pytest tests/test_server_http.py tests/test_web.py`: 35 passed, including six new tests (own SVG
+  diagram and no CDN, HOLD notes, home counts, no agent hints, recycle/skip/bad-step layout, every
+  rail link answers).
+- Local render on `build/library.db` at 1440×900, 1280×720, 1024×768 and 400×860, dark and light: no
+  horizontal page overflow.
+
 ## [2026.12.09.2] — 2026-12-09 — Runtime usage record and inventory refresh
 
 ### Added

@@ -312,3 +312,63 @@ def test_sources_page_shows_document_coverage(c):
     assert r.status_code == 200
     assert "<th>Docs</th>" in r.text and "with documents" in r.text
     assert 'name="docs"' in r.text
+
+
+# --- document-set redesign (2026-12-10): datasheet card, register search, index home ---
+
+def test_card_draws_its_own_process_diagram(c):
+    """The block diagram is server-drawn SVG from the card's steps: no CDN script (estate rule:
+    no external requests), and it renders even when the browser is offline."""
+    admin(c)
+    page = c.get("/technologies/ccs-cryogenic")
+    assert page.status_code == 200
+    assert '<svg class="pfd"' in page.text and ">FG</text>" in page.text and ">PUMP</text>" in page.text
+    assert "liquid CO2" in page.text  # stream label
+    assert "cdn.jsdelivr" not in page.text and "mermaid" not in page.text.lower()
+    assert 'id="figures"' in page.text and "Technology datasheet" in page.text
+
+
+def test_card_gaps_render_as_hold_notes(c):
+    admin(c)
+    page = c.get("/technologies/ups-seismic-acquisition")
+    assert page.status_code == 200
+    assert 'class="hold"' in page.text and "HOLD<b>1</b>" in page.text and 'id="holds"' in page.text
+
+
+def test_home_shows_counts_not_backend_fields(c):
+    admin(c)
+    page = c.get("/")
+    assert page.status_code == 200
+    # the stats dict's text fields (backend, note, fallback_reason) are not statistics
+    assert "sqlite-fallback" not in page.text.lower() and "fallback_reason" not in page.text
+    for code in web.SECTOR_SELECT + web.DISCIPLINE_SELECT:
+        assert f'href="/technologies?sector={code}"' in page.text, code
+    assert page.text.count('name="q"') == 1  # one search on the home page, not two
+
+
+def test_search_hides_agent_hints(c):
+    admin(c)
+    page = c.get("/search", params={"q": "carbon capture"})
+    assert page.status_code == 200 and 'class="reg"' in page.text
+    assert "Call get_technology" not in page.text
+
+
+def test_process_svg_handles_recycles_skips_and_bad_steps():
+    card = {"process_steps": [
+        {"id": "A", "name": "Feed", "to": ["B", "C"]},
+        {"id": "B", "name": "React", "equipment": ["reactor"]},
+        {"id": "C", "name": "Separate", "to": ["A", "D"], "streams": {"A": "recycle"}},
+        {"id": "D", "name": "Product", "to": []},
+        {"name": "no id — ignored"}, "not a dict"]}
+    svg = web._process_svg(card)
+    assert svg.startswith('<div class="pfdwrap"><svg class="pfd"')
+    assert 'class="ln back"' in svg and "recycle" in svg  # C -> A drawn dashed through the gutter
+    assert ">D</text>" in svg and "no id" not in svg
+    assert web._process_svg({"process_steps": []}) == ""
+
+
+def test_every_rail_link_answers(c):
+    admin(c)
+    for _, links in web.RAIL_GROUPS:
+        for _, href in links:
+            assert c.get(href).status_code == 200, href

@@ -61,22 +61,6 @@ SECTOR_COLORS = {"UPS": "#8a6d3b", "MID": "#5e8f5e", "GAS": "#b0703a", "REF": "#
                  "PWR": "#c8963e", "H2": "#3e8fc8", "CCS": "#5aa08a", "IDC": "#9a86c8",
                  "WWT": "#4aa3a8"}
 COLOR_FALLBACK = "#5a6b7b"
-# Categorized navigation: two dropdown groups in the header (pure <details>, no JS) plus the
-# account area rendered by _page. Keep hrefs in step with the routes below.
-NAV_GROUPS = (
-    ("Library", (("Technologies", "/technologies"), ("Compare", "/compare"), ("Register", "/register"),
-                 ("Vendors", "/vendors"),
-                 ("Equipment", "/equipment"),
-                 ("Products", "/products"),
-                 ("Drawings", "/drawings"),
-                 ("Materials", "/materials"),
-                 ("Projects", "/projects"),
-                 ("Sources", "/sources"), ("Documents", "/documents"), ("Standards", "/standards"),
-            ("Glossary", "/glossary"), ("Gaps", "/gaps"))),
-    ("Database", (("Overview", "/database"), ("SQL console", "/database/sql"),
-                  ("Semantic search", "/database/search"), ("Network", "/database/graph"),
-                  ("Atlas", "/database/map"))),
-)
 # Second-level tabs shown on every /database page (keep in step with the routes below).
 DATABASE_TABS = (("Overview", "/database"), ("SQL console", "/database/sql"), ("Semantic search", "/database/search"),
                  ("Network", "/database/graph"), ("Atlas", "/database/map"), ("API reference", "/database/api"))
@@ -109,19 +93,6 @@ SQL_EXAMPLES = (
 # container's Worker passes it as LIBRARY_API_PUBLIC_URL so the footer links point there.
 # Unset (single-container mode), the relative same-origin links work as before.
 API_PUBLIC_BASE = os.environ.get("LIBRARY_API_PUBLIC_URL", "").rstrip("/")
-# Block-diagram theme follows the estate Flare Triad tokens (dark-first, light via
-# prefers-color-scheme) instead of Mermaid's default lavender, with the owner's neon
-# treatment: node borders in the estate info-teal neon, arrows in the client gold neon
-# (petroleum gold is the techlib identity accent; both tokens flip properly in light mode).
-MERMAID_SCRIPT = ('<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";'
-                  'const s=getComputedStyle(document.documentElement),v=n=>s.getPropertyValue(n).trim();'
-                  'mermaid.initialize({startOnLoad:true,securityLevel:"strict",theme:"base",'
-                  'themeVariables:{background:"transparent",'
-                  'primaryColor:v("--card"),primaryTextColor:v("--text"),primaryBorderColor:v("--info"),'
-                  'lineColor:v("--client"),edgeLabelBackground:v("--bg"),clusterBkg:v("--panel"),'
-                  'clusterBorder:v("--border"),fontSize:"14px",'
-                  'lineHeight:"1.4"}});</script>')
-
 CSS = """
 /* Flare Triad tokens (estate-canonical: hilir-access src/v2/pages.ts CSS, landing docs/design.md)
    Three hues, three fixed jobs — --action ember = human controls, --info teal = information,
@@ -162,24 +133,51 @@ h3 { font-size: .95rem; margin: .9rem 0 .4rem; }
 .card.mach { border-color: var(--machine-line); }
 .card.mach h2 { color: var(--machine); }
 .card.error { background: transparent; border-color: var(--danger); }
-/* header: brand (gold client mark) + nav (gold active underline) + search + sign out */
-header { position: sticky; top: 0; z-index: 5; background: var(--panel);
-         border-bottom: 1px solid var(--border); }
-header .bar { max-width: 74rem; margin: 0 auto; padding: .5rem 1rem; display: flex;
-              flex-wrap: wrap; gap: .4rem 1rem; align-items: center; }
-header a { text-decoration: none; }
-header .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; color: var(--text); }
-header .brand .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--client);
-                      display: grid; place-items: center; flex: none; }
-header .brand .brandsub { color: var(--info); }
-header nav { display: flex; flex-wrap: wrap; gap: .1rem; }
-header nav a { padding: .35rem .6rem; color: var(--muted); font-weight: 600; font-size: 13.5px; }
-header nav a:hover { color: var(--text); text-decoration: none; }
-header nav a.active { color: var(--text); box-shadow: inset 0 -2px 0 var(--client); }
-header form { display: flex; gap: .5rem; flex: 1 1 12rem; }
-header input[type=search] { flex: 1; min-width: 7rem; }
-header input::placeholder { color: var(--muted); }
-.container { max-width: 74rem; margin: 0 auto; padding: 1rem; }
+/* ---- shell: a document set — top bar (brand, one search, account) + index rail + sheet ---- */
+.top { position: sticky; top: 0; z-index: 6; background: var(--panel); border-bottom: 1px solid var(--border); }
+.top .in { display: flex; align-items: center; gap: 14px; padding: 8px 20px; min-height: 54px; }
+.top a { text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15.5px; color: var(--text); flex: none; }
+.brand .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--client); display: grid; place-items: center; flex: none; }
+.brand .brandsub { color: var(--info); }
+.top form { display: flex; gap: 8px; flex: 1 1 auto; max-width: 38rem; }
+.top input[type=search] { flex: 1; min-width: 6rem; }
+.top .acct { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 13px; flex: none; }
+.top .acct a.plain { color: var(--muted); font-weight: 600; }
+.top .acct a.plain:hover, .top .acct a.plain.on { color: var(--text); }
+.shell { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); align-items: start; }
+.rail { position: sticky; top: 54px; height: calc(100vh - 54px); overflow-y: auto; border-right: 1px solid var(--border);
+        padding: 14px 12px 28px 16px; }
+.rail h4 { margin: 13px 8px 3px; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.rail h4:first-child { margin-top: 4px; }
+.rail a { display: block; padding: 4px 9px; border-radius: 6px; color: var(--text); font-size: 13.5px; text-decoration: none; }
+.rail a:hover { background: var(--card); }
+.rail a.on { background: var(--card); box-shadow: inset 2px 0 0 var(--client); font-weight: 650; }
+.menu { display: none; position: relative; flex: none; margin-left: auto; }
+.shell > .rail .s-only { display: none; }
+.menu > summary { list-style: none; color: var(--text); border: 1px solid var(--border2); border-radius: 8px; height: 38px;
+                  padding: 0 12px; display: flex; align-items: center; font-size: 13.5px; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu[open] > .rail { display: block; position: fixed; left: 0; right: 0; top: 54px; height: auto; max-height: calc(100vh - 54px);
+                      background: var(--panel); border-right: 0; border-bottom: 1px solid var(--border); z-index: 7; }
+.container { max-width: 76rem; padding: 22px 28px 28px; min-width: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--border); margin: -6px 0 18px; }
+.tabs a { color: var(--muted); font-size: 13px; font-weight: 600; padding: 8px 12px; text-decoration: none; }
+.tabs a:hover { color: var(--text); }
+.tabs a.on { color: var(--text); box-shadow: inset 0 -2px 0 var(--client); }
+@media (max-width: 960px) {
+  .shell { display: block; }
+  .shell > .rail { display: none; }
+  .menu { display: block; }
+  .top .in { flex-wrap: wrap; padding: 8px 14px; gap: 8px 10px; }
+  .top form { order: 3; flex-basis: 100%; max-width: none; }
+  .top .acct { display: none; }
+  .ds-meta { grid-template-columns: 1fr 1fr; }
+  .ds-meta > div { border-left: 0; border-top: 1px solid var(--border); }
+  .ds-meta > div:nth-child(-n+2) { border-top: 0; }
+  .ds-meta > div:nth-child(even) { border-left: 1px solid var(--border); }
+  .container { padding: 16px 14px 24px; }
+}
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 0 0 1rem; }
 .narrow { max-width: 26rem; margin: 2.5rem auto; }
 /* stat strip: numbers, not boxes (home + database overview) */
@@ -223,13 +221,6 @@ td.wrap { white-space: pre-wrap; }
 pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 code { background: var(--inset); border: 1px solid var(--border); border-radius: 4px; padding: .05rem .3rem; font-size: .88em; }
 pre { background: var(--inset); border: 1px solid var(--border); border-radius: 8px; padding: .75rem; overflow-x: auto; font-size: .82rem; }
-/* block diagram: blend with the card, not a code inset; neon glow on the two hues */
-pre.mermaid { background: transparent; border: none; padding: 0; font-size: 14px; text-align: center; overflow-x: auto; }
-pre.mermaid svg { max-width: 100%; height: auto; }
-pre.mermaid .node rect, pre.mermaid .node polygon, pre.mermaid .node circle, pre.mermaid .node ellipse {
-  stroke-width: 2px; filter: drop-shadow(0 0 4px var(--info)); }
-pre.mermaid .edgePath .path, pre.mermaid .flowchart-link { stroke-width: 2px; filter: drop-shadow(0 0 3px var(--client)); }
-pre.mermaid marker path { fill: var(--client); stroke: var(--client); }
 pre code { background: none; border: 0; padding: 0; }
 pre.doc { font-size: .8rem; white-space: pre-wrap; }
 /* chips: filled = data colours (sector badges), outlined = meta, teal = info, violet = machine chips */
@@ -283,18 +274,12 @@ label.check { display: inline-flex; gap: .25rem; align-items: center; font-size:
 details { margin: .25rem 0; }
 summary { cursor: pointer; color: var(--info); font-weight: 600; font-size: 13px; }
 /* footer: licence line + violet machine chips for the API surfaces */
-footer { max-width: 74rem; margin: 0 auto; padding: .75rem 1rem 2rem; color: var(--muted);
+footer { margin: 28px 0 0; padding: 14px 0 6px; border-top: 1px solid var(--border); color: var(--muted);
          font-size: 12.5px; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
 footer .sp { flex: 1; }
 footer .fchip { display: inline-block; background: var(--machine-bg); color: var(--machine); border-radius: 999px;
                 padding: 3px 12px; font-size: 11px; font-weight: 600; }
 footer .fchip:hover { text-decoration: none; filter: brightness(1.08); }
-/* second-level tabs on the group pages */
-.subnav { background: var(--panel); border-bottom: 1px solid var(--border); }
-.subnav .bar { max-width: 74rem; margin: 0 auto; padding: 0 1rem; display: flex; flex-wrap: wrap; gap: .1rem; }
-.subnav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; padding: .65rem .75rem; }
-.subnav a:hover { color: var(--text); text-decoration: none; }
-.subnav a.active { color: var(--text); box-shadow: inset 0 -2px 0 var(--client); }
 /* canvas graph views (network explorer, atlas) — intentional dark data-viz panels on both themes */
 .canvasbox { position: relative; background: #0b1622; border: 1px solid #22344a; border-radius: 8px; overflow: hidden; }
 .canvasbox canvas { display: block; width: 100%; height: 100%; cursor: grab; }
@@ -364,6 +349,117 @@ table.cmp td, table.cmp th { vertical-align: top; }
 .btn-add { padding: .15rem .6rem; border: 1px solid var(--action-line); border-radius: .3rem;
   color: var(--action-line); text-decoration: none; font-size: .8rem; white-space: nowrap; }
 .btn-add:hover { background: var(--action); color: var(--action-ink); }
+/* ---- document-set components (home, search register, technology datasheet) ---- */
+.lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.home-head { padding: 14px 0 22px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+.home-head h1 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; line-height: 1.1; margin: 0 0 10px; }
+.home-head .lead { font-size: 15.5px; color: var(--muted); max-width: 62ch; margin: 0 0 18px; }
+.home-head .lead b { color: var(--text); font-weight: 650; }
+.bigsearch { display: flex; gap: 10px; max-width: 44rem; }
+.bigsearch input { flex: 1; min-height: 46px; font-size: 15px; }
+.bigsearch button { height: 46px; padding: 0 22px; font-size: 14.5px; }
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.panel h2, .ds-sec > h2 { display: flex; align-items: baseline; gap: 10px; font-size: 11px; letter-spacing: .14em; color: var(--muted);
+                          margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border2); }
+.panel h2 .n, h2 .count { color: var(--muted); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 12px; }
+.panel + .panel { margin-top: 26px; }
+table.idx td { padding: 7px 8px; }
+table.idx td:first-child { padding-left: 0; }
+table.idx a { color: var(--text); }
+table.idx a:hover { color: var(--info); text-decoration: none; }
+table.idx .code { color: var(--muted); font-size: 11.5px; font-weight: 600; width: 3.5rem; }
+table.idx .n { text-align: right; width: 4rem; font-variant-numeric: tabular-nums; }
+table.idx .barcell { width: 38%; }
+table.idx .bar { display: block; height: 6px; border-radius: 3px; background: var(--border2); }
+table.idx tr:hover .bar { background: var(--info); }
+table.idx tr.subhead td { padding-top: 18px; border-bottom-color: var(--border2); }
+.note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+/* search: one toolbar, a results line, register tables grouped by kind */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.toolbar input[type=search] { flex: 1 1 18rem; }
+.resulthead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 20px; font-size: 13.5px; color: var(--muted); }
+.resulthead nav a { white-space: nowrap; }
+.resulthead b { color: var(--text); }
+.resulthead nav { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.rgroup { margin: 0 0 26px; scroll-margin-top: 70px; }
+.rgroup h2 { display: flex; align-items: baseline; gap: 8px; font-size: 11px; letter-spacing: .14em; color: var(--muted); margin: 0 0 4px; }
+table.reg td { padding: 8px 8px; }
+table.reg td:first-child { padding-left: 0; }
+table.reg td.name { width: 42%; font-weight: 600; }
+table.reg td.name a { color: var(--text); }
+table.reg td.name a:hover { color: var(--info); }
+table.reg .sub { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+ol.passages { list-style: none; margin: 0; padding: 0; }
+ol.passages li { padding: 12px 0; border-bottom: 1px solid var(--border); }
+ol.passages .t { font-weight: 650; }
+ol.passages .snippet { margin: 6px 0; max-width: 90ch; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* technology datasheet: head, sticky section index, numbered sections */
+.ds-head { padding: 6px 0 18px; border-bottom: 1px solid var(--border2); margin-bottom: 22px; }
+.ds-head .docno { font-size: 12px; color: var(--muted); margin: 0 0 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ds-head h1 { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.02em; line-height: 1.12; margin: 0 0 10px; text-wrap: balance; }
+.ds-head .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 14px; }
+.ds-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0; margin: 0 0 12px;
+           border: 1px solid var(--border2); border-radius: 8px; overflow: hidden; }
+.ds-meta > div { padding: 8px 12px; border-left: 1px solid var(--border); }
+.ds-meta > div:first-child { border-left: 0; }
+.ds-meta dt { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ds-meta dd { margin: 2px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ds-meta dd.held { color: var(--warn); }
+.ds-head .aka { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+.ds-head .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.ds-body { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 74px; font-size: 13px; }
+.toc a { display: flex; gap: 8px; padding: 4px 0; color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--text); }
+.toc a .no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--client); font-size: 11.5px; width: 1.6rem; }
+.ds-sec { margin: 0 0 30px; scroll-margin-top: 70px; }
+.ds-sec > h2 { font-size: 12px; color: var(--text); }
+.ds-sec > h2 .no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--client); letter-spacing: 0; }
+.ds-sec p { max-width: 80ch; }
+.ds-sec .principle { font-size: 15px; line-height: 1.6; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.two h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { padding: 6px 0 6px 16px; border-bottom: 1px solid var(--border); position: relative; }
+ul.plain li::before { content: ""; position: absolute; left: 0; top: 15px; width: 7px; height: 1.5px; background: var(--info); }
+ul.plain.minus li::before { background: var(--muted); }
+table.sched td.metric { min-width: 10rem; }
+table.sched td.src { min-width: 9rem; max-width: 16rem; overflow-wrap: anywhere; }
+table.sched td.v { white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+table.sched td.basis { color: var(--muted); font-size: 12.5px; min-width: 16rem; }
+table.sched td.no, table.sched th.no { width: 2.2rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+table.sched .type { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+/* process diagram (server-drawn SVG; no external script) */
+.pfdwrap { overflow-x: auto; padding: 4px 0 8px; }
+svg.pfd { display: block; max-width: 100%; height: auto; }
+svg.pfd rect.box { fill: var(--card); stroke: var(--info); stroke-width: 1.3; }
+svg.pfd .tag { fill: var(--client); font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+svg.pfd .nm { fill: var(--text); font: 650 12.5px ui-sans-serif, system-ui, sans-serif; }
+svg.pfd .eq { fill: var(--muted); font: 11px ui-sans-serif, system-ui, sans-serif; }
+svg.pfd .ln { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+svg.pfd .ln.back { stroke-dasharray: 5 4; }
+svg.pfd .ah { fill: var(--muted); }
+svg.pfd .st { fill: var(--text); font: 10.5px ui-sans-serif, system-ui, sans-serif; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+details.steps { margin-top: 8px; }
+/* gaps as HOLD notes (the drawing convention for unconfirmed data) */
+.hold { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); gap: 14px; border: 1px dashed var(--warn); border-radius: 8px;
+        padding: 12px 14px; margin: 0 0 10px; }
+.hold .stamp { color: var(--warn); font-weight: 800; font-size: 11px; letter-spacing: .14em; text-align: center; line-height: 1.2;
+               border-right: 1px dashed var(--warn); padding-right: 12px; }
+.hold .stamp b { display: block; font-size: 20px; letter-spacing: 0; }
+.hold p { margin: 0 0 4px; }
+.hold .next { margin-top: 6px; }
+@media (max-width: 1180px) {
+  .ds-body { display: block; }
+  .toc { position: static; display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 0 0 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .home-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .two { grid-template-columns: 1fr; }
+  table.idx .barcell { display: none; }
+  table.reg td.name { width: auto; }
+}
 """
 
 # Interactive force-directed network for /database/graph. Self-contained vanilla JS on one canvas:
@@ -920,10 +1016,6 @@ def _select(name, options, selected="") -> str:
     return f'<select name="{name}">{rendered}</select>'
 
 
-def _bullets(items) -> str:
-    return "<ul>" + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>"
-
-
 def _meta_table(pairs) -> str:
     """pairs are (label, html) values, already escaped by the caller; empty values are skipped."""
     rows = "".join(f"<tr><th>{esc(label)}</th><td>{value}</td></tr>"
@@ -952,32 +1044,23 @@ def _source_link(source, width=60) -> str:
     return f'<a href="{esc(url)}">{esc(_trunc((source or {}).get("note") or url, width))}</a>'
 
 
-def _distribution_cards():
-    """Home-page distribution bars: cards per sector/discipline code and per maturity."""
+def _card_counts():
+    """(cards per sector/discipline code, cards per maturity) — the live cards first, the catalog
+    files as fallback (the summary rows of the SQLite path carry no sector)."""
     import collections
-    import pg as pg_mod
-    import server as server_mod
-    cards = pg_mod.tech_cards() if pg_mod.configured() else server_mod.compare_technologies(None, None, None)
-    if not cards:
-        return ""
-    total = len(cards)
-    by_sector = collections.Counter(c.get("sector") for c in cards)
-    by_maturity = collections.Counter(c.get("maturity") for c in cards)
-    def bars(counter, color_of, href_of):
-        out = []
-        for key, n in counter.most_common():
-            pct = max(2, round(100 * n / max(1, total)))
-            out.append(f'<a class="barrow" href="{href_of(key)}">'
-                       f'<span class="lbl">{esc(key)}</span>'
-                       f'<span class="fill" style="width:{pct}%;background:{color_of(key)}">{n}</span></a>')
-        return "".join(out)
-    sector_bars = bars(by_sector, lambda k: SECTOR_COLORS.get(k, COLOR_FALLBACK),
-                       lambda k: f"/technologies?sector={k}")
-    maturity_bars = bars(by_maturity, lambda k: "#7d8a97",
-                         lambda k: f"/technologies?maturity={k}")
-    return (f'<section class="card"><h2>Cards by sector and discipline <span class="muted small">{total} cards</span></h2>'
-            f'<div class="bars">{sector_bars}</div></section>'
-            f'<section class="card"><h2>Cards by maturity</h2><div class="bars">{maturity_bars}</div></section>')
+
+    def from_files():
+        try:
+            return technology_records.load_cards()
+        except OSError:
+            return []
+    try:
+        cards = _db_first(pg.tech_cards, from_files) or []
+    except Exception:  # the counts are an index, never a reason for the home page to fail
+        _db_degraded.set(True)
+        cards = from_files()
+    return (collections.Counter(c.get("sector") for c in cards),
+            collections.Counter(c.get("maturity") for c in cards))
 
 
 def _compare_table(selected):
@@ -1048,36 +1131,56 @@ def _db_panel() -> str:
 _db_degraded = contextvars.ContextVar("oglib_db_degraded", default=False)
 
 
-def _page(title, body, *, q="", active="", subnav=None, subactive="", admin_nav=False) -> HTMLResponse:
-    # Top-level nav: one link per group; the group's members render as a second-level row
-    # below the header (the same .subnav row the database pages already used).
-    library_members = dict(NAV_GROUPS)["Library"]
-    database_members = dict(NAV_GROUPS)["Database"]
-    account_open = active.startswith("/account") or active.startswith("/admin")
-    in_library = any(active == href for _, href in library_members)
-    in_database = active.startswith("/database")
-    nav = (f'<a href="/technologies"{" class=\"active\"" if in_library else ""}>Library</a>'
-           f'<a href="/database"{" class=\"active\"" if in_database else ""}>Database</a>'
-           f'<a href="/account"{" class=\"active\"" if account_open else ""}>Account</a>')
-    # second-level row: an explicit subnav wins; otherwise the active group's members
-    if subnav is None:
-        if in_database:
-            subnav = database_members
-        elif account_open:
-            subnav = (("Account", "/account"), ("Admin", "/admin")) if admin_nav else (("Account", "/account"),)
-        elif in_library:
-            subnav = library_members
+# The index rail: the library grouped the way an engineer looks for things — the technology,
+# who supplies it, the evidence behind it, where it runs, and the raw database.
+RAIL_GROUPS = (
+    ("Technologies", (("Technology cards", "/technologies"), ("Compare", "/compare"), ("Register", "/register"),
+                      ("Gaps", "/gaps"))),
+    ("Supply chain", (("Vendors", "/vendors"), ("Equipment", "/equipment"), ("Products", "/products"),
+                      ("Materials", "/materials"))),
+    ("Evidence", (("Sources", "/sources"), ("Documents", "/documents"), ("Standards", "/standards"),
+                  ("Drawings", "/drawings"), ("Glossary", "/glossary"))),
+    ("Deployment", (("Projects", "/projects"),)),
+    ("Database", DATABASE_TABS),
+)
+BRAND_MARK = ('<span class="mark"><svg width="15" height="15" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
+              '<path d="M9 22V10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
+              '<path d="M9 16h8a4 4 0 0 0 0-8h-2" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/></svg></span>')
+
+
+def _rail(current: str, admin_nav: bool) -> str:
+    groups = list(RAIL_GROUPS)
+    groups.append(("Account", (("Account", "/account"),) + ((("Admin", "/admin"),) if admin_nav else ())
+                   + (("Sign out", "/logout"),)))
+    out = []
+    for title, links in groups:
+        out.append(f"<h4>{esc(title)}</h4>")
+        out += [f'<a href="{href}"{" class=\"on\" aria-current=\"page\"" if href == current else ""}'
+                f'{" class=\"s-only\"" if href == "/logout" else ""}>{esc(label)}</a>' for label, href in links]
+    return "".join(out)
+
+
+def _page(title, body, *, q="", active="", subnav=None, subactive="", admin_nav=False, search=True) -> HTMLResponse:
+    """The shell every page renders in: a top bar (brand, one search, account), the index rail
+    (a <details> menu below 960px — no JS), and the sheet. `active` names the page's place in
+    the rail; `subnav`/`subactive` add a tab row (the database pages)."""
+    current = subactive or active
+    rail = _rail(current, admin_nav)
     tabs = ""
     if subnav:
-        tabs = '<nav class="subnav"><div class="bar">' + "".join(
-            f'<a href="{href}"{" class=\"active\"" if href == subactive or (href == active and not subactive) else ""}>{esc(label)}</a>'
-            for label, href in subnav) + "</div></nav>"
+        tabs = '<nav class="tabs" aria-label="Section">' + "".join(
+            f'<a href="{href}"{" class=\"on\"" if href == current else ""}>{esc(label)}</a>'
+            for label, href in subnav) + "</nav>"
     notice = ""
     if _db_degraded.get():
         _db_degraded.set(False)
         notice = ('<section class="card error"><p><b>The live database is unreachable right now — '
                   'this page is showing the built-in fallback index, which may be stale.</b> '
                   'Please try again in a few minutes.</p></section>')
+    search_form = (f'<form action="/search" method="get" role="search"><input type="search" name="q" value="{esc(q)}" '
+                   'placeholder="Search the library" aria-label="Search the library"><button type="submit">Search</button></form>'
+                   if search else "")
+    account_on = " on" if current in ("/account", "/admin") else ""
     return HTMLResponse(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1087,19 +1190,22 @@ def _page(title, body, *, q="", active="", subnav=None, subactive="", admin_nav=
 <style>{CSS}</style>
 </head>
 <body>
-<header><div class="bar">
-<a class="brand" href="/"><span class="mark"><svg width="15" height="15" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 22V10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M9 16h8a4 4 0 0 0 0-8h-2" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/></svg></span>hilir <span class="brandsub">Technology Library</span></a>
-<nav>{nav}</nav>
-<form action="/search" method="get"><input type="search" name="q" value="{esc(q)}" placeholder="Search the library" aria-label="Search"><button type="submit">Search</button></form>
-<a class="ghost" href="/logout">Sign out</a>
+<header class="top"><div class="in">
+<a class="brand" href="/">{BRAND_MARK}<span>hilir <span class="brandsub">Technology Library</span></span></a>
+<details class="menu"><summary>Menu</summary><nav class="rail" aria-label="Library index">{rail}</nav></details>
+{search_form}
+<span class="acct"><a class="plain hide-s{account_on}" href="/account">Account</a><a class="ghost" href="/logout">Sign out</a></span>
 </div></header>
-{tabs}
+<div class="shell">
+<nav class="rail" aria-label="Library index">{rail}</nav>
 <main class="container">
 {notice}
+{tabs}
 {body}
-</main>
 <footer>Every result carries its licence — cite the url. full-text-restricted text is never served.<span class="sp"></span>
 <a class="fchip" href="{API_PUBLIC_BASE}/api/openapi.json">REST API</a> <a class="fchip" href="{API_PUBLIC_BASE}/mcp">MCP</a></footer>
+</main>
+</div>
 <script>
 // external references (vendor sites, document sources, citations) open in a new tab;
 // internal links and the API/MCP footer links stay in this one
@@ -1204,70 +1310,108 @@ def routes(tools) -> list:
 
     async def home(request: Request):
         stats = _db_first(pg.library_stats, lambda: tools.library_stats())
-        cards = "".join(f'<div class="stat"><b>{esc(v)}</b>{esc(k)}</div>' for k, v in stats.items() if v is not None)
-        sectors = "".join(
-            f'<a href="/technologies?sector={code}"><span class="dot" '
-            f'style="background:{SECTOR_COLORS.get(code, COLOR_FALLBACK)}"></span>{esc(label)}</a>'
-            for code, label in HOME_SECTORS)
-        library_rows = "".join(f'<a class="arow" href="{href}"><span class="t">{esc(label)}</span>'
-                               f'<span class="sp"></span><span class="arr">→</span></a>' for label, href in (
-            ("Technologies", "/technologies"), ("Compare", "/compare"), ("Register", "/register"),
-            ("Vendors", "/vendors"), ("Equipment", "/equipment"), ("Products", "/products"),
-            ("Drawings", "/drawings"), ("Materials", "/materials"), ("Projects", "/projects"),
-            ("Sources", "/sources"), ("Documents", "/documents"), ("Standards", "/standards"),
-            ("Glossary", "/glossary"), ("Gaps", "/gaps")))
-        database_rows = "".join(f'<a class="arow" href="{href}"><span class="t">{esc(label)}</span>'
-                                f'<span class="sp"></span><span class="arr">→</span></a>'
-                                for label, href in DATABASE_TABS)
+
+        def count(key):
+            v = stats.get(key)
+            return v if isinstance(v, int) and not isinstance(v, bool) else None
+
+        def fmt(v):
+            return f"{v:,}" if isinstance(v, int) else "—"
+
+        by_code, by_maturity = _card_counts()
+        total = sum(by_code.values()) or count("technologies") or 0
+        labels = library.taxonomy_labels()
+        top = max(by_code.values()) if by_code else 1
+
+        def code_rows(codes):
+            rows = []
+            for code in codes:
+                n = by_code.get(code, 0)
+                rows.append(f'<tr><td><a href="/technologies?sector={code}"><span class="dot" style="background:'
+                            f'{SECTOR_COLORS.get(code, COLOR_FALLBACK)}"></span> {esc(labels.get(code, code))}</a></td>'
+                            f'<td class="code">{esc(code)}</td><td class="n">{n}</td>'
+                            f'<td class="barcell"><span class="bar" style="width:{max(2, round(100 * n / top))}%"></span></td></tr>')
+            return "".join(rows)
+
+        maturity_rows = "".join(
+            f'<tr><td><a href="/technologies?maturity={m}">{_maturity_badge(m)}</a></td>'
+            f'<td class="n">{by_maturity.get(m, 0)}</td>'
+            f'<td class="barcell"><span class="bar" style="width:{max(2, round(100 * by_maturity.get(m, 0) / max(1, total)))}%"></span></td></tr>'
+            for m in MATURITIES)
+        holdings = [("Sources", "sources", "/sources"), ("Documents", "documents", "/documents"),
+                    ("Passages", "chunks", ""), ("Vendors", "vendors", "/vendors"),
+                    ("Equipment classes", "equipment", "/equipment"), ("Products", "products", "/products"),
+                    ("Drawings", "drawings", "/drawings"), ("Materials", "materials", "/materials")]
+        holding_rows = "".join(
+            f'<tr><td>{f"<a href={chr(34)}{href}{chr(34)}>{label}</a>" if href else label}</td>'
+            f'<td class="n">{fmt(count(key))}</td></tr>' for label, key, href in holdings if count(key) is not None)
+        note = ""
+        if stats.get("backend") == "sqlite-fallback":
+            note = ('<p class="note">Counts come from the built index — the live database is not connected, '
+                    'so they can lag the catalogue.</p>')
+        lead = (f'<b>{fmt(total)}</b> technology cards for oil, gas and energy, with <b>{fmt(count("vendors"))}</b> vendors, '
+                f'<b>{fmt(count("equipment"))}</b> equipment classes and <b>{fmt(count("sources"))}</b> sources. '
+                'Every figure carries its basis and its source.')
         body = (
-            '<section class="hero"><h1>Oil, gas and <em>energy</em> technologies</h1>'
-            '<form action="/search" method="get">'
-            '<input type="search" name="q" placeholder="Search sources, passages and technology cards" autofocus>'
-            '<button type="submit">Search</button></form>'
-            '<p class="sub">Search ranks by keywords and meaning — semantic search works '
-            'here too.</p></section>'
-            f'<div class="stats">{cards}</div>'
-            '<div class="twocol">'
-            f'<section class="card"><h2>Browse by sector</h2><div class="grid">{sectors}</div></section>'
-            f'<section class="card"><h2>Library</h2>{library_rows}</section>'
-            '</div>'
-            f'<section class="card"><h2>Database</h2>{database_rows}</section>')
-        try:
-            body += _distribution_cards()
-        except Exception:
-            pass  # charts are additive; never block the home page
-        return _page("Oil, gas and energy technologies", body)
+            '<section class="home-head"><h1>Technology Library</h1>'
+            f'<p class="lead">{lead}</p>'
+            '<form class="bigsearch" action="/search" method="get" role="search">'
+            '<input type="search" name="q" placeholder="Search technologies, vendors, sources and passages" '
+            'aria-label="Search the library" autofocus><button type="submit">Search</button></form></section>'
+            '<div class="home-grid">'
+            f'<section class="panel"><h2>Sectors <span class="n">{fmt(total)} cards</span></h2>'
+            f'<table class="idx"><tbody>{code_rows(SECTOR_SELECT)}'
+            '<tr class="subhead"><td colspan="4"><span class="lbl">Disciplines</span></td></tr>'
+            f'{code_rows(DISCIPLINE_SELECT)}</tbody></table></section>'
+            '<div>'
+            f'<section class="panel"><h2>Maturity</h2><table class="idx"><tbody>{maturity_rows}</tbody></table></section>'
+            f'<section class="panel"><h2>Holdings</h2><table class="idx"><tbody>{holding_rows}</tbody></table>{note}</section>'
+            '</div></div>')
+        return _page("Oil, gas and energy technologies", body, search=False)
 
     async def search(request: Request):
         qp = request.query_params
         query, kind, sector = str(qp.get("q") or ""), str(qp.get("kind") or ""), str(qp.get("sector") or "")
         discipline, region = str(qp.get("discipline") or ""), str(qp.get("region") or "")
-        body = ['<section class="card"><form class="filters" method="get" action="/search">'
-                f'<input type="search" name="q" value="{esc(query)}" placeholder="Search sources, passages and cards" size="34"> '
-                + _select("kind", KIND_OPTIONS, kind or "all") + " " + _select("sector", SECTOR_OPTIONS, sector)
-                + " " + _select("discipline", DISCIPLINE_OPTIONS, discipline)
-                + " " + _select("region", REGION_OPTIONS, region)
-                + ' <button type="submit">Search</button></form></section>']
+        body = ['<form class="toolbar" method="get" action="/search" role="search">'
+                f'<input type="search" name="q" value="{esc(query)}" placeholder="Search technologies, vendors, sources and passages" '
+                'aria-label="Search the library">'
+                + _select("kind", KIND_OPTIONS, kind or "all") + _select("sector", SECTOR_OPTIONS, sector)
+                + _select("discipline", DISCIPLINE_OPTIONS, discipline) + _select("region", REGION_OPTIONS, region)
+                + '<button type="submit">Search</button></form>']
         if query.strip():
             results, semantic = _run_search(tools, query, kind, sector, discipline, region)
-            # honest badge: fusion happens when the data layer holds stored vectors and the
-            # query embeds locally (fastembed) or via the edge service
-            mode = _badge("semantic") if semantic else _badge("keyword only")
-            note = "" if semantic else ' <span class="muted small">vectors appear once the index is embedded</span>'
-            sections = []
-            for title, want in (("Technologies", "technology"), ("Vendors", "vendor"), ("Equipment", "equipment"),
-                                ("Projects", "project"), ("Products", "product"), ("Drawings", "drawing"),
-                                ("Materials", "material"), ("Sources", "source"), ("Passages", "chunk")):
+            groups = []
+            for title, want, cols in (("Technologies", "technology", ("Technology", "Maturity", "")),
+                                      ("Vendors", "vendor", ("Vendor", "Country", "Role")),
+                                      ("Equipment", "equipment", ("Equipment", "Type", "")),
+                                      ("Projects", "project", ("Project", "Status", "Country")),
+                                      ("Products", "product", ("Product", "Manufacturer", "Type")),
+                                      ("Drawings", "drawing", ("Drawing", "Type", "Publisher")),
+                                      ("Materials", "material", ("Material", "Category", "")),
+                                      ("Sources", "source", ("Source", "Licence", "Reuse")),
+                                      ("Passages", "chunk", None)):
                 hits = [r for r in results if r.get("kind") == want]
-                if hits:
-                    render = _tech_row if want == "technology" else _vendor_row if want == "vendor" else \
-                        _equipment_row if want == "equipment" else _project_row if want == "project" else \
-                        _product_row if want == "product" else _drawing_row if want == "drawing" else \
-                        _material_row if want == "material" else \
-                        _source_row if want == "source" else _chunk_row
-                    sections.append(_section(title, '<ul class="hits">' + "".join(render(r) for r in hits) + "</ul>"))
-            body += [_section("", f"<p>{mode}{note}</p>")]
-            body += sections or [_section("", '<p class="muted">No results. Try fewer or different words.</p>')]
+                if not hits:
+                    continue
+                if cols is None:
+                    inner = _passages(hits)
+                else:
+                    head = "".join(f"<th>{c}</th>" for c in cols)
+                    inner = (f'<div class="scroll"><table class="reg"><thead><tr>{head}</tr></thead>'
+                             f'<tbody>{_result_rows(want, hits)}</tbody></table></div>')
+                groups.append((want, title, len(hits), inner))
+            mode = ('<span class="pill info">keywords and meaning</span>' if semantic
+                    else '<span class="pill">keywords only</span>')
+            jump = "".join(f'<a href="#r-{w}">{esc(t)} {n}</a>' for w, t, n, _ in groups)
+            total = sum(n for _, _, n, _ in groups)
+            body.append(f'<div class="resulthead"><span><b>{total} results</b> for “{esc(query)}”</span> {mode}'
+                        f'{f"<nav aria-label={chr(34)}Result groups{chr(34)}>{jump}</nav>" if len(groups) > 1 else ""}</div>')
+            if groups:
+                body += [f'<section class="rgroup" id="r-{w}"><h2>{esc(t)} <span class="count">{n}</span></h2>{inner}</section>'
+                         for w, t, n, inner in groups]
+            else:
+                body.append('<p class="muted">No results. Try fewer or different words, or clear a filter.</p>')
         return _page("Search", "".join(body), q=query)
 
     async def technologies(request: Request):
@@ -1299,40 +1443,8 @@ def routes(tools) -> list:
                            lambda: tools.get_technology(request.path_params["technology_id"]))
         if not card:
             return _not_found("No technology card with that id.")
-        if "block_diagram_mermaid" not in card:  # the Postgres card jsonb is raw; the SQLite one is not
-            card["block_diagram_mermaid"] = technology_records.mermaid(card)
-            card["licence"] = library.TECHNOLOGY_LICENCE
-        body = [_card_head(card)]
-        if card.get("principle"):
-            body.append(_section("Principle", f"<p>{esc(card['principle'])}</p>"))
-        diagram = card.get("block_diagram_mermaid")
-        if diagram:
-            body.append(_section("Block diagram", f'<pre class="mermaid">{esc(diagram)}</pre>'))
-        if card.get("applications"):
-            body.append(_section("Applications", _bullets(card["applications"])))
-        if card.get("process_steps"):
-            body.append(_section("Process steps", "<ul>" + "".join(_step_li(s) for s in card["process_steps"]) + "</ul>"))
-        if card.get("key_equipment"):
-            body.append(_section("Key equipment", _bullets(card["key_equipment"])))
-        if card.get("performance"):
-            body.append(_section("Performance", _figures_table(card["performance"])))
-        if card.get("costs"):
-            body.append(_section("Costs", _figures_table(card["costs"])))
-        if card.get("suppliers"):
-            body.append(_section("Suppliers", "<ul>" + "".join(_supplier_li(s) for s in card["suppliers"]) + "</ul>"))
-        if card.get("reference_plants"):
-            body.append(_section("Reference plants", _plants_table(card["reference_plants"])))
-        if card.get("advantages"):
-            body.append(_section("Advantages", _bullets(card["advantages"])))
-        if card.get("limitations"):
-            body.append(_section("Limitations", _bullets(card["limitations"])))
-        if card.get("gaps"):
-            body.append(_section("Gaps", "".join(_gap_block(g) for g in card["gaps"])))
-        if card.get("sources"):
-            body.append(_section("Sources", _sources_table(card["sources"])))
-        if diagram:
-            body.append(MERMAID_SCRIPT)
-        return _page(str(card.get("name") or card.get("id")), "".join(body), active="/technologies")
+        card.setdefault("licence", library.TECHNOLOGY_LICENCE)  # the Postgres card jsonb is raw
+        return _page(str(card.get("name") or card.get("id")), _technology_datasheet(card), active="/technologies")
 
     async def compare(request: Request):
         qp = request.query_params
@@ -2394,170 +2506,317 @@ def routes(tools) -> list:
     ]
 
 
-def _tech_row(hit) -> str:
-    ref = hit.get("ref") or hit.get("id") or ""
-    out = [f'<li><a href="/technologies/{esc(ref)}">{esc(hit.get("name") or hit.get("title") or ref)}</a> ',
-           _maturity_badge(hit.get("maturity"))]
-    if hit.get("category"):
-        out.append(f' <span class="muted">{esc(hit["category"])}</span>')
-    if hit.get("hint"):
-        out.append(f'<br><span class="muted small">{esc(hit["hint"])}</span>')
-    out.append("</li>")
-    return "".join(out)
+# ---------------------------------------------------------------------------------------------
+# Technology datasheet parts. The process diagram is drawn here as SVG from the card's own steps
+# (technologies.edges: a step without "to" flows to the next), so it renders with no external
+# script and no network. Layout: one layer per longest-path depth, top to bottom; a flow that
+# goes back to an earlier step is drawn dashed through the right-hand gutter.
+# ---------------------------------------------------------------------------------------------
+
+def _wrap(text, width: int, max_lines: int) -> list:
+    words, lines, cur, used = str(text or "").split(), [], "", 0
+    for w in words:
+        if len(w) > width:
+            w = w[:width - 1] + "…"
+        if not cur:
+            cur = w
+        elif len(cur) + 1 + len(w) <= width:
+            cur += " " + w
+        else:
+            lines.append(cur)
+            cur = w
+            if len(lines) == max_lines:
+                cur = ""
+                break
+        used += 1
+    if cur and len(lines) < max_lines:
+        lines.append(cur)
+    if used < len(words) and lines:  # truncated: say so
+        lines[-1] = (lines[-1] if len(lines[-1]) < width else lines[-1][:width - 1]).rstrip(",;") + "…"
+    return lines
 
 
-def _source_row(hit) -> str:
-    ref = hit.get("ref") or hit.get("source_id") or ""
-    out = [f'<li><a href="/sources/{esc(ref)}">{esc(hit.get("name") or hit.get("title") or ref)}</a> ',
-           _badge(hit.get("licence")), " ", _badge(hit.get("reuse_level"))]
-    if hit.get("url"):
-        out.append(f' <a class="muted small" href="{esc(hit["url"])}">{esc(_trunc(hit["url"], 60))}</a>')
-    out.append("</li>")
-    return "".join(out)
+def _process_svg(card) -> str:
+    steps = [s for s in (card.get("process_steps") or []) if isinstance(s, dict) and s.get("id")]
+    if not steps:
+        return ""
+    order = {s["id"]: n for n, s in enumerate(steps)}
+    try:
+        edges = [(a, b, lbl) for a, b, lbl in technology_records.edges({"process_steps": steps})
+                 if a in order and b in order]
+    except Exception:  # a malformed card must not take the page down
+        edges = []
+    layer = {s["id"]: 0 for s in steps}
+    for a, b, _ in sorted(edges, key=lambda e: order[e[0]]):
+        if order[b] > order[a]:
+            layer[b] = max(layer[b], layer[a] + 1)
+    layers: dict = {}
+    for s in steps:
+        layers.setdefault(layer[s["id"]], []).append(s)
+
+    BW, GX, GY, PAD, GUT = 232, 36, 52, 10, 30
+    NAME_W, EQ_W = 27, 34
+
+    def box_h(s):
+        name = _wrap(s.get("name"), NAME_W, 2)
+        eq = _wrap(", ".join(str(e) for e in s.get("equipment") or []), EQ_W, 2)
+        return 30 + 16 * len(name) + (6 + 14 * len(eq) if eq else 0) + 8, name, eq
+
+    dims = {s["id"]: box_h(s) for s in steps}
+    widest = max(len(v) for v in layers.values())
+    inner_w = widest * BW + (widest - 1) * GX
+    width = PAD + GUT + inner_w + GUT + PAD
+    pos, y = {}, PAD
+    for li in sorted(layers):
+        row = layers[li]
+        h = max(dims[s["id"]][0] for s in row)
+        row_w = len(row) * BW + (len(row) - 1) * GX
+        x = PAD + GUT + (inner_w - row_w) / 2
+        for s in row:
+            pos[s["id"]] = (x, y, BW, dims[s["id"]][0])
+            x += BW + GX
+        y += h + GY
+    height = y - GY + PAD
+
+    parts, skip_k, back_k = [], 0, 0
+    for a, b, label in edges:
+        ax, ay, aw, ah = pos[a]
+        bx, by, bw, bh = pos[b]
+        label = str(label or "")
+        if order[b] > order[a]:
+            x1, y1, x2, y2 = ax + aw / 2, ay + ah, bx + bw / 2, by
+            ym = y2 - GY / 2
+            if layer[b] - layer[a] > 1:  # skips a layer: run down the left gutter, clear of the boxes between
+                gx = PAD + GUT - 10 - 6 * skip_k
+                skip_k += 1
+                d = f"M{x1:.1f} {y1:.1f} V{y1 + GY / 2:.1f} H{gx:.1f} V{ym:.1f} H{x2:.1f} V{y2 - 7:.1f}"
+            else:
+                d = f"M{x1:.1f} {y1:.1f} V{ym:.1f} H{x2:.1f} V{y2 - 7:.1f}"
+            parts.append(f'<path class="ln" d="{d}"/>'
+                         f'<path class="ah" d="M{x2 - 4.5:.1f} {y2 - 8:.1f} L{x2 + 4.5:.1f} {y2 - 8:.1f} L{x2:.1f} {y2:.1f} Z"/>')
+            if label:
+                short = _wrap(label, 24, 1)[0] if label else ""
+                parts.append(f'<text class="st" x="{x2 + 8:.1f}" y="{(ym + y2) / 2 + 4:.1f}">{esc(short)}'
+                             f'<title>{esc(label)}</title></text>')
+        else:  # flows back to an earlier step (recycle): dashed, through the right gutter
+            gx = PAD + GUT + inner_w + 10 + 6 * back_k
+            back_k += 1
+            y1, y2 = ay + ah / 2, by + bh / 2
+            parts.append(f'<path class="ln back" d="M{ax + aw:.1f} {y1:.1f} H{gx:.1f} V{y2:.1f} H{bx + bw + 7:.1f}"/>'
+                         f'<path class="ah" d="M{bx + bw + 8:.1f} {y2 - 4.5:.1f} L{bx + bw + 8:.1f} {y2 + 4.5:.1f} L{bx + bw:.1f} {y2:.1f} Z"/>')
+            if label:
+                parts.append(f'<text class="st" x="{gx - 4:.1f}" y="{min(y1, y2) - 6:.1f}" text-anchor="end">'
+                             f'{esc(_wrap(label, 24, 1)[0])}<title>{esc(label)}</title></text>')
+    for s in steps:
+        x, y, w, h = pos[s["id"]]
+        _, name, eq = dims[s["id"]]
+        texts = [f'<text class="tag" x="{x + 12:.1f}" y="{y + 18:.1f}">{esc(s["id"])}</text>']
+        ty = y + 36
+        for line in name:
+            texts.append(f'<text class="nm" x="{x + 12:.1f}" y="{ty:.1f}">{esc(line)}</text>')
+            ty += 16
+        ty += 4
+        for line in eq:
+            texts.append(f'<text class="eq" x="{x + 12:.1f}" y="{ty:.1f}">{esc(line)}</text>')
+            ty += 14
+        parts.append(f'<g><rect class="box" x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="4"/>{"".join(texts)}</g>')
+    summary = "; ".join(f'{s["id"]} {s.get("name", "")}' for s in steps)
+    return (f'<div class="pfdwrap"><svg class="pfd" viewBox="0 0 {width:.0f} {height:.0f}" width="{width:.0f}" '
+            f'role="img" aria-label="Process: {esc(summary)}">{"".join(parts)}</svg></div>')
 
 
-def _vendor_row(hit) -> str:
-    ref = hit.get("ref") or ""
-    out = [f'<li><a href="/vendors?id={urllib.parse.quote(ref, safe="")}">{esc(hit.get("name") or hit.get("title") or ref)}</a> ']
-    if hit.get("country"):
-        out.append(f'<span class="muted">{esc(hit["country"])}</span> ')
-    if hit.get("roles"):
-        out.append(_pill(", ".join(hit["roles"])))
-    if hit.get("technologies"):
-        out.append(f'<br><span class="muted small">Supplies: {esc(", ".join(hit["technologies"]))}</span>')
-    out.append("</li>")
-    return "".join(out)
+def _steps_table(card) -> str:
+    steps = [s for s in (card.get("process_steps") or []) if isinstance(s, dict) and s.get("id")]
+    try:
+        edges = technology_records.edges({"process_steps": steps})
+    except Exception:
+        edges = []
+    rows = []
+    for s in steps:
+        outs = [f"{b}" + (f" ({lbl})" if lbl else "") for a, b, lbl in edges if a == s["id"]]
+        rows.append(f'<tr><td class="num"><code>{esc(s["id"])}</code></td><td>{esc(s.get("name"))}</td>'
+                    f'<td class="muted">{esc(", ".join(str(e) for e in s.get("equipment") or []) or "—")}</td>'
+                    f'<td class="muted">{esc("; ".join(outs) or "—")}</td></tr>')
+    return ('<details class="steps"><summary>Step list</summary><div class="scroll"><table><thead><tr>'
+            '<th>Tag</th><th>Step</th><th>Equipment</th><th>Flows to</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div></details>')
 
 
-def _equipment_row(hit) -> str:
-    ref = hit.get("ref") or ""
-    href = f"/equipment?type=&amp;q=&amp;id={urllib.parse.quote(ref, safe='')}"
-    out = [f'<li><a href="{href}">{esc(hit.get("name") or hit.get("title") or ref)}</a> ',
-           f'<span class="muted">{esc(hit.get("equipment_type") or "")}</span> ']
-    if hit.get("vendors"):
-        out.append(f'<br><span class="muted small">Vendors: {esc(", ".join(hit["vendors"]))}</span>')
-    if hit.get("hint"):
-        out.append(f'<br><span class="muted small">{esc(hit["hint"])}</span>')
-    out.append("</li>")
-    return "".join(out)
+def _figure_schedule(card) -> str:
+    rows, n = [], 0
+    for kind, figs in (("Performance", card.get("performance") or []), ("Cost", card.get("costs") or [])):
+        for f in figs:
+            if not isinstance(f, dict):
+                continue
+            n += 1
+            year = f.get("year")
+            rows.append(f'<tr><td class="no">{n}</td><td><span class="type">{kind}</span></td><td class="metric">{esc(f.get("metric"))}</td>'
+                        f'<td class="v">{esc(_figure_value(f))}</td><td class="num">{esc(year if year is not None else "—")}</td>'
+                        f'<td class="basis">{esc(f.get("basis") or "—")}</td><td class="src">{_source_link(f.get("source"), 64)}</td></tr>')
+    if not rows:
+        return ""
+    return ('<div class="scroll"><table class="sched"><thead><tr><th class="no">No.</th><th>Type</th><th>Metric</th>'
+            '<th>Value</th><th>Year</th><th>Basis</th><th>Source</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
-def _project_row(hit) -> str:
-    ref = hit.get("ref") or ""
-    name = hit.get("name") or hit.get("title") or ref
-    href = f"/projects?q={urllib.parse.quote(name, safe='')}"
-    out = [f'<li><a href="{href}">{esc(name)}</a> ', _pill(hit.get("status"))]
-    if hit.get("country"):
-        out.append(f' <span class="muted">{esc(hit["country"])}</span>')
-    if hit.get("location"):
-        out.append(f' <span class="muted small">{esc(hit["location"])}</span>')
-    out.append("</li>")
-    return "".join(out)
+def _hold_block(n: int, gap) -> str:
+    reason = str(gap.get("reason") or "")
+    if gap.get("blocked_by"):
+        reason = f"{reason} Blocked by: {gap['blocked_by']}." if reason else f"Blocked by: {gap['blocked_by']}."
+    body = [f'<p>{_pill(gap.get("field"))} <b>{esc(gap.get("item"))}</b> {_pill(gap.get("reason_code"))}</p>']
+    if reason:
+        body.append(f'<p class="muted">{esc(reason)}</p>')
+    if gap.get("action"):
+        body.append(f'<p class="next"><span class="lbl">Next</span> {esc(gap["action"])}</p>')
+    hints = [w for w in gap.get("where") or [] if isinstance(w, dict) and w.get("hint")]
+    if hints:
+        body.append("<details><summary>Where to look</summary><ul>" + "".join(
+            f'<li>{esc(w["hint"])}' + (f' <span class="muted small">({esc(w["access"])})</span>' if w.get("access") else "")
+            + "</li>" for w in hints) + "</ul></details>")
+    return f'<div class="hold"><div class="stamp">HOLD<b>{n}</b></div><div>{"".join(body)}</div></div>'
 
 
-def _product_row(hit) -> str:
-    ref = hit.get("ref") or ""
-    href = f"/products?id={urllib.parse.quote(ref, safe='')}"
-    out = [f'<li><a href="{href}">{esc(hit.get("name") or hit.get("title") or ref)}</a> ',
-           f'<span class="muted">{esc(hit.get("manufacturer") or "")}</span> ',
-           _pill(hit.get("product_type"))]
-    if hit.get("spec_metrics"):
-        out.append(f'<br><span class="muted small">Specs: {esc(", ".join(hit["spec_metrics"]))}</span>')
-    out.append("</li>")
-    return "".join(out)
+def _link_domain(url, width=44) -> str:
+    if not url:
+        return "—"
+    shown = re.sub(r"^https?://(www\.)?", "", str(url))
+    return f'<a href="{esc(url)}">{esc(_trunc(shown, width))}</a>'
 
 
-def _drawing_row(hit) -> str:
-    ref = hit.get("ref") or ""
-    title = hit.get("title") or hit.get("name") or ref
-    url = hit.get("url") or ""
-    label = (f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(title)} ↗</a>'
-             if url.startswith("http") else f'<span>{esc(title)}</span>')
-    out = [f"<li>{label} ", _pill(hit.get("diagram_type"))]
-    if hit.get("publisher"):
-        out.append(f' <span class="muted">{esc(hit["publisher"])}</span>')
-    out.append("</li>")
-    return "".join(out)
-
-
-def _material_row(hit) -> str:
-    ref = hit.get("ref") or ""
-    href = f"/materials?id={urllib.parse.quote(ref, safe='')}"
-    out = [f'<li><a href="{href}">{esc(hit.get("name") or hit.get("title") or ref)}</a> ',
-           _pill(hit.get("material_category"))]
-    if hit.get("applications"):
-        out.append(f'<br><span class="muted small">Applications: {esc(", ".join(hit["applications"]))}</span>')
-    out.append("</li>")
-    return "".join(out)
-
-
-def _chunk_row(hit) -> str:
-    ref = str(hit.get("ref") or "")
-    out = [f"<li><b>{esc(hit.get('title'))}</b> ", _badge(hit.get("licence")), " ", _badge(hit.get("reuse_level")), "</li>"]
-    if hit.get("snippet"):
-        out.append(f'<p class="snippet">{esc(_trunc(hit["snippet"], 400))}</p>')
-    links = f'<a href="/documents?path={urllib.parse.quote(ref.split("#")[0], safe="")}">document</a>'
-    if hit.get("source_id"):
-        links += f' · <a href="/sources/{esc(hit["source_id"])}">source</a>'
-    out.append(f'<p class="small">{links}</p></li>')
-    return "".join(out)
-
-
-def _card_head(card) -> str:
+def _technology_datasheet(card) -> str:
     trl = card.get("trl") or {}
     low, high = trl.get("low"), trl.get("high")
-    if low is None or high is None:
-        trl_text = ""
-    elif low == high:
-        trl_text = f"TRL {low}"
-    else:
-        trl_text = f"TRL {low}–{high}"
-    metas = [t for t in (trl_text, f"last reviewed {card.get('last_reviewed')}" if card.get("last_reviewed") else "") if t]
-    out = [f'<section class="card"><h1>{esc(card.get("name"))} {_sector_badge(card.get("sector"))} '
-           f'{_maturity_badge(card.get("maturity"))}</h1>']
-    if metas:
-        out.append(f'<p class="muted">{esc(" · ".join(metas))}</p>')
+    trl_text = "—" if low is None or high is None else (f"{low}" if low == high else f"{low}–{high}")
+    figures = len(card.get("performance") or []) + len(card.get("costs") or [])
+    gaps = card.get("gaps") or []
+    sources = card.get("sources") or []
+    meta = [("Category", esc(card.get("category") or "—")), ("TRL", esc(trl_text)),
+            ("Last reviewed", esc(card.get("last_reviewed") or "—")), ("Figures", str(figures)),
+            ("Reference plants", str(len(card.get("reference_plants") or []))), ("Sources", str(len(sources)))]
+    meta_html = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
+    meta_html += f'<div><dt>Holds</dt><dd{" class=\"held\"" if gaps else ""}>{len(gaps)}</dd></div>'
+    head = [f'<header class="ds-head"><p class="docno">Technology datasheet · {esc(card.get("id"))}</p>',
+            f'<h1>{esc(card.get("name"))}</h1>',
+            f'<div class="chips">{_sector_badge(card.get("sector"))} {_maturity_badge(card.get("maturity"))}</div>',
+            f'<dl class="ds-meta">{meta_html}</dl>']
     if card.get("aliases"):
-        out.append(f'<p class="muted small">Also: {esc(", ".join(str(a) for a in card["aliases"]))}</p>')
+        head.append(f'<p class="aka">Also known as {esc(", ".join(str(a) for a in card["aliases"]))}</p>')
     if card.get("licence"):
-        out.append(f'<p class="muted small">Licence: {esc(card["licence"])}</p>')
-    out.append("</section>")
+        head.append(f'<p class="aka">Licence: {esc(card["licence"])}</p>')
+    head.append(f'<div class="actions"><a class="ghost" href="/compare?ids={urllib.parse.quote(str(card.get("id") or ""), safe="")}">'
+                'Compare with other cards</a></div></header>')
+
+    sections = []
+    if card.get("principle"):
+        sections.append(("principle", "Principle", f'<p class="principle">{esc(card["principle"])}</p>'))
+    diagram = _process_svg(card)
+    if diagram:
+        sections.append(("process", "Process", diagram + _steps_table(card)))
+    apps, equip = card.get("applications") or [], card.get("key_equipment") or []
+    if apps or equip:
+        cols = []
+        if apps:
+            cols.append('<div><h3>Applications</h3><ul class="plain">' + "".join(f"<li>{esc(a)}</li>" for a in apps) + "</ul></div>")
+        if equip:
+            cols.append('<div><h3>Key equipment</h3><ul class="plain">' + "".join(f"<li>{esc(e)}</li>" for e in equip) + "</ul></div>")
+        sections.append(("use", "Applications and equipment", f'<div class="two">{"".join(cols)}</div>'))
+    schedule = _figure_schedule(card)
+    if schedule:
+        sections.append(("figures", "Figures", schedule))
+    if card.get("reference_plants"):
+        sections.append(("plants", "Reference plants", _plants_table(card["reference_plants"])))
+    if card.get("suppliers"):
+        rows = "".join(f'<tr><td>{esc(sp.get("name"))}</td><td class="muted">{esc(sp.get("product") or "—")}</td>'
+                       f'<td>{_link_domain(sp.get("url"))}</td></tr>' for sp in card["suppliers"])
+        sections.append(("suppliers", "Suppliers", '<div class="scroll"><table><thead><tr><th>Supplier</th><th>Product</th>'
+                                                    f'<th>Reference</th></tr></thead><tbody>{rows}</tbody></table></div>'))
+    adv, lim = card.get("advantages") or [], card.get("limitations") or []
+    if adv or lim:
+        cols = []
+        if adv:
+            cols.append('<div><h3>Advantages</h3><ul class="plain">' + "".join(f"<li>{esc(a)}</li>" for a in adv) + "</ul></div>")
+        if lim:
+            cols.append('<div><h3>Limitations</h3><ul class="plain minus">' + "".join(f"<li>{esc(a)}</li>" for a in lim) + "</ul></div>")
+        sections.append(("tradeoffs", "Advantages and limitations", f'<div class="two">{"".join(cols)}</div>'))
+    if gaps:
+        sections.append(("holds", "Holds", '<p class="muted small">What the library could not confirm from the '
+                         'sources read, why, and what would close it.</p>'
+                         + "".join(_hold_block(i + 1, g) for i, g in enumerate(gaps))))
+    if sources:
+        rows = []
+        for i, src in enumerate(sources, 1):
+            sid = src.get("source_id")
+            sid_cell = f'<a href="/sources/{esc(sid)}">{esc(sid)}</a>' if sid else "—"
+            rows.append(f'<tr><td class="no">{i}</td><td>{sid_cell}</td><td>{esc(src.get("note") or "—")}</td>'
+                        f'<td class="src">{_link_domain(src.get("url"), 52)}</td></tr>')
+        sections.append(("sources", "Sources", '<div class="scroll"><table class="sched"><thead><tr><th class="no">No.</th>'
+                         '<th>Catalog id</th><th>Note</th><th>Link</th></tr></thead>'
+                         f'<tbody>{"".join(rows)}</tbody></table></div>'))
+
+    toc = "".join(f'<a href="#{a}"><span class="no">{i:02d}</span>{esc(t)}</a>' for i, (a, t, _) in enumerate(sections, 1))
+    body = "".join(f'<section class="ds-sec" id="{a}"><h2><span class="no">{i:02d}</span>{esc(t)}</h2>{h}</section>'
+                   for i, (a, t, h) in enumerate(sections, 1))
+    return (f'<article class="ds">{"".join(head)}<div class="ds-body"><nav class="toc" aria-label="Sections">{toc}</nav>'
+            f'<div class="ds-main">{body}</div></div></article>')
+
+
+# Search results as register tables, one per kind: (title, columns, row renderer).
+def _reg_name(href, name, sub="") -> str:
+    link = f'<a href="{href}">{esc(name)}</a>' if href else esc(name)
+    return f'<td class="name">{link}{f"<span class=sub>{esc(sub)}</span>" if sub else ""}</td>'
+
+
+def _result_rows(kind, hits) -> str:
+    out = []
+    for h in hits:
+        ref = str(h.get("ref") or h.get("id") or "")
+        name = h.get("name") or h.get("title") or ref
+        if kind == "technology":
+            out.append("<tr>" + _reg_name(f"/technologies/{esc(ref)}", name, h.get("category") or "")
+                       + f"<td>{_maturity_badge(h.get('maturity'))}</td><td>{_sector_badge(h.get('sector'))}</td></tr>")
+        elif kind == "vendor":
+            out.append("<tr>" + _reg_name(f"/vendors?id={urllib.parse.quote(ref, safe='')}", name,
+                                          ("Supplies " + ", ".join(h["technologies"])) if h.get("technologies") else "")
+                       + f"<td class=\"muted\">{esc(h.get('country') or '—')}</td><td>{_pill(', '.join(h.get('roles') or []))}</td></tr>")
+        elif kind == "equipment":
+            out.append("<tr>" + _reg_name(f"/equipment?id={urllib.parse.quote(ref, safe='')}", name,
+                                          ("Vendors: " + ", ".join(h["vendors"])) if h.get("vendors") else "")
+                       + f"<td class=\"muted\">{esc(h.get('equipment_type') or '—')}</td><td></td></tr>")
+        elif kind == "project":
+            out.append("<tr>" + _reg_name(f"/projects?q={urllib.parse.quote(str(name), safe='')}", name, h.get("location") or "")
+                       + f"<td>{_pill(h.get('status'))}</td><td class=\"muted\">{esc(h.get('country') or '—')}</td></tr>")
+        elif kind == "product":
+            out.append("<tr>" + _reg_name(f"/products?id={urllib.parse.quote(ref, safe='')}", name,
+                                          ("Specs: " + ", ".join(h["spec_metrics"])) if h.get("spec_metrics") else "")
+                       + f"<td class=\"muted\">{esc(h.get('manufacturer') or '—')}</td><td>{_pill(h.get('product_type'))}</td></tr>")
+        elif kind == "drawing":
+            url = str(h.get("url") or "")
+            href = esc(url) if url.startswith("http") else ""
+            out.append("<tr>" + _reg_name(href, name) + f"<td>{_pill(h.get('diagram_type'))}</td>"
+                       f"<td class=\"muted\">{esc(h.get('publisher') or '—')}</td></tr>")
+        elif kind == "material":
+            out.append("<tr>" + _reg_name(f"/materials?id={urllib.parse.quote(ref, safe='')}", name,
+                                          ("Applications: " + ", ".join(h["applications"])) if h.get("applications") else "")
+                       + f"<td>{_pill(h.get('material_category'))}</td><td></td></tr>")
+        elif kind == "source":
+            ref = str(h.get("ref") or h.get("source_id") or "")
+            out.append("<tr>" + _reg_name(f"/sources/{esc(ref)}", name)
+                       + f"<td>{_badge(h.get('licence'))}</td><td>{_badge(h.get('reuse_level'))}</td></tr>")
     return "".join(out)
 
 
-def _step_li(step) -> str:
-    if isinstance(step, str):
-        return f"<li>{esc(step)}</li>"
-    if isinstance(step, dict):
-        parts = []
-        for value in step.values():
-            if isinstance(value, dict):
-                parts += [str(v) for v in value.values()]
-            elif isinstance(value, list):
-                parts += [str(v) for v in value]
-            else:
-                parts.append(str(value))
-        return f"<li>{esc(' — '.join(parts))}</li>"
-    return ""
-
-
-def _supplier_li(supplier) -> str:
-    out = [esc(supplier.get("name"))]
-    if supplier.get("product"):
-        out.append(f' <span class="muted">({esc(supplier["product"])})</span>')
-    if supplier.get("url"):
-        out.append(f' <a href="{esc(supplier["url"])}">{esc(_trunc(supplier["url"], 60))}</a>')
-    return "<li>" + "".join(out) + "</li>"
-
-
-def _figures_table(figures) -> str:
-    rows = "".join(
-        f"<tr><td>{esc(f.get('metric'))}</td><td>{esc(_figure_value(f))}</td>"
-        f"<td>{esc(f.get('year') if f.get('year') is not None else '—')}</td>"
-        f"<td>{esc(f.get('basis') or '—')}</td><td>{_source_link(f.get('source'))}</td></tr>"
-        for f in figures)
-    return ('<div class="scroll"><table><thead><tr><th>Metric</th><th>Value</th><th>Year</th><th>Basis</th>'
-            f'<th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>')
+def _passages(hits) -> str:
+    items = []
+    for h in hits:
+        ref = str(h.get("ref") or "")
+        links = f'<a href="/documents?path={urllib.parse.quote(ref.split("#")[0], safe="")}">Open document</a>'
+        if h.get("source_id"):
+            links += f' · <a href="/sources/{esc(h["source_id"])}">Source record</a>'
+        items.append(f'<li><span class="t">{esc(h.get("title"))}</span> {_badge(h.get("licence"))} {_badge(h.get("reuse_level"))}'
+                     + (f'<p class="snippet">{esc(_trunc(h.get("snippet"), 420))}</p>' if h.get("snippet") else "")
+                     + f'<span class="small">{links}</span></li>')
+    return f'<ol class="passages">{"".join(items)}</ol>'
 
 
 def _plants_table(plants) -> str:
@@ -2568,18 +2827,6 @@ def _plants_table(plants) -> str:
         f"<td>{_source_link(p.get('source'))}</td></tr>" for p in plants)
     return ('<div class="scroll"><table><thead><tr><th>Name</th><th>Country</th><th>Capacity</th><th>Status</th>'
             f'<th>Year</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>')
-
-
-def _sources_table(sources) -> str:
-    rows = []
-    for s in sources:
-        url = s.get("url") or ""
-        url_cell = f'<a href="{esc(url)}">{esc(_trunc(url, 70))}</a>' if url else "—"
-        sid = s.get("source_id")
-        sid_cell = f'<a href="/sources/{esc(sid)}">{esc(sid)}</a>' if sid else "—"
-        rows.append(f"<tr><td>{url_cell}</td><td>{sid_cell}</td><td>{esc(s.get('note') or '—')}</td></tr>")
-    return ('<div class="scroll"><table><thead><tr><th>URL</th><th>Catalog id</th><th>Note</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def _gap_block(gap) -> str:
