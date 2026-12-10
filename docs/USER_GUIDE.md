@@ -121,11 +121,11 @@ www.hilir.app and hilir Access.
 | `/materials`, `/materials?id=…` | Engineering materials as a table; one material opens as a datasheet with its sourced properties |
 | `/drawings` | Citable PFDs, P&IDs and schematics as a table: what each shows, publisher, reuse terms, and a link to the publisher's copy |
 | `/register`, `/sources`, `/sources/{id}`, `/documents`, `/documents?path=...`, `/gaps`, `/projects`, `/standards`, `/glossary` | Each list is one filterable table; a source record opens as a datasheet (coverage, licence and use, verification, collected documents); document text; missing inputs grouped by card |
-| `/database` | Row counts, schema reference, example queries |
-| `/database/sql` | Read-only SQL console |
+| `/database` | Row counts with plain names, then the tables, views, functions and example queries as tables (each example opens and runs in the SQL console) |
+| `/database/sql` | Read-only SQL console; results as a table with a sticky header, `null` shown as such |
 | `/database/search` | Hybrid keyword + vector search over passages, cards and vendor records |
-| `/database/map` | The atlas: the whole knowledge graph as a constellation of node kinds, with live row counts |
-| `/database/graph` | The knowledge graph as an interactive network: search a node, filter relations, click for details, double-click to expand |
+| `/database/map` | The atlas: the whole knowledge graph as a constellation of node kinds, with live node and edge counts |
+| `/database/graph` | The knowledge graph as an interactive network: search a node, filter relations (folded under **Relations**), click for details, double-click to expand. Network and atlas follow the Auto / Light / Dark theme |
 | `/admin` | Admin only: account rows and roles, sign-ins and searches |
 
 SQL console rules: one `SELECT` or `WITH` statement against schema `og`, no semicolons and no

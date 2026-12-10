@@ -73,13 +73,19 @@ GRAPH_NODE_DEFAULT = "technology:ccs-cryogenic"
 # Knowledge-graph node kinds and their colours in the network and atlas views.
 KIND_COLORS = {"technology": "#4f9ad6", "source": "#d6a44f", "org": "#a8875e", "vendor": "#d6739b",
                "register": "#9a86c8", "document": "#5aa08a", "gap": "#cf6a66", "sector": "#2f6bab",
-               "discipline": "#7d8a97", "region": "#6da86d", "country": "#c8963e"}
+               "discipline": "#7d8a97", "region": "#6da86d", "country": "#c8963e",
+               "project": "#c0574f", "equipment": "#3f9fa8", "product": "#8f6cc8", "material": "#9c8b3a",
+               "drawing": "#5f7fbf"}
 REL_COLORS = {"supplied_by": "#c2803d", "supplies": "#c2803d", "similar_to": "#8f6cc8", "alternative_to": "#8f6cc8",
               "cites": "#5e8f5e", "cites_document": "#5e8f5e", "mentions": "#5e8f5e", "in_sector": "#4a7fb5",
               "published_by": "#7d8a97", "has_gap": "#cf6a66", "look_in": "#cf6a66", "example_supplier": "#c2803d",
               "realised_by": "#8f6cc8", "alias_of": "#d6739b", "in_region": "#6da86d", "in_country": "#c8963e",
               "covers_discipline": "#7d8a97", "from_source": "#5aa08a"}
 REL_COLOR_CYCLE = ["#5e8f5e", "#4a7fb5", "#c2803d", "#8f6cc8", "#cf6a66", "#5aa08a", "#c8963e", "#d6739b"]
+# Plain names for the Postgres row counts on /database.
+DB_COUNT_LABELS = {"register_entry": "Register entries", "document": "Documents", "vendor": "Vendors",
+                   "technology": "Technology cards", "source": "Sources", "equipment": "Equipment classes",
+                   "node": "Graph nodes", "edge": "Graph edges", "chunk": "Passages"}
 SQL_EXAMPLES = (
     ("UPS gaps", "SELECT * FROM v_gap WHERE sector = 'UPS' ORDER BY name LIMIT 50"),
     ("cards citing the same sources",
@@ -279,41 +285,45 @@ footer .sp { flex: 1; }
 footer .fchip { display: inline-block; background: var(--machine-bg); color: var(--machine); border-radius: 999px;
                 padding: 3px 12px; font-size: 11px; font-weight: 600; }
 footer .fchip:hover { text-decoration: none; filter: brightness(1.08); }
-/* canvas graph views (network explorer, atlas) — intentional dark data-viz panels on both themes */
-.canvasbox { position: relative; background: #0b1622; border: 1px solid #22344a; border-radius: 8px; overflow: hidden; }
+/* canvas graph views (network explorer, atlas): on the theme tokens, like the rest of the page */
+.canvasbox { position: relative; background: var(--card); border: 1px solid var(--border2); border-radius: 8px; overflow: hidden; }
 .canvasbox canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .canvasbox canvas.dragging { cursor: grabbing; }
-.netwrap { height: 34rem; margin: 0 0 1rem; }
-.mapwrap { height: 30rem; }
-.netbar { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: 0 0 .6rem; }
-.netbar input[type=text] { flex: 1 1 14rem; }
+.netwrap { height: min(40rem, calc(100vh - 12rem)); min-height: 24rem; margin: 0 0 1rem; }
+.mapwrap { height: min(36rem, calc(100vh - 12rem)); min-height: 22rem; }
+.netbar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 10px; }
+.netbar label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.netbar label.grow { flex: 1 1 18rem; }
+.netbar label.grow input { flex: 1; min-width: 0; }
+details.rels { margin: 0 0 12px; }
+details.rels .relgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 2px 14px; margin-top: 8px; }
+details.rels label.check { font-size: 12.5px; margin: 0; }
 .chip { display: inline-block; border: 1px solid var(--border2); background: transparent; color: var(--muted);
         border-radius: 999px; padding: 0 .55rem; font-size: .74rem; cursor: pointer; user-select: none; }
 .chip.on { background: var(--action); border-color: var(--action); color: var(--action-ink); }
 .legend { position: absolute; left: .6rem; bottom: .5rem; right: 1rem; display: flex; flex-wrap: wrap;
-          gap: .15rem .8rem; font-size: .72rem; color: #9fb2c4; z-index: 2; pointer-events: none; }
+          gap: .15rem .8rem; font-size: .72rem; color: var(--muted); z-index: 2; pointer-events: none; }
+.legend > span { background: var(--card); border-radius: 4px; padding: 0 3px; }
 .drawer { position: absolute; top: .6rem; right: .6rem; width: 19rem; max-width: 82%; max-height: 92%;
-          overflow-y: auto; background: rgba(14,32,51,.94); color: #dbe6f2; border: 1px solid #2f4d6e;
-          border-radius: 8px; padding: .7rem .8rem; font-size: .82rem; display: none; }
+          overflow-y: auto; background: var(--panel); color: var(--text); border: 1px solid var(--border2);
+          border-radius: 8px; padding: .7rem .8rem; font-size: .82rem; display: none;
+          box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 .drawer.open { display: block; }
-.drawer h3 { margin: 0 0 .3rem; font-size: .95rem; color: #fff; }
+.drawer h3 { margin: 0 0 .3rem; font-size: .95rem; color: var(--text); padding-right: 1.4rem; }
 .drawer .kbadges { margin: 0 0 .5rem; }
 .drawer dl { margin: .3rem 0; }
-.drawer dt { font-weight: 600; color: #9fb2c4; font-size: .74rem; margin-top: .35rem; }
+.drawer dt { font-weight: 600; color: var(--muted); font-size: .74rem; margin-top: .35rem; }
 .drawer dd { margin: 0; overflow-wrap: anywhere; }
-.drawer a { color: #8ec3ef; }
+.drawer a { color: var(--info); }
 .drawer button { margin: .5rem .4rem 0 0; padding: .2rem .55rem; font-size: .78rem; height: 28px; }
 .drawer .close { position: absolute; top: .3rem; right: .5rem; background: none; border: none;
-                 color: #9fb2c4; font-size: 1rem; padding: 0 .2rem; height: auto; }
-.tip { position: absolute; pointer-events: none; background: rgba(14,32,51,.95); color: #fff;
-       border: 1px solid #2f4d6e; border-radius: 6px; padding: .15rem .45rem; font-size: .76rem;
+                 color: var(--muted); font-size: 1rem; padding: 0 .2rem; height: auto; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); color: var(--text);
+       border: 1px solid var(--border2); border-radius: 6px; padding: .15rem .45rem; font-size: .76rem;
        display: none; max-width: 22rem; z-index: 3; }
-.mapstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: .5rem;
-            margin: 0 0 .6rem; }
-.mapstats a { display: block; background: #10203180; border: 1px solid #22344a; border-radius: 8px;
-              padding: .4rem .2rem; text-align: center; color: #9fb2c4; font-size: .72rem;
-              text-decoration: none; }
-.mapstats a b { display: block; color: #fff; font-size: 1.1rem; }
+table.sql td { white-space: pre-wrap; max-width: 28rem; vertical-align: top; font-size: 12.5px; }
+table.sql td.null { color: var(--muted); }
+textarea.sqlbox { min-height: 7.5rem; font-size: 13px; line-height: 1.5; }
 /* iOS zoom guard */
 @media (max-width: 860px) {
   input, select, textarea { font-size: 16px; }
@@ -490,7 +500,23 @@ GRAPH_JS = """
   const edges = [];
   let center = null, alpha = 0, sel = null, hover = null, userMoved = false, frame = 0;
   const view = { x: 0, y: 0, k: 1 };
-  const kindColor = (k) => NET.kindColors[k] || "#9fb2c4";
+
+  // Colours come from the page's theme tokens, so the canvas follows Auto / Light / Dark;
+  // re-read when the theme attribute or the OS scheme changes.
+  let pal = {};
+  // Custom properties read back unresolved (light-dark(...)), which a canvas cannot parse, so
+  // each token is resolved through a hidden probe element's computed colour.
+  const probe = document.createElement("span");
+  probe.style.display = "none";
+  document.body.appendChild(probe);
+  function readPal() {
+    const v = (n) => { probe.style.color = "var(" + n + ")"; return getComputedStyle(probe).color; };
+    pal = { bg: v("--card"), text: v("--text"), muted: v("--muted"), client: v("--client"), halo: v("--card") };
+  }
+  readPal();
+  new MutationObserver(readPal).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readPal);
+  const kindColor = (k) => NET.kindColors[k] || pal.muted;
   const relColor = (r) => NET.relColors[r] || "#7d8a97";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g,
     (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -609,7 +635,7 @@ GRAPH_JS = """
 
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#0b1622";
+    ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, W(), H());
     ctx.translate(W() / 2, H() / 2);
     ctx.scale(view.k, view.k);
@@ -625,21 +651,36 @@ GRAPH_JS = """
       ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    const taken = [], labelOf = new Map();
+    const pinned = (v) => v === sel || v === hover || v === center;
+    const order = [...nodes.values()].sort((a, b) => (pinned(b) - pinned(a)) || (b.deg - a.deg));
+    for (const v of order) {
+      if (!(pinned(v) || named || v.deg >= 6)) continue;
+      const r = 3 + Math.sqrt(v.deg) * 1.7;
+      const t = v.label.length > 34 ? v.label.slice(0, 33) + "\\u2026" : v.label;
+      const w = ctx.measureText(t).width, hgt = 13 / view.k, x0 = v.x - w / 2, y0 = v.y + r + 2 / view.k;
+      if (!pinned(v) && taken.some((b) => x0 < b[2] && b[0] < x0 + w && y0 < b[3] && b[1] < y0 + hgt)) continue;
+      taken.push([x0, y0, x0 + w, y0 + hgt]);
+      labelOf.set(v, [t, y0]);
+    }
     for (const v of nodes.values()) {
       const r = 3 + Math.sqrt(v.deg) * 1.7;
       ctx.fillStyle = kindColor(v.kind);
       ctx.beginPath(); ctx.arc(v.x, v.y, r, 0, 6.2832); ctx.fill();
       if (v === center || v === sel) {
-        ctx.strokeStyle = v === center ? "#ffffff" : "#ffd166";
+        ctx.strokeStyle = v === center ? pal.text : pal.client;
         ctx.lineWidth = 1.6 / view.k;
         ctx.beginPath(); ctx.arc(v.x, v.y, r + 3.5 / view.k, 0, 6.2832); ctx.stroke();
         ctx.lineWidth = 1 / view.k;
       }
-      if (named || v.deg >= 6 || v === sel || v === hover) {
-        ctx.fillStyle = "#dbe6f2";
-        const t = v.label.length > 34 ? v.label.slice(0, 33) + "\\u2026" : v.label;
-        ctx.fillText(t, v.x, v.y + r + 2 / view.k);
-      }
+    }
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 3 / view.k;
+    ctx.strokeStyle = pal.halo;
+    ctx.fillStyle = pal.text;
+    for (const [v, [t, y0]] of labelOf) {
+      ctx.strokeText(t, v.x, y0);
+      ctx.fillText(t, v.x, y0);
     }
   }
 
@@ -778,7 +819,23 @@ ATLAS_JS = """
   const tip = document.getElementById("atlastip");
   const dpr = window.devicePixelRatio || 1;
   const kinds = ATLAS.kinds || [];
-  const color = (k) => ATLAS.kindColors[k] || "#9fb2c4";
+
+  // Colours come from the page's theme tokens, so the canvas follows Auto / Light / Dark;
+  // re-read when the theme attribute or the OS scheme changes.
+  let pal = {};
+  // Custom properties read back unresolved (light-dark(...)), which a canvas cannot parse, so
+  // each token is resolved through a hidden probe element's computed colour.
+  const probe = document.createElement("span");
+  probe.style.display = "none";
+  document.body.appendChild(probe);
+  function readPal() {
+    const v = (n) => { probe.style.color = "var(" + n + ")"; return getComputedStyle(probe).color; };
+    pal = { bg: v("--card"), text: v("--text"), muted: v("--muted"), client: v("--client"), halo: v("--card") };
+  }
+  readPal();
+  new MutationObserver(readPal).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readPal);
+  const color = (k) => ATLAS.kindColors[k] || pal.muted;
   const relColor = (r) => ATLAS.relColors[r] || "#7d8a97";
   let t = 0;
   let lastW = 0, lastH = 0;
@@ -823,7 +880,7 @@ ATLAS_JS = """
     if (cv.width !== lastW || cv.height !== lastH) layout();
     const w = cv.width / dpr, h = cv.height / dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#0b1622";
+    ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, w, h);
     for (const rb of ribbons) {
       const c = ctrl(rb);
@@ -837,8 +894,10 @@ ATLAS_JS = """
     }
     ctx.globalAlpha = 1;
     kinds.forEach((k, ki) => {
-      ctx.fillStyle = color(k.kind) + "26";
+      ctx.fillStyle = color(k.kind);
+      ctx.globalAlpha = 0.15;
       ctx.beginPath(); ctx.arc(k.bx, k.by, k.r, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = 1;
       ctx.strokeStyle = color(k.kind);
       ctx.lineWidth = 1;
       ctx.stroke();
@@ -851,10 +910,15 @@ ATLAS_JS = """
         ctx.fill();
       }
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "#dbe6f2";
-      ctx.font = "12px system-ui, sans-serif";
+      ctx.font = "600 12px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(k.kind + " \\u00b7 " + k.n, k.bx, Math.min(h - 16, k.by + k.r + 8));
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = pal.halo;
+      const label = k.kind + " \\u00b7 " + k.n, ly = Math.min(h - 16, k.by + k.r + 8);
+      ctx.strokeText(label, k.bx, ly);
+      ctx.fillStyle = pal.text;
+      ctx.fillText(label, k.bx, ly);
     });
   }
 
@@ -1587,15 +1651,15 @@ def routes(tools) -> list:
             for method, op in methods.items():
                 if method in ("get", "post", "put", "patch", "delete"):
                     summary = op.get("summary") or (op.get("description") or "").split(".")[0]
-                    rows.append(f"<tr><td><span class=\"pill\">{method.upper()}</span></td>"
-                                f"<td><code>{esc(path)}</code></td><td>{esc(summary)}</td></tr>")
-        note = ('<p class="muted small">Machine access is at <code>techlib-api.hilir.app</code> (MCP + REST) '
-                'behind hilir Access; the schema itself is public at <a href="https://techlib-api.hilir.app/api/openapi.json">/api/openapi.json</a>. '
-                'This reference is generated from that schema.</p>')
-        body = ('<section class="card"><h2>REST endpoints</h2>' + note
-                + f'<div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>'
-                f'<tbody>{"".join(rows)}</tbody></table></div></section>')
-        return _page("API reference", body, active="/database")
+                    rows.append(f'<tr><td><span class="pill">{method.upper()}</span></td>'
+                                f'<td class="name" style="width:auto"><code>{esc(path)}</code></td><td>{esc(summary)}</td></tr>')
+        lead = ('Machine access is at <code>techlib-api.hilir.app</code> (MCP + REST) behind hilir Access; the schema '
+                'itself is public at <a href="https://techlib-api.hilir.app/api/openapi.json">/api/openapi.json</a>. '
+                f'{len(rows)} endpoints, generated from that schema.')
+        body = (_pg_head("API reference", lead)
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table></div>')
+        return _page("API reference", body, active="/database", subnav=DATABASE_TABS, subactive="/database/api")
 
     async def export_csv(request: Request):
         import csv as _csv
@@ -2140,7 +2204,8 @@ def routes(tools) -> list:
     async def database(request: Request):
         if not pg.configured():
             return _page("Database", _db_panel(), active="/database", subnav=DATABASE_TABS, subactive="/database")
-        body = []
+        body = [_pg_head("Database", "The Postgres layer behind the library (schema <code>og</code>, read-only): "
+                                     "its tables, views and functions, with live row counts.")]
         try:
             counts = pg.counts()
         except pg.NotConfigured:
@@ -2148,32 +2213,30 @@ def routes(tools) -> list:
         except pg.DatabaseError as e:
             body.append(_error_box(str(e)))
         else:
-            stats = "".join(f'<div class="stat"><b>{esc(v)}</b>{esc(k)}</div>' for k, v in counts.items())
-            body.append(f'<section class="card"><div class="stats">{stats}</div></section>')
-        views = "".join(
-            f'<a href="{href}"><span class="dot" style="background:{color}"></span><span><b>{esc(label)}</b>'
-            f'<br><span class="muted small">{esc(desc)}</span></span></a>'
-            for label, href, color, desc in (
-                ("Tables and schema", "/database", "#5a6b7b", "row counts, columns, example queries (this page)"),
-                ("SQL console", "/database/sql", "#4a7fb5", "run one read-only SELECT against schema og"),
-                ("Semantic search", "/database/search", "#5e8f5e", "hybrid keyword + vector ranking over passages, cards and vendors"),
-                ("Network", "/database/graph", "#c2803d", "walk the knowledge graph from any node, interactively"),
-                ("Atlas", "/database/map", "#8f6cc8", "the whole graph as a constellation of node kinds")))
-        body.append(f'<section class="card"><h2>Database views</h2><div class="grid">{views}</div></section>')
+            rows = "".join(f'<tr><td>{esc(DB_COUNT_LABELS.get(k, k.replace("_", " ")))}</td><td class="code">{esc(k)}</td>'
+                           f'<td class="n">{v:,}</td></tr>' if isinstance(v, int) else
+                           f'<tr><td>{esc(k)}</td><td></td><td class="n">{esc(v)}</td></tr>'
+                           for k, v in counts.items())
+            body.append(f'<section class="panel"><h2>Row counts</h2><table class="idx"><tbody>{rows}</tbody></table></section>')
         doc = pg.tables_doc()
         tables = "".join(
-            f'<li><b>{esc(t.get("name"))}</b> <span class="muted">{esc(t.get("holds", ""))}</span><br>'
-            f'<span class="muted small">{esc(", ".join(t.get("columns") or []))}</span></li>'
+            f'<tr><td class="name" style="width:auto"><code>{esc(t.get("name"))}</code></td><td>{esc(t.get("holds", ""))}'
+            f'<span class="sub">{esc(", ".join(t.get("columns") or []))}</span></td></tr>'
             for t in doc.get("tables") or [])
-        views = "".join(f'<li><b>{esc(v.get("name"))}</b> <span class="muted">{esc(v.get("holds", ""))}</span></li>'
-                        for v in doc.get("views") or [])
-        functions = "".join(f'<li><b>{esc(f.get("name"))}({esc(f.get("signature", ""))})</b> '
-                            f'<span class="muted">{esc(f.get("does", ""))}</span></li>'
-                            for f in doc.get("functions") or [])
-        examples = "".join(f'<li><a href="/database/sql?sql={urllib.parse.quote(sql, safe="")}">{esc(label)}</a></li>'
-                           for label, sql in SQL_EXAMPLES)
-        body += [_section("Tables", f'<ul>{tables}</ul>'), _section("Views", f"<ul>{views}</ul>"),
-                 _section("Functions", f"<ul>{functions}</ul>"), _section("Example queries", f"<ul>{examples}</ul>")]
+        views = "".join(f'<tr><td class="name" style="width:auto"><code>{esc(v.get("name"))}</code></td>'
+                        f'<td>{esc(v.get("holds", ""))}</td></tr>' for v in doc.get("views") or [])
+        functions = "".join(f'<tr><td class="name" style="width:auto"><code>{esc(f.get("name"))}({esc(f.get("signature", ""))})</code></td>'
+                            f'<td>{esc(f.get("does", ""))}</td></tr>' for f in doc.get("functions") or [])
+        examples = "".join(f'<tr><td class="name" style="width:auto"><a href="/database/sql?sql={urllib.parse.quote(sql, safe="")}">{esc(label)}</a></td>'
+                           f'<td><code>{esc(sql)}</code></td></tr>' for label, sql in SQL_EXAMPLES)
+
+        def table(head, rows):
+            return (f'<div class="scroll"><table class="reg"><thead><tr><th>{head}</th><th>Holds</th></tr></thead>'
+                    f'<tbody>{rows}</tbody></table></div>') if rows else '<p class="muted">None.</p>'
+        body += [_section("Tables", table("Table", tables)), _section("Views", table("View", views)),
+                 _section("Functions", table("Function", functions)),
+                 _section("Example queries", '<div class="scroll"><table class="reg"><thead><tr><th>Example</th>'
+                          f'<th>Statement (opens and runs in the SQL console)</th></tr></thead><tbody>{examples}</tbody></table></div>')]
         return _page("Database", "".join(body), active="/database", subnav=DATABASE_TABS, subactive="/database")
 
     async def database_sql(request: Request):
@@ -2206,10 +2269,12 @@ def routes(tools) -> list:
             return _page("Semantic search", _db_panel(), active="/database", subnav=DATABASE_TABS, subactive="/database/search")
         qp = request.query_params
         query, k = str(qp.get("q") or ""), _int(qp.get("k"), 10, 1, 50)
-        body = ['<section class="card"><form class="filters" method="get" action="/database/search">'
-                f'<input type="search" name="q" value="{esc(query)}" placeholder="search passages and cards" size="30"> '
-                f'<label>k <input type="number" name="k" value="{k}" min="1" max="50" style="width:4.5rem"></label>'
-                ' <button type="submit">Search</button></form></section>']
+        body = [_pg_head("Semantic search", "The Postgres <code>hybrid_search</code>: keyword and vector ranking fused, "
+                                            "over passages, technology cards, vendors and the other record kinds."),
+                '<form class="toolbar" method="get" action="/database/search" role="search">'
+                f'<input type="search" name="q" value="{esc(query)}" placeholder="Search passages and records" aria-label="Search passages and records">'
+                f'<label class="muted" style="display:inline-flex;align-items:center;gap:6px">Results <input type="number" name="k" value="{k}" min="1" max="50" style="width:5rem"></label>'
+                '<button type="submit">Search</button></form>']
         if query.strip():
             tools.db()
             embedder = getattr(tools, "_embedder", None)
@@ -2226,21 +2291,23 @@ def routes(tools) -> list:
             except pg.NotConfigured:
                 return _page("Semantic search", _db_panel(), active="/database", subnav=DATABASE_TABS, subactive="/database/search")
             except pg.DatabaseError as e:
-                results, rows = None, ""
                 body.append(_error_box(str(e)))
             else:
-                rows = "".join(_hybrid_row(r) for r in results)
-                mode = _badge("semantic") if qvec is not None else (
-                    _badge("keyword only") + ' <span class="muted small">vectors appear once embeddings are loaded</span>')
-                empty = '<p class="muted">No matches.</p>' if not results else ""
-                body.append(_section("", f"<p>{mode}</p>"
-                                     + '<div class="scroll"><table><thead><tr><th>Kind</th><th>Ref</th><th>Title</th>'
-                                     + f'<th>Score</th></tr></thead><tbody>{rows}</tbody></table></div>{empty}'))
+                mode = ('<span class="pill info">keywords and meaning</span>' if qvec is not None else
+                        '<span class="pill">keywords only</span> <span class="muted small">— vectors join once the '
+                        'query can be embedded here</span>')
+                body.append(f'<div class="resulthead"><span><b>{len(results)} results</b> for “{esc(query)}”</span> {mode}</div>')
+                if results:
+                    body.append('<div class="scroll"><table class="reg"><thead><tr><th class="no">No.</th><th>Result</th>'
+                                '<th>Kind</th><th class="n">Score</th></tr></thead><tbody>'
+                                + "".join(_hybrid_row(i, r) for i, r in enumerate(results, 1)) + "</tbody></table></div>")
+                else:
+                    body.append('<p class="muted">No matches. Try fewer or different words.</p>')
         return _page("Semantic search", "".join(body), active="/database", subnav=DATABASE_TABS, subactive="/database/search")
 
     async def database_graph(request: Request):
         if not pg.configured():
-            return _page("Graph", _db_panel(), active="/database", subnav=DATABASE_TABS, subactive="/database/graph")
+            return _page("Network", _db_panel(), active="/database", subnav=DATABASE_TABS, subactive="/database/graph")
         qp = request.query_params
         node = str(qp.get("node") or GRAPH_NODE_DEFAULT)
         depth = _int(qp.get("depth"), 2, 1, 3)
@@ -2248,80 +2315,80 @@ def routes(tools) -> list:
         try:
             overview = pg.graph_overview()
         except pg.DatabaseError as e:
-            return _page("Graph", _error_box(str(e)), active="/database", subnav=DATABASE_TABS, subactive="/database/graph")
+            return _page("Network", _error_box(str(e)), active="/database", subnav=DATABASE_TABS, subactive="/database/graph")
         rel_counts = {r["rel"]: r["n"] for r in overview["rels"]}
         kind_counts = {k["kind"]: k["n"] for k in overview["kinds"]}
         boxes = "".join(
             f'<label class="check"><input type="checkbox" name="rels" value="{esc(r)}"'
-            f'{" checked" if r in chosen else ""}>{esc(r)} <span class="muted">{rel_counts.get(r, 0)}</span></label>'
+            f'{" checked" if r in chosen else ""}>{esc(r.replace("_", " "))} <span class="muted">{rel_counts.get(r, 0):,}</span></label>'
             for r in RELS)
         legend = "".join(
             f'<span><span class="dot" style="background:{KIND_COLORS.get(k, COLOR_FALLBACK)}"></span> '
-            f'{esc(k)} <span class="muted">{n}</span></span>' for k, n in kind_counts.items())
-        body = ['<section class="card"><form id="netcontrols" method="get" action="/database/graph">'
-                '<div class="netbar">'
-                f'<label>Start node <input type="text" id="nodebox" name="node" list="nodelist" value="{esc(node)}" size="30"></label>'
+            f'{esc(k)} <span class="muted">{n:,}</span></span>' for k, n in kind_counts.items())
+        rel_summary = (f"Relations — {len(chosen)} of {len(RELS)} selected" if chosen
+                       else f"Relations — all {len(RELS)} followed")
+        body = [_pg_head("Network", "Walk the knowledge graph from any node. Click a node for its details, double-click "
+                                    "to expand it, drag to pan, scroll to zoom."),
+                '<form id="netcontrols" method="get" action="/database/graph"><div class="netbar">'
+                f'<label class="grow">Start node <input type="text" id="nodebox" name="node" list="nodelist" value="{esc(node)}"></label>'
                 '<datalist id="nodelist"></datalist>'
                 '<label>Depth <select name="depth" id="netdepth">'
                 + "".join(f'<option value="{d}"{" selected" if d == depth else ""}>{d}</option>' for d in (1, 2, 3))
-                + '</select></label> <button type="submit">Walk</button>'
-                '<button type="button" class="example" id="netfit">Fit</button>'
+                + '</select></label><button type="submit">Walk</button>'
+                '<button type="button" class="ghost" id="netfit">Fit</button>'
                 '<a class="small" href="/database/map">Atlas view →</a></div>'
-                f'<p class="small">{boxes}</p>'
-                '<p class="muted small">With every relation unchecked the walk follows all of them. In the map: '
-                'click a node for details, double-click to expand it, drag to pan, scroll to zoom.</p></form></section>'
-                f'<div class="canvasbox netwrap"><canvas id="net"></canvas><div class="tip" id="nettip"></div>'
-                f'<div class="drawer" id="drawer"></div><div class="legend">{legend}</div></div>']
+                f'<details class="rels"{" open" if chosen else ""}><summary>{esc(rel_summary)}</summary>'
+                f'<div class="relgrid">{boxes}</div>'
+                '<p class="muted small">With every relation unchecked the walk follows all of them.</p></details></form>'
+                f'<div class="canvasbox netwrap"><canvas id="net" aria-label="Knowledge graph around {esc(node)}"></canvas>'
+                f'<div class="tip" id="nettip"></div><div class="drawer" id="drawer"></div><div class="legend">{legend}</div></div>']
         if node.strip():
             try:
                 rows = pg.graph_neighbors(node, depth, chosen or None)
-            except pg.BadSql as e:
-                rows = None
-                body.append(_error_box(str(e)))
-            except pg.DatabaseError as e:
+            except (pg.BadSql, pg.DatabaseError) as e:
                 rows = None
                 body.append(_error_box(str(e)))
             if rows is not None:
                 if rows:
                     trs = "".join(
-                        f"<tr><td>{esc(r.get('node_id'))}</td><td>{esc(r.get('kind'))}</td><td>{esc(r.get('label'))}</td>"
-                        f"<td>{esc(r.get('depth'))}</td><td>{esc(', '.join(str(v) for v in r.get('via') or []))}</td></tr>"
+                        f"<tr><td><code>{esc(r.get('node_id'))}</code></td><td>{esc(r.get('kind'))}</td><td>{esc(r.get('label'))}</td>"
+                        f"<td class=\"n\">{esc(r.get('depth'))}</td><td class=\"muted\">{esc(', '.join(str(v) for v in r.get('via') or []))}</td></tr>"
                         for r in rows)
-                    body.append('<details class="card"><summary>The same walk as a table (works without JavaScript)</summary>'
-                                '<div class="scroll"><table><thead><tr><th>Node</th><th>Kind</th><th>Label</th>'
-                                '<th>Depth</th><th>Via</th></tr></thead>'
+                    body.append(f'<details class="card"><summary>The same walk as a table — {len(rows)} nodes '
+                                '(works without JavaScript)</summary><div class="scroll"><table class="reg"><thead><tr><th>Node</th>'
+                                '<th>Kind</th><th>Label</th><th class="n">Depth</th><th>Via</th></tr></thead>'
                                 f'<tbody>{trs}</tbody></table></div></details>')
                 else:
-                    body.append(_section("", '<p class="muted">No neighbors found for that node.</p>'))
+                    body.append(_section("", '<p class="muted">No neighbours found for that node.</p>'))
         net = json.dumps({"node": node, "depth": depth, "rels": chosen, "kindColors": KIND_COLORS,
                           "relColors": REL_COLORS}).replace("</", "<\\/")
         body.append(f"<script>const NET = {net};\n{GRAPH_JS}</script>")
-        return _page("Graph", "".join(body), active="/database", subnav=DATABASE_TABS, subactive="/database/graph")
+        return _page("Network", "".join(body), active="/database", subnav=DATABASE_TABS, subactive="/database/graph")
 
     async def database_map(request: Request):
         if not pg.configured():
             return _page("Atlas", _db_panel(), active="/database", subnav=DATABASE_TABS, subactive="/database/map")
         try:
             overview = pg.graph_overview()
-            counts = pg.counts()
         except pg.DatabaseError as e:
             return _page("Atlas", _error_box(str(e)), active="/database", subnav=DATABASE_TABS, subactive="/database/map")
-        stat = "".join(f'<a href="/database"><b>{esc(v)}</b>{esc(k)}</a>' for k, v in counts.items())
-        kind_rows = "".join(f'<tr><td>{esc(k["kind"])}</td><td>{k["n"]}</td></tr>' for k in overview["kinds"])
-        rel_rows = "".join(f'<tr><td>{esc(r["rel"])}</td><td>{r["n"]}</td></tr>' for r in overview["rels"])
+        nodes = sum(k["n"] for k in overview["kinds"])
+        edges = sum(r["n"] for r in overview["rels"])
+        kind_rows = "".join(f'<tr><td>{esc(k["kind"])}</td><td class="n">{k["n"]:,}</td></tr>' for k in overview["kinds"])
+        rel_rows = "".join(f'<tr><td>{esc(r["rel"].replace("_", " "))}</td><td class="n">{r["n"]:,}</td></tr>' for r in overview["rels"])
         atlas = json.dumps({"kinds": overview["kinds"], "pairs": overview["pairs"],
                             "kindColors": KIND_COLORS, "relColors": REL_COLORS}).replace("</", "<\\/")
-        body = [f'<section class="card"><div class="mapstats">{stat}</div></section>',
-                '<section class="card"><h2>Library atlas</h2>'
-                '<p class="muted small">Each bubble is one kind of node in the knowledge graph, sized by how many '
-                'nodes of that kind the database holds, with one drifting dot per real node (capped at 140 per kind). '
-                'Ribbons are the relations between kinds, thicker when there are more edges. Click a bubble to open '
-                'the network view at that kind&rsquo;s most connected node; hover a ribbon for the relation.</p>'
-                '<div class="canvasbox mapwrap"><canvas id="atlas"></canvas><div class="tip" id="atlastip"></div></div></section>',
-                '<details class="card"><summary>The same numbers as tables</summary><div class="scroll">'
-                '<table><thead><tr><th>Kind</th><th>Nodes</th></tr></thead><tbody>' + kind_rows + '</tbody></table>'
-                '<table><thead><tr><th>Relation</th><th>Edges</th></tr></thead><tbody>' + rel_rows +
-                '</tbody></table></div></details>',
+        body = [_pg_head("Atlas", f"The whole knowledge graph — {nodes:,} nodes in {len(overview['kinds'])} kinds, "
+                                  f"{edges:,} edges in {len(overview['rels'])} relations. Each bubble is one kind, sized by "
+                                  "its count, with one drifting dot per node (up to 140); ribbons are the relations "
+                                  "between kinds, thicker with more edges. Click a bubble to open the network at that "
+                                  "kind's most connected node; hover a ribbon for the relation."),
+                '<div class="canvasbox mapwrap"><canvas id="atlas" aria-label="Atlas of the knowledge graph"></canvas>'
+                '<div class="tip" id="atlastip"></div></div>',
+                '<details class="card"><summary>The same numbers as tables</summary><div class="two">'
+                '<div><table class="idx"><thead><tr><th>Kind</th><th class="n">Nodes</th></tr></thead><tbody>' + kind_rows + '</tbody></table></div>'
+                '<div><table class="idx"><thead><tr><th>Relation</th><th class="n">Edges</th></tr></thead><tbody>' + rel_rows +
+                '</tbody></table></div></div></details>',
                 f"<script>const ATLAS = {atlas};\n{ATLAS_JS}</script>"]
         return _page("Atlas", "".join(body), active="/database", subnav=DATABASE_TABS, subactive="/database/map")
 
@@ -2957,14 +3024,17 @@ def _sql_console(sql, max_rows) -> str:
     buttons = "".join(
         f'<button type="button" class="example" onclick="{esc(_fill_js(query))}">{esc(label)}</button> '
         for label, query in SQL_EXAMPLES)
-    return ('<section class="card mach"><h2>SQL console</h2>'
-            '<p class="muted small">One read-only SELECT or WITH statement against schema og; at most 500 rows.</p>'
-            '<form method="post" action="/database/sql">'
-            f'<textarea id="sql" name="sql" rows="8" placeholder="one SELECT statement — no semicolon, no comments">{esc(sql)}</textarea>'
-            f'<p><label>max rows <input type="number" name="max_rows" value="{int(max_rows)}" min="1" max="500" '
-            'style="width:5rem"></label> <button type="submit">Run</button></p></form>'
-            f'<p class="small">Examples: {buttons}</p></section>')
-
+    return (_pg_head("SQL console", "One read-only <code>SELECT</code> or <code>WITH</code> statement against schema "
+                                    "<code>og</code>, at most 500 rows. It runs as a read-only role with a 15-second limit, "
+                                    "so it cannot change anything.")
+            + '<form method="post" action="/database/sql">'
+            f'<textarea id="sql" class="sqlbox" name="sql" rows="6" aria-label="SQL statement" '
+            f'placeholder="One SELECT statement — no semicolon, no comments">{esc(sql)}</textarea>'
+            '<div class="toolbar" style="margin-top:10px">'
+            f'<label class="muted" style="display:inline-flex;align-items:center;gap:6px">Max rows <input type="number" '
+            f'name="max_rows" value="{int(max_rows)}" min="1" max="500" style="width:5.5rem"></label>'
+            '<button type="submit">Run</button>'
+            f'<span class="small muted">Examples:</span> {buttons}</div></form>')
 
 def _fill_js(query) -> str:
     # esc() escapes the double quotes; the HTML parser decodes them back into the JS the browser runs.
@@ -2975,26 +3045,29 @@ def _sql_result(result) -> str:
     columns = result.get("columns") or []
     rows = result.get("rows") or []
     head = "".join(f"<th>{esc(c)}</th>" for c in columns)
-    body = "".join("<tr>" + "".join(f'<td class="wrap">{esc(v) if v is not None else "—"}</td>' for v in row) + "</tr>"
-                   for row in rows)
-    note = f'{result.get("rowcount", len(rows))} rows'
+    body = "".join("<tr>" + "".join(f'<td>{esc(v)}</td>' if v is not None else '<td class="null">null</td>'
+                                    for v in row) + "</tr>" for row in rows)
+    count = result.get("rowcount", len(rows))
+    note = f'<b>{count} row{"" if count == 1 else "s"}</b> · {len(columns)} column{"" if len(columns) == 1 else "s"}'
     if result.get("truncated"):
-        note += " " + _badge("truncated")
-    return (f'<section class="card"><p class="muted">{note}</p>'
-            f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></section>')
+        note += ' <span class="pill warn">truncated at the row limit</span>'
+    return (f'<div class="resulthead">{note}</div>'
+            f'<div class="scroll tall"><table class="reg sql"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
 
-
-def _hybrid_row(hit) -> str:
-    ref, kind = str(hit.get("ref") or ""), hit.get("kind") or ""
-    if kind == "technology":
-        ref_cell = f'<a href="/technologies/{esc(ref)}">{esc(ref)}</a>'
-    elif kind == "chunk":
-        ref_cell = f'<a href="/documents?path={urllib.parse.quote(ref.split("#")[0], safe="")}">{esc(ref)}</a>'
-    else:
-        ref_cell = esc(ref)
-    return (f"<tr><td>{esc(kind)}</td><td>{ref_cell}</td>"
-            f"<td>{esc(hit.get('title'))}</td><td>{esc(hit.get('score'))}</td></tr>")
-
+def _hybrid_row(n, hit) -> str:
+    ref, kind = str(hit.get("ref") or ""), str(hit.get("kind") or "")
+    quoted = urllib.parse.quote(ref, safe="")
+    href = {"technology": f"/technologies/{quoted}", "source": f"/sources/{quoted}",
+            "vendor": f"/vendors?id={quoted}", "equipment": f"/equipment?id={quoted}",
+            "product": f"/products?id={quoted}", "material": f"/materials?id={quoted}",
+            "drawing": f"/drawings?id={quoted}",
+            "chunk": f'/documents?path={urllib.parse.quote(ref.split("#")[0], safe="")}'}.get(kind, "")
+    try:
+        score = f"{float(hit.get('score')):.4f}"
+    except (TypeError, ValueError):
+        score = esc(hit.get("score"))
+    return (f'<tr><td class="no">{n}</td>' + _reg_name(href, hit.get("title") or ref, ref)
+            + f'<td>{_pill("passage" if kind == "chunk" else kind)}</td><td class="n">{score}</td></tr>')
 
 def _coverage_queue():
     """Supplier names on technology cards that no vendor directory record answers to, by sector,

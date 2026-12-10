@@ -417,3 +417,50 @@ def test_product_material_and_source_records_are_datasheets(c):
     assert source.status_code == 200 and "Source record ·" in source.text and 'id="use"' in source.text
     for path, params in (("/products", {"id": "nope"}), ("/materials", {"id": "nope"})):
         assert c.get(path, params=params).status_code == 404
+
+
+# --- phase 3 (2026-12-10): the database pages, rendered with a stubbed Postgres layer ---
+
+@pytest.fixture
+def fake_pg(monkeypatch):
+    monkeypatch.setattr(web.pg, "configured", lambda: True)
+    monkeypatch.setattr(web.pg, "counts", lambda: {"technology": 409, "node": 10371, "edge": 38134})
+    overview = {"kinds": [{"kind": "technology", "n": 409}, {"kind": "material", "n": 252}],
+                "rels": [{"rel": "similar_to", "n": 2045}],
+                "pairs": [{"src_kind": "technology", "dst_kind": "material", "rel": "similar_to", "n": 12}]}
+    monkeypatch.setattr(web.pg, "graph_overview", lambda: overview)
+    monkeypatch.setattr(web.pg, "graph_neighbors", lambda node, depth=1, rels=None: [
+        {"node_id": "sector:CCS", "kind": "sector", "label": "CCUS", "depth": 1, "via": ["in_sector"]}])
+    monkeypatch.setattr(web.pg, "hybrid_search", lambda q, k=10, qvec=None, *a, **kw: [
+        {"kind": "technology", "ref": "ccs-cryogenic", "title": "Cryogenic capture", "score": 0.021311475409836064},
+        {"kind": "chunk", "ref": "corpus/netl/x.md#3", "title": "NETL compendium", "score": 0.02}])
+    monkeypatch.setattr(web.pg, "run_sql", lambda sql, max_rows=100: {
+        "columns": ["id", "note"], "rows": [["a", None], ["b", "x"]], "rowcount": 2, "truncated": False})
+
+
+def test_database_pages_render_with_data(c, fake_pg):
+    admin(c)
+    overview = c.get("/database").text
+    assert "Technology cards" in overview and "10,371" in overview and 'class="reg"' in overview
+    sql = c.get("/database/sql", params={"sql": "SELECT 1"}).text
+    assert "2 rows" in sql and 'class="null">null' in sql and 'class="scroll tall"' in sql
+    search = c.get("/database/search", params={"q": "capture"}).text
+    assert 'href="/technologies/ccs-cryogenic"' in search and "0.0213" in search and "0.021311475" not in search
+    assert 'href="/documents?path=corpus%2Fnetl%2Fx.md"' in search and ">passage<" in search
+    graph = c.get("/database/graph").text
+    assert 'class="rels"' in graph and "all 20 followed" in graph and "CCUS" in graph
+    atlas = c.get("/database/map").text
+    assert "10,371" not in atlas and "661 nodes in 2 kinds" in atlas and "mapstats" not in atlas
+    api = c.get("/database/api").text
+    assert 'class="tabs"' in api  # the API reference keeps the database tab row
+
+
+def test_canvas_scripts_follow_the_theme():
+    """The graph canvases read the theme tokens through a probe element (custom properties read back
+    unresolved as light-dark(...), which a canvas cannot parse) and never append a hex alpha to a colour."""
+    for js in (web.GRAPH_JS, web.ATLAS_JS):
+        assert "#0b1622" not in js and "#dbe6f2" not in js
+        assert 'probe.style.color = "var(" + n + ")"' in js and "MutationObserver(readPal)" in js
+    assert '+ "26"' not in web.ATLAS_JS
+    for kind in ("project", "equipment", "product", "material", "drawing"):
+        assert kind in web.KIND_COLORS, kind

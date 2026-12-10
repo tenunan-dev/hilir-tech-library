@@ -6,6 +6,37 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.10.4] — 2026-12-10 — Document-set interface, phase 3 (database pages)
+
+### Changed
+
+- **The six database pages** (overview, SQL console, semantic search, network, atlas, API reference)
+  get page heads and register tables like the rest of the library. Overview: row counts with plain
+  names, then tables, views, functions and example queries as tables (the "Database views" card grid
+  that repeated the tabs is gone). SQL console: toolbar row, results with a sticky header and `null`
+  shown as such. Semantic search: numbered results linking every kind to its page (technology,
+  source, vendor, equipment, product, material, drawing, passage), kind as a pill, score to four
+  decimals. Network: the 20 relation checkboxes fold under **Relations**. API reference keeps the
+  database tab row.
+- **Network and atlas canvases follow Auto / Light / Dark** (they were hard-coded navy). Labels in
+  the network get a halo and skip a spot already taken, so they no longer pile on top of each other.
+
+### Fixed
+
+- Atlas count tiles were hard-coded dark-translucent and unreadable in Light mode (grey boxes, grey
+  text); the tiles are gone — the counts live on the overview.
+- Five node kinds (project, equipment, product, material, drawing) had no colour of their own.
+
+### Verified
+
+- Reviewed live in the signed-in browser before the change; then rendered locally against graph data
+  captured from the live site (read-only GETs), light and dark at 1440 and 400 px: six pages, 200, no
+  page errors, no horizontal overflow, canvas background = the theme's `--card` in both modes.
+  That check caught two bugs before release: canvas colours read as unresolved `light-dark(...)`
+  strings, and a hex alpha appended to an `rgb()` colour.
+- `pytest tests/test_server_http.py tests/test_web.py`: 41 passed (two new: the database pages with a
+  stubbed Postgres; the canvas scripts' theme handling).
+
 ## [2026.12.10.3] — 2026-12-10 — Document-set interface, phase 2 (lists and record datasheets)
 
 ### Changed

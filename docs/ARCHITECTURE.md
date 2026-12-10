@@ -201,7 +201,11 @@ The technology card is a datasheet (`_technology_datasheet`): its block diagram 
 `_process_svg` from `technologies.edges(card)` — layers by longest path, top to bottom, recycles
 dashed through the right gutter — so it renders offline; card gaps render as HOLD notes. Every record
 page (equipment, product, material, source) uses the same `_datasheet()` frame; every list page is a
-`_pg_head` + `_toolbar` + register table. The MCP
+`_pg_head` + `_toolbar` + register table.
+The database pages (`/database/*`) use the same heads and register tables. The two canvas
+views (`GRAPH_JS`, `ATLAS_JS`) read their colours from the theme tokens: custom properties
+read back unresolved (`light-dark(...)`), so each token is resolved through a hidden probe
+element's computed colour and re-read when `data-theme` or the OS scheme changes. The MCP
 and REST surfaces still return `block_diagram_mermaid` for agents.
 Theme: tokens use `light-dark()`; `THEME_HEAD` (inline, in `<head>`) applies the estate-wide
 `hilir.theme` cookie (`.hilir.app`, shared with www.hilir.app and Access) as `<html data-theme>`
