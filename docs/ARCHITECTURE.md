@@ -201,6 +201,10 @@ The technology card is a datasheet (`_technology_datasheet`): its block diagram 
 `_process_svg` from `technologies.edges(card)` — layers by longest path, top to bottom, recycles
 dashed through the right gutter — so it renders offline; card gaps render as HOLD notes. The MCP
 and REST surfaces still return `block_diagram_mermaid` for agents.
+Theme: tokens use `light-dark()`; `THEME_HEAD` (inline, in `<head>`) applies the estate-wide
+`hilir.theme` cookie (`.hilir.app`, shared with www.hilir.app and Access) as `<html data-theme>`
+before first paint, and the Auto · Light · Dark selector (top bar; inside the Menu on phones)
+writes it.
 
 ### Authentication and authorization (`deploy/`, `agent/auth.py`, `agent/web.py`)
 

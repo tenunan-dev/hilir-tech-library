@@ -98,27 +98,27 @@ CSS = """
    Three hues, three fixed jobs — --action ember = human controls, --info teal = information,
    --machine violet = machine surfaces only. --client (petroleum gold) is the techlib identity
    accent: brand mark, headline emphasis and the active-page underline — never buttons/links.
-   Dark-first; light follows prefers-color-scheme. No toggle, no external assets. */
-:root { color-scheme: dark;
-  --bg:#0f1115; --panel:#131519; --card:#1b1e24; --inset:#0f1115;
-  --border:#2a2e36; --border2:#34383f; --text:#e8e6e3; --muted:#8f959d;
-  --action:#c2410c; --action-line:#e5672f; --action-ink:#ffffff;
-  --client:#e3b341;
-  --info:#2dd4bf; --info-bg:rgba(45,212,191,.10);
-  --machine:#a78bfa; --machine-bg:rgba(167,139,250,.12); --machine-line:rgba(167,139,250,.35);
-  --warn:#e3b341; --warn-bg:rgba(227,179,65,.12);
-  --ok:#4ade80; --danger:#f87171;
+   Light and dark via light-dark(); auto follows the OS, the selector can pin either. No external assets. */
+:root { color-scheme: light dark;
+  --bg:light-dark(#f2f4f5,#0f1115); --panel:light-dark(#e9edef,#131519); --card:light-dark(#ffffff,#1b1e24);
+  --inset:light-dark(#f7f9fa,#0f1115); --border:light-dark(#d9dfe3,#2a2e36); --border2:light-dark(#c3ccd2,#34383f);
+  --text:light-dark(#16283a,#e8e6e3); --muted:light-dark(#5e6b74,#8f959d); --action:#c2410c;
+  --action-line:light-dark(#b23a0a,#e5672f); --action-ink:#ffffff; --client:light-dark(#a16207,#e3b341);
+  --info:light-dark(#0e7f96,#2dd4bf); --info-bg:light-dark(rgba(14,127,150,.10),rgba(45,212,191,.10)); --machine:light-dark(#6d4fc4,#a78bfa);
+  --machine-bg:light-dark(rgba(109,79,196,.10),rgba(167,139,250,.12)); --machine-line:light-dark(rgba(109,79,196,.35),rgba(167,139,250,.35)); --warn:light-dark(#a16207,#e3b341);
+  --warn-bg:light-dark(rgba(161,98,7,.10),rgba(227,179,65,.12)); --ok:light-dark(#15803d,#4ade80); --danger:light-dark(#dc2626,#f87171);
 }
-@media (prefers-color-scheme: light) { :root { color-scheme: light;
-  --bg:#f2f4f5; --panel:#e9edef; --card:#ffffff; --inset:#f7f9fa;
-  --border:#d9dfe3; --border2:#c3ccd2; --text:#16283a; --muted:#5e6b74;
-  --action:#c2410c; --action-line:#b23a0a; --action-ink:#ffffff;
-  --client:#a16207;
-  --info:#0e7f96; --info-bg:rgba(14,127,150,.10);
-  --machine:#6d4fc4; --machine-bg:rgba(109,79,196,.10); --machine-line:rgba(109,79,196,.35);
-  --warn:#a16207; --warn-bg:rgba(161,98,7,.10);
-  --ok:#15803d; --danger:#dc2626;
-}}
+/* theme: auto follows the OS; the estate-wide hilir.theme cookie (.hilir.app) pins light or dark —
+   THEME_HEAD sets the root element's data-theme before first paint, the selector writes the cookie */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media print { :root, :root[data-theme] { color-scheme: light; } .theme { display: none; } }
+.theme { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border2); border-radius: 999px; }
+.theme button { height: auto; padding: 3px 10px; border-radius: 999px; background: transparent; color: var(--muted);
+                font-size: 11.5px; font-weight: 600; line-height: 1.3; }
+.theme button:hover { color: var(--text); filter: none; }
+.theme button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 0 0 1px var(--border2); }
+.rail .theme { margin: 6px 8px 0; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -1143,6 +1143,41 @@ RAIL_GROUPS = (
     ("Deployment", (("Projects", "/projects"),)),
     ("Database", DATABASE_TABS),
 )
+# The estate-wide theme choice: cookie hilir.theme on .hilir.app ("light" | "dark", absent = auto),
+# shared with www.hilir.app and access.hilir.app. Applied before first paint; the selector writes it.
+THEME_HEAD = ('<script>(function(){try{var m=document.cookie.match(/(?:^|;\\s*)hilir\\.theme=(light|dark)/);'
+              'if(m)document.documentElement.setAttribute("data-theme",m[1]);}catch(e){}})();</script>')
+THEME_SELECT = ('<div class="theme" role="group" aria-label="Colour theme">'
+                '<button type="button" data-theme-set="auto" aria-pressed="false">Auto</button>'
+                '<button type="button" data-theme-set="light" aria-pressed="false">Light</button>'
+                '<button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div>')
+THEME_JS = """
+(function () {
+  var root = document.documentElement;
+  var domain = /(^|\\.)hilir\\.app$/.test(location.hostname) ? "; domain=.hilir.app" : "";
+  var secure = location.protocol === "https:" ? "; secure" : "";
+  function mark() {
+    var cur = root.getAttribute("data-theme") || "auto";
+    document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-set") === cur));
+    });
+  }
+  document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-theme-set");
+      if (v === "light" || v === "dark") {
+        document.cookie = "hilir.theme=" + v + "; path=/; max-age=31536000; samesite=lax" + secure + domain;
+        root.setAttribute("data-theme", v);
+      } else {
+        document.cookie = "hilir.theme=; path=/; max-age=0; samesite=lax" + secure + domain;
+        root.removeAttribute("data-theme");
+      }
+      mark();
+    });
+  });
+  mark();
+})();
+"""
 BRAND_MARK = ('<span class="mark"><svg width="15" height="15" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
               '<path d="M9 22V10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
               '<path d="M9 16h8a4 4 0 0 0 0-8h-2" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/></svg></span>')
@@ -1157,6 +1192,7 @@ def _rail(current: str, admin_nav: bool) -> str:
         out.append(f"<h4>{esc(title)}</h4>")
         out += [f'<a href="{href}"{" class=\"on\" aria-current=\"page\"" if href == current else ""}'
                 f'{" class=\"s-only\"" if href == "/logout" else ""}>{esc(label)}</a>' for label, href in links]
+    out.append(f'<div class="s-only">{THEME_SELECT}</div>')  # phones: the top-bar selector is in the menu
     return "".join(out)
 
 
@@ -1187,6 +1223,7 @@ def _page(title, body, *, q="", active="", subnav=None, subactive="", admin_nav=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} — HILIR Technology Library</title>
+{THEME_HEAD}
 <style>{CSS}</style>
 </head>
 <body>
@@ -1194,7 +1231,7 @@ def _page(title, body, *, q="", active="", subnav=None, subactive="", admin_nav=
 <a class="brand" href="/">{BRAND_MARK}<span>hilir <span class="brandsub">Technology Library</span></span></a>
 <details class="menu"><summary>Menu</summary><nav class="rail" aria-label="Library index">{rail}</nav></details>
 {search_form}
-<span class="acct"><a class="plain hide-s{account_on}" href="/account">Account</a><a class="ghost" href="/logout">Sign out</a></span>
+<span class="acct">{THEME_SELECT}<a class="plain hide-s{account_on}" href="/account">Account</a><a class="ghost" href="/logout">Sign out</a></span>
 </div></header>
 <div class="shell">
 <nav class="rail" aria-label="Library index">{rail}</nav>
@@ -1206,6 +1243,7 @@ def _page(title, body, *, q="", active="", subnav=None, subactive="", admin_nav=
 <a class="fchip" href="{API_PUBLIC_BASE}/api/openapi.json">REST API</a> <a class="fchip" href="{API_PUBLIC_BASE}/mcp">MCP</a></footer>
 </main>
 </div>
+<script>{THEME_JS}</script>
 <script>
 // external references (vendor sites, document sources, citations) open in a new tab;
 // internal links and the API/MCP footer links stay in this one

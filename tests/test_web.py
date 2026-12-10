@@ -372,3 +372,16 @@ def test_every_rail_link_answers(c):
     for _, links in web.RAIL_GROUPS:
         for _, href in links:
             assert c.get(href).status_code == 200, href
+
+
+def test_every_page_carries_the_estate_theme_selector(c):
+    """Auto / Light / Dark (2026-12-10): the hilir.theme cookie on .hilir.app is shared with
+    www.hilir.app and Access; the head script applies it before first paint."""
+    admin(c)
+    page = c.get("/technologies/ccs-cryogenic").text
+    head = page.split("</head>")[0]
+    assert web.THEME_HEAD in head and head.index(web.THEME_HEAD) < head.index("<style>")
+    for mode in ("auto", "light", "dark"):
+        assert f'data-theme-set="{mode}"' in page
+    assert "color-scheme: light dark;" in web.CSS and "@media (prefers-color-scheme" not in web.CSS
+    assert ':root[data-theme="dark"]' in web.CSS

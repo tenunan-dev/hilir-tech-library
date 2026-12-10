@@ -6,6 +6,25 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.10.2] — 2026-12-10 — Auto / Light / Dark theme selector
+
+### Added
+
+- **Theme selector on every page** (top bar; inside the Menu on phones): Auto follows the OS,
+  Light or Dark is kept in the estate-wide `hilir.theme` cookie on `.hilir.app`, so the same choice
+  applies on www.hilir.app and access.hilir.app. `THEME_HEAD` applies it before first paint (no flash).
+
+### Changed
+
+- Colour tokens are declared once with CSS `light-dark()`; the duplicated `prefers-color-scheme`
+  block is gone. Print stays light.
+
+### Verified
+
+- `pytest tests/test_server_http.py tests/test_web.py`: 36 passed (one new theme test).
+- In a browser on the local preview: Light applies at once, the cookie is written for a year,
+  the choice survives a reload, Auto clears it; no script errors.
+
 ## [2026.12.10] — 2026-12-10 — Document-set interface, phase 1 (shell, home, search, technology card)
 
 ### Changed

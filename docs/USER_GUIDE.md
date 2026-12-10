@@ -106,7 +106,9 @@ Every page has the same frame: a top bar with one search box, and an index rail 
 groups the library the way an engineer looks for things — **Technologies** (cards, compare,
 register, gaps), **Supply chain** (vendors, equipment, products, materials), **Evidence** (sources,
 documents, standards, drawings, glossary), **Deployment** (projects) and **Database**. On a phone
-the rail folds into the **Menu** button.
+the rail folds into the **Menu** button. The **Auto · Light · Dark** switch in the top bar (in the Menu on a phone)
+sets the colour theme; Auto follows your system, and a choice made here also applies on
+www.hilir.app and hilir Access.
 
 | Page | Shows |
 | --- | --- |
