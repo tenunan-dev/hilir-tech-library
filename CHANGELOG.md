@@ -6,6 +6,38 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.10.3] — 2026-12-10 — Document-set interface, phase 2 (lists and record datasheets)
+
+### Changed
+
+- **Every list page is a register table** under a page header with its count and one filter bar:
+  technology cards, vendors, equipment, products, materials, drawings, projects, register, sources,
+  standards, glossary and documents. The remaining `.card` boxes now read as document sections
+  (a hairline, not a box); notices keep their frame.
+- **Records open as datasheets** on the same frame as the technology card (`_datasheet`):
+  equipment (`/equipment?id=`), products, materials and source records — header with the key facts,
+  a numbered section index, a specifications schedule (value, basis, source), holds and sources.
+  Equipment and product gaps (`what` / `why` / `next_action`) render as HOLD notes too.
+- **Equipment, products and materials no longer render every record in full on the list page**
+  (the equipment page used to load all 536 records one by one); the list is a table and a record is
+  one click away.
+- **Compare** shows the side-by-side table right under the slots, before the list of candidates.
+
+### Fixed
+
+- List rows from Postgres and from the fallback index disagree on whether a field is a list or a
+  count (`gaps` on equipment rows is an integer); count columns accept both.
+- On phones, long filter options (product types, material categories) and long source URLs no longer
+  push the page sideways.
+
+### Verified
+
+- `pytest tests/test_server_http.py tests/test_web.py`: 39 passed (three new: register tables on the
+  12 list pages; equipment datasheet with HOLD notes and 404 for an unknown id; product, material and
+  source datasheets).
+- Local render on `build/library.db`: 23 pages answer 200 with no horizontal overflow at 1440×900,
+  1024×768 and 400×860.
+
 ## [2026.12.10.2] — 2026-12-10 — Auto / Light / Dark theme selector
 
 ### Added

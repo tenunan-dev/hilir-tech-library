@@ -385,3 +385,35 @@ def test_every_page_carries_the_estate_theme_selector(c):
         assert f'data-theme-set="{mode}"' in page
     assert "color-scheme: light dark;" in web.CSS and "@media (prefers-color-scheme" not in web.CSS
     assert ':root[data-theme="dark"]' in web.CSS
+
+
+# --- phase 2 (2026-12-10): register lists, record datasheets ---
+
+def test_list_pages_are_register_tables(c):
+    admin(c)
+    for path in ("/technologies", "/vendors", "/equipment", "/products", "/materials", "/drawings",
+                 "/projects", "/register", "/sources", "/standards", "/glossary", "/documents"):
+        page = c.get(path)
+        assert page.status_code == 200 and 'class="reg"' in page.text and 'class="pg-head"' in page.text, path
+
+
+def test_equipment_record_is_a_datasheet_with_holds(c):
+    admin(c)
+    page = c.get("/equipment", params={"id": "air-preheater-boiler"})
+    assert page.status_code == 200
+    assert "Equipment datasheet · air-preheater-boiler" in page.text
+    assert 'id="specs"' in page.text and 'class="sched"' in page.text
+    assert 'class="hold"' in page.text  # the record's gaps (what / why / next_action) as HOLD notes
+    assert c.get("/equipment", params={"id": "no-such-equipment"}).status_code == 404
+
+
+def test_product_material_and_source_records_are_datasheets(c):
+    admin(c)
+    product = c.get("/products", params={"id": "aerzen-aerzener-maschinenfabrik-gmbh-germany-high-pressure-gas-booster-serie"})
+    assert product.status_code == 200 and "Product datasheet ·" in product.text and 'id="specs"' in product.text
+    material = c.get("/materials", params={"id": "dcp-mat-diesel-oxidation-catalyst-and-diesel-particulate-f"})
+    assert material.status_code == 200 and "Material datasheet ·" in material.text
+    source = c.get("/sources/retro-sec-gov-dex13-htm-5fe6dc1")
+    assert source.status_code == 200 and "Source record ·" in source.text and 'id="use"' in source.text
+    for path, params in (("/products", {"id": "nope"}), ("/materials", {"id": "nope"})):
+        assert c.get(path, params=params).status_code == 404

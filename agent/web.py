@@ -42,7 +42,6 @@ except Exception:  # noqa: BLE001 — absence only disables token auth
 import library
 import pg
 import products as product_records
-import drawings as drawing_records
 import materials as material_records
 import technologies as technology_records
 import userstore
@@ -128,7 +127,7 @@ body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe U
 a { color: var(--info); text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1 { font-size: 19px; letter-spacing: -.2px; margin: 0 0 .5rem; }
-h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .6px; color: var(--info); margin: .1rem 0 .6rem; }
+h2 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0 0 .7rem; }
 h3 { font-size: .95rem; margin: .9rem 0 .4rem; }
 .card.mach { border-color: var(--machine-line); }
 .card.mach h2 { color: var(--machine); }
@@ -378,6 +377,8 @@ table.idx tr.subhead td { padding-top: 18px; border-bottom-color: var(--border2)
 /* search: one toolbar, a results line, register tables grouped by kind */
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
 .toolbar input[type=search] { flex: 1 1 18rem; }
+.toolbar select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+.ds-head .aka { overflow-wrap: anywhere; }
 .resulthead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 20px; font-size: 13.5px; color: var(--muted); }
 .resulthead nav a { white-space: nowrap; }
 .resulthead b { color: var(--text); }
@@ -450,6 +451,18 @@ details.steps { margin-top: 8px; }
 .hold .stamp b { display: block; font-size: 20px; letter-spacing: 0; }
 .hold p { margin: 0 0 4px; }
 .hold .next { margin-top: 6px; }
+/* sections, not boxes: the remaining .card wrappers read as document sections */
+.card { background: none; border: 0; border-top: 1px solid var(--border2); border-radius: 0; padding: 18px 0 4px; margin: 0 0 16px; }
+.container > .card:first-child, .pg-head + .card, .toolbar + .card, .tabs + .card { border-top: 0; padding-top: 0; }
+.card.narrow, .card.error { border: 1px solid var(--border2); border-radius: 10px; padding: 18px 20px; }
+.card.error { border-color: var(--danger); }
+.card.mach { border-top-color: var(--machine-line); }
+.card h1 { font-size: 22px; letter-spacing: -.01em; }
+.pg-head { margin: 4px 0 16px; }
+.pg-head h1 { font-size: clamp(22px, 2.3vw, 28px); letter-spacing: -.02em; line-height: 1.15; margin: 0 0 6px; }
+.pg-head .lead { color: var(--muted); max-width: 76ch; margin: 0; font-size: 14.5px; }
+table.reg th.n, table.reg td.n { text-align: right; width: 5.5rem; font-variant-numeric: tabular-nums; }
+.held { color: var(--warn); }
 @media (max-width: 1180px) {
   .ds-body { display: block; }
   .toc { position: static; display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 0 0 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
@@ -1461,19 +1474,20 @@ def routes(tools) -> list:
         if query:
             needle = query.lower()
             items = [i for i in items if needle in f"{i.get('name', '')} {i.get('category', '')}".lower()]
-        head = "<th>Name</th>" + ("<th>Sector</th>" if sector else "") + "<th>Category</th><th>Maturity</th><th>TRL</th><th>Largest reference</th>"
         rows = "".join(
-            "<tr><td>" + f'<a href="/technologies/{esc(i.get("id"))}">{esc(i.get("name"))}</a></td>'
+            "<tr>" + _reg_name(f'/technologies/{esc(i.get("id"))}', i.get("name"), i.get("category") or "")
             + (f"<td>{_sector_badge(sector)}</td>" if sector else "")
-            + f"<td>{esc(i.get('category'))}</td><td>{_maturity_badge(i.get('maturity'))}</td>"
-            f"<td>{esc(i.get('trl') or '')}</td><td class=\"muted\">{esc(_trunc(i.get('largest_reference'), 80))}</td></tr>"
+            + f"<td>{_maturity_badge(i.get('maturity'))}</td><td class=\"num\">{esc(i.get('trl') or '—')}</td>"
+            f"<td class=\"muted\">{esc(_trunc(i.get('largest_reference'), 90) or '—')}</td></tr>"
             for i in items)
-        body = ('<section class="card"><form class="filters" method="get" action="/technologies">'
-                + _select("sector", SECTOR_OPTIONS, sector) + _select("maturity", MATURITY_OPTIONS, maturity)
-                + f' <input type="search" name="q" value="{esc(query)}" placeholder="name or category" size="18">'
-                + ' <button type="submit">Filter</button></form>'
-                + f'<p class="muted">{len(items)} cards</p>'
-                + f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div></section>')
+        head = "<th>Technology</th>" + ("<th>Sector</th>" if sector else "") + "<th>Maturity</th><th>TRL</th><th>Largest reference</th>"
+        labels = library.taxonomy_labels()
+        lead = (f"{len(items)} cards" + (f" in {esc(labels.get(sector, sector))}" if sector else "")
+                + (f", {esc(maturity)}" if maturity else "") + ". Each opens as a datasheet with its process, figures and sources.")
+        body = (_pg_head("Technology cards", lead)
+                + _toolbar("/technologies", _select("sector", SECTOR_OPTIONS, sector) + _select("maturity", MATURITY_OPTIONS, maturity)
+                           + f'<input type="search" name="q" value="{esc(query)}" placeholder="Name or category" aria-label="Name or category">')
+                + f'<div class="scroll"><table class="reg"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
         return _page("Technologies", body, active="/technologies")
 
     async def technology(request: Request):
@@ -1544,7 +1558,11 @@ def routes(tools) -> list:
                               ('<span class="slotsub">%s</span>' % esc(c.get("sector"))) if c.get("sector") else "",
                               ctl))
 
-        body = ['<section class="card"><div class="slots">%s</div>' % "".join(slots)]
+        body = [_pg_head("Compare technologies", "Up to four cards side by side: maturity, TRL, equipment, suppliers "
+                                                  "and figures."), '<section class="card"><div class="slots">%s</div>' % "".join(slots)]
+        # the comparison the reader asked for comes first; the candidate list to add more follows it
+        if len(selected) >= 2:
+            body.append(_section("Side by side", _compare_table(selected)))
         body.append('<form class="filters" method="get" action="/compare">'
                     '<input type="search" name="q" value="%s" placeholder="Name, sector, application" '
                     'style="min-width:18rem">%s <button type="submit">Find</button></form>'
@@ -1557,9 +1575,7 @@ def routes(tools) -> list:
             body.append('<p class="muted">Pick two to four technology cards to compare.</p>')
         else:
             body.append('<p class="muted">No technology matches “%s”.</p>' % esc(q))
-        if len(selected) >= 2:
-            body.append(_section("Side by side", _compare_table(selected)))
-        elif flat and not q:
+        if len(selected) < 2 and flat and not q:
             body.append(_section("", '<p class="muted">Select at least two technologies to compare.</p>'))
         return _page("Compare technologies", "".join(body), active="/compare")
 
@@ -1640,19 +1656,17 @@ def routes(tools) -> list:
                        or query in str(e.get("expansion", "")).lower()]
         card_names = _db_first(pg.card_names, lambda: {})
         rows = "".join(
-            "<tr><td><b>" + esc(e.get("term")) + "</b></td><td>" + esc(e.get("expansion"))
-            + (f' <span class="muted small">{esc(e.get("note"))}</span>' if e.get("note") else "")
+            f'<tr><td class="name">{esc(e.get("term"))}</td><td>{esc(e.get("expansion"))}'
+            + (f'<span class="sub">{esc(e.get("note"))}</span>' if e.get("note") else "")
             + "</td><td>" + " ".join(
                 f'<a class="pill" href="/technologies/{esc(r)}">{esc((card_names.get(r) or r)[:44])}</a>'
                 for r in e.get("related") or [])
             + "</td></tr>" for e in entries)
-        body = ('<section class="card"><form class="filters" method="get" action="/glossary">'
-                f'<input type="search" name="q" value="{esc(query)}" placeholder="term or expansion" size="24">'
-                ' <button type="submit">Filter</button></form>'
-                f'<p class="muted">{len(entries)} terms</p>'
-                f'<div class="scroll"><table><thead><tr><th>Term</th><th>Expansion</th><th>Related cards</th></tr></thead>'
-                f'<tbody>{rows}</tbody></table></div></section>')
-        return _page("Glossary", body, active="")
+        body = (_pg_head("Glossary", f"{len(entries)} terms — acronyms and terms of art, linked to the cards that use them.")
+                + _toolbar("/glossary", f'<input type="search" name="q" value="{esc(query)}" placeholder="Term or expansion" aria-label="Term or expansion">')
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Term</th><th>Expansion</th><th>Related cards</th></tr></thead>'
+                + f'<tbody>{rows}</tbody></table></div>')
+        return _page("Glossary", body, active="/glossary")
 
     async def standards_page(request: Request):
         query = str(request.query_params.get("q") or "").strip().lower()
@@ -1669,29 +1683,28 @@ def routes(tools) -> list:
                        or query in str(e.get("title", "")).lower()
                        or query in str(e.get("scope", "")).lower()]
         card_names = _db_first(pg.card_names, lambda: {})
+
         def related_links(e):
             out = []
             for r in e.get("related") or []:
                 if r.startswith("equipment:"):
-                    eid = r.split(":", 1)[1]
-                    out.append(f'<a class="pill" href="/equipment?id={esc(eid)}">{esc(eid)}</a>')
+                    rid = r.split(":", 1)[1]
+                    out.append(f'<a class="pill" href="/equipment?id={esc(rid)}">{esc(rid)}</a>')
                 else:
                     out.append(f'<a class="pill" href="/technologies/{esc(r)}">{esc((card_names.get(r) or r)[:44])}</a>')
             return " ".join(out)
         org_opts = [("", "any org")] + [(o, o) for o in orgs]
         rows = "".join(
-            "<tr><td><b>" + esc(e.get("designation")) + "</b></td><td>" + esc(e.get("title"))
-            + '</td><td class="muted">' + esc(e.get("org"))
-            + "</td><td>" + esc(e.get("scope", ""))
-            + "</td><td>" + related_links(e) + "</td></tr>" for e in entries)
-        src_note = ""
-        body = ('<section class="card"><form class="filters" method="get" action="/standards">'
-                f'<input type="search" name="q" value="{esc(query)}" placeholder="designation, title or scope" size="24"> '
-                + _select("org", org_opts, org) + ' <button type="submit">Filter</button></form>'
-                f'<p class="muted">{len(entries)} standards &mdash; linked to the equipment classes and technology cards that reference them</p>'
-                f'<div class="scroll"><table><thead><tr><th>Designation</th><th>Title</th><th>Org</th><th>Scope</th><th>Related</th></tr></thead>'
-                f'<tbody>{rows}</tbody></table></div></section>')
-        return _page("Standards registry", body, active="")
+            f'<tr><td class="name" style="width:auto;white-space:nowrap">{esc(e.get("designation"))}</td>'
+            f'<td>{esc(e.get("title"))}<span class="sub">{esc(e.get("scope", ""))}</span></td>'
+            f'<td class="muted">{esc(e.get("org"))}</td><td>{related_links(e)}</td></tr>' for e in entries)
+        body = (_pg_head("Standards", f"{len(entries)} standards — linked to the equipment classes and technology cards "
+                                      "that reference them.")
+                + _toolbar("/standards", f'<input type="search" name="q" value="{esc(query)}" placeholder="Designation, title or scope" aria-label="Designation, title or scope">'
+                           + _select("org", org_opts, org))
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Designation</th><th>Title and scope</th><th>Org</th>'
+                + f'<th>Related</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        return _page("Standards registry", body, active="/standards")
 
     async def vendors_page(request: Request):
         qp = request.query_params
@@ -1707,25 +1720,27 @@ def routes(tools) -> list:
                                  lambda: {t.get("id"): t.get("name") for t in tools.compare_technologies()})
         body_rows = []
         for v in items:
-            name = f'<a href="{esc(v["url"])}">{esc(v["name"])}</a>' if v.get("url") else esc(v["name"])
-            techs = "; ".join(f'<a href="/technologies/{esc(t)}">{esc(card_names.get(t, t))}</a>'
-                              for t in v.get("technologies", []))
-            body_rows.append(f'<tr><td>{name}</td><td>{esc(v.get("country") or "—")}</td>'
-                             f'<td>{esc(", ".join(v.get("roles", [])))}</td>'
-                             f'<td>{esc("; ".join(v.get("products", []))) or "—"}</td>'
-                             f'<td>{techs or "—"}</td>'
-                             f'<td class="muted small"><a href="/database/graph?node=vendor:{esc(v["id"])}&amp;depth=1">graph</a></td></tr>')
-        body = ('<section class="card"><form class="filters" method="get" action="/vendors">'
-                + _select("sector", SECTOR_OPTIONS, sector)
-                + _select("role", [("", "any role")] + [(r, r) for r in
-                            ("oem", "licensor", "packager", "epc", "developer", "operator", "rental", "service",
-                             "supplier", "integrator")], role)
-                + f' <input type="search" name="q" value="{esc(query)}" placeholder="name, product, description" size="20">'
-                + ' <button type="submit">Filter</button></form>'
-                + f'<p class="muted">{len(items)} vendor records. Curated one-per-vendor directory citing its pages; '
-                'the graph column opens the record in the network view.</p>'
-                + '<div class="scroll"><table><thead><tr><th>Vendor</th><th>Country</th><th>Roles</th><th>Products</th>'
-                + f'<th>Supplies</th><th></th></tr></thead><tbody>{"".join(body_rows)}</tbody></table></div></section>')
+            techs = v.get("technologies", []) or []
+            supplies = _links([(f"/technologies/{esc(t)}", card_names.get(t, t)) for t in techs[:3]], "—")
+            if len(techs) > 3:
+                supplies += f' <span class="muted">+{len(techs) - 3}</span>'
+            links = []
+            if v.get("url"):
+                links.append(f'<a href="{esc(v["url"])}">Website</a>')
+            links.append(f'<a href="/database/graph?node=vendor:{esc(v["id"])}&amp;depth=1">Graph</a>')
+            body_rows.append("<tr>" + _reg_name("", v["name"], _trunc("; ".join(v.get("products", []) or []), 110))
+                             + f'<td class="muted">{esc(v.get("country") or "—")}</td>'
+                             f'<td>{_pill(", ".join(v.get("roles", []) or []))}</td>'
+                             f"<td>{supplies}</td><td class=\"small\">{' · '.join(links)}</td></tr>")
+        body = (_pg_head("Vendors", f"{len(items)} vendor records. Curated one-per-vendor directory citing its pages; "
+                                    "Graph opens the record in the network view.")
+                + _toolbar("/vendors", _select("sector", SECTOR_OPTIONS, sector)
+                           + _select("role", [("", "any role")] + [(r, r) for r in
+                                     ("oem", "licensor", "packager", "epc", "developer", "operator", "rental", "service",
+                                      "supplier", "integrator")], role)
+                           + f'<input type="search" name="q" value="{esc(query)}" placeholder="Name, product, description" aria-label="Name, product, description">')
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Vendor</th><th>Country</th><th>Roles</th><th>Supplies</th>'
+                + f'<th></th></tr></thead><tbody>{"".join(body_rows)}</tbody></table></div>')
         queue, notes = _db_first(pg.coverage_queue, _coverage_queue)
         if queue:
             blocks = "".join(f"<li><b>{esc(code)}</b> ({len(names)}): {esc('; '.join(names))}</li>"
@@ -1735,7 +1750,7 @@ def routes(tools) -> list:
                               'them is the next batch of the directory (see catalog/index/vendors.md).</p>'))
         else:
             body += (_section("Coverage queue: supplier names on cards not yet in the directory",
-                              '<p class="muted small">Empty - every named supplier on the cards is in the '
+                              '<p class="muted small">Empty — every named supplier on the cards is in the '
                               'directory.</p>'))
         if notes:
             nblocks = "".join(f"<li><b>{esc(code)}</b> ({len(names)}): {esc('; '.join(names))}</li>"
@@ -1748,158 +1763,139 @@ def routes(tools) -> list:
     async def equipment_page(request: Request):
         qp = request.query_params
         etype, query = str(qp.get("type") or ""), str(qp.get("q") or "")
+        eid = str(qp.get("id") or "")
+        card_names = _db_first(pg.card_names,
+                                 lambda: {t.get("id"): t.get("name") for t in tools.compare_technologies()})
+        if eid:
+            rec = _db_first(lambda: pg.equipment_row(eid),
+                              lambda: next((r for r in equipment_records.load_equipment() if r["id"] == eid), None))
+            if not rec:
+                return _not_found("No equipment class with that id.")
+            vendor_names = _db_first(pg.vendor_names, lambda: {v.get("id"): v.get("name") for v in tools.list_vendors()})
+            models = "".join(
+                f'<tr><td>{esc(vendor_names.get(m.get("vendor"), m.get("vendor")))}</td><td>{esc(m.get("line") or "—")}</td>'
+                f'<td class="muted">{esc(m.get("range") or m.get("note") or "—")}</td></tr>'
+                for m in rec.get("vendor_models", []) or [])
+            techs = rec.get("technologies", []) or []
+            desc = f'<p class="principle">{esc(rec.get("description") or "")}</p>' if rec.get("description") else ""
+            if rec.get("applications"):
+                desc += '<ul class="plain">' + "".join(f"<li>{esc(a)}</li>" for a in rec["applications"]) + "</ul>"
+            body = _datasheet(
+                f"Equipment datasheet · {rec['id']}", rec.get("name") or rec["id"],
+                chips=_pill(rec.get("equipment_type")) + " " + " ".join(_sector_badge(c) for c in rec.get("sector_codes") or []),
+                meta=(("Type", esc(rec.get("equipment_type") or "—")), ("Specifications", str(len(rec.get("specifications") or []))),
+                      ("Vendor lines", str(len(rec.get("vendor_models") or []))), ("Technology cards", str(len(techs))),
+                      ("Last reviewed", esc(rec.get("last_reviewed") or "—")), ("Holds", str(len(rec.get("gaps") or [])))),
+                notes=(f'Also known as {esc(", ".join(rec.get("aliases") or []))}' if rec.get("aliases") else "",),
+                actions='<a class="ghost" href="/equipment">All equipment classes</a>',
+                sections=(("about", "Description", desc),
+                          ("specs", "Specifications", _spec_schedule(rec.get("specifications"))),
+                          ("models", "Vendor model lines", models and ('<div class="scroll"><table><thead><tr><th>Vendor</th>'
+                                                                       f'<th>Line</th><th>Range or note</th></tr></thead><tbody>{models}</tbody></table></div>')),
+                          ("cards", "Technology cards using it", techs and ('<ul class="plain">' + "".join(
+                              f'<li><a href="/technologies/{esc(t)}">{esc(card_names.get(t, t))}</a></li>' for t in techs) + "</ul>")),
+                          ("holds", "Holds", _holds(rec.get("gaps"))),
+                          ("sources", "Sources", _record_sources(rec.get("sources")))))
+            return _page(str(rec.get("name") or eid), body, active="/equipment")
         items = _db_first(
             lambda: pg.equipment_rows(etype or None, query or None),
             lambda: tools.list_equipment(etype or None, query or None))
-        eid = str(qp.get("id") or "")
-        if eid:
-            items = [e for e in items if e.get("id") == eid]
-        vendor_names_by_id = _db_first(pg.vendor_names,
-                                         lambda: {v.get("id"): v.get("name") for v in tools.list_vendors()})
-        card_names = _db_first(pg.card_names,
-                                 lambda: {t.get("id"): t.get("name") for t in tools.compare_technologies()})
-
-        def detail(rec):
-            specs = "".join(
-                f"<tr><td>{esc(s['metric'])}</td><td>"
-                + (f"{esc(s['value'])} {esc(s.get('unit') or '')}".strip() if "value" in s
-                   else f"{esc(s.get('low', ''))}-{esc(s.get('high', ''))} {esc(s.get('unit') or '')}".strip()
-                   if "low" in s or "high" in s else "—")
-                + f"</td><td class='small'>{esc(s.get('basis') or '')}</td></tr>"
-                for s in rec.get("specifications", []))
-            models = "".join(
-                f"<li><b>{esc(vendor_names_by_id.get(m['vendor'], m['vendor']))}</b>"
-                f"{esc(' ' + m['line']) if m.get('line') else ''}: {esc(m.get('range') or m.get('note') or '')}</li>"
-                for m in rec.get("vendor_models", []))
-            gaps = "".join(f"<li>{esc(g['what'])} — <i>{esc(g['next_action'])}</i></li>" for g in rec.get("gaps", []))
-            techs = "; ".join(f'<a href="/technologies/{esc(t)}">{esc(card_names.get(t, t))}</a>'
-                              for t in rec.get("technologies", []))
-            sources = "".join(
-                f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["url"])}</a>'
-                f'{esc(" — " + s["note"]) if s.get("note") else ""}</li>' for s in rec.get("sources", []))
-            out = (f'<p>{esc(rec.get("description") or "")}</p>'
-                   + '<div class="scroll"><table><thead><tr><th>Specification</th><th>Value</th><th>Basis</th></tr></thead>'
-                   + f'<tbody>{specs or "<tr><td colspan=3>—</td></tr>"}</tbody></table></div>')
-            if models:
-                out += _section("Vendor model lines", f"<ul class='small'>{models}</ul>")
-            if gaps:
-                out += _section("Recorded gaps", f"<ul class='small'>{gaps}</ul>")
-            if techs:
-                out += _section("Technology cards using it", f"<p class='small'>{techs}</p>")
-            out += _section("Sources", f"<ul class='small'>{sources}</ul>")
-            return out
-
-        pieces = ['<section class="card"><form class="filters" method="get" action="/equipment">']
-        types = sorted({e.get("equipment_type") or "" for e in items})
-        pieces.append(_select("type", [("", "any equipment type")] + [(t, t) for t in types], etype))
-        pieces.append(f' <input type="search" name="q" value="{esc(query)}" placeholder="name, spec, vendor" size="20">')
-        pieces.append(' <button type="submit">Filter</button></form>')
-        for e in items:
-            pieces.append(f"<h3>{esc(e['name'])} <span class=\"muted small\">{esc(e['id'])}</span></h3>")
-            rec = _db_first(lambda eid=e["id"]: pg.equipment_row(eid),
-                              lambda eid=e["id"]: next((r for r in equipment_records.load_equipment()
-                                                        if r["id"] == eid), None))
-            pieces.append(detail(rec) if rec else "<p class='muted small'>detail not available on this server</p>")
-        pieces.append("</section>")
-        return _page("Equipment", "".join(pieces), active="/equipment")
+        types = sorted({e.get("equipment_type") or "" for e in items} | ({etype} if etype else set()))
+        rows = "".join(
+            "<tr>" + _reg_name(f"/equipment?id={urllib.parse.quote(e['id'], safe='')}", e.get("name") or e["id"],
+                               ", ".join((e.get("aliases") or [])[:2]))
+            + f'<td class="muted">{esc(e.get("equipment_type") or "—")}</td>'
+            + _count_cell(e.get("spec_metrics")) + _count_cell(e.get("vendors"))
+            + _count_cell(e.get("technologies")) + _count_cell(e.get("gaps")) + "</tr>"
+            for e in items)
+        body = (_pg_head("Equipment", f"{len(items)} equipment classes — each with its specifications (value, basis, "
+                                      "source), the vendor lines that supply it and the cards that use it.")
+                + _toolbar("/equipment", _select("type", [("", "any equipment type")] + [(t, t) for t in types if t], etype)
+                           + f'<input type="search" name="q" value="{esc(query)}" placeholder="Name, spec, vendor" aria-label="Name, spec, vendor">')
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Equipment class</th><th>Type</th><th class="n">Specs</th>'
+                + f'<th class="n">Vendors</th><th class="n">Cards</th><th class="n">Holds</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        return _page("Equipment", body, active="/equipment")
 
     async def products_page(request: Request):
         qp = request.query_params
         ptype, maker, query = str(qp.get("type") or ""), str(qp.get("manufacturer") or ""), str(qp.get("q") or "")
-        items = _db_first(lambda: pg.product_rows(ptype or None, maker or None, query or None),
-                            lambda: tools.list_products(ptype or None, maker or None, query or None))
         pid = str(qp.get("id") or "")
         if pid:
-            items = [i for i in items if i.get("id") == pid]
-        pieces = ['<section class="card"><form class="filters" method="get" action="/products">']
-        pieces.append(_select("type", [("", "any product type")]
-                              + [(t, t) for t in sorted({i.get("product_type") or "" for i in items})], ptype))
-        pieces.append(f' <input type="search" name="q" value="{esc(query)}" placeholder="product, spec" size="20">')
-        pieces.append(' <button type="submit">Filter</button></form>')
-        for item in items:
-            rec = _db_first(lambda rid=item["id"]: pg.product_row(rid),
-                              lambda rid=item["id"]: next((r for r in product_records.load_products() if r["id"] == rid), None))
+            rec = _db_first(lambda: pg.product_row(pid),
+                              lambda: next((r for r in product_records.load_products() if r["id"] == pid), None))
             if not rec:
-                pieces.append("<p class='muted small'>detail not available on this server</p>")
-                continue
-            # Every printed parameter with the exact OEM catalogue/datasheet page it came from.
-            rows = ""
-            for s in rec.get("specifications", []):
-                value = (f"{esc(s['value'])} {esc(s.get('unit') or '')}".strip() if "value" in s
-                         else f"{esc(s.get('low', ''))}-{esc(s.get('high', ''))} {esc(s.get('unit') or '')}".strip()
-                         if "low" in s or "high" in s else "—")
-                u = s.get("source_url") or s.get("source", {}).get("url", "")
-                link = (f'<a href="{esc(u)}" target="_blank" rel="noopener">original datasheet ↗</a>'
-                        if u.startswith("http") else "—")
-                rows += (f"<tr><td>{esc(s['metric'])}</td><td>{value}</td>"
-                         f"<td class='small'>{esc(s.get('basis') or '')}</td><td class='small'>{link}</td></tr>")
-            sources = ""
-            for s in rec.get("sources", []):
-                u = s.get("url", "")
-                sid = s.get("source_id")
-                link = (f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(u)}</a>' if u.startswith("http") else esc(u))
-                if sid:
-                    link += f' · <a href="/sources/{esc(sid)}">source record</a>'
-                sources += f"<li>{link}{esc(' — ' + s['note']) if s.get('note') else ''}</li>"
+                return _not_found("No product with that id.")
             maker = rec.get("manufacturer", "")
-            head = (f'<h3>{esc(rec["name"])} <span class="muted small">{esc(rec["id"])}</span></h3>'
-                    f'<p class="small"><b>Category</b> {esc(rec.get("product_type") or "")} · '
-                    f'<b>Manufacturer</b> <a href="/vendors?type=&amp;q={urllib.parse.quote(maker, safe="")}">{esc(maker)}</a> · '
-                    f'<b>Primary catalogue</b> <a href="{esc(rec.get("url", ""))}" target="_blank" rel="noopener">{esc(rec.get("url", ""))}</a></p>')
-            body = (f'<p>{esc(rec.get("description") or "")}</p>'
-                    '<div class="scroll"><table><thead><tr><th>Parameter</th><th>Value</th><th>Printed basis</th>'
-                    '<th>Primary source</th></tr></thead>'
-                    f'<tbody>{rows or "<tr><td colspan=4>—</td></tr>"}</tbody></table></div>')
-            links = []
-            for eid in rec.get("equipment", []):
-                links.append(f'<a href="/equipment?type=&amp;q=&amp;id={urllib.parse.quote(eid, safe="")}">{esc(eid)}</a>')
-            if links:
-                body += _section("Equipment classes using it", "<p class='small'>" + "; ".join(links) + "</p>")
-            gaps = "".join(f"<li>{esc(g.get('what') or '')} — <i>{esc(g.get('next_action') or '')}</i></li>"
-                           for g in rec.get("gaps", []))
-            if gaps:
-                body += _section("Recorded gaps", f"<ul class='small'>{gaps}</ul>")
-            body += _section("Evidence and source records", f"<ul class='small'>{sources}</ul>")
-            body += "<p class='small'><a href='/products'>Back to Products index</a> · "
-            body += "<a href='/sources'>Source records</a></p>"
-            pieces.append(head + body)
-        pieces.append("</section>")
-        return _page("Products", "".join(pieces), active="/products")
+            equip = rec.get("equipment", []) or []
+            url = str(rec.get("url") or "")
+            body = _datasheet(
+                f"Product datasheet · {rec['id']}", rec.get("name") or rec["id"],
+                chips=_pill(rec.get("product_type")),
+                meta=(("Category", esc(rec.get("product_type") or "—")),
+                      ("Manufacturer", f'<a href="/vendors?q={urllib.parse.quote(maker, safe="")}">{esc(maker)}</a>' if maker else "—"),
+                      ("Printed parameters", str(len(rec.get("specifications") or []))),
+                      ("Equipment classes", str(len(equip))), ("Last reviewed", esc(rec.get("last_reviewed") or "—"))),
+                notes=(f'Primary catalogue: {_link_domain(url, 70)}' if url.startswith("http") else "",
+                       esc(rec.get("notes") or "")),
+                actions='<a class="ghost" href="/products">All products</a>',
+                sections=(("about", "Description", f'<p class="principle">{esc(rec.get("description") or "")}</p>' if rec.get("description") else ""),
+                          ("specs", "Printed specifications", _spec_schedule(rec.get("specifications"))),
+                          ("equipment", "Equipment classes using it", equip and ('<ul class="plain">' + "".join(
+                              f'<li><a href="/equipment?id={urllib.parse.quote(e, safe="")}">{esc(e)}</a></li>' for e in equip) + "</ul>")),
+                          ("holds", "Holds", _holds(rec.get("gaps"))),
+                          ("sources", "Evidence and source records", _record_sources(rec.get("sources")))))
+            return _page(str(rec.get("name") or pid), body, active="/products")
+        items = _db_first(lambda: pg.product_rows(ptype or None, maker or None, query or None),
+                            lambda: tools.list_products(ptype or None, maker or None, query or None))
+        types = sorted({i.get("product_type") or "" for i in items} | ({ptype} if ptype else set()))
+        rows = "".join(
+            "<tr>" + _reg_name(f"/products?id={urllib.parse.quote(i['id'], safe='')}", i.get("name") or i["id"], i.get("manufacturer") or "")
+            + f'<td class="muted">{esc(i.get("product_type") or "—")}</td>'
+            + _count_cell(i.get("spec_metrics")) + _count_cell(i.get("equipment")) + "</tr>"
+            for i in items)
+        body = (_pg_head("Products", f"{len(items)} vendor product lines, each with the parameters printed on the "
+                                     "manufacturer's own catalogue or datasheet page.")
+                + _toolbar("/products", _select("type", [("", "any product type")] + [(t, t) for t in types if t], ptype)
+                           + f'<input type="search" name="q" value="{esc(query)}" placeholder="Product, spec" aria-label="Product, spec">')
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Product</th><th>Type</th><th class="n">Parameters</th>'
+                + f'<th class="n">Equipment</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        return _page("Products", body, active="/products")
 
     async def materials_page(request: Request):
         qp = request.query_params
         cat, query = str(qp.get("category") or ""), str(qp.get("q") or "")
-        items = _db_first(lambda: pg.material_rows(cat or None, query or None),
-                            lambda: tools.list_materials(cat or None, query or None))
         mid = str(qp.get("id") or "")
         if mid:
-            items = [i for i in items if i.get("id") == mid]
-        pieces = ['<section class="card"><form class="filters" method="get" action="/materials">']
-        pieces.append(_select("category", [("", "any material category")]
-                              + [(c, c) for c in sorted({i.get("material_category") or "" for i in items})], cat))
-        pieces.append(f' <input type="search" name="q" value="{esc(query)}" placeholder="material, property" size="20">')
-        pieces.append(' <button type="submit">Filter</button></form>')
-        for item in items:
-            pieces.append(f'<h3>{esc(item["name"])} <span class="muted small">{esc(item["id"])}</span></h3>')
-            rec = _db_first(lambda rid=item["id"]: pg.material_row(rid),
-                              lambda rid=item["id"]: next((r for r in material_records.load_materials() if r["id"] == rid), None))
+            rec = _db_first(lambda: pg.material_row(mid),
+                              lambda: next((r for r in material_records.load_materials() if r["id"] == mid), None))
             if not rec:
-                continue
-            rows = "".join(
-                f"<tr><td>{esc(sp['metric'])}</td><td>"
-                + (f"{esc(sp['value'])} {esc(sp.get('unit') or '')}".strip() if "value" in sp
-                   else f"{esc(sp.get('low', ''))}-{esc(sp.get('high', ''))} {esc(sp.get('unit') or '')}".strip()
-                   if "low" in sp or "high" in sp else "—")
-                + f"</td><td class='small'>{esc(sp.get('basis') or '')}</td></tr>"
-                for sp in rec.get("specifications", []))
-            sources = "".join(f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["url"])}</a></li>'
-                              for s in rec.get("sources", []))
-            pieces.append(f'<p>{esc(rec.get("description") or "")}</p>'
-                          '<div class="scroll"><table><thead><tr><th>Property</th><th>Value</th><th>Basis</th>'
-                          f'</tr></thead><tbody>{rows}</tbody></table></div>'
-                          + _section("Sources", f"<ul class='small'>{sources}</ul>"))
-        pieces.append("</section>")
-        return _page("Materials", "".join(pieces), active="/materials")
+                return _not_found("No material with that id.")
+            body = _datasheet(
+                f"Material datasheet · {rec['id']}", rec.get("name") or rec["id"],
+                chips=_pill(rec.get("material_category")),
+                meta=(("Category", esc(rec.get("material_category") or "—")),
+                      ("Properties", str(len(rec.get("specifications") or []))),
+                      ("Sources", str(len(rec.get("sources") or []))), ("Last reviewed", esc(rec.get("last_reviewed") or "—"))),
+                actions='<a class="ghost" href="/materials">All materials</a>',
+                sections=(("about", "Description", f'<p class="principle">{esc(rec.get("description") or "")}</p>' if rec.get("description") else ""),
+                          ("props", "Properties", _spec_schedule(rec.get("specifications"), "Property")),
+                          ("sources", "Sources", _record_sources(rec.get("sources")))))
+            return _page(str(rec.get("name") or mid), body, active="/materials")
+        items = _db_first(lambda: pg.material_rows(cat or None, query or None),
+                            lambda: tools.list_materials(cat or None, query or None))
+        cats = sorted({i.get("material_category") or "" for i in items} | ({cat} if cat else set()))
+        rows = "".join(
+            "<tr>" + _reg_name(f"/materials?id={urllib.parse.quote(i['id'], safe='')}", i.get("name") or i["id"],
+                               _trunc(i.get("description") or "", 110))
+            + f'<td class="muted">{esc(i.get("material_category") or "—")}</td>'
+            + _count_cell(i.get("spec_metrics")) + _count_cell(i.get("standards")) + "</tr>"
+            for i in items)
+        body = (_pg_head("Materials", f"{len(items)} engineering materials with sourced properties.")
+                + _toolbar("/materials", _select("category", [("", "any material category")] + [(c, c) for c in cats if c], cat)
+                           + f'<input type="search" name="q" value="{esc(query)}" placeholder="Material, property" aria-label="Material, property">')
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Material</th><th>Category</th><th class="n">Properties</th>'
+                + f'<th class="n">Standards</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        return _page("Materials", body, active="/materials")
 
     async def drawings_page(request: Request):
         qp = request.query_params
@@ -1909,23 +1905,24 @@ def routes(tools) -> list:
         did = str(qp.get("id") or "")
         if did:
             items = [i for i in items if i.get("id") == did]
-        pieces = ['<section class="card"><form class="filters" method="get" action="/drawings">']
-        pieces.append(_select("type", [("", "any diagram type")]
-                              + [(t, t) for t in sorted({i.get("diagram_type") or "" for i in items})], dtype))
-        pieces.append(f' <input type="search" name="q" value="{esc(query)}" placeholder="diagram, publisher" size="20">')
-        pieces.append(' <button type="submit">Filter</button></form>')
-        for item in items:
-            pieces.append(f'<h3><a href="{esc(item["url"])}" target="_blank" rel="noopener">{esc(item["title"])}</a> '
-                          f'<span class="muted small">{esc(item.get("diagram_type"))} · {esc(item.get("publisher") or "")}</span></h3>')
-            rec = _db_first(lambda rid=item["id"]: pg.drawing_row(rid),
-                              lambda rid=item["id"]: next((r for r in drawing_records.load_drawings() if r["id"] == rid), None))
-            if rec:
-                pieces.append(f'<p>{esc(rec.get("description") or "")}</p>')
-                covers = ", ".join(rec.get("equipment", []) + rec.get("technologies", []))
-                if covers:
-                    pieces.append(f'<p class="small muted">Covers: {esc(covers)}</p>')
-        pieces.append("</section>")
-        return _page("Drawings", "".join(pieces), active="/drawings")
+        types = sorted({i.get("diagram_type") or "" for i in items} | ({dtype} if dtype else set()))
+        rows = []
+        for i in items:
+            url = str(i.get("url") or "")
+            title = i.get("title") or i.get("id")
+            covers = ", ".join((i.get("equipment") or []) + (i.get("technologies") or []))
+            sub = _trunc(i.get("description") or "", 160 if not did else 2000) + (f" — covers {covers}" if covers and did else "")
+            rows.append("<tr>" + _reg_name(esc(url) if url.startswith("http") else "", f"{title} ↗" if url.startswith("http") else title, sub)
+                        + f'<td class="muted">{esc(i.get("diagram_type") or "—")}</td><td class="muted">{esc(i.get("publisher") or "—")}</td>'
+                        f'<td>{_badge(i.get("reuse_level"))}</td></tr>')
+        body = (_pg_head("Drawings", f"{len(items)} citable PFDs, P&amp;IDs and schematics — what each shows, who "
+                                     "published it and its reuse terms. The drawings themselves stay on the publisher's site.")
+                + _toolbar("/drawings", _select("type", [("", "any diagram type")] + [(t, t) for t in types if t], dtype)
+                           + _select("sector", SECTOR_OPTIONS, sector)
+                           + f'<input type="search" name="q" value="{esc(query)}" placeholder="Diagram, publisher" aria-label="Diagram, publisher">')
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Drawing</th><th>Type</th><th>Publisher</th><th>Reuse</th>'
+                + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+        return _page("Drawings", body, active="/drawings")
 
     async def projects_page(request: Request):
         qp = request.query_params
@@ -1934,23 +1931,24 @@ def routes(tools) -> list:
         items = _db_first(
             lambda: pg.project_rows(status or None, sector or None, country or None, query or None),
             lambda: tools.list_projects(status or None, sector or None, country or None, query or None))
-        pieces = ['<section class="card"><form class="filters" method="get" action="/projects">']
-        pieces.append(_select("status", [("", "any status")] + [(s, s) for s in sorted({p.get("status") or "" for p in items})], status))
-        pieces.append(_select("sector", SECTOR_OPTIONS, sector))
-        pieces.append(f' <input type="search" name="country" value="{esc(country)}" placeholder="country" size="10">')
-        pieces.append(f' <input type="search" name="q" value="{esc(query)}" placeholder="name, location" size="20">')
-        pieces.append(' <button type="submit">Filter</button></form>')
-        pieces.append(f'<p class="muted">{len(items)} project records</p>')
+        statuses = sorted({p.get("status") or "" for p in items} | ({status} if status else set()))
+        rows = []
         for p in items:
-            caps = "; ".join(f"{esc(c['metric'])}: {esc(str(c.get('value', '')))}{esc(' ' + c['unit']) if c.get('unit') else ''}"
-                             for c in p.get("capacities", [])) or "—"
-            pieces.append(
-                f'<div><h3>{esc(p["name"])} <span class="pill info">{esc(p.get("status") or "")}</span> '
-                f'<span class="muted small">{esc(p.get("country") or "")}</span></h3>'
-                f'<p class="muted small">{esc(p.get("description") or "")}</p>'
-                f'<p class="small"><b>Capacity:</b> {caps}</p></div>')
-        pieces.append("</section>")
-        return _page("Projects", "".join(pieces), active="/projects")
+            caps = p.get("capacities") or []
+            cap = (f"{caps[0].get('metric')}: {caps[0].get('value', '')}{' ' + caps[0]['unit'] if caps[0].get('unit') else ''}"
+                   + (f" (+{len(caps) - 1})" if len(caps) > 1 else "")) if caps else "—"
+            rows.append("<tr>" + _reg_name("", p["name"], ", ".join(filter(None, (p.get("location"), _trunc(p.get("description") or "", 120)))))
+                        + f'<td>{_pill(p.get("status"))}</td><td class="muted">{esc(p.get("country") or "—")}</td>'
+                        f'<td class="muted">{esc(p.get("project_type") or "—")}</td><td class="muted small">{esc(cap)}</td></tr>')
+        body = (_pg_head("Projects", f"{len(items)} project records — plants and projects where the technologies run, "
+                                     "with status, country and capacity.")
+                + _toolbar("/projects", _select("status", [("", "any status")] + [(s, s) for s in statuses if s], status)
+                           + _select("sector", SECTOR_OPTIONS, sector)
+                           + f'<input type="search" name="country" value="{esc(country)}" placeholder="Country" aria-label="Country" style="flex:0 1 9rem">'
+                           + f'<input type="search" name="q" value="{esc(query)}" placeholder="Name, location" aria-label="Name, location">')
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Project</th><th>Status</th><th>Country</th><th>Type</th>'
+                + f'<th>Capacity</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+        return _page("Projects", body, active="/projects")
 
     async def register(request: Request):
         qp = request.query_params
@@ -1965,19 +1963,18 @@ def routes(tools) -> list:
                        if (bool(e.get("card")) if card_state == "yes" else not e.get("card"))]
         uncovered = sum(1 for e in entries if not e.get("card"))
         rows = "".join(
-            "<tr><td>" + (f'<a href="/technologies/{esc(e.get("card"))}">{esc(e.get("name"))}</a> <span class="pill info">card</span>'
-                          if e.get("card") else f'{esc(e.get("name"))} <span class="pill warn">no card</span>')
-            + f"</td><td>{_sector_badge(e.get('code'))}</td><td>{esc(e.get('area'))}</td>"
-            f"<td>{_maturity_badge(e.get('maturity'))}</td><td>{esc(e.get('examples'))}</td></tr>"
+            '<tr><td class="name">' + (f'<a href="/technologies/{esc(e.get("card"))}">{esc(e.get("name"))}</a> <span class="pill info">card</span>'
+                                       if e.get("card") else f'{esc(e.get("name"))} <span class="pill warn">no card</span>')
+            + f"</td><td>{_sector_badge(e.get('code'))}</td><td class=\"muted\">{esc(e.get('area'))}</td>"
+            f"<td>{_maturity_badge(e.get('maturity'))}</td><td class=\"muted small\">{esc(e.get('examples'))}</td></tr>"
             for e in entries)
-        body = ('<section class="card"><form class="filters" method="get" action="/register">'
-                + _select("code", CODE_OPTIONS, code) + _select("maturity", MATURITY_OPTIONS, maturity)
-                + _select("card", CARD_STATE_OPTIONS, card_state)
-                + f' <input type="search" name="q" value="{esc(query)}" placeholder="name, area or examples" size="18">'
-                + ' <button type="submit">Filter</button></form>'
-                + f'<p class="muted">{len(entries)} register entries — {uncovered} with no card</p>'
-                + '<div class="scroll tall"><table><thead><tr><th>Name</th><th>Sector</th><th>Area</th><th>Maturity</th>'
-                + f'<th>Examples</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+        body = (_pg_head("Technology register", f"{len(entries)} register entries — {uncovered} with no card. The backlog for "
+                                                "technology cards, one line per technology; indicative, not evidence.")
+                + _toolbar("/register", _select("code", CODE_OPTIONS, code) + _select("maturity", MATURITY_OPTIONS, maturity)
+                           + _select("card", CARD_STATE_OPTIONS, card_state)
+                           + f'<input type="search" name="q" value="{esc(query)}" placeholder="Name, area or examples" aria-label="Name, area or examples">')
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Name</th><th>Sector</th><th>Area</th><th>Maturity</th>'
+                + f'<th>Examples</th></tr></thead><tbody>{rows}</tbody></table></div>')
         return _page("Technology register", body, active="/register")
 
     async def sources(request: Request):
@@ -1992,18 +1989,17 @@ def routes(tools) -> list:
             items = [i for i in items if bool(i.get("docs")) is want]
         with_docs = sum(1 for i in items if i.get("docs"))
         rows = "".join(
-            f'<tr><td><a href="/sources/{esc(i.get("id"))}">{esc(i.get("name"))}</a></td>'
-            f"<td>{esc(i.get('source_type'))}</td><td>{esc(', '.join(i.get('regions') or []))}</td>"
-            f"<td>{_badge(i.get('reuse_level'))}</td><td>{esc(i.get('quality_tier'))}</td>"
-            f'<td>{esc(i.get("docs")) if i.get("docs") else "&mdash;"}</td></tr>' for i in items)
-        body = ('<section class="card"><form class="filters" method="get" action="/sources">'
-                + _select("code", CODE_OPTIONS, code) + _select("reuse_level", REUSE_OPTIONS, reuse)
-                + _select("docs", DOCS_OPTIONS, docs_state)
-                + f' <input type="text" name="region" value="{esc(region)}" placeholder="region, e.g. sea" size="12">'
-                + ' <button type="submit">Filter</button></form>'
-                + f'<p class="muted">{len(items)} sources — {with_docs} with documents</p>'
-                + '<div class="scroll"><table><thead><tr><th>Name</th><th>Type</th><th>Regions</th><th>Reuse level</th>'
-                + f'<th>Tier</th><th>Docs</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+            "<tr>" + _reg_name(f'/sources/{esc(i.get("id"))}', i.get("name"))
+            + f"<td class=\"muted\">{esc(i.get('source_type'))}</td><td class=\"muted\">{esc(', '.join(i.get('regions') or []))}</td>"
+            f"<td>{_badge(i.get('reuse_level'))}</td><td class=\"muted\">{esc(i.get('quality_tier'))}</td>"
+            f'<td class="n">{esc(i.get("docs")) if i.get("docs") else "&mdash;"}</td></tr>' for i in items)
+        body = (_pg_head("Sources", f"{len(items)} sources — {with_docs} with documents. Every card, vendor and figure "
+                                    "traces back to one of these records.")
+                + _toolbar("/sources", _select("code", CODE_OPTIONS, code) + _select("reuse_level", REUSE_OPTIONS, reuse)
+                           + _select("docs", DOCS_OPTIONS, docs_state)
+                           + f'<input type="text" name="region" value="{esc(region)}" placeholder="Region, e.g. sea" aria-label="Region" style="flex:0 1 10rem">')
+                + '<div class="scroll"><table class="reg"><thead><tr><th>Name</th><th>Type</th><th>Regions</th><th>Reuse level</th>'
+                + f'<th>Tier</th><th>Docs</th></tr></thead><tbody>{rows}</tbody></table></div>')
         return _page("Sources", body, active="/sources")
 
     async def source(request: Request):
@@ -2011,33 +2007,36 @@ def routes(tools) -> list:
                           lambda: tools.get_source(request.path_params["source_id"]))
         if not rec:
             return _not_found("No catalog source with that id.")
-        url = rec.get("url") or ""
-        name_value = f'<a href="{esc(url)}">{esc(rec.get("name"))}</a>' if url else esc(rec.get("name"))
+        url = str(rec.get("url") or "")
 
         def joined(name):
             return ", ".join(str(v) for v in rec.get(name) or [])
 
-        meta = _meta_table([
-            ("Name", name_value), ("Type", esc(rec.get("source_type"))), ("Publisher", esc(rec.get("publisher_org"))),
-            ("Country", esc(rec.get("country"))), ("Sectors", esc(joined("sectors"))),
-            ("Disciplines", esc(joined("disciplines"))), ("Regions", esc(joined("regions"))),
-            ("Access", esc(rec.get("access"))), ("Licence", esc(rec.get("licence"))),
-            ("Reuse level", _badge(rec.get("reuse_level"))), ("Permitted use", esc(rec.get("permitted_use"))),
-            ("Automated access", esc(rec.get("automated_access"))), ("Quality tier", esc(rec.get("quality_tier"))),
-            ("Verification", esc(rec.get("verification"))), ("Last verified", esc(rec.get("last_verified"))),
-            ("Update frequency", esc(rec.get("update_frequency"))), ("Notes", esc(rec.get("notes"))),
-        ])
         docs = rec.get("documents") or []
         if docs:
-            items = "".join(
-                f'<li><a href="/documents?path={urllib.parse.quote(str(d.get("path") or ""), safe="")}">'
-                f'{esc(d.get("title") or d.get("path"))}</a>'
-                + (f' <a class="muted small" href="{esc(d.get("url"))}">{esc(_trunc(d.get("url"), 60))}</a>'
-                   if d.get("url") else "") + "</li>" for d in docs)
-            documents = f'<ul>{items}</ul>'
+            documents = '<div class="scroll"><table class="reg"><thead><tr><th>Document</th><th>Link</th></tr></thead><tbody>' + "".join(
+                "<tr>" + _reg_name(f'/documents?path={urllib.parse.quote(str(d.get("path") or ""), safe="")}', d.get("title") or d.get("path"))
+                + f'<td class="src">{_link_domain(d.get("url"), 60)}</td></tr>' for d in docs) + "</tbody></table></div>"
         else:
             documents = '<p class="muted">None collected yet.</p>'
-        body = f'<section class="card">{meta}</section>' + _section("Collected documents", documents)
+        body = _datasheet(
+            f"Source record · {rec.get('id')}", rec.get("name") or rec.get("id"),
+            chips=_badge(rec.get("reuse_level")) + " " + _badge(rec.get("licence")),
+            meta=(("Type", esc(rec.get("source_type") or "—")), ("Publisher", esc(rec.get("publisher_org") or "—")),
+                  ("Country", esc(rec.get("country") or "—")), ("Quality tier", esc(rec.get("quality_tier") or "—")),
+                  ("Last verified", esc(rec.get("last_verified") or "—")), ("Documents", str(len(docs)))),
+            notes=(f"Source: {_link_domain(url, 90)}" if url else "",),
+            actions='<a class="ghost" href="/sources">All sources</a>',
+            sections=(("coverage", "Coverage", _meta_table([("Sectors", esc(joined("sectors"))), ("Disciplines", esc(joined("disciplines"))),
+                                                           ("Regions", esc(joined("regions")))])),
+                      ("use", "Licence and use", _meta_table([("Access", esc(rec.get("access"))), ("Licence", esc(rec.get("licence"))),
+                                                             ("Reuse level", _badge(rec.get("reuse_level"))),
+                                                             ("Permitted use", esc(rec.get("permitted_use"))),
+                                                             ("Automated access", esc(rec.get("automated_access"))),
+                                                             ("Update frequency", esc(rec.get("update_frequency")))])),
+                      ("verification", "Verification", _meta_table([("Verification", esc(rec.get("verification"))),
+                                                                    ("Notes", esc(rec.get("notes")))])),
+                      ("documents", "Collected documents", documents)))
         return _page(str(rec.get("name") or rec.get("id")), body, active="/sources")
 
     async def documents(request: Request):
@@ -2059,26 +2058,17 @@ def routes(tools) -> list:
                 return out
             rows = _db_first(lambda: pg.document_index(), _fallback)
             items = "".join(
-                '<div class="arow"><span class="grow"><a href="/documents?path=%s">%s</a>'
-                '<span class="slotsub">%s</span></span>'
-                '<span style="display:flex;align-items:center;gap:.4rem">%s%s</span></div>'
-                % (esc(urllib.parse.quote(r.get("path") or "")),
-                   esc(r.get("title") or r.get("path")),
-                   esc(r.get("source_name") or r.get("source_id") or ""),
-                   _badge(r.get("reuse_level")),
-                   (f'<a class="slotrm" href="{esc(r["source_url"])}" rel="noopener">url ↗</a>'
-                    if r.get("source_url") else ""))
+                "<tr>" + _reg_name(f'/documents?path={esc(urllib.parse.quote(r.get("path") or ""))}', r.get("title") or r.get("path"))
+                + f'<td class="muted">{esc(r.get("source_name") or r.get("source_id") or "—")}</td>'
+                f'<td>{_badge(r.get("reuse_level"))}</td><td class="src">{_link_domain(r.get("source_url"), 40)}</td></tr>'
                 for r in rows)
             if items:
                 return _page("Documents",
-                             '<section class="card"><h1>Collected documents <span class="muted small">%d documents</span></h1>'
-                             '<div class="arows">%s</div>'
-                             '<p class="muted small">Restricted documents carry their metadata and source url; '
-                             'only their full text is withheld. Documents are also reachable from search results.</p></section>'
-                             % (len(rows), items), active="/documents")
-            return _page("Documents",
-                         '<section class="card"><h1>Documents</h1><p class="muted">No documents indexed yet.</p></section>',
-                         active="/documents")
+                             _pg_head("Documents", f"{len(rows)} collected documents. Restricted documents carry their "
+                                                   "metadata and source url; only their full text is withheld.")
+                             + '<div class="scroll"><table class="reg"><thead><tr><th>Document</th><th>Source</th>'
+                             f'<th>Reuse</th><th>Link</th></tr></thead><tbody>{items}</tbody></table></div>', active="/documents")
+            return _page("Documents", _pg_head("Documents", "No documents indexed yet."), active="/documents")
         def _fallback_doc():
             import json as _json
             import library as _lib
@@ -2119,7 +2109,7 @@ def routes(tools) -> list:
         if doc.get("text"):
             body.append('<section class="card"><pre class="doc">' + esc(doc["text"])
                         + '</pre><p class="muted">Open-licence copy; cite the url.</p></section>')
-        return _page(title, "".join(body))
+        return _page(title, "".join(body), active="/documents")
 
     async def gaps(request: Request):
         qp = request.query_params
@@ -2141,11 +2131,9 @@ def routes(tools) -> list:
                                              else esc(name) + ' <span class="pill warn">no card</span>')
             + f"</h2>{''.join(_gap_block(g) for g in items)}</section>"
             for (card_id, name), items in ordered)
-        body = ('<section class="card"><form class="filters" method="get" action="/gaps">'
-                + _select("sector", SECTOR_OPTIONS, sector) + _select("field", FIELD_OPTIONS, field)
-                + ' <button type="submit">Filter</button></form>'
-                + f'<p class="muted">{len(rows)} gaps — {len(rows) - no_card} on cards, '
-                + f'{no_card} register entries with no card.</p></section>')
+        body = (_pg_head("Gaps", f'{len(rows)} gaps — {len(rows) - no_card} on cards, '
+                                 f'{no_card} register entries with no card. Each says what is missing, why, and the next action.')
+                + _toolbar("/gaps", _select("sector", SECTOR_OPTIONS, sector) + _select("field", FIELD_OPTIONS, field)))
         body += blocks or _section("", '<p class="muted">No open gaps for that filter.</p>')
         return _page("Gaps", body, active="/gaps")
 
@@ -2545,6 +2533,108 @@ def routes(tools) -> list:
 
 
 # ---------------------------------------------------------------------------------------------
+# Shared document parts (phase 2): page head, the datasheet frame every record page uses
+# (technology, equipment, product, material, source), specification schedules, HOLD notes.
+# ---------------------------------------------------------------------------------------------
+
+def _pg_head(title, lead="") -> str:
+    return (f'<header class="pg-head"><h1>{esc(title)}</h1>'
+            + (f'<p class="lead">{lead}</p>' if lead else "") + "</header>")
+
+
+def _toolbar(action, controls, button="Filter") -> str:
+    return (f'<form class="toolbar" method="get" action="{action}">{controls}'
+            f'<button type="submit">{esc(button)}</button></form>')
+
+
+def _datasheet(docno, title, *, chips="", meta=(), notes=(), actions="", sections=()) -> str:
+    """docno/title: the record's identity; meta: (label, html) cells; notes: extra head lines
+    (html); sections: (anchor, title, html) — numbered, indexed, empty ones skipped."""
+    sections = [s for s in sections if s and s[2]]
+    meta_html = "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in meta)
+    head = [f'<header class="ds-head"><p class="docno">{esc(docno)}</p><h1>{esc(title)}</h1>']
+    if chips:
+        head.append(f'<div class="chips">{chips}</div>')
+    if meta_html:
+        head.append(f'<dl class="ds-meta">{meta_html}</dl>')
+    head += [f'<p class="aka">{n}</p>' for n in notes if n]
+    if actions:
+        head.append(f'<div class="actions">{actions}</div>')
+    head.append("</header>")
+    toc = "".join(f'<a href="#{a}"><span class="no">{i:02d}</span>{esc(t)}</a>' for i, (a, t, _) in enumerate(sections, 1))
+    body = "".join(f'<section class="ds-sec" id="{a}"><h2><span class="no">{i:02d}</span>{esc(t)}</h2>{h}</section>'
+                   for i, (a, t, h) in enumerate(sections, 1))
+    return (f'<article class="ds">{"".join(head)}<div class="ds-body"><nav class="toc" aria-label="Sections">{toc}</nav>'
+            f'<div class="ds-main">{body}</div></div></article>')
+
+
+def _spec_value(spec) -> str:
+    unit = spec.get("unit") or ""
+    if "value" in spec and spec.get("value") not in (None, ""):
+        return f"{spec['value']} {unit}".strip()
+    low, high = spec.get("low"), spec.get("high")
+    if low is not None and high is not None and low != high:
+        return f"{low}–{high} {unit}".strip()
+    if low is not None or high is not None:
+        return f"{low if low is not None else high} {unit}".strip()
+    return "—"
+
+
+def _spec_schedule(specs, label="Parameter") -> str:
+    rows = []
+    for n, s in enumerate([s for s in specs or [] if isinstance(s, dict)], 1):
+        url = s.get("source_url") or (s.get("source") or {}).get("url") or ""
+        rows.append(f'<tr><td class="no">{n}</td><td class="metric">{esc(s.get("metric"))}</td>'
+                    f'<td class="v">{esc(_spec_value(s))}</td><td class="basis">{esc(s.get("basis") or "—")}</td>'
+                    f'<td class="src">{_link_domain(url, 40) if str(url).startswith("http") else "—"}</td></tr>')
+    if not rows:
+        return ""
+    return (f'<div class="scroll"><table class="sched"><thead><tr><th class="no">No.</th><th>{esc(label)}</th>'
+            '<th>Value</th><th>Basis</th><th>Source</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def _record_sources(sources) -> str:
+    rows = []
+    for i, src in enumerate([s for s in sources or [] if isinstance(s, dict)], 1):
+        sid = src.get("source_id")
+        sid_cell = f'<a href="/sources/{esc(sid)}">{esc(sid)}</a>' if sid else "—"
+        rows.append(f'<tr><td class="no">{i}</td><td>{sid_cell}</td><td>{esc(src.get("note") or "—")}</td>'
+                    f'<td class="src">{_link_domain(src.get("url"), 52)}</td></tr>')
+    if not rows:
+        return ""
+    return ('<div class="scroll"><table class="sched"><thead><tr><th class="no">No.</th><th>Catalog id</th>'
+            f'<th>Note</th><th>Link</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def _holds(gaps) -> str:
+    gaps = [g for g in gaps or [] if isinstance(g, dict)]
+    if not gaps:
+        return ""
+    return ('<p class="muted small">What the library could not confirm from the sources read, why, and what '
+            'would close it.</p>' + "".join(_hold_block(i + 1, g) for i, g in enumerate(gaps)))
+
+
+def _links(pairs, empty="") -> str:
+    """pairs: (href, label) — a compact inline list of links."""
+    out = [f'<a href="{href}">{esc(label)}</a>' for href, label in pairs]
+    return ", ".join(out) if out else empty
+
+
+def _count_cell(value) -> str:
+    """A count column: list rows from Postgres and from the SQLite fallback do not always agree on
+    shape (a list of items or an integer count), so accept both."""
+    if isinstance(value, (list, tuple, set, dict)):
+        n = len(value)
+    else:
+        try:
+            n = int(value or 0)
+        except (TypeError, ValueError):
+            n = 0
+    return f'<td class="n">{n if n else "—"}</td>'
+
+
+# ---------------------------------------------------------------------------------------------
 # Technology datasheet parts. The process diagram is drawn here as SVG from the card's own steps
 # (technologies.edges: a step without "to" flows to the next), so it renders with no external
 # script and no network. Layout: one layer per longest-path depth, top to bottom; a flow that
@@ -2699,14 +2789,15 @@ def _figure_schedule(card) -> str:
 
 
 def _hold_block(n: int, gap) -> str:
-    reason = str(gap.get("reason") or "")
+    reason = str(gap.get("reason") or gap.get("why") or "")
     if gap.get("blocked_by"):
         reason = f"{reason} Blocked by: {gap['blocked_by']}." if reason else f"Blocked by: {gap['blocked_by']}."
-    body = [f'<p>{_pill(gap.get("field"))} <b>{esc(gap.get("item"))}</b> {_pill(gap.get("reason_code"))}</p>']
+    body = [f'<p>{_pill(gap.get("field"))} <b>{esc(gap.get("item") or gap.get("what"))}</b> {_pill(gap.get("reason_code"))}</p>']
     if reason:
         body.append(f'<p class="muted">{esc(reason)}</p>')
-    if gap.get("action"):
-        body.append(f'<p class="next"><span class="lbl">Next</span> {esc(gap["action"])}</p>')
+    action = gap.get("action") or gap.get("next_action")
+    if action:
+        body.append(f'<p class="next"><span class="lbl">Next</span> {esc(action)}</p>')
     hints = [w for w in gap.get("where") or [] if isinstance(w, dict) and w.get("hint")]
     if hints:
         body.append("<details><summary>Where to look</summary><ul>" + "".join(
@@ -2729,74 +2820,52 @@ def _technology_datasheet(card) -> str:
     figures = len(card.get("performance") or []) + len(card.get("costs") or [])
     gaps = card.get("gaps") or []
     sources = card.get("sources") or []
-    meta = [("Category", esc(card.get("category") or "—")), ("TRL", esc(trl_text)),
+    meta = (("Category", esc(card.get("category") or "—")), ("TRL", esc(trl_text)),
             ("Last reviewed", esc(card.get("last_reviewed") or "—")), ("Figures", str(figures)),
-            ("Reference plants", str(len(card.get("reference_plants") or []))), ("Sources", str(len(sources)))]
-    meta_html = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
-    meta_html += f'<div><dt>Holds</dt><dd{" class=\"held\"" if gaps else ""}>{len(gaps)}</dd></div>'
-    head = [f'<header class="ds-head"><p class="docno">Technology datasheet · {esc(card.get("id"))}</p>',
-            f'<h1>{esc(card.get("name"))}</h1>',
-            f'<div class="chips">{_sector_badge(card.get("sector"))} {_maturity_badge(card.get("maturity"))}</div>',
-            f'<dl class="ds-meta">{meta_html}</dl>']
-    if card.get("aliases"):
-        head.append(f'<p class="aka">Also known as {esc(", ".join(str(a) for a in card["aliases"]))}</p>')
-    if card.get("licence"):
-        head.append(f'<p class="aka">Licence: {esc(card["licence"])}</p>')
-    head.append(f'<div class="actions"><a class="ghost" href="/compare?ids={urllib.parse.quote(str(card.get("id") or ""), safe="")}">'
-                'Compare with other cards</a></div></header>')
-
-    sections = []
-    if card.get("principle"):
-        sections.append(("principle", "Principle", f'<p class="principle">{esc(card["principle"])}</p>'))
-    diagram = _process_svg(card)
-    if diagram:
-        sections.append(("process", "Process", diagram + _steps_table(card)))
+            ("Reference plants", str(len(card.get("reference_plants") or []))), ("Sources", str(len(sources))),
+            ("Holds", f'<span class="held">{len(gaps)}</span>' if gaps else "0"))
     apps, equip = card.get("applications") or [], card.get("key_equipment") or []
+    use = ""
     if apps or equip:
         cols = []
         if apps:
             cols.append('<div><h3>Applications</h3><ul class="plain">' + "".join(f"<li>{esc(a)}</li>" for a in apps) + "</ul></div>")
         if equip:
             cols.append('<div><h3>Key equipment</h3><ul class="plain">' + "".join(f"<li>{esc(e)}</li>" for e in equip) + "</ul></div>")
-        sections.append(("use", "Applications and equipment", f'<div class="two">{"".join(cols)}</div>'))
-    schedule = _figure_schedule(card)
-    if schedule:
-        sections.append(("figures", "Figures", schedule))
-    if card.get("reference_plants"):
-        sections.append(("plants", "Reference plants", _plants_table(card["reference_plants"])))
+        use = f'<div class="two">{"".join(cols)}</div>'
+    suppliers = ""
     if card.get("suppliers"):
         rows = "".join(f'<tr><td>{esc(sp.get("name"))}</td><td class="muted">{esc(sp.get("product") or "—")}</td>'
-                       f'<td>{_link_domain(sp.get("url"))}</td></tr>' for sp in card["suppliers"])
-        sections.append(("suppliers", "Suppliers", '<div class="scroll"><table><thead><tr><th>Supplier</th><th>Product</th>'
-                                                    f'<th>Reference</th></tr></thead><tbody>{rows}</tbody></table></div>'))
+                       f'<td class="src">{_link_domain(sp.get("url"))}</td></tr>' for sp in card["suppliers"])
+        suppliers = ('<div class="scroll"><table><thead><tr><th>Supplier</th><th>Product</th>'
+                     f'<th>Reference</th></tr></thead><tbody>{rows}</tbody></table></div>')
     adv, lim = card.get("advantages") or [], card.get("limitations") or []
+    tradeoffs = ""
     if adv or lim:
         cols = []
         if adv:
             cols.append('<div><h3>Advantages</h3><ul class="plain">' + "".join(f"<li>{esc(a)}</li>" for a in adv) + "</ul></div>")
         if lim:
             cols.append('<div><h3>Limitations</h3><ul class="plain minus">' + "".join(f"<li>{esc(a)}</li>" for a in lim) + "</ul></div>")
-        sections.append(("tradeoffs", "Advantages and limitations", f'<div class="two">{"".join(cols)}</div>'))
-    if gaps:
-        sections.append(("holds", "Holds", '<p class="muted small">What the library could not confirm from the '
-                         'sources read, why, and what would close it.</p>'
-                         + "".join(_hold_block(i + 1, g) for i, g in enumerate(gaps))))
-    if sources:
-        rows = []
-        for i, src in enumerate(sources, 1):
-            sid = src.get("source_id")
-            sid_cell = f'<a href="/sources/{esc(sid)}">{esc(sid)}</a>' if sid else "—"
-            rows.append(f'<tr><td class="no">{i}</td><td>{sid_cell}</td><td>{esc(src.get("note") or "—")}</td>'
-                        f'<td class="src">{_link_domain(src.get("url"), 52)}</td></tr>')
-        sections.append(("sources", "Sources", '<div class="scroll"><table class="sched"><thead><tr><th class="no">No.</th>'
-                         '<th>Catalog id</th><th>Note</th><th>Link</th></tr></thead>'
-                         f'<tbody>{"".join(rows)}</tbody></table></div>'))
-
-    toc = "".join(f'<a href="#{a}"><span class="no">{i:02d}</span>{esc(t)}</a>' for i, (a, t, _) in enumerate(sections, 1))
-    body = "".join(f'<section class="ds-sec" id="{a}"><h2><span class="no">{i:02d}</span>{esc(t)}</h2>{h}</section>'
-                   for i, (a, t, h) in enumerate(sections, 1))
-    return (f'<article class="ds">{"".join(head)}<div class="ds-body"><nav class="toc" aria-label="Sections">{toc}</nav>'
-            f'<div class="ds-main">{body}</div></div></article>')
+        tradeoffs = f'<div class="two">{"".join(cols)}</div>'
+    diagram = _process_svg(card)
+    return _datasheet(
+        f"Technology datasheet · {card.get('id')}", card.get("name") or card.get("id"),
+        chips=f'{_sector_badge(card.get("sector"))} {_maturity_badge(card.get("maturity"))}',
+        meta=meta,
+        notes=(f'Also known as {esc(", ".join(str(a) for a in card["aliases"]))}' if card.get("aliases") else "",
+               f'Licence: {esc(card["licence"])}' if card.get("licence") else ""),
+        actions=(f'<a class="ghost" href="/compare?ids={urllib.parse.quote(str(card.get("id") or ""), safe="")}">'
+                 'Compare with other cards</a>'),
+        sections=(("principle", "Principle", f'<p class="principle">{esc(card["principle"])}</p>' if card.get("principle") else ""),
+                  ("process", "Process", diagram + _steps_table(card) if diagram else ""),
+                  ("use", "Applications and equipment", use),
+                  ("figures", "Figures", _figure_schedule(card)),
+                  ("plants", "Reference plants", _plants_table(card["reference_plants"]) if card.get("reference_plants") else ""),
+                  ("suppliers", "Suppliers", suppliers),
+                  ("tradeoffs", "Advantages and limitations", tradeoffs),
+                  ("holds", "Holds", _holds(gaps)),
+                  ("sources", "Sources", _record_sources(sources))))
 
 
 # Search results as register tables, one per kind: (title, columns, row renderer).

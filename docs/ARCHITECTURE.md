@@ -199,7 +199,9 @@ every page renders in: a top bar (brand, one search, account), the index rail (`
 a `<details>` menu below 960 px, no JS) and an optional tab row (`subnav`, used by `/database/*`).
 The technology card is a datasheet (`_technology_datasheet`): its block diagram is drawn by
 `_process_svg` from `technologies.edges(card)` — layers by longest path, top to bottom, recycles
-dashed through the right gutter — so it renders offline; card gaps render as HOLD notes. The MCP
+dashed through the right gutter — so it renders offline; card gaps render as HOLD notes. Every record
+page (equipment, product, material, source) uses the same `_datasheet()` frame; every list page is a
+`_pg_head` + `_toolbar` + register table. The MCP
 and REST surfaces still return `block_diagram_mermaid` for agents.
 Theme: tokens use `light-dark()`; `THEME_HEAD` (inline, in `<head>`) applies the estate-wide
 `hilir.theme` cookie (`.hilir.app`, shared with www.hilir.app and Access) as `<html data-theme>`

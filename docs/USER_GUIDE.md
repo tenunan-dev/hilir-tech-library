@@ -115,12 +115,12 @@ www.hilir.app and hilir Access.
 | `/` | One search box, card counts by sector and by discipline, cards by maturity, and the library's holdings |
 | `/search?q=...` | Results grouped by kind as register tables — technology cards, vendors, equipment, projects, products, drawings, materials, sources — then matching passages, with jump links between the groups |
 | `/technologies`, `/technologies/{id}` | Comparison table; one card as a datasheet: a numbered section index, the process drawn as a block diagram (SVG built from the card's own steps, no external script), the figures schedule (value, year, basis and source for every performance and cost figure), reference plants, suppliers, advantages and limitations, **holds** (the card's gaps: what the sources could not confirm, why, and what would close it) and sources |
-| `/vendors` | The vendor directory (596 records, categories included); the coverage queue stays empty unless a new card names a supplier the directory lacks, and generic card descriptions are listed as notes |
-| `/equipment`, `/equipment/{id}` | The equipment catalog: specification tables with basis and source, vendor model lines, applications, gaps |
-| `/products`, `/products/{id}` | Vendor product catalog: product lines with the specifications printed on the manufacturer page |
-| `/materials`, `/materials/{id}` | Engineering materials with sourced properties |
-| `/drawings`, `/drawings/{id}` | Citable PFDs, P&IDs and schematics: what they show, publisher, URL and reuse terms |
-| `/register`, `/sources`, `/documents?path=...`, `/gaps` | The register, catalog records with their documents, document text, missing inputs |
+| `/vendors` | The vendor directory as one table (vendor, country, roles, the cards it supplies, website and graph links); the coverage queue stays empty unless a new card names a supplier the directory lacks, and generic card descriptions are listed as notes |
+| `/equipment`, `/equipment?id=…` | The equipment catalog as a table (type and counts of specifications, vendors, cards and holds); one class opens as a datasheet: description, specifications schedule with basis and source, vendor model lines, the cards that use it, holds, sources |
+| `/products`, `/products?id=…` | Vendor product lines as a table; one product opens as a datasheet with the specifications printed on the manufacturer's page, each with its source, plus the equipment classes it serves |
+| `/materials`, `/materials?id=…` | Engineering materials as a table; one material opens as a datasheet with its sourced properties |
+| `/drawings` | Citable PFDs, P&IDs and schematics as a table: what each shows, publisher, reuse terms, and a link to the publisher's copy |
+| `/register`, `/sources`, `/sources/{id}`, `/documents`, `/documents?path=...`, `/gaps`, `/projects`, `/standards`, `/glossary` | Each list is one filterable table; a source record opens as a datasheet (coverage, licence and use, verification, collected documents); document text; missing inputs grouped by card |
 | `/database` | Row counts, schema reference, example queries |
 | `/database/sql` | Read-only SQL console |
 | `/database/search` | Hybrid keyword + vector search over passages, cards and vendor records |
