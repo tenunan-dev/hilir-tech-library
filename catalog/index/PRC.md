@@ -1252,7 +1252,7 @@
 | [ASME Boiler & Pressure Vessel Code (BPVC)](https://www.asme.org/codes-standards/bpvc-standards/bpvc-2023) | standards-body | global | paywalled | catalog-only |
 | [ASME boiler and pressure vessel certification](https://www.asme.org/certification-accreditation/boiler-and-pressure-vessel-certification) | standards-body | global | open | summary-only |
 | [Association of American Plant Food Control Officials (AAPFCO)](https://www.aapfco.org/) | association | na | mixed | catalog-only |
-| [ASTM International petroleum products standards (Committee D02)](https://www.astm.org/products-services/standards-and-publications.html) | standards-body | global | paywalled | catalog-only (unverified) |
+| [ASTM International petroleum products standards (Committee D02)](https://www.astm.org/products-services/standards-and-publications.html) | standards-body | global | paywalled | catalog-only |
 | [Atlantic Feedwater Systems](https://atlanticfeedwatersystemsinc.com/guidelines/) | oem-supplier | global, na | open | summary-only |
 | [Atlas Copco](https://www.atlascopco.com/en-us/compressors/products/air-compressor/rotary-screw-compressor/ga-series) | oem-supplier | global, na | open | summary-only |
 | [Atlas Copco — Minimum pressure dew point margin below coldest exposed inst](https://www.atlascopco.com/en-us/compressors/wiki/compressed-air-articles/instrument-air-quality) | oem-supplier | global, na | open | summary-only |

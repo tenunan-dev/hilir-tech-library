@@ -1,6 +1,6 @@
 # MAT: Materials and integrity
 
-720 sources. Sub-topics: corrosion, metallurgy, coatings, inspection, rbi, non-metallics.
+721 sources. Sub-topics: corrosion, metallurgy, coatings, inspection, rbi, non-metallics.
 
 | Source | Type | Regions | Access | Reuse level |
 | --- | --- | --- | --- | --- |
@@ -180,7 +180,7 @@
 | [Malampaya.Com — Malampaya Depletion Compression Platform (DCP, Phase 3)](https://malampaya.com/malampaya-begins-gas-production-from-new-offshore-platform/) | oem-supplier | global, apac, sea, eu, na | open | summary-only (unverified) |
 | [Malaysia Marine & Heavy Engineering](https://www.upstreamonline.com/field-development/mmhe-wins-platform-epc-prize-for-shell-s-malaysia-gas-project/2-1-1331945) | oem-supplier | global, apac, sea | open | summary-only |
 | [Malaysia Marine & Heavy Engineering (MHB/MMHE)](https://www.mhb.com.my) | oem-supplier | global, apac, sea | open | summary-only |
-| [Malaysian Standards (Department of Standards Malaysia)](https://www.jsm.gov.my/) | standards-body | apac, sea | paywalled | catalog-only (unverified) |
+| [Malaysian Standards (Department of Standards Malaysia)](https://www.jsm.gov.my/) | standards-body | apac, sea | paywalled | catalog-only |
 | [Mammoet](https://www.heavyliftnews.com/mammoets-record-breaking-spmt-delivery-video/) | oem-supplier | global, apac, sea, eu, na | open | summary-only |
 | [Mammoet — Dongfang gas fields, South China Sea](https://www.mammoet.com/cases/time-saving-18000t-topside-load-out-and-float-over-transportation/) | oem-supplier | global, apac, sea, eu, na | open | summary-only |
 | [Mammoet — Topsides weight where crane-free float-over is adv](https://www.mammoet.com/offshore/topside-load-out/) | oem-supplier | global, apac, sea, eu, na | open | summary-only |
@@ -638,7 +638,7 @@
 | [API Standards and Publications](https://www.api.org/products-and-services/standards) | standards-body | global, na | paywalled | catalog-only |
 | [ASME boiler and pressure vessel certification](https://www.asme.org/certification-accreditation/boiler-and-pressure-vessel-certification) | standards-body | global | open | summary-only |
 | [ASME Codes and Standards (BPVC, B31)](https://www.asme.org/codes-standards) | standards-body | global, na | paywalled | catalog-only (unverified) |
-| [ASTM International petroleum products standards (Committee D02)](https://www.astm.org/products-services/standards-and-publications.html) | standards-body | global | paywalled | catalog-only (unverified) |
+| [ASTM International petroleum products standards (Committee D02)](https://www.astm.org/products-services/standards-and-publications.html) | standards-body | global | paywalled | catalog-only |
 | [Boiler cycling considerations](https://babcock.com/home/about/resources/learning-center/boiler-cycling-considerations) | oem-supplier | global, na | open | summary-only |
 | [BS EN 1090-2:2008+A1:2011 - Execution of steel structures and aluminium structures - Technical requirements for steel structures](https://knowledge.bsigroup.com/products/execution-of-steel-structures-and-aluminium-structures-technical-requirements-for-steel-structures/standard) | standards-body | eu, global | open | summary-only |
 | [BS EN 13670:2009 - Execution of concrete structures](https://knowledge.bsigroup.com/products/execution-of-concrete-structures) | standards-body | eu, global | open | summary-only |
@@ -646,6 +646,7 @@
 | [BS EN 1992-3:2006 - Eurocode 2: Design of concrete structures - Liquid retaining and containing structures](https://knowledge.bsigroup.com/products/eurocode-2-design-of-concrete-structures-liquid-retaining-and-containing-structures) | standards-body | eu, global | open | summary-only |
 | [BS EN 1993-1-1:2005+A1:2014 - Eurocode 3: Design of steel structures - General rules and rules for buildings](https://knowledge.bsigroup.com/products/eurocode-3-design-of-steel-structures-general-rules-and-rules-for-buildings/standard) | standards-body | eu, global | open | summary-only |
 | [BS EN 1997-1:2004+A1:2013 - Eurocode 7: Geotechnical design - General rules](https://knowledge.bsigroup.com/products/eurocode-7-geotechnical-design-general-rules/standard) | standards-body | eu, global | open | summary-only |
+| [BSI Knowledge (British Standards Institution)](https://knowledge.bsigroup.com/) | standards-body | global | mixed | catalog-only |
 | [BSI Knowledge - BS EN 1992-1-1:2004+A1:2014 Eurocode 2](https://r.jina.ai/https://knowledge.bsigroup.com/products/eurocode-2-design-of-concrete-structures-general-rules-and-rules-for-buildings/standard) | standards-body | global | open | summary-only |
 | [CEN/TC 12 Oil and gas industries](https://standards.cencenelec.eu/) | standards-body | eu | paywalled | catalog-only (unverified) |
 | [CORROSION journal (AMPP)](https://content.ampp.org/corrosion) | journal | global | paywalled | catalog-only (unverified) |

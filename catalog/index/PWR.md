@@ -1,6 +1,6 @@
 # PWR: Power and renewables
 
-1455 sources. Sub-topics: gas-turbines, ccgt, cogeneration, solar, wind, geothermal, energy-storage, grid.
+1456 sources. Sub-topics: gas-turbines, ccgt, cogeneration, solar, wind, geothermal, energy-storage, grid.
 
 | Source | Type | Regions | Access | Reuse level |
 | --- | --- | --- | --- | --- |
@@ -197,7 +197,7 @@
 | [Malampaya.Com — Malampaya Depletion Compression Platform (DCP, Phase 3)](https://malampaya.com/malampaya-begins-gas-production-from-new-offshore-platform/) | oem-supplier | global, apac, sea, eu, na | open | summary-only (unverified) |
 | [Malaysia Marine & Heavy Engineering](https://www.upstreamonline.com/field-development/mmhe-wins-platform-epc-prize-for-shell-s-malaysia-gas-project/2-1-1331945) | oem-supplier | global, apac, sea | open | summary-only |
 | [Malaysia Marine & Heavy Engineering (MHB/MMHE)](https://www.mhb.com.my) | oem-supplier | global, apac, sea | open | summary-only |
-| [Malaysian Standards (Department of Standards Malaysia)](https://www.jsm.gov.my/) | standards-body | apac, sea | paywalled | catalog-only (unverified) |
+| [Malaysian Standards (Department of Standards Malaysia)](https://www.jsm.gov.my/) | standards-body | apac, sea | paywalled | catalog-only |
 | [Mammoet](https://www.heavyliftnews.com/mammoets-record-breaking-spmt-delivery-video/) | oem-supplier | global, apac, sea, eu, na | open | summary-only |
 | [Mammoet — Dongfang gas fields, South China Sea](https://www.mammoet.com/cases/time-saving-18000t-topside-load-out-and-float-over-transportation/) | oem-supplier | global, apac, sea, eu, na | open | summary-only |
 | [Mammoet — Topsides weight where crane-free float-over is adv](https://www.mammoet.com/offshore/topside-load-out/) | oem-supplier | global, apac, sea, eu, na | open | summary-only |
@@ -911,6 +911,7 @@
 | [BS EN 1992-3:2006 - Eurocode 2: Design of concrete structures - Liquid retaining and containing structures](https://knowledge.bsigroup.com/products/eurocode-2-design-of-concrete-structures-liquid-retaining-and-containing-structures) | standards-body | eu, global | open | summary-only |
 | [BS EN 1993-1-1:2005+A1:2014 - Eurocode 3: Design of steel structures - General rules and rules for buildings](https://knowledge.bsigroup.com/products/eurocode-3-design-of-steel-structures-general-rules-and-rules-for-buildings/standard) | standards-body | eu, global | open | summary-only |
 | [BS EN 1997-1:2004+A1:2013 - Eurocode 7: Geotechnical design - General rules](https://knowledge.bsigroup.com/products/eurocode-7-geotechnical-design-general-rules/standard) | standards-body | eu, global | open | summary-only |
+| [BSI Knowledge (British Standards Institution)](https://knowledge.bsigroup.com/) | standards-body | global | mixed | catalog-only |
 | [BSI Knowledge - BS EN 1992-1-1:2004+A1:2014 Eurocode 2](https://r.jina.ai/https://knowledge.bsigroup.com/products/eurocode-2-design-of-concrete-structures-general-rules-and-rules-for-buildings/standard) | standards-body | global | open | summary-only |
 | [Buckeye Power Sales](https://ps.buckeyepowersales.com/wp-content/uploads/2017/03/Testing-Generator-Sets-Resistive-vs.-Reactive_BPS_35.pdf) | oem-supplier | global, na | open | summary-only |
 | [Burgess-Manning (CECO Environmental)](https://burgessmanning.com/acoustic-enclosures/) | oem-supplier | global, na | open | summary-only |

@@ -8,7 +8,7 @@ Measured 2026-12-09, ~06:15 UTC on `leaseweb-vps (100.125.84.102), WSL→Tailsca
 - Main process: `python agent/server.py --http`.
 - `vps deploy` history: 8 deploy(s), most recent 2026-12-07T01:58Z.
 
-HILIR Technology Library — the techlib.hilir.app API over a 2,384-source catalog of public oil, gas, petrochemical and energy technology sources, built for agents to find, cite and read.
+HILIR Technology Library — the techlib.hilir.app API over a 2,385-source catalog of public oil, gas, petrochemical and energy technology sources, built for agents to find, cite and read.
 
 ## Footprint
 

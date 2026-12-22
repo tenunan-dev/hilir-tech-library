@@ -22,7 +22,9 @@
   "reuse_level": "catalog-only",
   "quality_tier": 1,
   "update_frequency": "irregular",
-  "notes": "Fuel and lubricant test methods.",
-  "verification": "unverified",
-  "last_verified": null
+  "notes": "Fuel and lubricant test methods, and the publisher of the ASTM material specifications in the standards register. ASTM policy prohibits entering its standards into AI tools or making derivatives of them with AI. Only designation, title and edition are recorded. Evidence: https://store.astm.org/media/wysiwyg/ASTM_AI_Policy.pdf",
+  "verification": "verified",
+  "last_verified": "2026-12-23",
+  "automated_access": "prohibited",
+  "permitted_use": "none"
 }

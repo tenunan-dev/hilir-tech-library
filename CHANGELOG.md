@@ -6,6 +6,15 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.23.2] — 2026-12-23 — Standards publishers: BSI added, ASTM and Malaysian terms checked
+
+### Added
+- Source record for BSI Knowledge, the British Standards catalogue; BS 8666 now points to it.
+
+### Changed
+- `astm-standards` and `ms-malaysia` are verified, with their terms recorded. ASTM and BSI both forbid putting
+  their standards into AI systems, so all three records are `catalog-only`.
+
 ## [2026.12.23] — 2026-12-23 — Structural standards and materials; licence-log replay fixed
 
 ### Added

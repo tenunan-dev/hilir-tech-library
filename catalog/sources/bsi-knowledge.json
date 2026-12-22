@@ -1,0 +1,30 @@
+{
+  "id": "bsi-knowledge",
+  "name": "BSI Knowledge (British Standards Institution)",
+  "url": "https://knowledge.bsigroup.com/",
+  "source_type": "standards-body",
+  "sectors": [
+    "PWR",
+    "MID"
+  ],
+  "disciplines": [
+    "CIV",
+    "MAT",
+    "HSE"
+  ],
+  "publisher_org": "British Standards Institution",
+  "country": "GB",
+  "regions": [
+    "global"
+  ],
+  "access": "mixed",
+  "licence": "proprietary",
+  "reuse_level": "catalog-only",
+  "quality_tier": 1,
+  "update_frequency": "irregular",
+  "verification": "verified",
+  "last_verified": "2026-12-23",
+  "automated_access": "unstated",
+  "permitted_use": "none",
+  "notes": "Official catalogue of British Standards, including the UK editions of EN standards. The terms of supply forbid reproducing any part of a standard without written permission, and the subscription terms forbid putting BSI documents into an AI system. Bibliographic data only. Evidence: https://knowledge.bsigroup.com/pages/terms-and-conditions-of-supply and https://knowledge.bsigroup.com/pages/subscriptions-terms-and-conditions"
+}

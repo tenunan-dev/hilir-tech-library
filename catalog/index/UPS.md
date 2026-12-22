@@ -200,7 +200,7 @@
 | [Liwan Gas Project (Liwan 3-1 / Liuhua 34-2 / Liuhua 29-1) — cost](https://www.sec.gov/Archives/edgar/data/49279/000119312514123595/d705225dex991.htm) | agency-data | global, apac, na, eu | open | summary-only |
 | [Malampaya Gas-to-Power Project — cost](https://en.wikipedia.org/w/index.php?title=Malampaya_gas_field&action=raw) | research-institute | global, apac, na, eu | open | summary-only |
 | [Malampaya.Com — Malampaya Depletion Compression Platform (DCP, Phase 3)](https://malampaya.com/malampaya-begins-gas-production-from-new-offshore-platform/) | oem-supplier | global, apac, sea, eu, na | open | summary-only (unverified) |
-| [Malaysian Standards (Department of Standards Malaysia)](https://www.jsm.gov.my/) | standards-body | apac, sea | paywalled | catalog-only (unverified) |
+| [Malaysian Standards (Department of Standards Malaysia)](https://www.jsm.gov.my/) | standards-body | apac, sea | paywalled | catalog-only |
 | [Mammoet](https://www.heavyliftnews.com/mammoets-record-breaking-spmt-delivery-video/) | oem-supplier | global, apac, sea, eu, na | open | summary-only |
 | [Mammoet — Dongfang gas fields, South China Sea](https://www.mammoet.com/cases/time-saving-18000t-topside-load-out-and-float-over-transportation/) | oem-supplier | global, apac, sea, eu, na | open | summary-only |
 | [Mammoet — Topsides weight where crane-free float-over is adv](https://www.mammoet.com/offshore/topside-load-out/) | oem-supplier | global, apac, sea, eu, na | open | summary-only |

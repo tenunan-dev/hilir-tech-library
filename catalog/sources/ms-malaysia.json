@@ -24,6 +24,9 @@
   "reuse_level": "catalog-only",
   "quality_tier": 1,
   "update_frequency": "irregular",
-  "verification": "unverified",
-  "last_verified": null
+  "verification": "verified",
+  "last_verified": "2026-12-23",
+  "automated_access": "allowed",
+  "permitted_use": "unstated",
+  "notes": "Public listing pages on Malaysian Standards Online (MySOL) give number, title, description and status; the standards are sold. The pages carry an all-rights-reserved notice and no reuse licence; robots.txt allows all paths. Bibliographic data only. Evidence: https://mysol.jsm.gov.my/"
 }
