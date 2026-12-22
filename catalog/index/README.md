@@ -1,18 +1,18 @@
 # Catalog summary
 
-2375 sources in total.
+2384 sources in total.
 
 ## By sector and discipline code
 
 | Value | Sources |
 | --- | --- |
 | PRC | 1922 |
-| PWR | 1446 |
+| PWR | 1455 |
 | ROT | 1267 |
 | UPS | 1133 |
-| MID | 869 |
-| CIV | 712 |
-| MAT | 711 |
+| MID | 878 |
+| CIV | 721 |
+| MAT | 720 |
 | ELE | 701 |
 | INS | 641 |
 | REF | 471 |
@@ -29,11 +29,11 @@
 
 | Value | Sources |
 | --- | --- |
-| global | 2158 |
-| sea | 1245 |
-| apac | 1133 |
-| na | 957 |
-| eu | 509 |
+| global | 2163 |
+| sea | 1247 |
+| apac | 1135 |
+| na | 959 |
+| eu | 511 |
 | me | 21 |
 | af | 1 |
 | latam | 1 |
@@ -42,12 +42,12 @@
 
 | Value | Sources |
 | --- | --- |
-| oem-supplier | 1599 |
-| agency-data | 177 |
+| oem-supplier | 1606 |
+| agency-data | 178 |
 | research-institute | 139 |
 | trade-media | 114 |
 | standards-body | 112 |
-| association | 58 |
+| association | 59 |
 | journal | 50 |
 | licensor | 42 |
 | patents | 36 |
@@ -58,7 +58,7 @@
 
 | Value | Sources |
 | --- | --- |
-| summary-only | 1991 |
+| summary-only | 2000 |
 | full-text-restricted | 162 |
 | full-text-open | 110 |
 | catalog-only | 108 |
@@ -68,5 +68,5 @@
 
 | Value | Sources |
 | --- | --- |
-| verified | 2041 |
+| verified | 2050 |
 | unverified | 334 |

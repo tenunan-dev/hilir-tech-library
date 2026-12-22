@@ -1,0 +1,130 @@
+{
+  "id": "reinforcing-steel-b500-ms-146",
+  "name": "Reinforcing steel B500A, B500B and B500C (MS 146:2014)",
+  "aliases": [
+    "B500A",
+    "B500B",
+    "B500C"
+  ],
+  "material_category": "steel-reinforcement",
+  "description": "Malaysian weldable ribbed reinforcing steel. All three grades have the same yield strength; A, B and C mark increasing ductility.",
+  "specifications": [
+    {
+      "metric": "yield strength Re, all grades, characteristic",
+      "unit": "MPa",
+      "value": 500,
+      "basis": "CIDB presentation on MS 146:2014, clause 7.3.3 characteristic tensile properties",
+      "year": 2014,
+      "source": {
+        "url": "https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf",
+        "source_id": "cidb-ms-146-2014-presentation"
+      }
+    },
+    {
+      "metric": "B500A tensile/yield ratio Rm/Re",
+      "unit": "-",
+      "value": 1.05,
+      "basis": "CIDB presentation on MS 146:2014, clause 7.3.3 characteristic tensile properties; footnoted in the slide",
+      "year": 2014,
+      "source": {
+        "url": "https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf",
+        "source_id": "cidb-ms-146-2014-presentation"
+      }
+    },
+    {
+      "metric": "B500A elongation at maximum force Agt",
+      "unit": "%",
+      "value": 2.5,
+      "basis": "CIDB presentation on MS 146:2014, clause 7.3.3 characteristic tensile properties; footnoted in the slide",
+      "year": 2014,
+      "source": {
+        "url": "https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf",
+        "source_id": "cidb-ms-146-2014-presentation"
+      }
+    },
+    {
+      "metric": "B500B tensile/yield ratio Rm/Re",
+      "unit": "-",
+      "value": 1.08,
+      "basis": "CIDB presentation on MS 146:2014, clause 7.3.3 characteristic tensile properties",
+      "year": 2014,
+      "source": {
+        "url": "https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf",
+        "source_id": "cidb-ms-146-2014-presentation"
+      }
+    },
+    {
+      "metric": "B500B elongation at maximum force Agt",
+      "unit": "%",
+      "value": 5.0,
+      "basis": "CIDB presentation on MS 146:2014, clause 7.3.3 characteristic tensile properties",
+      "year": 2014,
+      "source": {
+        "url": "https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf",
+        "source_id": "cidb-ms-146-2014-presentation"
+      }
+    },
+    {
+      "metric": "B500C tensile/yield ratio Rm/Re",
+      "unit": "-",
+      "value": ">1.15, <1.35",
+      "basis": "CIDB presentation on MS 146:2014, clause 7.3.3 characteristic tensile properties; as printed",
+      "year": 2014,
+      "source": {
+        "url": "https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf",
+        "source_id": "cidb-ms-146-2014-presentation"
+      }
+    },
+    {
+      "metric": "B500C elongation at maximum force Agt",
+      "unit": "%",
+      "value": 7.5,
+      "basis": "CIDB presentation on MS 146:2014, clause 7.3.3 characteristic tensile properties",
+      "year": 2014,
+      "source": {
+        "url": "https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf",
+        "source_id": "cidb-ms-146-2014-presentation"
+      }
+    },
+    {
+      "metric": "deformed bar sizes offered by one Malaysian mill (B500B, B500C)",
+      "unit": "mm",
+      "value": "10, 12, 13, 16, 20, 22, 25, 28, 32, 40",
+      "basis": "Southern Steel product page, straight deformed bar to MS 146:2014",
+      "year": 2026,
+      "source": {
+        "url": "https://www.southsteel.com/product/2",
+        "source_id": "southern-steel-reinforcing-bar"
+      }
+    }
+  ],
+  "applications": [
+    "Reinforced concrete"
+  ],
+  "standards": [
+    "MS 146",
+    "BS 8666"
+  ],
+  "equipment": [
+    "civ-reinforced-concrete-high-performance-sulfate-resistant-concr"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf",
+      "source_id": "cidb-ms-146-2014-presentation"
+    },
+    {
+      "url": "https://www.southsteel.com/product/2",
+      "source_id": "southern-steel-reinforcing-bar"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "The two B500A footnotes",
+      "why": "The slide marks the values a and b but does not explain them",
+      "next_action": "Read clause 7.3.3 of MS 146:2014"
+    }
+  ],
+  "notes": "Requirements come from a regulator's summary, not from the standard itself.",
+  "last_reviewed": "2026-12-23"
+}

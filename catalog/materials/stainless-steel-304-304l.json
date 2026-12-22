@@ -1,0 +1,144 @@
+{
+  "id": "stainless-steel-304-304l",
+  "name": "Stainless steel 304 / 304L (UNS S30400 / S30403)",
+  "aliases": [
+    "304",
+    "304L",
+    "1.4301",
+    "1.4307",
+    "S30400",
+    "S30403"
+  ],
+  "material_category": "metals-stainless",
+  "description": "General-purpose austenitic chromium-nickel stainless steels. 304L is the low-carbon version, chosen where welded sections must resist intergranular corrosion.",
+  "specifications": [
+    {
+      "metric": "304 yield strength Rp0.2, ASTM, minimum",
+      "unit": "MPa",
+      "value": 205,
+      "basis": "Outokumpu global standards handbook (2013), hot-rolled plate table, ASTM columns, minimum, room temperature",
+      "year": 2013,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/from-sharepoint/documents/product/outokumpu-steel-grades-properties-global-standards.pdf",
+        "source_id": "outokumpu-global-standards-handbook"
+      }
+    },
+    {
+      "metric": "304 tensile strength Rm, ASTM, minimum",
+      "unit": "MPa",
+      "value": 515,
+      "basis": "Outokumpu global standards handbook (2013), hot-rolled plate table, ASTM columns, minimum, room temperature",
+      "year": 2013,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/from-sharepoint/documents/product/outokumpu-steel-grades-properties-global-standards.pdf",
+        "source_id": "outokumpu-global-standards-handbook"
+      }
+    },
+    {
+      "metric": "304L yield strength Rp0.2, ASTM, minimum",
+      "unit": "MPa",
+      "value": 170,
+      "basis": "Outokumpu global standards handbook (2013), hot-rolled plate table, ASTM columns, minimum, room temperature",
+      "year": 2013,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/from-sharepoint/documents/product/outokumpu-steel-grades-properties-global-standards.pdf",
+        "source_id": "outokumpu-global-standards-handbook"
+      }
+    },
+    {
+      "metric": "304L tensile strength Rm, ASTM, minimum",
+      "unit": "MPa",
+      "value": 485,
+      "basis": "Outokumpu global standards handbook (2013), hot-rolled plate table, ASTM columns, minimum, room temperature",
+      "year": 2013,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/from-sharepoint/documents/product/outokumpu-steel-grades-properties-global-standards.pdf",
+        "source_id": "outokumpu-global-standards-handbook"
+      }
+    },
+    {
+      "metric": "elongation, both grades, ASTM, minimum",
+      "unit": "%",
+      "value": 40,
+      "basis": "Outokumpu global standards handbook (2013), hot-rolled plate table, ASTM columns, minimum, room temperature",
+      "year": 2013,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/from-sharepoint/documents/product/outokumpu-steel-grades-properties-global-standards.pdf",
+        "source_id": "outokumpu-global-standards-handbook"
+      }
+    },
+    {
+      "metric": "density",
+      "unit": "kg/dm3",
+      "value": 7.9,
+      "basis": "Outokumpu Core range data sheet, Table 7, EN 10088-1",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909",
+        "source_id": "outokumpu-core-range-datasheet"
+      }
+    },
+    {
+      "metric": "modulus of elasticity at 20 °C",
+      "unit": "GPa",
+      "value": 200,
+      "basis": "Outokumpu Core range data sheet, Table 7, EN 10088-1",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909",
+        "source_id": "outokumpu-core-range-datasheet"
+      }
+    },
+    {
+      "metric": "thermal expansion, 20-100 °C",
+      "unit": "10^-6/K",
+      "value": 16.0,
+      "basis": "Outokumpu Core range data sheet, Table 7, EN 10088-1",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909",
+        "source_id": "outokumpu-core-range-datasheet"
+      }
+    },
+    {
+      "metric": "thermal conductivity at 20 °C",
+      "unit": "W/m-K",
+      "value": 15,
+      "basis": "Outokumpu Core range data sheet, Table 7, EN 10088-1",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909",
+        "source_id": "outokumpu-core-range-datasheet"
+      }
+    }
+  ],
+  "applications": [
+    "Process equipment",
+    "Food and beverage plant",
+    "Welded fabrications (304L)"
+  ],
+  "standards": [
+    "ASTM A240/A240M",
+    "EN 10088-2"
+  ],
+  "equipment": [],
+  "sources": [
+    {
+      "url": "https://www.outokumpu.com/-/media/from-sharepoint/documents/product/outokumpu-steel-grades-properties-global-standards.pdf",
+      "source_id": "outokumpu-global-standards-handbook"
+    },
+    {
+      "url": "https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909",
+      "source_id": "outokumpu-core-range-datasheet"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Limits in the 2026 edition of ASTM A240",
+      "why": "The handbook dates from 2013 and the current standard is paywalled",
+      "next_action": "Check the tensile table in ASTM A240/A240M-26"
+    }
+  ],
+  "notes": "Outokumpu's November 2025 Core data sheet, Table 6, prints 304 as 170/485 MPa and 304L as 205/515 MPa. That is the reverse of its own handbook, and gives the low-carbon grade the higher strength, so the handbook values are recorded here.",
+  "last_reviewed": "2026-12-23"
+}

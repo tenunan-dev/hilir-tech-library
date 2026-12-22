@@ -1,0 +1,33 @@
+{
+  "id": "hydro-alloy-6061-extrusion-datasheet",
+  "name": "Hydro - Alloy 6061 extrusion data sheet (2019)",
+  "url": "https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf",
+  "source_type": "oem-supplier",
+  "sectors": [
+    "PWR",
+    "MID"
+  ],
+  "disciplines": [
+    "CIV",
+    "MAT"
+  ],
+  "publisher_org": "Hydro Extrusion North America",
+  "country": "US",
+  "regions": [
+    "na",
+    "global"
+  ],
+  "access": "open",
+  "licence": "proprietary",
+  "reuse_level": "summary-only",
+  "quality_tier": 2,
+  "update_frequency": "irregular",
+  "content_formats": [
+    "pdf"
+  ],
+  "verification": "verified",
+  "last_verified": "2026-12-23",
+  "automated_access": "unstated",
+  "permitted_use": "personal-non-commercial",
+  "notes": "Freely downloadable two-page data sheet for extruded alloy 6061: composition, density, thermal and electrical properties, and tensile limits by temper. It prints no elastic modulus or Poisson ratio. The site terms allow viewing and downloading for personal, non-commercial use and prohibit reproduction or public or commercial use of copies. Cite only. Evidence: https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf and https://www.hydro.com/en/global/legal-notice-terms-and-conditions/ (read 2026-12-23)"
+}

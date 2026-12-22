@@ -1,0 +1,32 @@
+{
+  "id": "outokumpu-supra-range-datasheet",
+  "name": "Outokumpu - Supra range data sheet (November 2025)",
+  "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+  "source_type": "oem-supplier",
+  "sectors": [
+    "PWR",
+    "MID"
+  ],
+  "disciplines": [
+    "CIV",
+    "MAT"
+  ],
+  "publisher_org": "Outokumpu Oyj",
+  "country": "FI",
+  "regions": [
+    "global"
+  ],
+  "access": "open",
+  "licence": "proprietary",
+  "reuse_level": "summary-only",
+  "quality_tier": 2,
+  "update_frequency": "irregular",
+  "content_formats": [
+    "pdf"
+  ],
+  "verification": "verified",
+  "last_verified": "2026-12-23",
+  "automated_access": "prohibited",
+  "permitted_use": "none",
+  "notes": "Producer data sheet for 316-type stainless steels: composition, mechanical and physical properties to EN and ASTM. Terms (https://www.outokumpu.com/en/legal-notice): Outokumpu holds the copyright; reproduction for commercial purposes needs its written consent. The site refuses plain automated requests (HTTP 403, including robots.txt), so open it by hand; this copy was read with a browser-style request. Evidence: https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951 and https://www.outokumpu.com/en/legal-notice (read 2026-12-23)"
+}

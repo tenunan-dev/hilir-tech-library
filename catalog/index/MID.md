@@ -1,6 +1,6 @@
 # MID: Midstream
 
-869 sources. Sub-topics: pipelines, storage-terminals, flow-assurance, metering, leak-detection, shipping.
+878 sources. Sub-topics: pipelines, storage-terminals, flow-assurance, metering, leak-detection, shipping.
 
 | Source | Type | Regions | Access | Reuse level |
 | --- | --- | --- | --- | --- |
@@ -566,6 +566,7 @@
 | [Caterpillar](https://www.cat.com/en_US/by-industry/electric-power.html) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Chartindustries.Com — Periflow maximum discharge pressure](https://www.chartindustries.com/Products/Compression-Reciprocating-and-Diaphragm-Compressor) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Chartindustries.Com — Single-stage flow range](https://www.chartindustries.com/Products/Compression-Centrifugal-Compressors) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
+| [CIDB Malaysia - MS 146:2014 construction material presentation](https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf) | agency-data | sea, apac | open | summary-only |
 | [Cummins Inc.](https://www.cummins.com/sites/default/files/2024-08/t035-Gas-Power-Plant-application-manual.pdf) | oem-supplier | global, apac, sea, na, eu | open | summary-only (unverified) |
 | [Cummins Inc. — Cummins diesel generator sets (Quiet Diesel, Standard Diesel, Centum Series)](https://www.cummins.com/en-apac/generators/diesel) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Cummins — Cummins diesel genset rating range](https://www.cummins.com/en-apac/generators/diesel) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
@@ -745,6 +746,7 @@
 | [SMA Solar Technology AG — SMA PV and solar inverters - Sunny Central UP, Sunny Highpower PEAK3, Sunny Tripower 125 / X 6](https://www.sma.de/en/products/solar-inverters) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Snøhvit Gas Field / Hammerfest LNG](https://www.offshore-technology.com/projects/snohvit-field/) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [SolarEdge](https://www.solaredge.com/products) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
+| [Southern Steel Berhad - reinforcing bar products](https://www.southsteel.com/product/2) | oem-supplier | sea, apac | open | summary-only |
 | [Sungrow Power Supply Co., Ltd. — Sungrow floating PV systems - TS30M truss structure, PT60 pontoon, Floating Barge](https://www.sungrowpower.com/en/floating-pv-system) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Sungrow — Sungrow FPV global installed capacity](https://www.sungrowpower.com/en/floating-pv-system) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Sungrow — Sungrow product categories](https://en.sungrowpower.com/products) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
@@ -832,6 +834,7 @@
 | [Flowserve](https://www.flowserve.com/) | oem-supplier | global | open | summary-only |
 | [Gas Turbine World (Pequot Publishing)](https://gasturbineworld.com/) | trade-media | global | paywalled | summary-only |
 | [Google Patents](https://patents.google.com/) | patents | global | open | full-text-open (unverified) |
+| [Hydro - Alloy 6061 extrusion data sheet (2019)](https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf) | oem-supplier | na, global | open | summary-only |
 | [IEA Global Methane Tracker](https://www.iea.org/reports/global-methane-tracker-2025) | agency-data | global | open | full-text-open |
 | [INGAA Interstate Natural Gas Association of America](https://ingaa.org/) | association | na | open | summary-only (unverified) |
 | [International Gas Union](https://www.igu.org/) | association | global | open | summary-only |
@@ -839,6 +842,7 @@
 | [Ipieca resources](https://www.ipieca.org/resources) | association | global | open | full-text-restricted |
 | [Journal of Petroleum Science and Engineering](https://www.sciencedirect.com/journal/journal-of-petroleum-science-and-engineering) | journal | global | mixed | full-text-restricted |
 | [Journal of Petroleum Technology (JPT)](https://jpt.spe.org/) | trade-media | global | open | summary-only (unverified) |
+| [Kaiser Aluminum - Sheet, coil and plate alloy 6061 technical data (2006)](https://www.protolabs.com/media/1021492/6061-t651-cnc.pdf) | oem-supplier | na, global | open | summary-only |
 | [KROHNE](https://krohne.com/) | oem-supplier | global | open | summary-only |
 | [MAN Energy Solutions (Everllence)](https://www.everllence.com/) | oem-supplier | global | open | full-text-restricted |
 | [NETL Energy Data eXchange (EDX)](https://edx.netl.doe.gov/) | agency-data | na, global | open | full-text-restricted |
@@ -848,6 +852,9 @@
 | [OPEC Annual Statistical Bulletin](https://asb.opec.org/) | agency-data | global, me | open | full-text-restricted |
 | [OpenAlex scholarly graph](https://openalex.org/) | journal | global | open | full-text-open |
 | [OSDU Data Platform (The Open Group)](https://www.opengroup.org/osdu-forum/) | association | global | open | full-text-open (unverified) |
+| [Outokumpu - Core range data sheet (November 2025)](https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909) | oem-supplier | global | open | summary-only |
+| [Outokumpu - Steel grades, properties and global standards (2013)](https://www.outokumpu.com/-/media/from-sharepoint/documents/product/outokumpu-steel-grades-properties-global-standards.pdf) | oem-supplier | global | open | summary-only |
+| [Outokumpu - Supra range data sheet (November 2025)](https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951) | oem-supplier | global | open | summary-only |
 | [Parkside Steel - S355 J2 material data sheet (BS EN 10025-2:2019)](https://r.jina.ai/https://parksidesteel.co.uk/technical-library/datasheets/s355-j2.pdf) | oem-supplier | global | open | summary-only |
 | [Pipeline & Gas Journal](https://pgjonline.com/) | trade-media | global | mixed | summary-only (unverified) |
 | [ROSAP (US DOT National Transportation Library)](https://rosap.ntl.bts.gov) | agency-data | global | open | full-text-open |
@@ -855,6 +862,8 @@
 | [Siderticino - S355J2 structural steel technical datasheet (EN 10025-2:2019)](https://r.jina.ai/https://siderticino.it/files/en/s355j2-steel-datasheet.pdf) | oem-supplier | global | open | summary-only |
 | [Siemens Energy](https://www.siemens-energy.com/global/en/home.html) | oem-supplier | global | open | summary-only |
 | [Solar Turbines](https://www.solarturbines.com/) | oem-supplier | global | open | catalog-only |
+| [Stahlwerk Thüringen - Structural sections sales programme, Edition 12 (2026)](https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf) | oem-supplier | eu | open | summary-only |
+| [The Concrete Centre - Concise Eurocode 2 (CCIP-005, 2006)](https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf) | association | eu | open | summary-only |
 | [The Lens patents and scholarly works](https://www.lens.org/) | patents | global | free-registration | summary-only (unverified) |
 | [U.S. EIA Open Data API](https://www.eia.gov/opendata/) | agency-data | global, na | free-registration | full-text-open |
 | [UK Health and Safety Executive (HSE)](https://www.hse.gov.uk/electricity/) | agency-data | eu | open | summary-only |

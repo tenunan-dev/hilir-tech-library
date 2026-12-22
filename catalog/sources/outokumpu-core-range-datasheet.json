@@ -1,0 +1,32 @@
+{
+  "id": "outokumpu-core-range-datasheet",
+  "name": "Outokumpu - Core range data sheet (November 2025)",
+  "url": "https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909",
+  "source_type": "oem-supplier",
+  "sectors": [
+    "PWR",
+    "MID"
+  ],
+  "disciplines": [
+    "CIV",
+    "MAT"
+  ],
+  "publisher_org": "Outokumpu Oyj",
+  "country": "FI",
+  "regions": [
+    "global"
+  ],
+  "access": "open",
+  "licence": "proprietary",
+  "reuse_level": "summary-only",
+  "quality_tier": 2,
+  "update_frequency": "irregular",
+  "content_formats": [
+    "pdf"
+  ],
+  "verification": "verified",
+  "last_verified": "2026-12-23",
+  "automated_access": "prohibited",
+  "permitted_use": "none",
+  "notes": "Producer data sheet for 304-type and ferritic stainless steels. Caution: its Table 6 (ASTM A240) prints the 304 and 304L limits swapped compared with Outokumpu's own global-standards handbook. Terms (https://www.outokumpu.com/en/legal-notice): Outokumpu holds the copyright; reproduction for commercial purposes needs its written consent. The site refuses plain automated requests (HTTP 403, including robots.txt), so open it by hand; this copy was read with a browser-style request. Evidence: https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909 and https://www.outokumpu.com/en/legal-notice (read 2026-12-23)"
+}

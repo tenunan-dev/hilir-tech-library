@@ -1,0 +1,134 @@
+{
+  "id": "stainless-steel-316-316l",
+  "name": "Stainless steel 316 / 316L (UNS S31600 / S31603)",
+  "aliases": [
+    "316",
+    "316L",
+    "1.4401",
+    "1.4404",
+    "S31600",
+    "S31603"
+  ],
+  "material_category": "metals-stainless",
+  "description": "Molybdenum-alloyed austenitic stainless steels for more corrosive service than 304. 316L is the low-carbon version for welded sections. Urea service needs the separate urea-grade 316L.",
+  "specifications": [
+    {
+      "metric": "316 yield strength Rp0.2, ASTM A240, minimum",
+      "unit": "MPa",
+      "value": 205,
+      "basis": "Outokumpu Supra range data sheet, Table 6, values according to ASTM A240, minimum",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+        "source_id": "outokumpu-supra-range-datasheet"
+      }
+    },
+    {
+      "metric": "316 tensile strength Rm, ASTM A240, minimum",
+      "unit": "MPa",
+      "value": 515,
+      "basis": "Outokumpu Supra range data sheet, Table 6, values according to ASTM A240, minimum",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+        "source_id": "outokumpu-supra-range-datasheet"
+      }
+    },
+    {
+      "metric": "316L yield strength Rp0.2, ASTM A240, minimum",
+      "unit": "MPa",
+      "value": 170,
+      "basis": "Outokumpu Supra range data sheet, Table 6, values according to ASTM A240, minimum",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+        "source_id": "outokumpu-supra-range-datasheet"
+      }
+    },
+    {
+      "metric": "316L tensile strength Rm, ASTM A240, minimum",
+      "unit": "MPa",
+      "value": 485,
+      "basis": "Outokumpu Supra range data sheet, Table 6, values according to ASTM A240, minimum",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+        "source_id": "outokumpu-supra-range-datasheet"
+      }
+    },
+    {
+      "metric": "elongation A50, both grades, ASTM A240, minimum",
+      "unit": "%",
+      "value": 40,
+      "basis": "Outokumpu Supra range data sheet, Table 6, values according to ASTM A240, minimum",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+        "source_id": "outokumpu-supra-range-datasheet"
+      }
+    },
+    {
+      "metric": "density",
+      "unit": "kg/dm3",
+      "value": 8.0,
+      "basis": "Outokumpu Supra range data sheet, Table 7, EN 10088-1",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+        "source_id": "outokumpu-supra-range-datasheet"
+      }
+    },
+    {
+      "metric": "modulus of elasticity at 20 °C",
+      "unit": "GPa",
+      "value": 200,
+      "basis": "Outokumpu Supra range data sheet, Table 7, EN 10088-1",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+        "source_id": "outokumpu-supra-range-datasheet"
+      }
+    },
+    {
+      "metric": "thermal expansion, 20-100 °C",
+      "unit": "10^-6/K",
+      "value": 16.0,
+      "basis": "Outokumpu Supra range data sheet, Table 7, EN 10088-1",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+        "source_id": "outokumpu-supra-range-datasheet"
+      }
+    },
+    {
+      "metric": "thermal conductivity at 20 °C",
+      "unit": "W/m-K",
+      "value": 15,
+      "basis": "Outokumpu Supra range data sheet, Table 7, EN 10088-1",
+      "year": 2025,
+      "source": {
+        "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+        "source_id": "outokumpu-supra-range-datasheet"
+      }
+    }
+  ],
+  "applications": [
+    "Chemical and petrochemical equipment",
+    "Heat exchangers",
+    "Flanges and valves"
+  ],
+  "standards": [
+    "ASTM A240/A240M",
+    "EN 10088-2"
+  ],
+  "equipment": [],
+  "sources": [
+    {
+      "url": "https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951",
+      "source_id": "outokumpu-supra-range-datasheet"
+    }
+  ],
+  "gaps": [],
+  "notes": "Values apply to cold-rolled, hot-rolled and quarto plate forms.",
+  "last_reviewed": "2026-12-23"
+}

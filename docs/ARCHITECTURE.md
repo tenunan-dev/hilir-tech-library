@@ -123,7 +123,7 @@ material graph nodes. Added 2026-11-24 (decision #43).
 
 ### Verification (`tools/verification/`)
 
-`log.jsonl` is an append-only log of terms checks: `id`, `checked_on`, `evidence` (URL), `finding`, and any of `url`, `licence`, `reuse_level`, `access`, `update_frequency`, `automated_access`, `permitted_use`. `apply_verification.py` replays the whole log onto the records, so the log is the source of truth for verification state. An entry with `"verified": false` records a check that could not confirm the terms; such records appear in `catalog/index/needs-manual-check.md`.
+`log.jsonl` is an append-only log of terms checks: `id`, `checked_on`, `evidence` (URL), `finding`, and any of `url`, `licence`, `reuse_level`, `access`, `update_frequency`, `automated_access`, `permitted_use`. `apply_verification.py <source-id>` applies the entries for the named records. `--all` replays the whole log, which reverts records edited after their last entry; some verified records have no entry at all, so the log is evidence, not a full copy of verification state. An entry with `"verified": false` records a check that could not confirm the terms; such records appear in `catalog/index/needs-manual-check.md`.
 
 ### Build (`tools/build.py`)
 

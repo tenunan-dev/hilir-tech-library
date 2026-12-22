@@ -1,0 +1,146 @@
+{
+  "id": "aluminium-6061-t6",
+  "name": "Aluminium alloy 6061-T6",
+  "aliases": [
+    "6061-T6",
+    "6061-T651",
+    "6061-T6511",
+    "UNS A96061"
+  ],
+  "material_category": "structural-non-ferrous",
+  "description": "Heat-treatable structural aluminium alloy used for extrusions, sheet and plate. Welding reduces its T6 strength.",
+  "specifications": [
+    {
+      "metric": "tensile strength, extrusion, minimum",
+      "unit": "MPa",
+      "value": 260,
+      "basis": "Hydro 6061 extrusion data sheet, p. 2, T6/T6511, minimum",
+      "year": 2019,
+      "source": {
+        "url": "https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf",
+        "source_id": "hydro-alloy-6061-extrusion-datasheet"
+      }
+    },
+    {
+      "metric": "0.2% yield strength, extrusion, minimum",
+      "unit": "MPa",
+      "value": 240,
+      "basis": "Hydro 6061 extrusion data sheet, p. 2, T6/T6511, minimum",
+      "year": 2019,
+      "source": {
+        "url": "https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf",
+        "source_id": "hydro-alloy-6061-extrusion-datasheet"
+      }
+    },
+    {
+      "metric": "elongation, extrusion, wall up to 6.30 mm, minimum",
+      "unit": "%",
+      "value": 8,
+      "basis": "Hydro 6061 extrusion data sheet, p. 2, T6/T6511, minimum",
+      "year": 2019,
+      "source": {
+        "url": "https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf",
+        "source_id": "hydro-alloy-6061-extrusion-datasheet"
+      }
+    },
+    {
+      "metric": "elongation, extrusion, wall over 6.30 mm, minimum",
+      "unit": "%",
+      "value": 10,
+      "basis": "Hydro 6061 extrusion data sheet, p. 2, T6/T6511, minimum",
+      "year": 2019,
+      "source": {
+        "url": "https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf",
+        "source_id": "hydro-alloy-6061-extrusion-datasheet"
+      }
+    },
+    {
+      "metric": "thermal conductivity at 25 °C, extrusion, typical",
+      "unit": "W/m-K",
+      "value": 167,
+      "basis": "Hydro 6061 extrusion data sheet, p. 2, T6/T6511, typical",
+      "year": 2019,
+      "source": {
+        "url": "https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf",
+        "source_id": "hydro-alloy-6061-extrusion-datasheet"
+      }
+    },
+    {
+      "metric": "tensile strength, sheet and plate, typical",
+      "unit": "MPa",
+      "value": 310,
+      "basis": "Kaiser 6061 sheet and plate data, T6/T651, typical (not a design minimum)",
+      "year": 2006,
+      "source": {
+        "url": "https://www.protolabs.com/media/1021492/6061-t651-cnc.pdf",
+        "source_id": "kaiser-6061-sheet-plate-datasheet"
+      }
+    },
+    {
+      "metric": "0.2% yield strength, sheet and plate, typical",
+      "unit": "MPa",
+      "value": 276,
+      "basis": "Kaiser 6061 sheet and plate data, T6/T651, typical (not a design minimum)",
+      "year": 2006,
+      "source": {
+        "url": "https://www.protolabs.com/media/1021492/6061-t651-cnc.pdf",
+        "source_id": "kaiser-6061-sheet-plate-datasheet"
+      }
+    },
+    {
+      "metric": "modulus of elasticity, typical",
+      "unit": "GPa",
+      "value": 68.3,
+      "basis": "Kaiser 6061 sheet and plate data, T6/T651, typical (not a design minimum); printed as 10.0 x 10^3 ksi and 68.3 GPa",
+      "year": 2006,
+      "source": {
+        "url": "https://www.protolabs.com/media/1021492/6061-t651-cnc.pdf",
+        "source_id": "kaiser-6061-sheet-plate-datasheet"
+      }
+    },
+    {
+      "metric": "density, nominal",
+      "unit": "kg/m3",
+      "value": 2700,
+      "basis": "Kaiser 6061 data sheet, p. 2, printed as 2.70 Mg/m3 at 20 °C (Hydro prints 0.098 lb/in3)",
+      "year": 2006,
+      "source": {
+        "url": "https://www.protolabs.com/media/1021492/6061-t651-cnc.pdf",
+        "source_id": "kaiser-6061-sheet-plate-datasheet"
+      }
+    }
+  ],
+  "applications": [
+    "Structural extrusions",
+    "Sheet and plate fabrications"
+  ],
+  "standards": [
+    "ASTM B221",
+    "ASTM B209/B209M"
+  ],
+  "equipment": [],
+  "sources": [
+    {
+      "url": "https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf",
+      "source_id": "hydro-alloy-6061-extrusion-datasheet"
+    },
+    {
+      "url": "https://www.protolabs.com/media/1021492/6061-t651-cnc.pdf",
+      "source_id": "kaiser-6061-sheet-plate-datasheet"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Poisson's ratio",
+      "why": "Neither producer data sheet prints it",
+      "next_action": "Find a producer or handbook page that states it for 6061"
+    },
+    {
+      "what": "Minimum sheet and plate properties to ASTM B209",
+      "why": "The Kaiser sheet gives typical values only",
+      "next_action": "Read the limits in a purchased ASTM B209/B209M-21a or a mill certificate"
+    }
+  ],
+  "notes": "Extrusion limits are minimums; sheet and plate values are typical and must not be used as design minimums.",
+  "last_reviewed": "2026-12-23"
+}

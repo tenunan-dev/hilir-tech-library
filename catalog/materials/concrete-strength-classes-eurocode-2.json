@@ -1,0 +1,198 @@
+{
+  "id": "concrete-strength-classes-eurocode-2",
+  "name": "Normal-weight concrete strength classes C20/25 to C50/60",
+  "aliases": [
+    "C20/25",
+    "C25/30",
+    "C30/37",
+    "C35/45",
+    "C40/50",
+    "C45/55",
+    "C50/60"
+  ],
+  "material_category": "concrete",
+  "description": "Eurocode strength classes for normal-weight concrete. The first number is the characteristic cylinder strength and the second the characteristic cube strength, both in MPa.",
+  "specifications": [
+    {
+      "metric": "C20/25 characteristic strength, cylinder / cube",
+      "unit": "MPa",
+      "value": "20 / 25",
+      "basis": "Concise Eurocode 2, Table 3.1, fck / fck,cube at 28 days",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C20/25 mean axial tensile strength",
+      "unit": "MPa",
+      "value": 2.2,
+      "basis": "Concise Eurocode 2, Table 3.1, fctm",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C25/30 characteristic strength, cylinder / cube",
+      "unit": "MPa",
+      "value": "25 / 30",
+      "basis": "Concise Eurocode 2, Table 3.1, fck / fck,cube at 28 days",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C25/30 mean axial tensile strength",
+      "unit": "MPa",
+      "value": 2.6,
+      "basis": "Concise Eurocode 2, Table 3.1, fctm",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C30/37 characteristic strength, cylinder / cube",
+      "unit": "MPa",
+      "value": "30 / 37",
+      "basis": "Concise Eurocode 2, Table 3.1, fck / fck,cube at 28 days",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C30/37 mean axial tensile strength",
+      "unit": "MPa",
+      "value": 2.9,
+      "basis": "Concise Eurocode 2, Table 3.1, fctm",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C35/45 characteristic strength, cylinder / cube",
+      "unit": "MPa",
+      "value": "35 / 45",
+      "basis": "Concise Eurocode 2, Table 3.1, fck / fck,cube at 28 days",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C35/45 mean axial tensile strength",
+      "unit": "MPa",
+      "value": 3.2,
+      "basis": "Concise Eurocode 2, Table 3.1, fctm",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C40/50 characteristic strength, cylinder / cube",
+      "unit": "MPa",
+      "value": "40 / 50",
+      "basis": "Concise Eurocode 2, Table 3.1, fck / fck,cube at 28 days",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C40/50 mean axial tensile strength",
+      "unit": "MPa",
+      "value": 3.5,
+      "basis": "Concise Eurocode 2, Table 3.1, fctm",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C45/55 characteristic strength, cylinder / cube",
+      "unit": "MPa",
+      "value": "45 / 55",
+      "basis": "Concise Eurocode 2, Table 3.1, fck / fck,cube at 28 days",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C45/55 mean axial tensile strength",
+      "unit": "MPa",
+      "value": 3.8,
+      "basis": "Concise Eurocode 2, Table 3.1, fctm",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C50/60 characteristic strength, cylinder / cube",
+      "unit": "MPa",
+      "value": "50 / 60",
+      "basis": "Concise Eurocode 2, Table 3.1, fck / fck,cube at 28 days",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    },
+    {
+      "metric": "C50/60 mean axial tensile strength",
+      "unit": "MPa",
+      "value": 4.1,
+      "basis": "Concise Eurocode 2, Table 3.1, fctm",
+      "year": 2006,
+      "source": {
+        "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+        "source_id": "concrete-centre-concise-eurocode-2"
+      }
+    }
+  ],
+  "applications": [
+    "Reinforced concrete buildings and foundations"
+  ],
+  "standards": [
+    "EN 206-1",
+    "MS EN 206",
+    "MS 523-3"
+  ],
+  "equipment": [
+    "civ-reinforced-concrete-high-performance-sulfate-resistant-concr",
+    "geg-civil-and-structural-buildings"
+  ],
+  "sources": [
+    {
+      "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+      "source_id": "concrete-centre-concise-eurocode-2"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Modulus of elasticity for each class",
+      "why": "Sources conflict: this guide prints 32 GPa for C30/37, while a BSI presentation seen only as a search extract gives 33 GPa",
+      "next_action": "Read Table 3.1 of the held or purchased EN 1992-1-1"
+    }
+  ],
+  "notes": "The guide follows EN 1992-1-1:2004 and dates from 2006. Check the current code and national annex before design.",
+  "last_reviewed": "2026-12-23"
+}

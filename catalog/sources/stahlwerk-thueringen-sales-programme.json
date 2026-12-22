@@ -1,0 +1,32 @@
+{
+  "id": "stahlwerk-thueringen-sales-programme",
+  "name": "Stahlwerk Thüringen - Structural sections sales programme, Edition 12 (2026)",
+  "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+  "source_type": "oem-supplier",
+  "sectors": [
+    "PWR",
+    "MID"
+  ],
+  "disciplines": [
+    "CIV",
+    "MAT"
+  ],
+  "publisher_org": "Stahlwerk Thüringen GmbH",
+  "country": "DE",
+  "regions": [
+    "eu"
+  ],
+  "access": "open",
+  "licence": "proprietary",
+  "reuse_level": "summary-only",
+  "quality_tier": 2,
+  "update_frequency": "irregular",
+  "content_formats": [
+    "pdf"
+  ],
+  "verification": "verified",
+  "last_verified": "2026-12-23",
+  "automated_access": "unstated",
+  "permitted_use": "unstated",
+  "notes": "Freely downloadable producer catalogue of rolled structural sections with tables for EN structural-steel grades. No reuse terms were found in the catalogue or on the imprint page, so default copyright applies: cite and summarise only. Evidence: https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf and https://www.stahlwerk-thueringen.de/impressum/ (read 2026-12-23)"
+}

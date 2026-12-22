@@ -6,6 +6,27 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.23] — 2026-12-23 — Structural standards and materials; licence-log replay fixed
+
+### Added
+- Seventeen standards entries: MS 1525, NFPA 13, EN 12845, MSIG Volume III, MSMA 2nd Edition, BS 8666,
+  IEC 60364-5-52, EN 10025-2, EN 206-1, ASTM A36, B209, B221 and A240, MS 146, MS EN 206, the MS EN 1992-1-1
+  National Annex and MS 523-3. Bibliographic data only; no clauses, tables or values. The register now holds
+  48 entries.
+- Nine source records with their terms recorded, all proprietary and `summary-only`: Stahlwerk Thüringen,
+  Concise Eurocode 2, Hydro 6061, Kaiser 6061, Outokumpu Supra, Core and global-standards handbook, the CIDB
+  Malaysia MS 146 presentation and Southern Steel.
+- Six material records, each figure cited to the page it was read from: aluminium 6061-T6, stainless steel
+  304/304L and 316/316L, structural steel S235 to S460 (EN 10025-2), concrete classes C20/25 to C50/60, and
+  reinforcing steel B500A/B/C (MS 146:2014). Figures that no readable source gave are listed as gaps.
+
+### Fixed
+- `tools/apply_verification.py` replayed the whole licence log on every run and reverted 14 records edited
+  after their last entry. It now takes the source ids to update; a full replay needs `--all`.
+- Four Postgres page checks in `tests/test_render_parity.py` still looked for the markup from before the
+  December page redesign: the equipment check failed, and the product, drawing and material checks compared
+  empty lists. They now read the current pages and require at least one match.
+
 ## [2026.12.11] — 2026-12-11 — Money figures: scale and currency labels corrected (33 records)
 
 ### Fixed

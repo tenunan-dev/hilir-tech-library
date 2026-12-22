@@ -158,34 +158,33 @@ def test_vendors_parity(monkeypatch):
 @needs_db
 def test_equipment_parity(monkeypatch):
     sqlite_html, live_html, _ = _render(monkeypatch, "/equipment")
-    ids = lambda html: set(re.findall(r'<h3>[^<]+ <span class="muted small">([a-z0-9-]+)</span>', html))  # noqa: E731
-    assert ids(sqlite_html) == ids(live_html), "the same equipment ids render from both layers"
-    # detail panel: the boiler-hrsg specifications, model lines and sources render from both
-    assert ">boiler-hrsg<" in live_html, "the hrsg record renders"
-    after = live_html.split(">boiler-hrsg<", 1)[1]
-    for marker in ("Vendor model lines", "Sources", "Specification"):
-        assert marker in after, f"equipment detail section {marker} missing on the live render"
+    ids = lambda html: set(re.findall(r'href="/equipment\?id=([^"&]+)"', html))  # noqa: E731
+    assert ids(sqlite_html) and ids(sqlite_html) == ids(live_html), "the same equipment ids render from both layers"
+    # datasheet page: the boiler-hrsg specifications, model lines and sources render from both
+    sqlite_html, live_html, _ = _render(monkeypatch, "/equipment?id=boiler-hrsg")
+    for marker in ("Equipment datasheet · boiler-hrsg", "Vendor model lines", "Sources", "Specifications"):
+        assert marker in sqlite_html and marker in live_html, f"equipment detail section {marker} missing"
 
 
 @needs_db
 def test_products_parity(monkeypatch):
     sqlite_html, live_html, _ = _render(monkeypatch, "/products")
-    ids = lambda html: set(re.findall(r'<h3>[^<]+ <span class="muted small">([a-z0-9-]+)</span>', html))  # noqa: E731
-    assert ids(sqlite_html) == ids(live_html), "the same product ids render from both layers"
+    ids = lambda html: set(re.findall(r'href="/products\?id=([^"&]+)"', html))  # noqa: E731
+    assert ids(sqlite_html) and ids(sqlite_html) == ids(live_html), "the same product ids render from both layers"
 
 
 @needs_db
 def test_drawings_parity(monkeypatch):
     sqlite_html, live_html, _ = _render(monkeypatch, "/drawings")
-    urls = lambda html: set(re.findall(r'<h3><a href="([^"]+)" target="_blank"', html))  # noqa: E731
-    assert urls(sqlite_html) == urls(live_html), "the same drawing URLs render from both layers"
+    urls = lambda html: set(re.findall(r'<td class="name"><a href="(https?://[^"]+)"', html))  # noqa: E731
+    assert urls(sqlite_html) and urls(sqlite_html) == urls(live_html), "the same drawing URLs render from both layers"
 
 
 @needs_db
 def test_materials_parity(monkeypatch):
     sqlite_html, live_html, _ = _render(monkeypatch, "/materials")
-    ids = lambda html: set(re.findall(r'<h3>[^<]+ <span class="muted small">([a-z0-9-]+)</span>', html))  # noqa: E731
-    assert ids(sqlite_html) == ids(live_html), "the same material ids render from both layers"
+    ids = lambda html: set(re.findall(r'href="/materials\?id=([^"&]+)"', html))  # noqa: E731
+    assert ids(sqlite_html) and ids(sqlite_html) == ids(live_html), "the same material ids render from both layers"
 
 
 @needs_db

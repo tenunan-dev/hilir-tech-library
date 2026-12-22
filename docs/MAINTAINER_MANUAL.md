@@ -43,9 +43,12 @@ Paid or login-only sources are `catalog-only`, with `access: paywalled` or `free
 
 ```
 echo '[{"id": "example", "evidence": "https://example.org/terms", "finding": "Terms allow personal non-commercial copies; robots.txt allows crawling.", "reuse_level": "full-text-restricted", "permitted_use": "personal-non-commercial", "automated_access": "unstated", "licence": "proprietary"}]' | python tools/verification/add.py
-python tools/apply_verification.py
+python tools/apply_verification.py example
 python tools/build.py
 ```
+
+   Name every source id you logged. `--all` replays the whole log and reverts records edited after their
+   last log entry, so use it only on purpose and review the diff.
 
    If you could not read the terms, add `"verified": false` and say why in `finding`; the record then appears in `catalog/index/needs-manual-check.md` for a person to check.
 

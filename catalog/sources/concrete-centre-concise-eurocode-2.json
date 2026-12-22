@@ -1,0 +1,32 @@
+{
+  "id": "concrete-centre-concise-eurocode-2",
+  "name": "The Concrete Centre - Concise Eurocode 2 (CCIP-005, 2006)",
+  "url": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf",
+  "source_type": "association",
+  "sectors": [
+    "PWR",
+    "MID"
+  ],
+  "disciplines": [
+    "CIV",
+    "MAT"
+  ],
+  "publisher_org": "The Concrete Centre",
+  "country": "GB",
+  "regions": [
+    "eu"
+  ],
+  "access": "open",
+  "licence": "proprietary",
+  "reuse_level": "summary-only",
+  "quality_tier": 2,
+  "update_frequency": "irregular",
+  "content_formats": [
+    "pdf"
+  ],
+  "verification": "verified",
+  "last_verified": "2026-12-23",
+  "automated_access": "unstated",
+  "permitted_use": "personal-non-commercial",
+  "notes": "Freely downloadable 2006 design guide to Eurocode 2 for concrete framed buildings. The site terms allow personal copies only and prohibit reproduction or redistribution without written consent; extracts from British Standards are reproduced under BSI permission, which does not pass on. Cite only; take values from the standard. Evidence: https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf and https://www.concretecentre.com/Footer/Terms-and-Conditions.aspx (read 2026-12-23)"
+}

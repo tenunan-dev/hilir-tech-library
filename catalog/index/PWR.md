@@ -1,6 +1,6 @@
 # PWR: Power and renewables
 
-1446 sources. Sub-topics: gas-turbines, ccgt, cogeneration, solar, wind, geothermal, energy-storage, grid.
+1455 sources. Sub-topics: gas-turbines, ccgt, cogeneration, solar, wind, geothermal, energy-storage, grid.
 
 | Source | Type | Regions | Access | Reuse level |
 | --- | --- | --- | --- | --- |
@@ -513,6 +513,7 @@
 | [Caterpillar](https://www.cat.com/en_US/by-industry/electric-power.html) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Chartindustries.Com — Periflow maximum discharge pressure](https://www.chartindustries.com/Products/Compression-Reciprocating-and-Diaphragm-Compressor) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Chartindustries.Com — Single-stage flow range](https://www.chartindustries.com/Products/Compression-Centrifugal-Compressors) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
+| [CIDB Malaysia - MS 146:2014 construction material presentation](https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf) | agency-data | sea, apac | open | summary-only |
 | [CNIPA China National Intellectual Property Administration](https://english.cnipa.gov.cn/) | patents | apac | open | full-text-restricted |
 | [Cost Plus Profit - FIDICTerms contract terms wiki](https://r.jina.ai/https://www.fidicterms.org/wiki/index.php/Contracts:Cost_Plus_Profit) | oem-supplier | global, sea, apac | open | summary-only |
 | [CoTender listing for SESB T.9467](https://cotender.my/t/tender-for-the-replacement-of-obsolete-scada-system-at-selected-33-11kv-distribu-1e7d261a-ab7c-4f41-905e-d690b2ddbc32) | oem-supplier | global, sea, apac | open | summary-only |
@@ -784,6 +785,7 @@
 | [SMA Solar Technology AG — SMA PV and solar inverters - Sunny Central UP, Sunny Highpower PEAK3, Sunny Tripower 125 / X 6](https://www.sma.de/en/products/solar-inverters) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Snøhvit Gas Field / Hammerfest LNG](https://www.offshore-technology.com/projects/snohvit-field/) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [SolarEdge](https://www.solaredge.com/products) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
+| [Southern Steel Berhad - reinforcing bar products](https://www.southsteel.com/product/2) | oem-supplier | sea, apac | open | summary-only |
 | [SOX Scrubber](https://wet-scrubber.com/sox-scrubber) | oem-supplier | global, sea, apac | open | summary-only |
 | [Sungrow Power Supply Co., Ltd. — Sungrow floating PV systems - TS30M truss structure, PT60 pontoon, Floating Barge](https://www.sungrowpower.com/en/floating-pv-system) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
 | [Sungrow — Sungrow FPV global installed capacity](https://www.sungrowpower.com/en/floating-pv-system) | oem-supplier | global, apac, sea, na, eu | open | summary-only |
@@ -1336,6 +1338,7 @@
 | [Google Patents — WO2009061293A1](https://patents.google.com/patent/WO2009061293A1/en) | oem-supplier | global | open | summary-only |
 | [Hitachi Energy](https://www.hitachienergy.com/products-and-solutions/transformers) | oem-supplier | global | open | full-text-restricted |
 | [HTR-WP-001 What Behind-the-Meter Power Costs](https://r.jina.ai/https://www.hypertechresearch.com/assets/papers/HTR-WP-001-behind-the-meter-power-costs.pdf) | oem-supplier | global, na | open | summary-only |
+| [Hydro - Alloy 6061 extrusion data sheet (2019)](https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf) | oem-supplier | na, global | open | summary-only |
 | [Idaho National Laboratory](https://inl.gov) | research-institute | na | open | full-text-open |
 | [IEA Bioenergy TCP](https://www.ieabioenergy.com) | research-institute | global | open | full-text-restricted |
 | [IEA ETP Clean Energy Technology Guide (data tool)](https://www.iea.org/data-and-statistics/data-tools/etp-clean-energy-technology-guide) | agency-data | global | open | full-text-open (unverified) |
@@ -1350,6 +1353,7 @@
 | [IRENA publications](https://www.irena.org/Publications) | agency-data | global | open | full-text-restricted |
 | [Jenbacher Gas Engines (Clarke Energy)](https://www.clarke-energy.com/us/gas-engines/) | oem-supplier | global | open | summary-only |
 | [Journal of Cleaner Production](https://www.sciencedirect.com/journal/journal-of-cleaner-production) | journal | global | mixed | full-text-restricted |
+| [Kaiser Aluminum - Sheet, coil and plate alloy 6061 technical data (2006)](https://www.protolabs.com/media/1021492/6061-t651-cnc.pdf) | oem-supplier | na, global | open | summary-only |
 | [KAPSARC King Abdullah Petroleum Studies and Research Center](https://www.kapsarc.org/) | research-institute | me, global | open | full-text-restricted |
 | [Kelvion](https://www.kelvion.com/) | oem-supplier | global | open | summary-only (unverified) |
 | [Lazard Levelized Cost of Energy+ June 2024 (v17.0)](https://r.jina.ai/https://www.lazard.com/media/gjyffoqd/lazards-lcoeplus-june-2024.pdf) | oem-supplier | global, na | open | summary-only |
@@ -1375,6 +1379,9 @@
 | [Omterra rebrand / Siemens Energy and Siemens Gamesa](https://www.omterra.com/global/en/home/company/siemens-energy-siemens-gamesa.html) | oem-supplier | global | open | summary-only |
 | [OPC Foundation (OPC UA)](https://opcfoundation.org/) | standards-body | global | free-registration | catalog-only (unverified) |
 | [OpenAlex scholarly graph](https://openalex.org/) | journal | global | open | full-text-open |
+| [Outokumpu - Core range data sheet (November 2025)](https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909) | oem-supplier | global | open | summary-only |
+| [Outokumpu - Steel grades, properties and global standards (2013)](https://www.outokumpu.com/-/media/from-sharepoint/documents/product/outokumpu-steel-grades-properties-global-standards.pdf) | oem-supplier | global | open | summary-only |
+| [Outokumpu - Supra range data sheet (November 2025)](https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951) | oem-supplier | global | open | summary-only |
 | [Parkside Steel - S355 J2 material data sheet (BS EN 10025-2:2019)](https://r.jina.ai/https://parksidesteel.co.uk/technical-library/datasheets/s355-j2.pdf) | oem-supplier | global | open | summary-only |
 | [Powering Data Centers with Natural Gas](https://regmedia.co.uk/2024/05/15/gas1.pdf) | oem-supplier | global, na | open | summary-only |
 | [Prepare for MAN 175D - spare parts and training packages](https://r.jina.ai/https://www.man-es.com/docs/default-source/document-sync/prepare-for-man-175d4ae1fb149e9f4d75844e2892bccbf135.pdf?sfvrsn=fc7eb654_6) | oem-supplier | global | open | summary-only |
@@ -1394,8 +1401,10 @@
 | [Siemens Energy](https://www.siemens-energy.com/global/en/home.html) | oem-supplier | global | open | summary-only |
 | [Singapore Data Center to Expand Capacity with Bloom Energy Fuel Cells](https://www.bloomenergy.com/blog/singapore-data-center-to-expand-capacity-with-bloom-energy-fuel-cells/) | oem-supplier | global, na | open | summary-only |
 | [Solar Turbines](https://www.solarturbines.com/) | oem-supplier | global | open | catalog-only |
+| [Stahlwerk Thüringen - Structural sections sales programme, Edition 12 (2026)](https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf) | oem-supplier | eu | open | summary-only |
 | [Sungrow and Delta Capacity Deepen Partnership with 1 GWh BESS Framework Agreement](https://www.sungrowpower.com/eu/en/sungrow-and-delta-capacity-deepen-partnership) | oem-supplier | global, na | open | summary-only |
 | [Tetra Engineering — Duct Burners white paper](https://www.tetra-eng.com/whitepaper/duct-burners) | trade-media | global | open | summary-only |
+| [The Concrete Centre - Concise Eurocode 2 (CCIP-005, 2006)](https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf) | association | eu | open | summary-only |
 | [The Lens patents and scholarly works](https://www.lens.org/) | patents | global | free-registration | summary-only (unverified) |
 | [The Misguided Stampede to Build Gas Power Plants](https://r.jina.ai/https://ieefa.org/sites/default/files/2026-04/The%20Misguided%20Stampede%20To%20Build%20Gas%20Power%20Plants_April%202026.pdf) | oem-supplier | global, na | open | summary-only |
 | [The New Reality of Power Generation: An Analysis of Increasing Gas Turbine Costs in the U.S.](https://r.jina.ai/https://gridlab.org/wp-content/uploads/2025/09/GridLab_Gas-Turbine-Costs-Report-1.pdf) | oem-supplier | global, na | open | summary-only |

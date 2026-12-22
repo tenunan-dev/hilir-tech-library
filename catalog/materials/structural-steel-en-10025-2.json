@@ -1,0 +1,178 @@
+{
+  "id": "structural-steel-en-10025-2",
+  "name": "Non-alloy structural steels S235, S275, S355 and S460 (EN 10025-2)",
+  "aliases": [
+    "S235JR",
+    "S275JR",
+    "S355JR",
+    "S355J2",
+    "S460"
+  ],
+  "material_category": "structural-steel",
+  "description": "European hot-rolled non-alloy structural steel grades as supplied in rolled sections. The number is the minimum yield strength in MPa for the thinnest range; the suffix states the impact-test level.",
+  "specifications": [
+    {
+      "metric": "S235 yield strength, thickness up to 16 mm, minimum",
+      "unit": "MPa",
+      "value": 235,
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, minimum yield strength ReH",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S235 yield strength, thickness over 16 to 40 mm, minimum",
+      "unit": "MPa",
+      "value": 225,
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, minimum yield strength ReH",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S235 tensile strength, thickness 3 to 100 mm",
+      "unit": "MPa",
+      "value": "360-510",
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, tensile strength Rm",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S275 yield strength, thickness up to 16 mm, minimum",
+      "unit": "MPa",
+      "value": 275,
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, minimum yield strength ReH",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S275 yield strength, thickness over 16 to 40 mm, minimum",
+      "unit": "MPa",
+      "value": 265,
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, minimum yield strength ReH",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S275 tensile strength, thickness 3 to 100 mm",
+      "unit": "MPa",
+      "value": "410-560",
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, tensile strength Rm",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S355 yield strength, thickness up to 16 mm, minimum",
+      "unit": "MPa",
+      "value": 355,
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, minimum yield strength ReH",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S355 yield strength, thickness over 16 to 40 mm, minimum",
+      "unit": "MPa",
+      "value": 345,
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, minimum yield strength ReH",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S355 tensile strength, thickness 3 to 100 mm",
+      "unit": "MPa",
+      "value": "470-630",
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, tensile strength Rm",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S460 yield strength, thickness up to 16 mm, minimum",
+      "unit": "MPa",
+      "value": 460,
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, minimum yield strength ReH",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S460 yield strength, thickness over 16 to 40 mm, minimum",
+      "unit": "MPa",
+      "value": 440,
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, minimum yield strength ReH",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    },
+    {
+      "metric": "S460 tensile strength, thickness 3 to 100 mm",
+      "unit": "MPa",
+      "value": "550-720",
+      "basis": "Stahlwerk Thüringen sales programme 2026, Table 2, EN 10025-2, tensile strength Rm",
+      "year": 2026,
+      "source": {
+        "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+        "source_id": "stahlwerk-thueringen-sales-programme"
+      }
+    }
+  ],
+  "applications": [
+    "Building and plant steelwork",
+    "Rolled beams and columns"
+  ],
+  "standards": [
+    "EN 10025-2"
+  ],
+  "equipment": [
+    "civ-structural-steel-fabricated-beams-columns-bracing",
+    "geg-civil-and-structural-buildings"
+  ],
+  "sources": [
+    {
+      "url": "https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf",
+      "source_id": "stahlwerk-thueringen-sales-programme"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Yield strength above 40 mm thickness",
+      "why": "The producer table stops at 40 mm",
+      "next_action": "Read EN 10025-2:2019 or a plate producer's table"
+    },
+    {
+      "what": "Elastic constants",
+      "why": "The producer table does not give them",
+      "next_action": "Cite EN 1993-1-1 from a held copy"
+    }
+  ],
+  "notes": "Values are a section producer's table for its own products. See also the S355J2 record, which uses a different supplier.",
+  "last_reviewed": "2026-12-23"
+}

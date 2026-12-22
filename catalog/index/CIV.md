@@ -1,6 +1,6 @@
 # CIV: Civil and structural
 
-712 sources. Sub-topics: structural-steel, foundations-piling, pipe-racks, modular-construction, ibs, offshore-structures, floating-structures, concrete, blast-resistance, fireproofing, seismic, temporary-works-lifting.
+721 sources. Sub-topics: structural-steel, foundations-piling, pipe-racks, modular-construction, ibs, offshore-structures, floating-structures, concrete, blast-resistance, fireproofing, seismic, temporary-works-lifting.
 
 | Source | Type | Regions | Access | Reuse level |
 | --- | --- | --- | --- | --- |
@@ -540,6 +540,7 @@
 | [Bumi Armada (Wikipedia)](https://en.wikipedia.org/wiki/Bumi_Armada) | oem-supplier | global, sea | open | summary-only |
 | [BW Offshore (Wikipedia)](https://en.wikipedia.org/wiki/BW_Offshore) | oem-supplier | global, sea | open | summary-only |
 | [China International Marine Containers (Wikipedia)](https://en.wikipedia.org/wiki/China_International_Marine_Containers) | oem-supplier | global, sea | open | summary-only |
+| [CIDB Malaysia - MS 146:2014 construction material presentation](https://www.cidb.gov.my/wp-content/uploads/2022/11/ms-146-2014-cidb-final-haji-sabrudin.pdf) | agency-data | sea, apac | open | summary-only |
 | [COSCO (Wikipedia)](https://en.wikipedia.org/wiki/COSCO) | oem-supplier | global, sea | open | summary-only |
 | [Daily Express - Second 100MW Kimanis power plant to boost grid electricity](https://www.dailyexpress.com.my/news/245913/second-100mw-kimanis-power-plant-to-boost-grid-electricity) | oem-supplier | sea | open | summary-only |
 | [Designing Efficient Facilities in Challenging Locations (JPT)](https://jpt.spe.org/designing-efficient-facilities-challenging-locations) | journal | global, sea, latam, me | open | summary-only |
@@ -635,6 +636,7 @@
 | [SBM Offshore (Wikipedia)](https://en.wikipedia.org/wiki/SBM_Offshore) | oem-supplier | global, sea | open | summary-only |
 | [Seatrium (Wikipedia)](https://en.wikipedia.org/wiki/Seatrium) | oem-supplier | global, sea | open | summary-only |
 | [Sika - Strengthening and Corrosion Protection of Structural Casing of Wells, Sarawak Malaysia (PDF)](https://r.jina.ai/https://offshore.sika.com/dam/dms/corporate/3/glo-corrosion-protection-structural-casing-wells-malaysia.pdf) | oem-supplier | global, sea | open | summary-only |
+| [Southern Steel Berhad - reinforcing bar products](https://www.southsteel.com/product/2) | oem-supplier | sea, apac | open | summary-only |
 | [Tangguh LNG Train 3 Expansion — cost](https://www.offshore-technology.com/projects/tangguh-expansion-project-papua-barat/) | trade-media | global, apac, na, eu | open | summary-only |
 | [Tangguh LNG Train 3 Expansion — cost](https://www.wsj.com/articles/SB10001424052970204712904578094051528788578) | trade-media | global, apac, na, eu | open | summary-only (unverified) |
 | [Tembikai Non-Associated Gas Development (Offshore Technology, 13 Dec 2019)](https://www.offshore-technology.com/projects/tembikai-non-associated-gas-development/) | oem-supplier | global, sea | open | summary-only |
@@ -709,10 +711,17 @@
 | [CSI Spring Support and Strut Selection Guide](https://www.csidesigns.com/PDFs/SSSguide.pdf) | oem-supplier | global | open | catalog-only (unverified) |
 | [Data Centre Energy Demand Study Report](https://r.jina.ai/https://www.wwutilities.co.uk/media/avzby1ow/data-centre-energy-demand-study-v2.pdf) | oem-supplier | global, na | open | summary-only |
 | [Epoch AI — total cost of ownership of a one-gigawatt AI data center](https://epoch.ai/data-insights/ai-datacenter-cost-breakdown) | oem-supplier | global, na | open | summary-only |
+| [Hydro - Alloy 6061 extrusion data sheet (2019)](https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf) | oem-supplier | na, global | open | summary-only |
+| [Kaiser Aluminum - Sheet, coil and plate alloy 6061 technical data (2006)](https://www.protolabs.com/media/1021492/6061-t651-cnc.pdf) | oem-supplier | na, global | open | summary-only |
 | [Offshore Magazine — Tarpon monotower develops further from 37 field applications (1999)](https://www.offshore-mag.com/equipment-engineering/article/16757693/tarpon-monotower-develops-further-from-37-field-applications) | oem-supplier | global | open | summary-only |
 | [Oil platform (offshore platform)](https://en.wikipedia.org/wiki/Offshore_platform) | oem-supplier | global | open | full-text-open |
+| [Outokumpu - Core range data sheet (November 2025)](https://www.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?revision=025e9931-a1d5-4c8f-8ff5-f881d38916da&modified=20251117111909) | oem-supplier | global | open | summary-only |
+| [Outokumpu - Steel grades, properties and global standards (2013)](https://www.outokumpu.com/-/media/from-sharepoint/documents/product/outokumpu-steel-grades-properties-global-standards.pdf) | oem-supplier | global | open | summary-only |
+| [Outokumpu - Supra range data sheet (November 2025)](https://www.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf?revision=7a909396-d1f3-4d36-9c1c-99606be41fd2&modified=20251117111951) | oem-supplier | global | open | summary-only |
 | [Parkside Steel - S355 J2 material data sheet (BS EN 10025-2:2019)](https://r.jina.ai/https://parksidesteel.co.uk/technical-library/datasheets/s355-j2.pdf) | oem-supplier | global | open | summary-only |
 | [Siderticino - S355J2 structural steel technical datasheet (EN 10025-2:2019)](https://r.jina.ai/https://siderticino.it/files/en/s355j2-steel-datasheet.pdf) | oem-supplier | global | open | summary-only |
+| [Stahlwerk Thüringen - Structural sections sales programme, Edition 12 (2026)](https://www.stahlwerk-thueringen.de/wp-content/uploads/2026/11/Produktkatalog-sales-programme-2026.pdf) | oem-supplier | eu | open | summary-only |
+| [The Concrete Centre - Concise Eurocode 2 (CCIP-005, 2006)](https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf) | association | eu | open | summary-only |
 | [UK Health and Safety Executive (HSE)](https://www.hse.gov.uk/electricity/) | agency-data | eu | open | summary-only |
 | [GEAPL Telescopic Sliding Gates - technical specification and catalogue](https://www.geapl.com/telescopic-sliding-gates) | oem-supplier | global | open | summary-only |
 | [SCAN Electromechanical - EPC 132/33/11 kV Star1 & Star2 Substation](https://scanelectromechanical.com/project/scan-project-03) | epc-contractor | me | open | summary-only |
