@@ -125,6 +125,7 @@ if [ "$DO_BUILD" = 1 ]; then
   # same model under /app/.cache/fastembed).
   if [ "$DRY_RUN" = 0 ] && [ -d /tmp/fastembed_cache ]; then
     mkdir -p vendor/fastembed-cache
+    find vendor/fastembed-cache -mindepth 1 ! -name .keep -exec rm -rf {} +
     cp -a /tmp/fastembed_cache/. vendor/fastembed-cache/
   fi
   # --load keeps a single-platform docker-format image in the local store so `docker save` works.
