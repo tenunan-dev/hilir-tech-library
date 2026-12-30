@@ -174,7 +174,9 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo vps status; grep techlib /var
 `vps status` gives the container uptimes; the deploy log is world-readable and records `id=… digest=…`
 per ship, so a data publish adds no line and the last line names the image actually running.
 
-`--incremental` matters: a full embed is ~12 minutes and a full reload is unnecessary.
+`--incremental` matters: a full embed is ~12 minutes and a full reload is unnecessary. It also writes
+the model name to `info('model')`, so the server's query embedder and `library_stats().embedding_model`
+keep working after a rebuild.
 
 ### 5b. Code only (Python agent, Worker) — deploy the changed piece
 
@@ -195,7 +197,10 @@ deploy/local-images.sh            # build one image for linux/amd64 → load →
 The script builds `deploy/docker/Dockerfile.frontend` with the tag `/srv/hilir/techlib` references
 (`127.0.0.1:5000/hilir-techlib:latest`), also tags it with the Git SHA and bakes that SHA as a label,
 saves it to a local tar.gz, copies it with `scp`, verifies it with `sha256sum -c` on the box, loads it
-with `sudo vps load`, then activates with `sudo vps up techlib` (health-gated, digest logged). A build
+with `sudo vps load`, then activates with `sudo vps up techlib` (health-gated, digest logged). The
+image keeps one persistent local `fastembed` query model under `/app/.cache/fastembed` (runtime user
+owns it; 2 ONNX threads) warmed at build/startup; the script seeds the gitignored
+`vendor/fastembed-cache` from `/tmp/fastembed_cache` when present so the warm step is offline. A build
 refuses a dirty worktree because the image bakes the repository. **Never `sudo vps deploy techlib`
 after it** — that pulls `:latest` from a registry and overwrites what was just loaded. `--build-only`,
 `--ship-only` and `--dry-run` are documented in its header.

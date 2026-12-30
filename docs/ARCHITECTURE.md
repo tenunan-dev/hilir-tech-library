@@ -166,18 +166,21 @@ Each front-matter value is JSON, so any language can parse it line by line.
 
 `build/library.db` (SQLite) holds `sources`, `docs`, an FTS5 table `search` (catalog records plus corpus chunks of about 1200 characters, with a `tags` column of codes, taxonomy names and country names) and an optional `vectors` table.
 
-Ranking: rows matching more of the query's words first, then BM25 (name weighted 3, text 1, tags 0.4), then a boost for `sea` (1.25) and `apac` (1.15). With vectors present, keyword and vector rankings are merged by reciprocal rank fusion. Embeddings use fastembed (default `BAAI/bge-small-en-v1.5`, configurable).
+Ranking: the query is expanded through `catalog/search-concepts.yaml` (e.g. `carbon` → `co2`) and rows covering more query concepts rank first, then BM25 (name weighted 3, text 1, tags 0.4). Rare query concepts (measured product/process codes) form a third ranking pool. Per-kind candidate pools (50 each) are merged by reciprocal rank fusion (`k=60`), with technology cards boosted 1.3 and regional records `sea` 1.25 / `apac` 1.15. With vectors present, the vector ranking joins the same fusion; the Postgres `hybrid_search_kind` function mirrors this. Embeddings use local fastembed (default `BAAI/bge-small-en-v1.5`, 384 dims): `agent/embed.py` stores passage vectors, while the server holds one persistent model per process for queries (warmed at startup, with a bounded query-vector cache). If vectors or the query embedder are unavailable the search stays keyword-only and reports `search_mode: "keyword-only"`; `library_stats()` reports `semantic_search` and `query_embedder`.
 
 ### MCP server (`agent/server.py`)
 
 One server, three doors. Over stdio it serves local MCP clients; with `--http` it also serves the
-REST API under `/api` (`agent/api.py`) and the HTML interface (`agent/web.py`). **Sixteen tools**:
+REST API under `/api` (`agent/api.py`) and the HTML interface (`agent/web.py`). **32 tools**
+(full reference in [MCP.md](MCP.md)):
 
 | Group | Tools |
 | --- | --- |
-| Search and reading | `search`, `get_source`, `get_document`, `list_by_tag` |
-| Technology cards | `get_technology`, `compare_technologies`, `list_technology_register`, `list_gaps` |
-| Vendors and equipment | `list_vendors`, `get_vendor`, `list_equipment`, `get_equipment` |
+| Search and reading | `search`, `get_source`, `get_document`, `list_documents`, `list_by_tag`, `taxonomy` |
+| Technology cards | `get_technology`, `compare_technologies`, `find_figures`, `list_technology_register`, `get_register_entry`, `list_gaps` |
+| Vendors, equipment, projects | `list_vendors`, `get_vendor`, `list_equipment`, `get_equipment`, `list_projects`, `get_project` |
+| Products, drawings, materials | `list_products`, `get_product`, `list_drawings`, `get_drawing`, `list_materials`, `get_material` |
+| Reference | `list_glossary`, `get_glossary_term`, `list_standards`, `get_standard` |
 | Library state | `library_stats` |
 | Postgres layer (needs `DATABASE_URL`) | `sql_query`, `db_catalog`, `graph_neighbors` |
 
@@ -249,8 +252,11 @@ straight from the database; `document.body`, `vendor.aliases`, `equipment.source
 `source.embedding` back the UI's full-document renders, the coverage queue, the equipment detail
 panel and source search.
 Publish pipeline: `tools/build.py` → `agent/library.py build` → `agent/embed.py --incremental`
-(vectors cached by (kind, ref) + text hash, so only changed rows embed) →
-`tools/load_postgres.py` (one transaction) — data changes go live on both readers with no deploy.
+(vectors cached by (kind, ref) + text hash, so only changed rows embed; the run records the model
+name in `info('model')`) → `tools/load_postgres.py` (one transaction) — data changes go live on both
+readers with no deploy. Query embedding at serving time uses one persistent local fastembed model
+per server process (warmed at startup) and a bounded in-process query-vector cache; it never calls an
+external embedding API.
 
 ### Hosting (`deploy/frontend`, `deploy/backend`, `deploy/docker`)
 
@@ -263,10 +269,12 @@ Two Cloudflare Workers and one consolidated container (topology, secrets and the
 | backend Worker (`deploy/backend`) | `techlib-api.hilir.app` | the MCP + REST door: `machineGate` verifies an Access JWT (aud = a registered origin) or a person's estate key before anything crosses the tunnel; re-attaches `x-api-key` as `Authorization: Bearer` |
 | consolidated container (`techlib-app-1`) | via Caddy only | `agent/web.py` (all library pages, `/admin`) plus `agent/server.py --http` (`/mcp`, `/api/*`) on the same process |
 
-The container is slim (no embed step; the index builds in-image, embeddings come from the publish
-pipeline), reads `hilir-postgres-1` live, and re-verifies the bearer itself (`agent/auth.py`) before
-answering. `x-origin-token` gates Caddy. It reads `DATABASE_URL`/`USER_STORE_URL` from its own
-compose env — the former per-request `x-user-store-dsn` header was retired 2026-11-07.
+The container builds the SQLite fallback index without stored vectors (the live vectors come from
+the publish pipeline into Postgres), warms one persistent local `fastembed` query model under
+`/app/.cache/fastembed` at build/startup (2 CPU / 2048 MB compose limit), reads `hilir-postgres-1`
+live, and re-verifies the bearer itself (`agent/auth.py`) before answering. `x-origin-token` gates
+Caddy. It reads `DATABASE_URL`/`USER_STORE_URL` from its own compose env — the former per-request
+`x-user-store-dsn` header was retired 2026-11-07.
 
 
 ### Automation
@@ -274,10 +282,11 @@ compose env — the former per-request `x-user-store-dsn` header was retired 202
 There are no GitHub Actions workflows (owner policy, decision #48, 2026-12-09): GitHub stores the
 repository only. Builds, tests, verification and deploys run on the Mini PC.
 `deploy/local-images.sh` handles the container path: it builds the consolidated image
-(`deploy/docker/Dockerfile.frontend`) for `linux/amd64`, copies it with `scp`, checks `sha256sum`
-on the box, loads it with `sudo vps load` and activates it with `sudo vps up techlib`; ghcr is not in
-the path and the 4 GB VPS never builds it. Collection commands that used to live in `refresh.yml`
-are run by hand on the Mini PC.
+(`deploy/docker/Dockerfile.frontend`) for `linux/amd64` (seeding the gitignored
+`vendor/fastembed-cache` from the workstation's `/tmp/fastembed_cache` so the model warm step is
+offline), copies it with `scp`, checks `sha256sum` on the box, loads it with `sudo vps load` and
+activates it with `sudo vps up techlib`; ghcr is not in the path and the VPS never builds it.
+Collection commands that used to live in `refresh.yml` are run by hand on the Mini PC.
 
 ## Design choices
 

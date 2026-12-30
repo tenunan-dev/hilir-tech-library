@@ -60,6 +60,11 @@ projects. Each row carries `kind`, `ref`, `title`, `score`, `licence`, `reuse_le
 `permitted_use` and a url.
 `kind` may be `source`, `chunk`, `technology`, `vendor`, `equipment`, `project`, `product`, `drawing` or `material` to narrow.
 Use it to *find* things; use the `get_*`/`list_*` tools to *read* them.
+The query vector comes from a persistent local fastembed model in the server (no external API key);
+repeated queries reuse a bounded in-process cache. A plain-language description works even without
+the catalogue's term: `machine that uses electricity to split water into hydrogen and oxygen`
+returns `h2-alkaline-electrolysis` first. When the query embedding is unavailable the tool degrades
+to keyword-only ranking and marks each row `"search_mode": "keyword-only"`.
 
 Ranking is **concept coverage, then density** — not literal wording. The query is expanded through
 the library's concept groups (`catalog/search-concepts.yaml` — carbon = carbon + co2), each kind

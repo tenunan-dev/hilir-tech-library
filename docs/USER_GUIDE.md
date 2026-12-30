@@ -27,8 +27,11 @@ cd hilir-tech-library
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-agent.txt
 python agent/library.py build
-pip install fastembed && python agent/embed.py      # optional: semantic search
+pip install fastembed && python agent/embed.py      # optional for local search: same vectors as Postgres
 ```
+
+The hosted service already carries stored vectors in Postgres and a persistent local query model;
+the local checkout needs `embed.py` only to add vectors to its own SQLite fallback index.
 
 Register it with your MCP client, using absolute paths:
 
@@ -132,11 +135,14 @@ SQL console rules: one `SELECT` or `WITH` statement against schema `og`, no semi
 comments, at most 500 rows (default 100). The statement runs as a read-only role with a 15 second
 statement timeout, so it cannot change anything.
 
-`/database/search` fuses keyword and vector ranking when the server can embed the query: the local
-server (with fastembed installed and the index embedded) shows a "semantic" badge; the hosted copy
-shows "keyword only" because its image ships no embedder — the vectors are in Postgres (the SQL
-console's `hybrid_search` vector half works there), but a query vector needs the Mac-side server.
-Run `SELECT * FROM hybrid_search('CO2 storage', NULL, 10)` in the console for keyword ranking anywhere.
+`/database/search` fuses keyword and vector ranking when the server can embed the query. The hosted
+copy keeps one persistent local `fastembed` query model under `/app/.cache/fastembed` (warmed at
+startup, no external embedding API) and caches query vectors, so it shows "semantic" whenever the
+query embedding succeeds; a local server with fastembed installed and the index embedded behaves the
+same way. When the embedder or its model is unavailable, search degrades to keyword-only ranking —
+`library_stats()` reports `semantic_search` and `query_embedder`, and rows carry
+`"search_mode": "keyword-only"`. Run `SELECT * FROM hybrid_search('CO2 storage', NULL, 10)` in the
+console for keyword ranking anywhere.
 
 The graph browser takes node ids of the form `<kind>:<key>`, for example `technology:ccs-cryogenic`,
 `source:netl`, `org:honeywell-uop`, `vendor:wartsila`, `region:sea` or `register:CCS/<name>`. The

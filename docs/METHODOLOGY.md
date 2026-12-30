@@ -2,7 +2,7 @@
 
 How HILIR TechLib collects, checks, ranks and compares information on energy and industrial technologies.
 
-*Checked against the working app on 23 December 2026.*
+*Checked against the working app on 30 December 2026.*
 
 ## 1. What kind of data this is
 
@@ -66,6 +66,8 @@ $f_t$ is how often the word appears and $L/\bar L$ is the length of the record c
 **Ranking by meaning.** A language model turns text into a list of numbers. Texts with similar meaning have similar numbers. Closeness is the cosine of the angle between them:
 
 $$\cos\theta = \frac{\mathbf q\cdot\mathbf d}{\lVert\mathbf q\rVert\,\lVert\mathbf d\rVert}$$
+
+The model is small (384 numbers per text) and runs inside the library service, so no external embedding service is called for a search; repeated questions reuse the same query numbers. If the meaning ranking is unavailable, results come from keyword and rare-word ranking alone.
 
 **Combining them.** Reciprocal rank fusion (Cormack et al., 2009) adds the positions from each ranking:
 

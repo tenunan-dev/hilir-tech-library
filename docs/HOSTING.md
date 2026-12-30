@@ -1,6 +1,6 @@
 # Hosting the Technology Library
 
-*CURRENT STATE — 2026-12-03. This section is authoritative. Superseded pre-Phase-4 hosting
+*CURRENT STATE — 2026-12-30. This section is authoritative. Superseded pre-Phase-4 hosting
 material is in git history and must not be followed. Auth rules: `docs/AUTH.md`; estate record:
 `hilir-access/docs/STATUS.md`.*
 
@@ -10,7 +10,7 @@ material is in git history and must not be followed. Auth rules: `docs/AUTH.md`;
 |---|---|---|---|
 | UI Worker | `og-tech-library-ui` (`deploy/frontend`) | `techlib.hilir.app` (UI + sign-in via Access, PKCE client `techlib`) | session cookies; forwards the bearer inward |
 | API Worker | `og-tech-library-api` (deploy/backend) | `techlib-api.hilir.app` — **the MCP + REST door** | `machineGate`: Access JWT (aud = registered origins) or person key (RFC 7662, client `techlib-api` `afRPzPMPgvTxROtxPODjFLeKCkbKJxEz`) |
-| Consolidated container | **Leaseweb VPS `100.125.84.102`** (`leaseweb-vps`), `/srv/hilir/techlib` (`techlib-app-1`, image `127.0.0.1:5000/hilir-techlib:latest`, aliases `techlib-ui` + `techlib-api` on `hilir-edge`) | only via Workers + loopback Caddy (`techlib-origin.hilir.app`, `ORIGIN_TOKEN`) via Tunnel `hilir-leaseweb` | container re-verifies the bearer (PyJWT, EdDSA) and reads roles from `library.account` on `hilir-postgres-1` |
+| Consolidated container | **Leaseweb VPS `100.125.84.102`** (`leaseweb-vps`), `/srv/hilir/techlib` (`techlib-app-1`, image `127.0.0.1:5000/hilir-techlib:latest`, aliases `techlib-ui` + `techlib-api` on `hilir-edge`; compose limit `2 CPU / 2048 MiB`) | only via Workers + loopback Caddy (`techlib-origin.hilir.app`, `ORIGIN_TOKEN`) via Tunnel `hilir-leaseweb` | container re-verifies the bearer (PyJWT, EdDSA), reads roles from `library.account` on `hilir-postgres-1`, and warms one persistent local `fastembed` query model under `/app/.cache/fastembed` |
 | Access | `access.hilir.app` (sibling repo) | — | identity + keys |
 
 Header between Worker and container: `x-origin-token` (Caddy gate). The containers read
@@ -51,10 +51,13 @@ the VPS compose references, then copied in and activated from the local image:
 deploy/local-images.sh            # build → docker save | gzip → scp → sha256sum -c → sudo vps load → sudo vps up techlib → gate
 ```
 
-The emulated arm64→amd64 build is slow (15-30 min cold) but costs nothing; the VPS must never build
-it (4 GB — the image bakes the corpus and warms the fastembed model). Read the script's header for
-`--build-only` / `--ship-only` / `--dry-run`. Activate with `sudo vps up techlib`, never
-`sudo vps deploy techlib`: `deploy` pulls `:latest` from a registry and would overwrite what was loaded.
+The build is native on x86_64 and emulated on arm64; the VPS must never build it (the image bakes
+the corpus and warms the fastembed model, and the container holds 2 CPU / 2048 MiB). Before building,
+`deploy/local-images.sh` seeds the gitignored `vendor/fastembed-cache` from `/tmp/fastembed_cache` when
+present so the model warm step is offline and cannot hit HuggingFace's anonymous rate limit. Read the
+script's header for `--build-only` / `--ship-only` / `--dry-run`. Activate with `sudo vps up techlib`,
+never `sudo vps deploy techlib`: `deploy` pulls `:latest` from a registry and would overwrite what was
+loaded.
 
 **VPS operations follow the owner's agent playbook**
 (`~/VibeProject/VPS Control/operations/AGENT-PLAYBOOK.md`): agents connect with
@@ -71,13 +74,13 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 "sudo vps status && sudo vps health
 `docker compose pull` over the `mygis_deploy` key) is superseded: agents are not in the docker group
 and sudo is allowlisted to `vps *`.
 
-### Image inventory and retention (updated 2026-12-09)
+### Image inventory and retention (updated 2026-12-30)
 
-The app keeps exactly two tagged images per side, both 874 MB: `:latest` and `:rollback`. On
-Leaseweb they are `0c69f165904e` (`:latest`, running `techlib-app-1`) and `32261166cafe`
-(`:rollback`, the revert target), unchanged since the 2026-12-07 inventory; the workstation
-pair and its two dangling builds are as recorded then. Runtime footprint figures (cgroup
-anon/file/peak per container) are in [RUNTIME-USAGE.md](RUNTIME-USAGE.md).
+The app keeps exactly two tagged images: `:latest` and `:rollback`. On Leaseweb the running image is
+`bcebf6418c7b` — digest `sha256:bcebf6418c7b1316cf28cd702a0158c4c548bc7a8cdb4caf8e77f21e20b0e8e6`,
+revision `97a129862424` (image 1.4 GB, including the persistent fastembed model cache) — and the
+revert target is `:rollback` `ee9b4d13a285`. Runtime footprint figures (cgroup anon/file/peak per
+container) are in [RUNTIME-USAGE.md](RUNTIME-USAGE.md); the 2026-12-09 sample predates the 2 GiB limit.
 
 Retention rule: the Leaseweb pair is protected — `:latest` is production and `:rollback` is the
 documented revert — and nothing else for this app is stored there. The two dangling local builds

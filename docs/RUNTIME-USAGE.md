@@ -2,6 +2,8 @@
 
 Measured 2026-12-09, ~06:15 UTC on `leaseweb-vps (100.125.84.102), WSL→Tailscale`. This is a point-in-time sample, not a trend: one 60-second CPU window plus a single memory read. Memory figures are in MiB (bytes ÷ 1,048,576); image sizes stay in the GB/MB that `vps disk` reports.
 
+> **Superseded cap (2026-12-30):** the container's `mem_limit` is now **2048 MiB** (raised from 1536 MiB for the persistent local query-embedding model, which holds ~250 MB RSS). The 1536 MiB figures below are the historical 2026-12-09 sample.
+
 ## What runs
 
 - Container `techlib-app-1`, image `127.0.0.1:5000/hilir-techlib:latest` (874 MB), up 2 d, healthy (`GET /health` 200).

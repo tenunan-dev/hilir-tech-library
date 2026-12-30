@@ -6,6 +6,26 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.30] — 2026-12-30 — Search latency: persistent query model, query cache, 2 GiB container
+
+### Changed
+- **Techlib MCP `search` latency:** the server now keeps one persistent local `fastembed` query model
+  per process (warmed at startup) instead of rebuilding the ONNX session on every search, and caches
+  query vectors in-process. Live MCP search for the electrolysis query fell from ~1.0–1.4 s warm
+  (2–3 s first call) to ~0.47–0.61 s.
+- **Container:** `/app/.cache/fastembed` is owned by the runtime user, ONNX threads are bounded to 2,
+  and the Leaseweb compose memory limit is raised from 1536 MiB to **2048 MiB** (+512 MiB headroom for
+  the ~250 MB persistent model). Image builds seed the gitignored `vendor/fastembed-cache` from
+  `/tmp/fastembed_cache` when present so the model warm step is offline.
+- **Honest reporting:** `library_stats()` now returns `query_embedder` (local model installed/warmed);
+  `search` sets `search_mode: "keyword-only"` when the backend has no vectors **or** the query
+  embedding failed. The SQLite fallback passes the database for query embedding, and
+  `embed.py --incremental` records the model name in `info('model')` (also `load_embedder()` falls
+  back to the default model when vectors exist but the row is missing).
+- Docs (`MCP`, `ARCHITECTURE`, `HOSTING`, `DEVELOPMENT`, `POSTGRES`, `USER_GUIDE`, `METHODOLOGY`,
+  `RUNTIME-USAGE`, `CURRENT-ARCHITECTURE`) and the `hilir-techlib` skill updated for the local
+  persistent query model, `query_embedder`, and the 2 GiB container limit.
+
 ## [2026.12.23.2] — 2026-12-23 — Standards publishers: BSI added, ASTM and Malaysian terms checked
 
 ### Added
