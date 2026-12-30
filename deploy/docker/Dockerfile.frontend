@@ -13,14 +13,23 @@ WORKDIR /app
 COPY --from=export /public .
 # The fallback index builds in seconds (no embed step); the fastembed model warms once so
 # /search and /database/search embed queries locally with exact parity to the index's model.
+# The cache lives under /app/.cache/fastembed (owned by the runtime user below) instead of
+# /tmp/fastembed_cache, which was root-owned and caused a permission warning on every query.
+ENV PORT=8000 \
+    FASTEMBED_CACHE_PATH=/app/.cache/fastembed \
+    FASTEMBED_THREADS=2 \
+    OMP_NUM_THREADS=2 \
+    ORT_NUM_THREADS=2 \
+    MALLOC_ARENA_MAX=2
 RUN pip install --no-cache-dir ./vendor/hilir_auth-0.1.0-py3-none-any.whl -r requirements-agent.txt "psycopg[binary]>=3.1" \
  && python agent/library.py build \
- && OMP_NUM_THREADS=4 python -c "import sys; sys.path.insert(0, 'agent'); import embed; from fastembed import TextEmbedding; TextEmbedding(model_name=embed.DEFAULT_MODEL)"
-ENV PORT=8000
+ && python -c "import sys; sys.path.insert(0, 'agent'); import embed; from fastembed import TextEmbedding; TextEmbedding(model_name=embed.DEFAULT_MODEL)"
 EXPOSE 8000
 # DATABASE_URL (read-only Postgres role) and USER_STORE_URL (library_app role) come from the
 # container's own environment (/srv/hilir/techlib/.env via compose) — never baked in.
 # Run as an unprivileged user (CIS Docker benchmark); nothing in the image needs root.
-RUN useradd --system --uid 10001 library
+RUN useradd --system --uid 10001 library \
+ && mkdir -p /app/.cache/fastembed \
+ && chown -R library:library /app/.cache
 USER library
 CMD ["python", "agent/server.py", "--http"]

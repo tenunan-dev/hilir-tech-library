@@ -114,7 +114,8 @@ RULES THAT MATTER:
 
 server = Server("hilir-tech-library", instructions=INSTRUCTIONS)
 _db = None
-_embedder = False
+_embedder = None
+_EMBED_READY = None
 EXCLUDE_RESTRICTED = True  # default ON: only the owner's own server may serve restricted text
 
 
@@ -126,6 +127,31 @@ def db():
         _db = library.connect()
         _embedder = embed.load_embedder(_db)
     return _db
+
+
+def _warm_embedder() -> bool:
+    """Load the persistent query model once at boot so the first search is not a cold start."""
+    global _EMBED_READY
+    try:
+        import embed as embed_module
+        database = db()
+        name = embed_module.model_name(database)
+        embed_module.embedder_for(name)(["warmup"])
+        _EMBED_READY = True
+    except Exception:
+        _EMBED_READY = False
+    return _EMBED_READY
+
+
+def _query_embedder_ok() -> bool:
+    """Whether a local query embedder is installed (the boot warm result when available)."""
+    if _EMBED_READY is not None:
+        return _EMBED_READY
+    try:
+        import fastembed  # noqa: F401
+        return True
+    except Exception:
+        return False
 
 
 # The last Postgres failure a tool swallowed on its way to the baked index. Reported by
@@ -212,32 +238,37 @@ def search(query: str, kind: str = "all", sector: str | None = None, discipline:
     # from either.
     if pg.configured():
         try:
-            import embed as embed_module
-            embedder = embed_module.load_embedder(db())
+            database = db()
+            embedder = embed.load_embedder(database)
             qvec = list(embedder([query])[0]) if embedder else _query_vector(query)
             rows = pg.search_library(query, kind, sector, min(limit, 50), qvec, discipline, region,
                                      reuse_level)
-            return _mark_search_mode(rows)
+            return _mark_search_mode(rows, has_query_vector=qvec is not None)
         except (pg.NotConfigured, pg.DatabaseError) as exc:
             _record_fallback(exc)
     database = db()
-    # Local fastembed first (_embedder); the hosted container has none, so it asks the
-    # edge /__embed service for the query vector instead (decision #32).
+    # Local fastembed first (_embedder, already a persistent model); the fallback
+    # passes the database so a normalised query vector is cached for this index.
     qvec = None
-    if not _embedder:
+    if _embedder:
+        try:
+            qvec = list(_embedder([query])[0])
+        except Exception:
+            qvec = None
+    else:
         try:
             import embed_client
-            qvec = embed_client.query_vector(query)
+            qvec = embed_client.query_vector(query, database)
         except Exception:
             qvec = None
     rows = library.search(query, kind, sector, discipline, region, reuse_level, min(limit, 50), database,
                           _embedder or None, EXCLUDE_RESTRICTED, query_vector=qvec)
-    return _mark_search_mode(rows)
+    return _mark_search_mode(rows, has_query_vector=qvec is not None)
 
 
-def _mark_search_mode(rows: list[dict]) -> list[dict]:
+def _mark_search_mode(rows: list[dict], has_query_vector: bool | None = None) -> list[dict]:
     """Say plainly when the ranking was keyword-only (finding F4, 2026-11-26)."""
-    if not rows or _semantic_backend():
+    if not rows or (has_query_vector is not False and _semantic_backend()):
         return rows
     for row in rows:
         row["search_mode"] = "keyword-only"
@@ -245,22 +276,20 @@ def _mark_search_mode(rows: list[dict]) -> list[dict]:
 
 
 def _query_vector(query: str):
-    """Query embedding without the SQLite index's model row (the container keeps no
-    embeddings): local fastembed with the default model, else the retired edge /__embed service."""
+    """Unit query vector from the persistent local model, with the bounded query cache.
+
+    The model name comes from the baked index when it records one, else the default
+    model (the hosted container's fallback index carries no vectors/model row, but the
+    Postgres layer it reads does carry vectors embedded by that default model).
+    """
     try:
         import embed as embed_module
-        model = embed_module._model(embed_module.DEFAULT_MODEL)
-
-        def embed(texts):
-            import numpy as np
-            return [np.asarray(v, dtype=np.float32) / np.linalg.norm(v) for v in model.query_embed(texts)]
-        return list(embed([query])[0])
+        import embed_client
+        database = db()
+        return embed_client.query_vector(query, db=database,
+                                         model_name=embed_module.model_name(database))
     except Exception:
-        try:
-            import embed_client
-            return embed_client.query_vector(query)
-        except Exception:
-            return None
+        return None
 
 
 @server.tool()
@@ -567,6 +596,7 @@ def library_stats() -> dict:
             out = pg.library_stats()
             out["backend"] = "postgres"
             out["semantic_search"] = _semantic_backend()
+            out["query_embedder"] = _query_embedder_ok()
             return out
         except (pg.NotConfigured, pg.DatabaseError) as exc:
             _record_fallback(exc)
@@ -575,6 +605,7 @@ def library_stats() -> dict:
     out = library.stats(db())
     out["backend"] = "sqlite-fallback"
     out["semantic_search"] = bool(out.get("vectors"))
+    out["query_embedder"] = _query_embedder_ok()
     if out["semantic_search"]:
         out["note"] = ("Postgres did not answer, so these counts come from the baked index, which can "
                        "lag the live catalogue and holds open documents only (full-text-restricted "
@@ -696,6 +727,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     EXCLUDE_RESTRICTED = not args.include_restricted
     if not args.http:
+        db()
+        _warm_embedder()
         server.run()
         return 0
     web_on = os.environ.get("LIBRARY_WEB", "on").lower() not in ("off", "0", "false", "no")
@@ -710,6 +743,7 @@ def main(argv=None):
                 file=sys.stderr,
             )
     db()
+    _warm_embedder()
     import uvicorn
     uvicorn.run(http_app(with_web=web_on), host=args.host, port=args.port)
     return 0

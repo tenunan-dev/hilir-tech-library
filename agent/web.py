@@ -1392,7 +1392,7 @@ def _run_search(tools, query, kind, sector, discipline=None, region=None):
         n_vectors = 0
     try:
         import embed_client
-        qvec_ok = bool(getattr(tools, "_embedder", None)) or embed_client.query_vector(query) is not None
+        qvec_ok = bool(getattr(tools, "_embedder", None)) or embed_client.query_vector(query, tools.db()) is not None
     except Exception:
         qvec_ok = bool(getattr(tools, "_embedder", None))
     return results, n_vectors > 0 and qvec_ok

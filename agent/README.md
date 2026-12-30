@@ -84,7 +84,9 @@ HTTP mode also serves `agent/web.py`, an HTML interface: `/` (stats, search, sec
 graph browser (`/database/sql`, `/database/search`, `/database/graph`). Sign-in is hilir Access
 (the container reads identity from the bearer + userinfo and the role from `library.account`).
 The database tools need `DATABASE_URL` set to the read-only role's DSN
-([docs/POSTGRES.md](../docs/POSTGRES.md)). The hosted containers read Postgres live; the image ships no
-embedder, so keyword search is the default there while `hybrid_search`'s vector half works anywhere
-through the SQL console.
+([docs/POSTGRES.md](../docs/POSTGRES.md)). The hosted containers read Postgres live. The image keeps
+one persistent local `fastembed` model (under `/app/.cache/fastembed`, owned by the runtime user) and
+warms it at startup for query embedding; the fallback SQLite index carries no vectors, so query
+embedding feeds the Postgres `hybrid_search` vector pool, and search degrades to keyword-only if the
+embedder or its model is unavailable. Query vectors are cached in-process for repeated queries.
 

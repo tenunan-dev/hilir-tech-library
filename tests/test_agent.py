@@ -263,12 +263,31 @@ def test_vectors_fuse_with_keyword_results(db):
 
 
 def test_incremental_embeds_once_then_reuses(db, tmp_path):
-    """The R6 property: an unchanged index re-attaches all vectors from the cache."""
+    """The R6 property: an unchanged index re-attaches all vectors from the cache, and the
+    model row is written so load_embedder() does not fall back to keyword-only search."""
     cache = tmp_path / "cache.db"
     first = embed.embed_incremental(db, "fake", model=FakeModel(), cache_path=cache)
     assert first["embedded"] == first["total"] and first["reused"] == 0
+    assert db.execute("SELECT value FROM info WHERE key = 'model'").fetchone()[0] == "fake"
     second = embed.embed_incremental(db, "fake", model=FakeModel(), cache_path=cache)
     assert second["embedded"] == 0 and second["reused"] == second["total"]
+
+
+def test_model_cache_keeps_one_instance(monkeypatch):
+    """A query must not rebuild the ONNX model: _model returns the cached instance."""
+    state = {"calls": 0}
+
+    class FakeTextEmbedding:
+        def __init__(self, model_name, threads=None):
+            state["calls"] += 1
+            self.model_name = model_name
+
+    fake = type("FakeFastembed", (), {"TextEmbedding": FakeTextEmbedding})
+    monkeypatch.setitem(sys.modules, "fastembed", fake)
+    first = embed._model("cache-test-model")
+    second = embed._model("cache-test-model")
+    assert first is second and state["calls"] == 1
+    embed._MODELS.pop("cache-test-model", None)
 
 
 def test_incremental_survives_rebuild_and_picks_up_changes(db, tmp_path):
@@ -379,8 +398,9 @@ def test_mcp_library_stats_prefers_postgres(monkeypatch):
     monkeypatch.setattr(pg, "configured", lambda: True)
     monkeypatch.setattr(pg, "library_stats", lambda: {"sources": 399, "vectors": 12586})
     monkeypatch.setattr(pg, "has_vectors", lambda: True)
-    assert server.library_stats() == {"sources": 399, "vectors": 12586,
-                                      "backend": "postgres", "semantic_search": True}
+    monkeypatch.setattr(server, "_query_embedder_ok", lambda: True)
+    assert server.library_stats() == {"sources": 399, "vectors": 12586, "backend": "postgres",
+                                      "semantic_search": True, "query_embedder": True}
     monkeypatch.setattr(pg, "configured", lambda: False)
     monkeypatch.setattr(library, "stats", lambda db=None: {"sources": 1})
     monkeypatch.setattr(server, "db", lambda: None)
@@ -409,7 +429,8 @@ def test_mcp_library_stats_explains_a_zero_vector_fallback(monkeypatch):
 
 
 def test_mcp_search_marks_a_keyword_only_index(monkeypatch):
-    """The per-row `search_mode` is only added when the backend holds no embeddings."""
+    """The per-row `search_mode` is added when the backend holds no embeddings, and
+    also when the backend has vectors but the query embedding failed."""
     server = pytest.importorskip("server")
     monkeypatch.setattr(server, "_semantic_backend", lambda: False)
     rows = server._mark_search_mode([{"ref": "a", "kind": "source"}])
@@ -417,6 +438,8 @@ def test_mcp_search_marks_a_keyword_only_index(monkeypatch):
     monkeypatch.setattr(server, "_semantic_backend", lambda: True)
     rows = server._mark_search_mode([{"ref": "a", "kind": "source"}])
     assert "search_mode" not in rows[0]
+    rows = server._mark_search_mode([{"ref": "a", "kind": "source"}], has_query_vector=False)
+    assert rows[0]["search_mode"] == "keyword-only"
     assert server._mark_search_mode([]) == []
 
 

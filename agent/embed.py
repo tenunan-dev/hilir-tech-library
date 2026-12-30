@@ -19,12 +19,19 @@ import hashlib
 import pathlib
 import sqlite3
 import sys
+import threading
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import library  # noqa: E402
 
 DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
 CACHE = pathlib.Path(__file__).resolve().parent.parent / "build" / "embed-cache.db"
+
+# One loaded ONNX model per model name for the life of the process. Rebuilding
+# TextEmbedding on every query re-reads the model and creates a new ONNX session
+# (about 0.5 s on the VPS); the persistent instance makes a warmed query ~5 ms.
+_MODELS = {}
+_MODELS_LOCK = threading.Lock()
 
 
 def _cache(path):
@@ -46,8 +53,37 @@ def _normalize(vec):
 
 
 def _model(name):
-    from fastembed import TextEmbedding
-    return TextEmbedding(model_name=name)
+    with _MODELS_LOCK:
+        model = _MODELS.get(name)
+        if model is None:
+            import os
+            from fastembed import TextEmbedding
+            threads = os.environ.get("FASTEMBED_THREADS")
+            model = TextEmbedding(model_name=name, threads=int(threads) if threads else None)
+            _MODELS[name] = model
+        return model
+
+
+def embedder_for(model_name=DEFAULT_MODEL):
+    """A unit-normalised query embedder backed by the persistent model cache."""
+    model = _model(model_name)
+
+    def embed(texts):
+        import numpy as np
+        return [np.asarray(v, dtype=np.float32) / np.linalg.norm(v) for v in model.query_embed(texts)]
+    return embed
+
+
+def model_name(db):
+    """The model recorded in an index, falling back to the default when none is recorded."""
+    if db is not None:
+        try:
+            row = db.execute("SELECT value FROM info WHERE key = 'model'").fetchone()
+            if row and row[0]:
+                return row[0]
+        except sqlite3.Error:
+            pass
+    return DEFAULT_MODEL
 
 
 def embed_index(db, model_name=DEFAULT_MODEL, model=None, batch=64, cache_path=None):
@@ -143,25 +179,41 @@ def embed_incremental(db, model_name=DEFAULT_MODEL, model=None, batch=64, cache_
     for (k, r) in list(cached):  # rows removed from the index leave the cache
         if (k, r) not in {(x["kind"], x["ref"]) for x in all_rows}:
             cache.execute("DELETE FROM cache WHERE kind = ? AND ref = ?", (k, r))
+    # Record the model even on an incremental run: load_embedder() and
+    # library.stats() read this row, and --incremental previously left it absent.
+    db.execute("INSERT OR REPLACE INTO info VALUES ('model', ?)", (model_name,))
     db.commit()
     cache.commit()
     return {"embedded": embedded, "reused": reused, "missing": missing, "total": len(all_rows)}
 
 
 def load_embedder(db):
-    """Return a query embedder matching the index's model, or None when vectors are unavailable."""
-    row = db.execute("SELECT value FROM info WHERE key = 'model'").fetchone()
-    if not row:
+    """Return a query embedder matching the index's model, or None when vectors are unavailable.
+
+    A rebuilt index whose incremental embed pass predates the info('model') write still
+    serves its vectors with the default model, so the older metadata cannot silently turn
+    hybrid search into keyword-only search.
+    """
+    if db is None:
         return None
+    name = None
     try:
-        model = _model(row[0])
+        row = db.execute("SELECT value FROM info WHERE key = 'model'").fetchone()
+        if row and row[0]:
+            name = row[0]
+    except sqlite3.Error:
+        pass
+    if not name:
+        try:
+            if not db.execute("SELECT 1 FROM vectors LIMIT 1").fetchone():
+                return None
+        except sqlite3.Error:
+            return None
+        name = DEFAULT_MODEL
+    try:
+        return embedder_for(name)
     except ImportError:
         return None
-
-    def embed(texts):
-        import numpy as np
-        return [np.asarray(v, dtype=np.float32) / np.linalg.norm(v) for v in model.query_embed(texts)]
-    return embed
 
 
 if __name__ == "__main__":
