@@ -15,12 +15,15 @@ COPY --from=export /public .
 # /search and /database/search embed queries locally with exact parity to the index's model.
 # The cache lives under /app/.cache/fastembed (owned by the runtime user below) instead of
 # /tmp/fastembed_cache, which was root-owned and caused a permission warning on every query.
+# vendor/fastembed-cache is gitignored; local-images.sh seeds it from the workstation cache
+# when present (offline/repeatable), and a fresh checkout still downloads on the warm step.
 ENV PORT=8000 \
     FASTEMBED_CACHE_PATH=/app/.cache/fastembed \
     FASTEMBED_THREADS=2 \
     OMP_NUM_THREADS=2 \
     ORT_NUM_THREADS=2 \
     MALLOC_ARENA_MAX=2
+COPY vendor/fastembed-cache/ /app/.cache/fastembed/
 RUN pip install --no-cache-dir ./vendor/hilir_auth-0.1.0-py3-none-any.whl -r requirements-agent.txt "psycopg[binary]>=3.1" \
  && python agent/library.py build \
  && python -c "import sys; sys.path.insert(0, 'agent'); import embed; from fastembed import TextEmbedding; TextEmbedding(model_name=embed.DEFAULT_MODEL)"

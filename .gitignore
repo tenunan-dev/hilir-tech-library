@@ -19,3 +19,7 @@ research/*
 
 # local-only notes and how-tos (e.g. library-users.local.txt)
 *.local.txt
+
+# local fastembed model seed for Docker builds (local-images.sh fills from /tmp/fastembed_cache)
+vendor/fastembed-cache/*
+!vendor/fastembed-cache/.keep

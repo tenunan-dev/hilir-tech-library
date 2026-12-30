@@ -120,6 +120,13 @@ fi
 
 if [ "$DO_BUILD" = 1 ]; then
   say "build (platform $PLATFORM, tag the VPS compose references)"
+  # Seed the gitignored model cache from the workstation's fastembed cache when present, so a
+  # build is offline and cannot trip HuggingFace's anonymous rate limit (the image warms the
+  # same model under /app/.cache/fastembed).
+  if [ "$DRY_RUN" = 0 ] && [ -d /tmp/fastembed_cache ]; then
+    mkdir -p vendor/fastembed-cache
+    cp -a /tmp/fastembed_cache/. vendor/fastembed-cache/
+  fi
   # --load keeps a single-platform docker-format image in the local store so `docker save` works.
   # --provenance/--sbom off: attestation manifests break the remote `docker load`.
   run docker buildx build --platform "$PLATFORM" --provenance=false --sbom=false --load \
