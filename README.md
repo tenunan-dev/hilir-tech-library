@@ -81,7 +81,7 @@ Terms findings are recorded as labels — e.g. terms-forbid-copying sites carry 
 - For browsing or a Claude Project: attach `catalog/index/*.md`.
 - Search and retrieval: run the MCP server in `agent/` — **32 tools** for search and reading, technology cards, vendors, equipment classes, **projects**, gaps, library stats, and (`sql_query`, `db_catalog`, `graph_neighbors`) a read-only SQL window and knowledge graph over the Postgres layer — optionally with embeddings for semantic search.
 - Cloud agents and browsers: **two doors behind hilir Access**.
-  - MCP + REST: `https://techlib-api.hilir.app` (`POST /mcp`, `/api/*`, OpenAPI at `/api/openapi.json`).
+  - MCP + REST: `https://techlib-api.hilir.app` (`POST /mcp` 32 tools, `POST /mcp/copilot` minimal 2-tool Copilot Studio profile (`techlib_tools` + `techlib_call`, all 32 tools reachable), `/api/*`, OpenAPI at `/api/openapi.json`).
   - Web UI: `https://techlib.hilir.app` (browser sign-in at `https://access.hilir.app`).
   - A machine sends either an Access **access token** (`Authorization: Bearer`, `aud` = a registered resource origin such as `https://techlib-api.hilir.app`) or a person's **estate key** in `Authorization: Bearer` or `x-api-key`; both are verified at the Worker and again in the container. There is no library API key any more (Phase 4, 2026-11-05; estate migration 2026-11-06). See [docs/AUTH.md](docs/AUTH.md).
 - Always cite `url`. `licence` and `reuse_level` are recorded labels; the agent decides whether the text is useful, and a human decides what is published or redistributed outside the library.

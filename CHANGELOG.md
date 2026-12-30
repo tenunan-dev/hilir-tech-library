@@ -6,6 +6,16 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.30.3] — 2026-12-30 — Minimal 2-tool Copilot Studio profile
+
+### Added
+- **`POST /mcp/copilot`:** the compact Copilot Studio profile (same bearer / `x-api-key` auth) exposes
+  exactly two gateway tools — `techlib_tools` (catalogue of all 32 tools: descriptions, parameter
+  summaries, full input schema on request) and `techlib_call({tool, arguments_json})` (validates with
+  the tool's own schema and returns its complete result). Every tool and data layer stays reachable;
+  the full 32-tool surface remains at `/mcp`.
+- Docs, landing datasheet and Access connector/endpoint listing updated for the profile.
+
 ## [2026.12.30.2] — 2026-12-30 — All collected text served; concurrent Postgres calls fixed
 
 ### Changed

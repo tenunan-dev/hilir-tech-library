@@ -18,9 +18,11 @@ Every result carries the source's licence, reuse_level and permitted_use. Agents
 the url.
 """
 import argparse
+import json
 import os
 import pathlib
 import sys
+from contextlib import asynccontextmanager
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import api  # noqa: E402
@@ -38,8 +40,13 @@ MCP_PUBLIC_ORIGIN = os.environ.get("LIBRARY_MCP_ORIGIN", "https://techlib-api.hi
 
 try:
     from mcp.server.mcpserver import MCPServer as Server
+    try:
+        from mcp.server.mcpserver.exceptions import ToolError as _ToolError
+    except ImportError:  # pragma: no cover - older mcp 2.x
+        _ToolError = ValueError
 except ImportError:  # mcp 1.x
     from mcp.server.fastmcp import FastMCP as Server
+    _ToolError = ValueError
 
 INSTRUCTIONS = """A curated library of public sources, technology cards, vendors, projects and figures for oil,
 gas, petrochemical, power, hydrogen, CCUS, data-centre, water and industrial-decarbonisation work,
@@ -654,6 +661,116 @@ def graph_neighbors(node: str, depth: int = 1, rels: list[str] | None = None) ->
         return {"error": str(e)}
 
 
+COPILOT_PROFILE_TOOLS = ("techlib_tools", "techlib_call")
+COPILOT_INSTRUCTIONS = (
+    "HILIR Technology Library: curated sources, technology cards, vendors, equipment, projects, "
+    "products, drawings, materials, standards, glossary and figures for oil, gas, petrochemical, "
+    "power, hydrogen, CCUS, data-centre and water work.\n"
+    "This minimal Copilot Studio profile exposes TWO tools. `techlib_tools` is the catalogue of "
+    "every techlib tool (name, title, description, parameters; pass tool:<name> for its full input "
+    "schema; compact:true for names/titles only). `techlib_call({tool, arguments_json})` runs any "
+    "listed tool with JSON arguments, validates them with that tool's own schema, and returns its "
+    "complete, untruncated result. All 32 tools and every data layer remain reachable — nothing is "
+    "omitted.\n"
+    "Start with techlib_tools when you need a tool name, then techlib_call. Prefer search with "
+    "filters and get_* reads; avoid unfiltered list_* calls (they return 100-700 KB). Cite url / "
+    "source_url for every factual claim; licence and reuse_level are recorded labels, and a human "
+    "decides what is published outside the library. A figure without its basis is not usable; "
+    "recorded gaps are answers."
+)
+copilot_server = Server("hilir-tech-library-copilot", instructions=COPILOT_INSTRUCTIONS)
+
+
+def _schema_type(prop):
+    typ = prop.get("type") if isinstance(prop, dict) else None
+    if not typ and isinstance(prop, dict) and isinstance(prop.get("anyOf"), list):
+        types = [x.get("type") for x in prop["anyOf"] if isinstance(x, dict) and x.get("type")]
+        typ = "|".join(dict.fromkeys(types)) if types else None
+    return typ
+
+
+def _param_summary(schema):
+    schema = schema or {}
+    required = set(schema.get("required") or [])
+    out = []
+    for name, prop in (schema.get("properties") or {}).items():
+        row = {"name": name, "required": name in required}
+        typ = _schema_type(prop)
+        if typ:
+            row["type"] = typ
+        out.append(row)
+    return out
+
+
+@copilot_server.tool(name="techlib_tools", description=(
+    "Complete catalogue of every techlib tool available (all 32 tools): name, title, full "
+    "description and parameter summaries. Pass tool:<name> for that tool's full input schema; "
+    "pass compact:true for names/titles only. Use techlib_call to run any listed tool and get its "
+    "complete result."
+))
+async def techlib_tools(tool: str = "", compact: bool = False) -> dict:
+    tools = await server.list_tools()
+    if tool:
+        match = next((t for t in tools if t.name == tool), None)
+        if match is None:
+            raise _ToolError(f'Unknown or unavailable tool "{tool}". Use techlib_tools to list the tools this server exposes.')
+        return {"name": match.name, "title": match.title or match.name,
+                "description": match.description or "", "input_schema": match.input_schema or {}}
+    rows = []
+    for t in tools:
+        row = {"name": t.name, "title": t.title or t.name}
+        if not compact:
+            row["description"] = t.description or ""
+            row["parameters"] = _param_summary(t.input_schema)
+        rows.append(row)
+    return {
+        "count": len(rows),
+        "profile_tools": list(COPILOT_PROFILE_TOOLS),
+        "note": ("This is the minimal 2-tool Copilot profile. Call any tool in this catalogue "
+                 "through techlib_call({tool, arguments_json}); its original schema is validated "
+                 "and its complete, untruncated result is returned. Nothing is omitted."),
+        "tools": rows,
+    }
+
+
+@copilot_server.tool(name="techlib_call", description=(
+    "Call any of the 32 techlib tools by name with JSON arguments (use techlib_tools to discover "
+    "names and parameters). Arguments are validated with the tool's own schema and the complete, "
+    "untruncated result is returned. No data or capability is skipped."
+))
+async def techlib_call(tool: str, arguments_json: str = "{}") -> object:
+    tools = await server.list_tools()
+    if tool not in {t.name for t in tools}:
+        raise _ToolError(f'Unknown or unavailable tool "{tool}". Call techlib_tools to list the tools this server exposes.')
+    raw = {}
+    if arguments_json and arguments_json.strip():
+        try:
+            raw = json.loads(arguments_json)
+        except (TypeError, ValueError) as exc:
+            raise _ToolError(f"arguments_json is not valid JSON: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise _ToolError("arguments_json must be a JSON object.")
+    try:
+        result = await server.call_tool(tool, raw)
+    except Exception as exc:
+        raise _ToolError(f"{tool} failed: {exc}") from exc
+    content = getattr(result, "content", None) or []
+    texts = [getattr(c, "text", "") for c in content if getattr(c, "type", None) == "text"]
+    if getattr(result, "is_error", False) or getattr(result, "isError", False):
+        raise _ToolError(f"{tool} failed: {' '.join(texts)[:500] or 'tool returned an error'}")
+    if len(texts) == 1:
+        try:
+            return json.loads(texts[0])
+        except ValueError:
+            return texts[0]
+    if texts:
+        return texts
+    structured = getattr(result, "structured_content", None)
+    if structured is None:
+        structured = getattr(result, "structuredContent", None)
+    return structured
+
+
 class RequireHilirToken:
     """ASGI middleware: reject requests without a hilir Access bearer token.
 
@@ -702,11 +819,30 @@ def http_app(with_web=True):
     try:
         from mcp.server.transport_security import TransportSecuritySettings
         security = TransportSecuritySettings(enable_dns_rebinding_protection=bool(hosts), allowed_hosts=hosts)
-        app = server.streamable_http_app(stateless_http=True, json_response=True, transport_security=security, host="0.0.0.0")
+        app = server.streamable_http_app(stateless_http=True, json_response=True, transport_security=security,
+                                          host="0.0.0.0", streamable_http_path="/mcp")
+        copilot_app = copilot_server.streamable_http_app(stateless_http=True, json_response=True,
+                                                          transport_security=security, host="0.0.0.0",
+                                                          streamable_http_path="/mcp/copilot")
     except TypeError:  # mcp 1.x takes these as server settings
         server.settings.stateless_http = True
         server.settings.json_response = True
         app = server.streamable_http_app()
+        copilot_server.settings.stateless_http = True
+        copilot_server.settings.json_response = True
+        copilot_app = copilot_server.streamable_http_app()
+    # Both MCP profiles share the same auth gate, REST API and lifespan.
+    main_lifespan = app.router.lifespan_context
+    copilot_lifespan = copilot_app.router.lifespan_context
+
+    @asynccontextmanager
+    async def combined_lifespan(starlette_app):
+        async with main_lifespan(starlette_app):
+            async with copilot_lifespan(copilot_app):
+                yield
+
+    app.router.lifespan_context = combined_lifespan
+    app.router.routes.extend(copilot_app.router.routes)
     app.router.routes.extend(api.routes(sys.modules[__name__]))  # REST API for agents without MCP
     if with_web:
         app.router.routes.extend(web.routes(sys.modules[__name__]))

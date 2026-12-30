@@ -23,7 +23,9 @@ Automate API-Key shape).
 ## Public surface
 
 - MCP: `POST https://techlib-api.hilir.app/mcp` (Streamable HTTP, stateless — one-shot
-  `tools/call` works; PRM served anonymously).
+  `tools/call` works; PRM served anonymously) and the minimal 2-tool Copilot Studio profile
+  `POST https://techlib-api.hilir.app/mcp/copilot` (`techlib_tools` + `techlib_call`; all 32 tools
+  and complete results reachable; same bearer/`x-api-key` gate).
 - REST: `/api/search`, `/api/technologies`, `/api/vendors`, `/api/equipment`, `/api/stats`, …
   (full list: `https://techlib-api.hilir.app/api/openapi.json`).
 - Power Automate connector: `https://access.hilir.app/connectors/techlib.swagger.json`.

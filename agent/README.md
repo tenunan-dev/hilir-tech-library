@@ -72,7 +72,9 @@ runner) — a stdio server with that command and argument.
 
 The server builds the index on first start if `build/library.db` is missing. For cloud agents
 (Copilot Studio, claude.ai connectors and others) the same tools are served over HTTPS at
-**`https://techlib-api.hilir.app/mcp`** (Streamable HTTP, stateless), with a REST API under
+**`https://techlib-api.hilir.app/mcp`** (Streamable HTTP, stateless; 32 tools) and the minimal
+2-tool Copilot Studio profile **`https://techlib-api.hilir.app/mcp/copilot`** (`techlib_tools` +
+`techlib_call`, reaching all 32 tools with complete results), with a REST API under
 `/api/*`; both sit behind hilir Access and accept an Access access token
 (`Authorization: Bearer`, `aud` = a registered origin) or a person's estate key in
 `Authorization: Bearer` or `x-api-key`. See [docs/AUTH.md](../docs/AUTH.md) and

@@ -89,6 +89,7 @@ API key; the model is in [AUTH.md](AUTH.md).
 | Door | URL | Auth |
 | --- | --- | --- |
 | MCP (Streamable HTTP, stateless) | `https://techlib-api.hilir.app/mcp` | `Authorization: Bearer <Access access token>` (aud = `https://techlib-api.hilir.app`), **or** your estate key as `Authorization: Bearer <key>` / `x-api-key: <key>` |
+| MCP — Copilot Studio profile (2 tools) | `https://techlib-api.hilir.app/mcp/copilot` | Same auth. `techlib_tools` + `techlib_call` reach all 32 tools with complete results |
 | REST | `https://techlib-api.hilir.app/api/...` | same; the full route list is at `/api/openapi.json` |
 | Web UI | `https://techlib.hilir.app` | browser sign-in at `https://access.hilir.app` |
 

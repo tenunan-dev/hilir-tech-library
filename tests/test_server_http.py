@@ -2,7 +2,9 @@
 
 The gate (server.RequireHilirToken) accepts only a hilir Access bearer token; tests
 stub the verifier (agent/auth.py) the same way every app stubs jose/PyJWT."""
+import json
 import pathlib
+import re
 import sys
 
 import pytest
@@ -51,6 +53,42 @@ def test_initialize_with_bearer_token():
     with client() as c:
         resp = c.post("/mcp", json=INIT, headers={**HEADERS, "authorization": f"Bearer {TOKEN}"})
         assert resp.status_code == 200 and "hilir-tech-library" in resp.text
+
+
+def test_copilot_profile_exposes_two_tools_and_reaches_all_32():
+    """The /mcp/copilot profile is the minimal Copilot Studio surface: two tools only,
+    sharing the same bearer gate, with every full tool reachable through techlib_call."""
+    with client() as c:
+        headers = {**HEADERS, "authorization": f"Bearer {TOKEN}"}
+        assert c.post("/mcp/copilot", json=INIT, headers=HEADERS).status_code == 401
+        assert c.post("/mcp/copilot", json=INIT, headers=headers).status_code == 200
+        listing = c.post("/mcp/copilot", json={"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, headers=headers)
+        assert listing.status_code == 200
+        tools = listing.json()["result"]["tools"]
+        assert sorted(t["name"] for t in tools) == ["techlib_call", "techlib_tools"]
+        for tool in tools:
+            schema = json.dumps(tool.get("inputSchema") or {})
+            assert '"anyOf"' not in schema and '"type":[' not in schema
+            assert not re.search(r'"exclusiveMinimum":\s*\d', schema)
+
+        def call(name, arguments):
+            r = c.post("/mcp/copilot", json={"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                                             "params": {"name": name, "arguments": arguments}},
+                       headers=headers)
+            assert r.status_code == 200
+            return r.json()["result"]
+
+        catalogue = json.loads(call("techlib_tools", {"compact": True})["content"][0]["text"])
+        assert catalogue["count"] == 32
+        assert {"search", "get_technology", "get_document", "sql_query"} <= {t["name"] for t in catalogue["tools"]}
+        detail = json.loads(call("techlib_tools", {"tool": "search"})["content"][0]["text"])
+        assert detail["name"] == "search" and "query" in detail["input_schema"]["properties"]
+        ok = call("techlib_call", {"tool": "get_glossary_term", "arguments_json": '{"term":"CCGT"}'})
+        assert not ok.get("isError") and json.loads(ok["content"][0]["text"])["term"] == "CCGT"
+        bad = call("techlib_call", {"tool": "get_glossary_term", "arguments_json": "{}"})
+        assert bad.get("isError") and "term" in bad["content"][0]["text"]
+        unknown = call("techlib_call", {"tool": "not_a_tool", "arguments_json": "{}"})
+        assert unknown.get("isError") and "not_a_tool" in unknown["content"][0]["text"]
 
 
 def test_openapi_is_public():

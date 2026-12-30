@@ -1,9 +1,13 @@
 # Using the MCP server
 
 The library exposes 32 tools over MCP (stdio locally, Streamable HTTP at
-`https://techlib-api.hilir.app/mcp`) and the same functionality as a REST API under `/api`. This
-page is the instruction sheet for an AI agent: what each tool answers, when to reach for it, and the
-rules that keep an answer honest. `tools/list` is the live count — this number tracks it.
+`https://techlib-api.hilir.app/mcp`) and the same functionality as a REST API under `/api`. A
+minimal **2-tool Copilot Studio profile** is served at `https://techlib-api.hilir.app/mcp/copilot`
+(same auth): `techlib_tools` lists all 32 tools with descriptions, parameter summaries and input
+schemas on request, and `techlib_call({tool, arguments_json})` runs any of them with validation and
+its complete result. Nothing is omitted. This page is the instruction sheet for an AI agent: what
+each tool answers, when to reach for it, and the rules that keep an answer honest. `tools/list` is
+the live count — this number tracks it.
 
 Read [AUTH.md](AUTH.md) before connecting to the hosted endpoint — HTTP mode needs a hilir Access
 bearer token. All collected document text is served; `licence` and `reuse_level` are recorded labels.

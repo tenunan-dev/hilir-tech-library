@@ -21,6 +21,7 @@ materials — never one quoted from memory.
 | Door | How |
 |---|---|
 | Hosted MCP | `POST https://techlib-api.hilir.app/mcp` (Streamable HTTP, stateless). Auth: a hilir Access access token (`Authorization: Bearer …`, `aud` = a registered origin) or a person's estate key (`Authorization: Bearer` / `x-api-key`). All collected document text is served; `licence` and `reuse_level` are recorded labels. |
+| Hosted MCP — Copilot Studio profile | `POST https://techlib-api.hilir.app/mcp/copilot` (same auth). Minimal **2 tools** for Copilot Studio: `techlib_tools` (catalogue of all 32 tools, descriptions, parameter summaries; `tool:<name>` for the full input schema; `compact:true` for names/titles) and `techlib_call({tool, arguments_json})` (runs any of the 32 tools, validates its schema, returns its complete result). Nothing is omitted. |
 | Local stdio | any MCP client: `claude mcp add -s user hilir-tech-library -- "<repo>/.venv/bin/python" "<repo>/agent/server.py"`. The server builds `build/library.db` on first start and warms the local `fastembed` query model; rebuild the index after pulling (`python agent/library.py build`). |
 | REST | same functions under `/api/*`; OpenAPI at `GET /api/openapi.json` |
 
@@ -159,7 +160,8 @@ question is a material property rather than a machine.
 `sql_query`, `taxonomy`.
 
 When in doubt call `library_stats` or `taxonomy` first and trust `tools/list` over this
-list.
+list. The `/mcp/copilot` profile exposes only the gateway pair `techlib_tools` +
+`techlib_call` (2 tools) that reaches these same 32 tools with complete results.
 
 ## How the figures are worked out
 
