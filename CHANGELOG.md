@@ -13,7 +13,9 @@ detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DEC
   exactly two gateway tools — `techlib_tools` (catalogue of all 32 tools: descriptions, parameter
   summaries, full input schema on request) and `techlib_call({tool, arguments_json})` (validates with
   the tool's own schema and returns its complete result). Every tool and data layer stays reachable;
-  the full 32-tool surface remains at `/mcp`.
+  the full 32-tool surface remains at `/mcp`. `techlib_call` packages list results as one complete JSON
+  content block (not one block per row), verified against the live endpoint; live tools/list returns
+  exactly two tools and all 13 sample calls returned HTTP 200 (typically 0.16–0.61 s, first search ~1.2 s).
 - Docs, landing datasheet and Access connector/endpoint listing updated for the profile.
 
 ## [2026.12.30.2] — 2026-12-30 — All collected text served; concurrent Postgres calls fixed

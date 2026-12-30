@@ -79,9 +79,9 @@ and sudo is allowlisted to `vps *`.
 ### Image inventory and retention (updated 2026-12-30)
 
 The app keeps exactly two tagged images: `:latest` and `:rollback`. On Leaseweb the running image is
-`bcebf6418c7b` — digest `sha256:bcebf6418c7b1316cf28cd702a0158c4c548bc7a8cdb4caf8e77f21e20b0e8e6`,
-revision `97a129862424` (image 1.4 GB, including the persistent fastembed model cache) — and the
-revert target is `:rollback` `ee9b4d13a285`. Runtime footprint figures (cgroup anon/file/peak per
+`70aafc34eca3` — digest `sha256:70aafc34eca3fac70644ba42c8b0ff53bc5a5478b2fe87a794b223687f9a82b9`,
+revision `08e7a1c619b5` (image 1.4 GB, including the persistent fastembed model cache) — and the
+revert target is `:rollback` `57507de29898`. Runtime footprint figures (cgroup anon/file/peak per
 container) are in [RUNTIME-USAGE.md](RUNTIME-USAGE.md); the 2026-12-09 sample predates the 2 GiB limit.
 
 Retention rule: the Leaseweb pair is protected — `:latest` is production and `:rollback` is the
