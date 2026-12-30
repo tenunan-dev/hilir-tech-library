@@ -84,7 +84,11 @@ def test_copilot_profile_exposes_two_tools_and_reaches_all_32():
         detail = json.loads(call("techlib_tools", {"tool": "search"})["content"][0]["text"])
         assert detail["name"] == "search" and "query" in detail["input_schema"]["properties"]
         ok = call("techlib_call", {"tool": "get_glossary_term", "arguments_json": '{"term":"CCGT"}'})
-        assert not ok.get("isError") and json.loads(ok["content"][0]["text"])["term"] == "CCGT"
+        assert not ok.get("isError") and len(ok["content"]) == 1
+        assert json.loads(ok["content"][0]["text"])["term"] == "CCGT"
+        listing_rows = call("techlib_call", {"tool": "search", "arguments_json": '{"query":"hydrogen","limit":3}'})
+        assert not listing_rows.get("isError") and len(listing_rows["content"]) == 1
+        assert isinstance(json.loads(listing_rows["content"][0]["text"]), list)
         bad = call("techlib_call", {"tool": "get_glossary_term", "arguments_json": "{}"})
         assert bad.get("isError") and "term" in bad["content"][0]["text"]
         unknown = call("techlib_call", {"tool": "not_a_tool", "arguments_json": "{}"})

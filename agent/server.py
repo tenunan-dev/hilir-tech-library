@@ -758,17 +758,21 @@ async def techlib_call(tool: str, arguments_json: str = "{}") -> object:
     texts = [getattr(c, "text", "") for c in content if getattr(c, "type", None) == "text"]
     if getattr(result, "is_error", False) or getattr(result, "isError", False):
         raise _ToolError(f"{tool} failed: {' '.join(texts)[:500] or 'tool returned an error'}")
-    if len(texts) == 1:
-        try:
-            return json.loads(texts[0])
-        except ValueError:
-            return texts[0]
     if texts:
-        return texts
-    structured = getattr(result, "structured_content", None)
-    if structured is None:
-        structured = getattr(result, "structuredContent", None)
-    return structured
+        payloads = []
+        for text in texts:
+            try:
+                payloads.append(json.loads(text))
+            except ValueError:
+                payloads.append(text)
+        payload = payloads[0] if len(payloads) == 1 else payloads
+    else:
+        payload = getattr(result, "structured_content", None)
+        if payload is None:
+            payload = getattr(result, "structuredContent", None)
+    # Return one JSON text block: FastMCP splits a Python list into one content block per
+    # row, but Copilot Studio expects a single complete result payload per tool call.
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
 class RequireHilirToken:
