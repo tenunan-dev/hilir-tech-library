@@ -6,6 +6,21 @@ lands in `main`. Categories follow [Keep a Changelog](https://keepachangelog.com
 detail lives in git history; owner decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 
+## [2026.12.30.2] — 2026-12-30 — All collected text served; concurrent Postgres calls fixed
+
+### Changed
+- **Text restriction removed (decision #50):** every collected document — including the 46
+  `full-text-restricted` documents — is now exported into the image, loaded into Postgres
+  (`document.body` and `chunk`), searched by `hybrid_search_kind` and served by
+  `get_document`/`list_documents`/`search`/web. `licence` and `reuse_level` remain recorded labels;
+  the agent decides whether the text is useful and a human decides what is published or
+  redistributed outside the library. `--include-restricted` is a no-op accepted for compatibility.
+- **Concurrent Postgres tool calls:** `agent/pg.py` serialises its shared psycopg connection with a
+  re-entrant lock, fixing `transaction commit at the wrong nesting level` under parallel
+  `graph_neighbors`/`sql_query`/search calls.
+- **Docs and skill:** `MCP`, `ARCHITECTURE`, `POSTGRES`, `DEVELOPMENT`, `USER_GUIDE`,
+  `METHODOLOGY`, `DECISIONS` (#50) and the `hilir-techlib` skill state the label-only policy.
+
 ## [2026.12.30] — 2026-12-30 — Search latency: persistent query model, query cache, 2 GiB container
 
 ### Changed

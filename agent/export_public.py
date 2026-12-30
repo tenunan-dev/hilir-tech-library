@@ -1,8 +1,9 @@
-"""Copy the parts of the repo a hosted server needs, leaving out full-text-restricted documents.
+"""Copy the parts of the repo a hosted server needs, including every collected document.
 
     python agent/export_public.py <target-dir>
 
-Used by the Dockerfile so restricted private copies never enter a container image.
+Used by the Dockerfile. Licence and reuse_level are recorded labels, not a serving gate;
+a human decides what is published or redistributed outside the library.
 """
 import pathlib
 import shutil
@@ -19,23 +20,17 @@ def export(target):
     for name in KEEP:
         src = library.ROOT / name
         (shutil.copytree if src.is_dir() else shutil.copy2)(src, target / name)
-    records = {r["id"]: r for r in library.load_records()}
-    kept = skipped = 0
+    kept = 0
     for path in sorted(library.CORPUS.glob("*/*.md")):
         if path.parent.name.startswith("_"):
-            continue
-        meta, _ = library.read_document(path)
-        level = meta.get("reuse_level") or records.get(meta.get("source_id"), {}).get("reuse_level")
-        if level != "full-text-open":
-            skipped += 1
             continue
         dest = target / path.relative_to(library.ROOT)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, dest)
         kept += 1
-    return kept, skipped
+    return kept, 0
 
 
 if __name__ == "__main__":
     kept, skipped = export(sys.argv[1])
-    print(f"{kept} open documents exported, {skipped} restricted documents left out")
+    print(f"{kept} collected documents exported (all reuse levels)")

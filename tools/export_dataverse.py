@@ -1,11 +1,10 @@
 """Export the catalog and corpus as CSV files ready to import into Dataverse tables.
 
-    python tools/export_dataverse.py [--out build/dataverse] [--include-restricted]
+    python tools/export_dataverse.py [--out build/dataverse]
 
-Writes sources.csv, documents.csv, taxonomy.csv, technologies.csv, technology_register.csv and gaps.csv. By default, document text is included only
-for open-licence documents, so the tables are safe in an environment shared with colleagues.
-Restricted documents still get a row (title, url, licence) with no text. --include-restricted
-adds their text too; use it only for a personal environment no one else can read.
+Writes sources.csv, documents.csv, taxonomy.csv, technologies.csv, technology_register.csv and gaps.csv.
+Every collected document's text is included; licence and reuse_level travel as labels. A human decides
+what is published or distributed outside the library.
 """
 import argparse
 import csv
@@ -40,7 +39,7 @@ def labels():
     return tax, {code: info["name"] for code, info in {**tax["sectors"], **tax["disciplines"]}.items()}
 
 
-def export(out, include_restricted=False):
+def export(out, include_restricted=True):
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     tax, names = labels()
@@ -66,7 +65,7 @@ def export(out, include_restricted=False):
             meta, body = library.read_document(path)
             rec = records.get(meta.get("source_id"), {})
             level = meta.get("reuse_level", rec.get("reuse_level"))
-            include = level == "full-text-open" or include_restricted
+            include = True
             with_text += include
             without_text += not include
             w.writerow({"title": meta.get("title", "")[:4000], "document_id": meta.get("sha256", ""),
@@ -117,6 +116,6 @@ def export(out, include_restricted=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "build" / "dataverse"))
-    ap.add_argument("--include-restricted", action="store_true")
+    ap.add_argument("--include-restricted", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
-    print(json.dumps(export(args.out, args.include_restricted)))
+    print(json.dumps(export(args.out)))

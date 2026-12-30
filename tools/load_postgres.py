@@ -3,9 +3,8 @@
     pip install -r requirements-postgres.txt
     export DATABASE_URL='postgresql://user:password@host/dbname?sslmode=require'   # never commit this
     psql "$DATABASE_URL" -f db/schema.sql            # once; idempotent (IF NOT EXISTS / OR REPLACE throughout)
-    python tools/load_postgres.py                    # open-licence text only, embeddings from build/library.db if present
+    python tools/load_postgres.py                    # all collected text; embeddings from build/library.db if present
     python tools/load_postgres.py --embeddings fastembed    # compute embeddings here (needs fastembed)
-    python tools/load_postgres.py --include-restricted      # only for a database nobody else can read
     python tools/load_postgres.py --dump-graph build/graph  # write nodes.jsonl and edges.jsonl, no database needed
     psql "$DATABASE_URL" -f db/readonly.sql          # once; idempotent (creates og_mcp_read, grants, DO-block CONNECT grant)
     python tools/load_postgres.py --grant-readonly   # bind the role's password and print its DSNs (terminal only: never commit those)
@@ -77,8 +76,10 @@ def fastembed_vectors(items):
     return out
 
 
-def collect(include_restricted=False):
-    """Everything to load, as plain Python values."""
+def collect(include_restricted=True):
+    """Everything to load, as plain Python values. Reuse levels are recorded labels, not a
+    serving gate: every collected document and chunk is loaded (the argument is kept for
+    backward compatibility with callers of the old opt-in)."""
     labels = library.taxonomy_labels()
     records = library.load_records()
     by_id = {r["id"]: r for r in records}
@@ -97,7 +98,9 @@ def collect(include_restricted=False):
         meta, body = library.read_document(path)
         meta["sectors"] = library.doc_sectors(meta.get("title", ""), body, meta.get("sectors", []))
         rel = str(path.relative_to(library.ROOT))
-        text_ok = include_restricted or meta.get("reuse_level") == "full-text-open"
+        # All collected text is loaded; licence/reuse_level travel as labels for the reader
+        # and for the human deciding what to publish.
+        text_ok = True
         # Same chunking as the SQLite index build (library.build): the summary leads the first
         # chunk, so chunk ids — and therefore vectors — match one-to-one across both layers.
         indexed = f"{meta.get('summary')}\n\n{body}" if meta.get("summary") else body
@@ -265,15 +268,13 @@ def load(conn, data, nodes, edges, vectors, df_terms=None):
         cur.execute("SELECT refresh_similarity()")
     # Document frequency, for the rare-concept pool in hybrid_search: a product code sits in a
     # handful of records, an ordinary word in thousands. Copied from the baked index so both paths
-    # judge rarity from the same df figures (each applies its own 1%-of-records cut-off, because
-    # the Postgres store carries no restricted passages and is therefore slightly smaller).
+    # judge rarity from the same df figures (each applies its own 1%-of-records cut-off).
     df_terms = df_terms if df_terms is not None else {}
     if df_terms:
         cur.executemany("INSERT INTO search_term VALUES (%s, %s) ON CONFLICT (term) DO UPDATE SET df = EXCLUDED.df",
                         sorted(df_terms.items()))
     cur.execute("ANALYZE")
-    # What is actually STORED, not what was carried: the baked index holds vectors for restricted
-    # passages that the open-licence load never inserts, so len(vectors) overstates the total.
+    # What is actually STORED, not what was carried (the loader counts the rows it inserted).
     cur.execute("""SELECT (SELECT count(*) FROM technology WHERE embedding IS NOT NULL)
                         + (SELECT count(*) FROM vendor WHERE embedding IS NOT NULL)
                         + (SELECT count(*) FROM equipment WHERE embedding IS NOT NULL)
@@ -321,8 +322,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dsn", default=os.environ.get("DATABASE_URL"), help="connection string (default: $DATABASE_URL)")
     ap.add_argument("--embeddings", choices=["auto", "sqlite", "fastembed", "none"], default="auto")
-    ap.add_argument("--include-restricted", action="store_true",
-                    help="also load text of full-text-restricted documents (only for a database no one else can read)")
+    ap.add_argument("--include-restricted", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--dump-graph", metavar="DIR", help="write nodes.jsonl and edges.jsonl and exit")
     ap.add_argument("--grant-readonly", action="store_true",
                     help="bind the og_mcp_read password and print its DSNs (terminal only: never commit the DSN or password)")
@@ -344,7 +344,7 @@ def main(argv=None):
         return 2
     import psycopg
 
-    data = collect(args.include_restricted)
+    data = collect()
     vectors = {}
     if args.embeddings in ("auto", "sqlite"):
         vectors = sqlite_vectors(library.DB_PATH)

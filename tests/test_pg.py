@@ -80,6 +80,55 @@ def test_guard_runs_before_any_connection(monkeypatch):
         pg.run_sql("DROP TABLE t")
 
 
+def test_execute_serialises_concurrent_transactions(monkeypatch):
+    """MCP tools run across threads; the shared psycopg connection must not run nested
+    transactions (that surfaced as 'transaction commit at the wrong nesting level')."""
+    import threading
+    import time
+
+    monkeypatch.setenv("DATABASE_URL", "postgresql://nowhere/db")
+    state = {"active": 0, "max": 0}
+    order = []
+
+    class Tx:
+        def __enter__(self):
+            state["active"] += 1
+            state["max"] = max(state["max"], state["active"])
+            time.sleep(0.02)
+            return self
+
+        def __exit__(self, *exc):
+            state["active"] -= 1
+            return False
+
+    class Cur:
+        def execute(self, *_a):
+            pass
+
+    class Conn:
+        def transaction(self):
+            return Tx()
+
+        def cursor(self):
+            return Cur()
+
+    monkeypatch.setattr(pg, "_conn", None)
+    monkeypatch.setattr(pg, "_connect", lambda: Conn())
+    results = []
+
+    def call(i):
+        results.append(pg._execute(lambda cur: i))
+
+    threads = [threading.Thread(target=call, args=(i,)) for i in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    pg._conn = None
+    assert sorted(results) == [0, 1, 2, 3]
+    assert state["max"] == 1, "transactions on the shared connection must be serialised"
+
+
 def test_node_id_and_kind_guards():
     assert pg.NODE_ID.match("technology:ccs-cryogenic")
     assert pg.NODE_ID.match("document:corpus/netl/x.md")

@@ -63,15 +63,16 @@ Two tag axes plus regions. Every record has at least one sector and one discipli
 
 Reuse levels:
 
-| Level | Stored |
+| Level | Stored and served |
 | --- | --- |
-| `full-text-open` | Full text, with attribution |
-| `full-text-restricted` | Full text as a private reference copy, with a `use_note` |
+| `full-text-open` | Full text, searchable and served, with attribution |
+| `full-text-restricted` | Full text, searchable and served with its licence/reuse labels and a use note |
 | `summary-only` | Nothing collected; agents write their own summaries and link |
 | `catalog-only` | Nothing; waits for a licence or API key |
 
-These levels gate only the corpus pipeline above. Under decision #29, agent acquisition is
-unrestricted and the owner decides inclusion manually; the labels describe what the terms say.
+These levels gate only the corpus pipeline above. Under decisions #29 and #50, agent acquisition is
+unrestricted and every collected text is served; the agent decides whether it is useful, a human
+decides what is published or redistributed outside the library.
 
 ### Technology cards (`catalog/technologies/`, `schema/technology.schema.json`, `agent/technologies.py`)
 

@@ -22,10 +22,8 @@ def _int(value, default, low, high):
 
 
 def _found(value):
-    # An error-shaped payload {"path", "error"} is a licence refusal (restricted text), not a
-    # success: answer 403 instead of 200-with-error-body. None stays a plain 404.
-    if value is not None and isinstance(value, dict) and set(value) == {"path", "error"}:
-        return JSONResponse(value, status_code=403)
+    # None stays a plain 404; every collected document text is served (licence and reuse_level
+    # are recorded labels).
     return JSONResponse(value) if value is not None else JSONResponse({"error": "not found"}, status_code=404)
 
 
@@ -225,8 +223,8 @@ def openapi_spec(server_url):
                 _param("reuse_level", "Reuse level"), _param("source_type", "e.g. licensor, journal, agency-data")]),
             "/api/sources/{source_id}": get("getSource", "One catalog record with its collected documents",
                                             [_param("source_id", "Catalog id", where="path")], JSON_OR_404),
-            "/api/documents": get("getDocument", "One document by path (front matter and text, paged in characters; "
-                                  "403 for restricted text), or the documents index when no path is given", [
+            "/api/documents": get("getDocument", "One document by path (front matter and full text, paged in "
+                                  "characters), or the documents index when no path is given", [
                 _param("path", "Document path, e.g. corpus/netl/....md"),
                 _param("source_id", "List mode: one catalog source id"),
                 _param("sector", "List mode: a sector code"),

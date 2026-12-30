@@ -9,14 +9,13 @@
 An HTML web interface (cards, catalog, gaps, database console) is served under / — see agent/web.py; set DATABASE_URL (a read-only DSN) to enable the Postgres-backed tools.
 
 HTTP mode requires a hilir Access bearer token (Authorization: Bearer <access
-token>, forwarded by the edge, verified here against the issuer's JWKS) and
-restricted text is off by default on every surface (stdio included): people
-other than the owner may reach it. --include-restricted turns that off for a
-server only the owner can use.
+token>, forwarded by the edge, verified here against the issuer's JWKS).
+All collected text is served; licence and reuse_level are recorded labels, and a human
+decides what is published or redistributed outside the library.
 LIBRARY_ALLOWED_HOSTS (comma-separated) enables Host header checks behind a known hostname.
 
 Every result carries the source's licence, reuse_level and permitted_use. Agents must cite
-the url, and must not redistribute text from full-text-restricted sources.
+the url.
 """
 import argparse
 import os
@@ -91,8 +90,8 @@ lead. `kind` narrows inside the ranking. Query the concepts you want answered ra
 you hope appears verbatim, and a query with no searchable words returns nothing.
 
 READING TEXT: get_document pages in characters (`offset`/`limit`, default 20,000, cap 100,000) —
-read `total_chars` first and page; some corpus documents exceed 2M characters. A document with
-`text_included: false` is a full-text-restricted private copy: metadata is served, text is not.
+read `total_chars` first and page; some corpus documents exceed 2M characters. Every collected
+document's stored text is served; licence and reuse_level are labels you can cite to a human.
 
 THE CORPUS HOLDS ONE DOCUMENT PER SOURCE URL. A source page appears once, so `list_documents` and
 `search` never return the same document twice and a `path` is a stable handle: re-extractions,
@@ -103,8 +102,10 @@ find a document you expect, it is not stored or it is under the url its source p
 
 RULES THAT MATTER:
 1. Cite the url (source_url, url, or the source note) for every factual claim you take from here.
-2. Respect reuse_level: full-text-restricted means a private reference copy — quote briefly and never
-   redistribute; summary-only and catalog-only sources have no stored text.
+2. licence and reuse_level are recorded labels, not a serving gate: every stored text may be read
+   and used to answer, and the agent decides whether it is useful. A human decides what is
+   published or redistributed outside the library. summary-only and catalog-only sources have no
+   stored text.
 3. A figure without its basis is not usable. Prefer figures whose basis names the scope (installed vs
    overnight vs LCOE, per kW vs per kWh, dollar year). If a card records no figure, say so and point
    at the gap rather than estimating.
@@ -116,7 +117,6 @@ server = Server("hilir-tech-library", instructions=INSTRUCTIONS)
 _db = None
 _embedder = None
 _EMBED_READY = None
-EXCLUDE_RESTRICTED = True  # default ON: only the owner's own server may serve restricted text
 
 
 def db():
@@ -234,8 +234,7 @@ def search(query: str, kind: str = "all", sector: str | None = None, discipline:
     """
     # Decision #34: with a database configured, search runs on Postgres (single source of truth —
     # a publish shows up here without a deploy); the SQLite index is the fallback. All filters
-    # are honoured on both paths, and passages of full-text-restricted documents never surface
-    # from either.
+    # are honoured on both paths, and every collected document's passages are searchable.
     if pg.configured():
         try:
             database = db()
@@ -262,7 +261,7 @@ def search(query: str, kind: str = "all", sector: str | None = None, discipline:
         except Exception:
             qvec = None
     rows = library.search(query, kind, sector, discipline, region, reuse_level, min(limit, 50), database,
-                          _embedder or None, EXCLUDE_RESTRICTED, query_vector=qvec)
+                          _embedder or None, query_vector=qvec)
     return _mark_search_mode(rows, has_query_vector=qvec is not None)
 
 
@@ -298,14 +297,13 @@ def get_source(source_id: str) -> dict | None:
     licence, reuse_level, permitted_use, verification state, sectors/disciplines/regions and notes.
     Returns null for an unknown id."""
     return _with_db(lambda: pg.source_row(source_id),
-                    lambda: library.get_source(source_id, db(), EXCLUDE_RESTRICTED))
+                    lambda: library.get_source(source_id, db()))
 
 
 @server.tool()
 def get_document(path: str, offset: int = 0, limit: int = 20000) -> dict | None:
-    """Front matter and text of one collected document, by the path a search result gave.
-    Text of full-text-restricted documents is withheld on public servers — the front matter and
-    summary still come back, which is a licence boundary, not a fetch failure.
+    """Front matter and text of one collected document, by the path a search result gave. Every
+    collected document's stored text is served; licence and reuse_level are recorded labels.
 
     One document per source url: a page is stored once, so a path names exactly one document and
     there is no second copy to look for. Metadata-only records (for example an arXiv abstract) are
@@ -315,19 +313,19 @@ def get_document(path: str, offset: int = 0, limit: int = 20000) -> dict | None:
     the response carries total_chars, so call again with offset += limit until you have the
     part you need — the corpus holds documents over 2M characters."""
     return _with_db(lambda: pg.document_row(path, offset, limit),
-                    lambda: library.get_document(path, db(), EXCLUDE_RESTRICTED, offset, limit))
+                    lambda: library.get_document(path, db(), offset=offset, limit=limit))
 
 
 @server.tool()
 def list_documents(source_id: str | None = None, sector: str | None = None, limit: int = 50) -> list[dict]:
     """The collected documents index: one row per source document with its path (the handle
-    get_document takes), title, source, url, reuse_level, the sectors it is tagged with, and
-    text_included — false for full-text-restricted documents, whose stored text is never served
-    (the metadata is). A source url appears once: the corpus stores one document per source, so a
-    row is a distinct document rather than a copy. source_id narrows to one catalog source (the id
-    get_source gives); sector narrows to a taxonomy code. Rows are capped at 500."""
+    get_document takes), title, source, url, reuse_level, the sectors it is tagged with and
+    text_included. Every collected document's stored text is served. A source url appears once:
+    the corpus stores one document per source, so a row is a distinct document rather than a
+    copy. source_id narrows to one catalog source (the id get_source gives); sector narrows to a
+    taxonomy code. Rows are capped at 500."""
     return _with_db(lambda: pg.document_rows(source_id, sector, limit),
-                    lambda: library.list_documents(source_id, sector, limit, db(), EXCLUDE_RESTRICTED))
+                    lambda: library.list_documents(source_id, sector, limit, db()))
 
 
 @server.tool()
@@ -583,11 +581,12 @@ def get_standard(ref: str) -> dict | None:
 def library_stats() -> dict:
     """Counts of sources, documents, chunks, vectors, technology cards, vendors, equipment classes
     and projects — the freshness check: compare against what you expect after a publish. `documents`
-    counts distinct source documents (one per source url, so no copies). On a Postgres-backed server the
-    numbers are live; on the baked-index fallback documents exclude full-text-restricted sources and
-    vectors may be absent. `backend` says which one answered ("postgres" or "sqlite-fallback"),
-    `semantic_search` is false when that backend holds no embeddings (search is keyword-only), and on
-    the fallback a `note` and `fallback_reason` say why — a zero `vectors` is never left unexplained.
+    counts distinct source documents (one per source url, so no copies). On a Postgres-backed server
+    the numbers are live; on the baked-index fallback vectors may be absent. `backend` says which one
+    answered ("postgres" or "sqlite-fallback"), `semantic_search` is false when that backend holds no
+    embeddings (search is keyword-only), `query_embedder` says whether the local query model is
+    available, and on the fallback a `note` and `fallback_reason` say why — a zero `vectors` is never
+    left unexplained.
     """
     # Postgres first (decision #34): the container's baked index is the offline fallback and holds
     # no embeddings, so without this the MCP number disagreed with REST /api/stats.
@@ -608,13 +607,11 @@ def library_stats() -> dict:
     out["query_embedder"] = _query_embedder_ok()
     if out["semantic_search"]:
         out["note"] = ("Postgres did not answer, so these counts come from the baked index, which can "
-                       "lag the live catalogue and holds open documents only (full-text-restricted "
-                       "ones are absent). Retry before treating a zero as real.")
+                       "lag the live catalogue. Retry before treating a zero as real.")
     else:
-        out["note"] = ("Postgres did not answer, so these counts come from the baked index: open "
-                       "documents only (full-text-restricted ones are absent) and no embeddings — "
-                       "search is keyword-only. The numbers can lag the live catalogue; retry "
-                       "before treating a zero as real.")
+        out["note"] = ("Postgres did not answer, so these counts come from the baked index, which "
+                       "holds no embeddings — search is keyword-only. The numbers can lag the live "
+                       "catalogue; retry before treating a zero as real.")
     if _FALLBACK["reason"]:
         out["fallback_reason"] = _FALLBACK["reason"]
     return out
@@ -717,15 +714,12 @@ def http_app(with_web=True):
 
 
 def main(argv=None):
-    global EXCLUDE_RESTRICTED
     ap = argparse.ArgumentParser()
     ap.add_argument("--http", action="store_true", help="serve streamable HTTP at /mcp instead of stdio")
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
-    ap.add_argument("--include-restricted", action="store_true",
-                    help="also serve full-text-restricted text (only if no one but the owner can reach it)")
+    ap.add_argument("--include-restricted", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
-    EXCLUDE_RESTRICTED = not args.include_restricted
     if not args.http:
         db()
         _warm_embedder()

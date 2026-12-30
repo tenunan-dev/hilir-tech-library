@@ -452,12 +452,12 @@ def _result(db, row, score, records):
         if meta.get("summary"):
             out["summary"] = meta["summary"]
         if doc_restricted(db, path, rec):
-            out["use_note"] = "Private reference copy. Do not redistribute or use commercially; cite the url."
+            out["use_note"] = "Private reference copy; licence and reuse labels recorded — cite the url."
     return out
 
 
 def search(query, kind="all", sector=None, discipline=None, region=None, reuse_level=None, limit=10,
-           db=None, embedder=None, exclude_restricted=False, query_vector=None):
+           db=None, embedder=None, query_vector=None):
     """Keyword search (BM25) fused with vector search, ranked the same way og.hybrid_search is.
 
     Three rules shape it, each from a measured failure (2026-11-23):
@@ -472,8 +472,7 @@ def search(query, kind="all", sector=None, discipline=None, region=None, reuse_l
       third pool of its own, so the record carrying it leads even when a common word in the same
       query has a better vector neighbourhood. See rare_groups().
 
-    exclude_restricted drops passages from full-text-restricted sources (catalog records stay),
-    for servers that other people can reach.
+    All collected documents' passages are searchable; licence and reuse_level are recorded labels.
     """
     db = db or connect()
     records = {r["id"]: json.loads(r["record"]) for r in db.execute("SELECT * FROM sources")}
@@ -595,8 +594,6 @@ def search(query, kind="all", sector=None, discipline=None, region=None, reuse_l
         if sector and sector not in (_doc_meta(db, row["ref"].split("#")[0]).get("sectors", []) if row["kind"] == "chunk"
                                      else rec["sectors"]):
             continue
-        if exclude_restricted and row["kind"] == "chunk" and doc_restricted(db, row["ref"].split("#")[0], rec):
-            continue
         boost = max([REGION_BOOST.get(g, 1.0) for g in rec["regions"]] + [1.0])
         results.append((score * boost, row, rec))
     results.sort(key=lambda t: -t[0])
@@ -652,10 +649,9 @@ def get_register_entry(entry_id):
     return None
 
 
-def list_documents(source_id=None, sector=None, limit=50, db=None, exclude_restricted=False):
+def list_documents(source_id=None, sector=None, limit=50, db=None):
     """Document index rows (path, title, source, reuse level), optionally per source or sector.
-    Mirrors pg.document_rows: restricted documents are listed with their metadata even when the
-    text is withheld (text_included=false) — the index is the discovery surface, not the text."""
+    Mirrors pg.document_rows: every collected document's text is served."""
     db = db or connect()
     out = []
     for path, title, url, sid, blob in db.execute(
@@ -667,10 +663,9 @@ def list_documents(source_id=None, sector=None, limit=50, db=None, exclude_restr
             continue
         if len(out) >= max(1, min(int(limit), 500)):
             break
-        restricted = exclude_restricted and doc_restricted(db, path, rec)
         out.append({"path": path, "title": title, "source_id": sid, "source_name": rec.get("name"),
                     "source_url": rec.get("url"), "reuse_level": rec.get("reuse_level"),
-                    "text_included": not restricted, "sectors": rec.get("sectors", [])})
+                    "text_included": True, "sectors": rec.get("sectors", [])})
     return out
 
 
@@ -1036,25 +1031,23 @@ def list_projects(status=None, sector=None, country=None, query=None, db=None):
     return [row for _, row in scored]
 
 
-def get_source(source_id, db=None, exclude_restricted=False):
+def get_source(source_id, db=None):
     db = db or connect()
     row = db.execute("SELECT record FROM sources WHERE id = ?", (source_id,)).fetchone()
     if not row:
         return None
     rec = json.loads(row["record"])
     docs = [dict(d) for d in db.execute("SELECT path, title, url FROM docs WHERE source_id = ? ORDER BY path", (source_id,))]
-    rec["documents"] = [d for d in docs if not (exclude_restricted and doc_restricted(db, d["path"], rec))]
+    rec["documents"] = docs
     return rec
 
 
-def get_document(path, db=None, exclude_restricted=False, offset=0, limit=None):
+def get_document(path, db=None, offset=0, limit=None):
     db = db or connect()
     row = db.execute("SELECT d.path, s.record FROM docs d JOIN sources s ON s.id = d.source_id WHERE d.path = ?",
                      (path.split("#")[0],)).fetchone()
     if not row:
         return None
-    if exclude_restricted and doc_restricted(db, row["path"], json.loads(row["record"])):
-        return {"path": row["path"], "error": "Private reference copy; not served by this server. Cite the source url instead."}
     # The baked root is absolute and machine-specific, so a checkout that was moved after the
     # build still holds the old one. Prefer it while it resolves, then fall back to this checkout.
     root = db.execute("SELECT value FROM info WHERE key = 'root'").fetchone()

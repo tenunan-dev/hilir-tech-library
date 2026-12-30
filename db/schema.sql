@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS document (
     retrieved_at  timestamptz,
     sha256        text,
     sectors       text[] NOT NULL DEFAULT '{}',
-    text_included boolean NOT NULL DEFAULT false,   -- false: metadata only (restricted text stays private)
+    text_included boolean NOT NULL DEFAULT false,   -- true for every loaded collected document (labels only)
     summary       text,                             -- our own short summary, never copied text
     body          text,                             -- full text, open-licence documents only (text_included), NULL otherwise
     meta          jsonb NOT NULL
@@ -434,8 +434,8 @@ CREATE TABLE IF NOT EXISTS search_term (
 -- sector narrows per kind, a discipline or region keeps only sources and their passages (cards,
 -- vendors, equipment and projects carry no such tags on the SQLite path either), and reuse_level
 -- compares the source's level for chunk/source kinds while the library's own records pass only
--- when the filter is unset or full-text-open. Passages of full-text-restricted documents NEVER
--- surface: their text may sit in this database (owner load), but search must not serve it.
+-- when the filter is unset or full-text-open. Every collected document's passages are searchable;
+-- licence and reuse_level are recorded labels, not a serving gate.
 -- Example: SELECT * FROM hybrid_search('CO2 storage Malay Basin', NULL, 10);
 -- Ranking parity with the SQLite fallback (agent/library.py): the keyword pool orders by concept
 -- coverage then density, technology cards are boosted 1.3 (TECHNOLOGY_BOOST) and chunk/source rows
@@ -458,8 +458,7 @@ RETURNS TABLE (kind text, ref text, title text, score double precision) LANGUAGE
                 WHERE st.source_id = d.source_id AND st.kind = 'region') AS regions
         FROM chunk c
         JOIN document d ON d.id = c.document_id
-        JOIN source s ON s.id = d.source_id
-        WHERE coalesce(d.reuse_level, s.reuse_level) <> 'full-text-restricted'
+        LEFT JOIN source s ON s.id = d.source_id
         UNION ALL
         SELECT 'technology', t.id, t.name, t.tsv, t.embedding, ARRAY[t.sector], NULL::text, NULL::text, NULL::text[]
         FROM technology t

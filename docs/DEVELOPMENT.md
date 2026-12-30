@@ -157,9 +157,9 @@ visible on the UI and the API as soon as the load commits. This is the normal pa
 the database exists (decision #34). Verify with a search on both doors **and a row count** —
 `/api/version` alone does not prove the data landed.
 
-**Never add `--include-restricted` for the shared database.** The flag is for a database nobody else
-can read (decision 24); the hosted layer serves open-licence text only. A load with the flag put 46
-restricted documents and 13,192 chunks into the shared database on 2026-11-26.
+**All collected document text is loaded** (decision 50): `reuse_level` and `licence` are recorded
+labels, not a serving gate; the agent decides whether the text is useful and a human decides what is
+published or redistributed outside the library.
 
 **A data publish has no rollback artefact.** The loader truncates and refills in one transaction:
 there is no image tag and no snapshot to revert to, and the load is destructive by design. Recovery is

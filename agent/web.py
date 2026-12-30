@@ -16,8 +16,8 @@ decides the role. The container holds no passwords, no keys and no login form
 Mounted by server.http_app() next to /mcp and /api at the same origin; the edge
 mirrors PREFIXES to keep these paths on the UI handler.
 
-Every data value reaches the HTML through esc(); text from full-text-restricted documents is still
-filtered by the tools module before it gets here.
+Every data value reaches the HTML through esc(); licence and reuse_level are recorded labels, and
+all collected text is served.
 """
 import contextvars
 import html
@@ -1316,7 +1316,7 @@ def _page(title, body, *, q="", active="", subnav=None, subactive="", admin_nav=
 {notice}
 {tabs}
 {body}
-<footer>Every result carries its licence — cite the url. full-text-restricted text is never served.<span class="sp"></span>
+<footer>Every result carries its licence — cite the url. A human decides what is published outside the library.<span class="sp"></span>
 <a class="fchip" href="{API_PUBLIC_BASE}/api/openapi.json">REST API</a> <a class="fchip" href="{API_PUBLIC_BASE}/mcp">MCP</a></footer>
 </main>
 </div>
@@ -2106,8 +2106,8 @@ def routes(tools) -> list:
     async def documents(request: Request):
         path = request.query_params.get("path")
         if not path:
-            # Index view (the menu's Documents tab): every collected document, restricted ones
-            # included — the viewer carries the metadata and url even when text is not served.
+            # Index view (the menu's Documents tab): every collected document, labelled with its
+            # reuse level and source url; every collected text is served.
             def _fallback():
                 import json as _json
                 import library as _lib
@@ -2128,8 +2128,8 @@ def routes(tools) -> list:
                 for r in rows)
             if items:
                 return _page("Documents",
-                             _pg_head("Documents", f"{len(rows)} collected documents. Restricted documents carry their "
-                                                   "metadata and source url; only their full text is withheld.")
+                             _pg_head("Documents", f"{len(rows)} collected documents. Licence and reuse level are "
+                                                   "recorded labels; every collected text is available to read.")
                              + '<div class="scroll"><table class="reg"><thead><tr><th>Document</th><th>Source</th>'
                              f'<th>Reuse</th><th>Link</th></tr></thead><tbody>{items}</tbody></table></div>', active="/documents")
             return _page("Documents", _pg_head("Documents", "No documents indexed yet."), active="/documents")
@@ -2145,8 +2145,6 @@ def routes(tools) -> list:
             rec = _json.loads(srow["record"]) if srow else {}
             restricted = _lib.doc_restricted(db, doc["path"], rec)
             doc["restricted"] = restricted
-            if restricted:
-                doc["text"] = ""
             doc["source_url"], doc["source_name"] = rec.get("url"), rec.get("name")
             return doc
         doc = _db_first(lambda: pg.document_row(path), _fallback_doc)
@@ -2166,13 +2164,11 @@ def routes(tools) -> list:
                        for k, v in meta.items() if k not in ("title", "url", "summary"))
         head.append(f'<div class="scroll"><table>{rows}</table></div></section>')
         body = ["".join(head)]
-        if doc.get("restricted"):
-            body.append(_section("", '<p class="muted">Private reference copy; the full text is not served by this '
-                                    'server. Everything above (metadata, abstract, url) is from the collected '
-                                    'front matter — cite the source url.</p>'))
         if doc.get("text"):
+            label = ("Private reference copy; licence and reuse level recorded above — cite the url."
+                     if doc.get("restricted") else "Collected document; cite the url.")
             body.append('<section class="card"><pre class="doc">' + esc(doc["text"])
-                        + '</pre><p class="muted">Open-licence copy; cite the url.</p></section>')
+                        + f'</pre><p class="muted">{esc(label)}</p></section>')
         return _page(title, "".join(body), active="/documents")
 
     async def gaps(request: Request):

@@ -98,3 +98,4 @@ def test_hybrid_search_schema_serves_projects():
     fn = sql.split("CREATE OR REPLACE FUNCTION hybrid_search", 1)[1].split("$$;", 1)[0]
     assert "SELECT 'project', p.id, p.name" in fn, "hybrid_search union lacks the project branch"
     assert "('technology', 'vendor', 'equipment', 'project', 'product', 'material') AND reuse_level = 'full-text-open'" in fn
+    assert "full-text-restricted" not in fn, "all collected document passages must be searchable"

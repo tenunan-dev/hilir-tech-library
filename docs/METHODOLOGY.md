@@ -28,7 +28,7 @@ flowchart TD
 | Every figure has a source link | You can open the page it came from |
 | Cost figures carry a year and a basis | Such as plant type, capacity or capture rate. If the source gives no year, the record says so |
 | Missing facts are listed as gaps | With the reason, and where to look next |
-| Terms of use are respected | Restricted text is listed but not republished |
+| Licence and reuse labels are recorded | Every collected text can be searched and read inside the library; a human decides what is published or shared outside it |
 
 **Record types:** technologies, suppliers, equipment, projects, products, materials, drawings, standards, sources and terms.
 

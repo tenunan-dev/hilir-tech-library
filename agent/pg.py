@@ -20,12 +20,17 @@ role and the READ ONLY transaction reject anything that is not a read.
 import json
 import os
 import re
+import threading
 import urllib.parse
 from textmatch import text_score
 
 DSN_ENV = "DATABASE_URL"
 
 _conn = None
+# MCP tools run in worker threads; psycopg connections are not safe to share between
+# concurrent transactions (they surfaced as "transaction commit at the wrong nesting
+# level"). Serialise access to the connection so every call commits cleanly.
+_LOCK = threading.RLock()
 
 _NOT_A_READ = "one SELECT/WITH statement only, no semicolon, no comments"
 _BANNED = re.compile(r"\b(into|insert|update|delete|drop|alter|create|grant|revoke|copy|truncate|vacuum|"
@@ -76,26 +81,28 @@ def _close():
 
 
 def _execute(work):
-    """Run work(cursor) inside one transaction; on a dropped connection reconnect once and retry once."""
+    """Run work(cursor) inside one transaction; on a dropped connection reconnect once and retry once.
+    The lock serialises concurrent tool calls sharing the module connection."""
     global _conn
     if not configured():
         raise NotConfigured(f"no {DSN_ENV} in the environment")
     import psycopg
-    for attempt in (0, 1):
-        try:
-            if _conn is None:
-                _conn = _connect()
-            with _conn.transaction():
-                cur = _conn.cursor()
-                cur.execute("SET LOCAL statement_timeout = '15s'")
-                cur.execute("SET LOCAL search_path = og, public")
-                return work(cur)
-        except psycopg.OperationalError as e:
-            if attempt:
+    with _LOCK:
+        for attempt in (0, 1):
+            try:
+                if _conn is None:
+                    _conn = _connect()
+                with _conn.transaction():
+                    cur = _conn.cursor()
+                    cur.execute("SET LOCAL statement_timeout = '15s'")
+                    cur.execute("SET LOCAL search_path = og, public")
+                    return work(cur)
+            except psycopg.OperationalError as e:
+                if attempt:
+                    raise DatabaseError(str(e)) from e
+                _close()
+            except psycopg.Error as e:
                 raise DatabaseError(str(e)) from e
-            _close()
-        except psycopg.Error as e:
-            raise DatabaseError(str(e)) from e
 
 
 def _cell(value):
@@ -152,8 +159,7 @@ def hybrid_search(q: str, k: int = 10, qvec=None, sector: str | None = None, dis
     """hybrid_search_kind(q, qvec, k, sector, discipline, region, reuse_level, kind) over passages,
     cards, vendors, equipment and sources; every filter optional. `kind` narrows INSIDE the ranking
     — filtering a global top-k afterwards returned nothing for equipment, projects and passages,
-    because the curated kinds outscore them. Passages of full-text-restricted documents never
-    surface (the SQL function excludes them)."""
+    because the curated kinds outscore them. Every collected document passage is searchable."""
     k = max(1, min(50, int(k)))
     vec = _vec_text(qvec) if qvec is not None else None
 
@@ -511,8 +517,7 @@ def source_rows(code: str | None = None, region: str | None = None, reuse_level:
 
 
 def source_row(source_id: str) -> dict | None:
-    """Full catalog record for one source plus its collected documents (restricted ones dropped,
-    as the hosted server's exclude_restricted behaviour does)."""
+    """Full catalog record for one source plus every collected document."""
 
     def work(cur):
         cur.execute("SELECT record FROM source WHERE id = %s", (source_id,))
@@ -520,10 +525,8 @@ def source_row(source_id: str) -> dict | None:
         if not rows:
             return None
         rec = _jsonb(rows[0][0])
-        cur.execute("SELECT id, title, url, reuse_level FROM document WHERE source_id = %s ORDER BY id", (source_id,))
-        docs = [{"path": did, "title": title, "url": url} for did, title, url, d_reuse in cur.fetchall()
-                if (d_reuse or rec.get("reuse_level")) != "full-text-restricted"]
-        rec["documents"] = docs
+        cur.execute("SELECT id, title, url FROM document WHERE source_id = %s ORDER BY id", (source_id,))
+        rec["documents"] = [{"path": did, "title": title, "url": url} for did, title, url in cur.fetchall()]
         return rec
 
     return _execute(work)
@@ -531,8 +534,7 @@ def source_row(source_id: str) -> dict | None:
 
 def document_index() -> list[dict]:
     """Complete documents index for /documents (no path): id, title, source, source url and
-    reuse level per collected document — restricted ones included (owner decision
-    2026-11-09: list everything, show the metadata even when the text is not served)."""
+    reuse level per collected document."""
 
     def work(cur):
         cur.execute("""SELECT d.id, d.meta->>'title', d.source_id, s.name, s.url,
@@ -547,10 +549,8 @@ def document_index() -> list[dict]:
 
 
 def document_row(path: str, offset: int = 0, limit: int | None = None) -> dict | None:
-    """library.get_document equivalent from og.document: front matter and text. Text of
-    full-text-restricted documents is never returned — the stored body is dropped and
-    restricted=True is set, but the metadata (title, url, summary) still comes through so the
-    web viewer can cite the source.
+    """library.get_document equivalent from og.document: front matter and full text. Every
+    collected document's stored body is served; restricted is kept as a reuse-level label.
 
     offset/limit page through the text in characters (default limit 20,000, hard cap
     100,000): the corpus holds documents over 2M characters, so an uncapped call is
@@ -570,7 +570,7 @@ def document_row(path: str, offset: int = 0, limit: int | None = None) -> dict |
             return None
         did, meta, body, d_reuse, s_reuse, s_url, s_name = rows[0]
         restricted = (d_reuse or s_reuse) == "full-text-restricted"
-        text = "" if restricted else (body or "")
+        text = body or ""
         return {"path": did, "meta": _jsonb(meta) or {},
                 "text": text[off:off + lim],
                 "restricted": restricted,
@@ -583,12 +583,11 @@ def document_row(path: str, offset: int = 0, limit: int | None = None) -> dict |
 def document_rows(source_id: str | None = None, sector: str | None = None,
                   limit: int = 50) -> list[dict]:
     """Document index rows for the MCP list_documents tool: path, title, source, reuse level
-    and whether the stored text is served. Restricted documents are listed (owner decision
-    2026-11-09: metadata is shown even when the text is withheld) with text_included=false."""
+    and whether the stored text is available. Every collected document's text is served."""
 
     def work(cur):
         sql = """SELECT d.id, d.meta->>'title', d.source_id, s.name, s.url,
-                        coalesce(d.reuse_level, s.reuse_level), d.text_included,
+                        coalesce(d.reuse_level, s.reuse_level), d.body IS NOT NULL,
                         (SELECT array_agg(code) FROM source_tag st
                          WHERE st.source_id = d.source_id AND st.kind = 'sector')
                  FROM document d LEFT JOIN source s ON s.id = d.source_id"""
@@ -1079,11 +1078,11 @@ def tables_doc() -> dict:
             {"name": "document",
              "columns": ["id", "source_id", "title", "url", "licence", "reuse_level", "retrieved_at", "sha256",
                          "sectors[]", "text_included", "summary", "body", "meta jsonb"],
-             "holds": "corpus documents; restricted ones have text_included=false and no passages; "
-                      "body holds the full text of open-licence documents only"},
+             "holds": "corpus documents; every collected document is loaded with its full body "
+                      "(licence and reuse_level are recorded labels)"},
             {"name": "chunk",
              "columns": ["id", "document_id", "ord", "title", "body", "embedding vector(384)", "tsv"],
-             "holds": "passages of open-licence documents"},
+             "holds": "passages of every collected document (licence and reuse_level are labels)"},
             {"name": "technology",
              "columns": ["id", "name", "sector", "category", "maturity", "principle", "trl_low", "trl_high",
                          "last_reviewed", "card jsonb", "search_text", "embedding", "tsv"],
@@ -1161,7 +1160,7 @@ def tables_doc() -> dict:
             {"name": "hybrid_search", "signature": "q text, qvec vector(384), k int, sector text, discipline text, region text, reuse_level text",
              "does": "reciprocal-rank fusion of full-text and vector search over passages, cards, vendors, "
                      "equipment and catalog sources; all filters optional and mirror the SQLite search; "
-                     "passages of full-text-restricted documents are excluded. Ranks by concept coverage "
+                     "every collected document's passages are searchable. Ranks by concept coverage "
                      "(og.search_concept: carbon = carbon + co2) then density, per kind. Use "
                      "hybrid_search_kind(... , kind_filter) to narrow to one kind inside the ranking"},
             {"name": "hybrid_search_kind", "signature": "q text, qvec vector(384), k int, sector text, discipline text, region text, reuse_level text, kind_filter text",

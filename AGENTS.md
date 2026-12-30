@@ -30,7 +30,7 @@ ssh -i ~/.ssh/agent_dsh agent@100.125.84.102 'sudo /usr/local/bin/vps status'
 
 ## 5. Multi-Agent Rules
 - **No GitHub CI or deployments:** Do not configure or run anything on GitHub Actions (no CI, tests, builds, scheduled jobs, releases, or deployments). GitHub is strictly for code and docs repository storage only — all builds, tests, verification checks, and deployments run directly from the Mini PC.
-- Follow guardrails `G-01`–`G-08`; never commit `catalog/.DS_Store` or restricted private docs; see `tenunan-dev/leaseweb-vps` for Postgres & DR.
+- Follow guardrails `G-01`–`G-08`; never commit `catalog/.DS_Store`; every collected document's text is served (licence and reuse_level are labels, a human decides publication); see `tenunan-dev/leaseweb-vps` for Postgres & DR.
 
 ## Deployment & Tagging Hygiene (2026-12-08)
 - `deploy/local-images.sh` refuses a dirty worktree, tags/labels the image with the Git SHA (`org.opencontainers.image.revision`), and ships with `scp` + `sha256sum -c` + remote `/tmp` cleanup instead of a streamed `docker save | ssh`. On Leaseweb, `vps up` auto-tags `:rollback` from the running container, so the script neither banks nor ships a rollback tag.

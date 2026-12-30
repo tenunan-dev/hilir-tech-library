@@ -55,13 +55,13 @@ It holds **2,385 catalog sources** across 10 sectors (the eight energy sectors, 
 
 Each record's `reuse_level` decides what the collector may store. Collectors act only on records marked `verification: verified`.
 
-Since decision #29, `licence` and `reuse_level` are recorded labels: they describe what the terms say and gate only the corpus pipeline (collectors), not what agents may fetch or keep. Agent acquisition is unrestricted, and the owner decides inclusion in reports, corpus and exports manually.
+Since decisions #29 and #50, `licence` and `reuse_level` are recorded labels: they describe what the terms say and gate only the corpus pipeline (collectors). Every collected document's text is indexed, loaded into Postgres and served to MCP/REST/web clients; the agent decides whether the text is useful, and a human decides what is published or redistributed outside the library. Agent acquisition is unrestricted.
 
-| Level | Meaning | Where content may go |
+| Level | Meaning | How it is stored and served |
 | --- | --- | --- |
-| `full-text-open` | Open licence (CC BY, public domain, OGL, NLOD and similar) | Corpus, with attribution |
-| `full-text-restricted` | Downloadable with no open licence, where the terms allow personal or internal copies or publish no terms at all | This private repo only; each file carries a use note (personal reference, no redistribution or commercial use) |
-| `summary-only` | Terms forbid copying, or the value is in facts rather than text | Our own summaries and extracted facts, with a link |
+| `full-text-open` | Open licence (CC BY, public domain, OGL, NLOD and similar) | Collected text, searchable and served; cite the source |
+| `full-text-restricted` | Downloadable with no open licence, where the terms allow personal or internal copies or publish no terms at all | Collected text, searchable and served with its licence/reuse labels and use note; a human decides what is published or redistributed |
+| `summary-only` | Terms forbid copying, or the value is in facts rather than text | Our own summaries and extracted facts, with a link; no full text stored |
 | `catalog-only` | Paywalled, login-only, or not downloadable | Catalog record only, kept for retrieval once a licence or API key is available |
 
 Paid sources (API, ASTM, OnePetro full text, ICIS and others) are recorded `catalog-only` with `access: paywalled` — they are unreachable without credentials, and whether to buy them is the owner's call.
@@ -84,7 +84,7 @@ Terms findings are recorded as labels — e.g. terms-forbid-copying sites carry 
   - MCP + REST: `https://techlib-api.hilir.app` (`POST /mcp`, `/api/*`, OpenAPI at `/api/openapi.json`).
   - Web UI: `https://techlib.hilir.app` (browser sign-in at `https://access.hilir.app`).
   - A machine sends either an Access **access token** (`Authorization: Bearer`, `aud` = a registered resource origin such as `https://techlib-api.hilir.app`) or a person's **estate key** in `Authorization: Bearer` or `x-api-key`; both are verified at the Worker and again in the container. There is no library API key any more (Phase 4, 2026-11-05; estate migration 2026-11-06). See [docs/AUTH.md](docs/AUTH.md).
-- Always cite `url`. `licence` and `reuse_level` are recorded labels the owner weighs when deciding what to include.
+- Always cite `url`. `licence` and `reuse_level` are recorded labels; the agent decides whether the text is useful, and a human decides what is published or redistributed outside the library.
 
 ## Adding or changing a source
 
@@ -97,6 +97,6 @@ Terms findings are recorded as labels — e.g. terms-forbid-copying sites carry 
 
 1. **Catalog (done):** taxonomy, schema, 2,385 records, generated indexes.
 2. **Verification and corpus (ongoing):** records verified against live terms; collectors in `collectors/` (RSS, arXiv, OSTI, manual inbox) write licence-tagged Markdown into `corpus/<id>/`. See `collectors/README.md`.
-3. **Agent access (done):** SQLite FTS5 keyword index with optional embeddings, an MCP server with 32 tools, a REST API and an HTML interface, hosted at techlib.hilir.app / techlib-api.hilir.app behind hilir Access (open-licence text only).
+3. **Agent access (done):** SQLite FTS5 keyword index with optional embeddings, an MCP server with 32 tools, a REST API and an HTML interface, hosted at techlib.hilir.app / techlib-api.hilir.app behind hilir Access (all collected text served, labels recorded).
 4. **Postgres layer (done):** pgvector, full-text search and a knowledge graph on self-hosted `hilir-postgres-1`, reloaded from the files by `tools/load_postgres.py` and queried read-only by agents (`sql_query`) and the web console as role `og_mcp_read`. See [docs/POSTGRES.md](docs/POSTGRES.md).
 5. **Vendors and equipment (ongoing):** 1,341 vendor records and 536 equipment classes, 458 product lines, 345 process drawings and 258 engineering materials (boilers including gas-fired fire-tube, water-tube, condensing hot-water and gas-conversion CFB types, their components — burners, drums, economisers, superheaters, deaerators, safety valves, fans, emissions control — plus compressors, pumps, turbines, data-centre electrical and ten wastewater classes); the next families arrive on the owner's word (decision #33).

@@ -152,14 +152,16 @@ node id and relation list is in [POSTGRES.md](POSTGRES.md).
 
 ## 2. Using results responsibly
 
-Every result carries `licence`, `reuse_level` and `permitted_use`. Follow them:
+Every result carries `licence`, `reuse_level` and `permitted_use`. These are recorded labels, not a
+serving gate: every stored text can be read and used to answer, and the agent decides whether it is
+useful. A human decides what is published or redistributed outside the library.
 
-| reuse_level | You may |
+| reuse_level | Meaning |
 | --- | --- |
-| `full-text-open` | Quote and reuse with attribution under the stated licence |
-| `full-text-restricted` | Read and summarise for personal or internal reference. Do not republish, share outside, or use commercially. Results include a `use_note` |
-| `summary-only` | Cite and link; write your own summary. No text is stored |
-| `catalog-only` | Cite and link only |
+| `full-text-open` | Open licence; collected text is searchable and served, with attribution under the stated licence |
+| `full-text-restricted` | No open licence; collected text is searchable and served with labels and a use note — read it, cite the url, and let a human decide what to publish or share |
+| `summary-only` | Our own summary and extracted facts, with a link; no stored text |
+| `catalog-only` | Catalog record and link only |
 
 Always cite the `url`. Records marked `unverified` have not had their terms checked yet; treat their `reuse_level` as provisional.
 

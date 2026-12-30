@@ -159,10 +159,9 @@ def test_load_postgres_end_to_end():
         cur.execute("SELECT count(*) FROM edge WHERE rel = 'similar_to'")
         assert cur.fetchone()[0] > 0
         cur.execute("SELECT count(*) FROM document WHERE NOT text_included")
-        restricted_docs = cur.fetchone()[0]
+        assert cur.fetchone()[0] == 0, "every collected document is loaded with its text"
         cur.execute("SELECT count(*) FROM chunk c JOIN document d ON d.id = c.document_id WHERE NOT d.text_included")
-        assert cur.fetchone()[0] == 0, "restricted text must not be loaded by default"
-        assert restricted_docs >= 0
+        assert cur.fetchone()[0] == 0, "every collected document's passages are loaded"
         cur.execute("SELECT node_id FROM graph_neighbors('technology:ups-co2-eor', 1) WHERE kind = 'source'")
         assert cur.fetchall()
         cur.execute("SELECT node_id, label FROM graph_neighbors('vendor:wartsila', 1) WHERE kind = 'technology'")

@@ -17,7 +17,7 @@ Schema `og`, defined in [db/schema.sql](../db/schema.sql):
 | Table | Holds |
 | --- | --- |
 | `source`, `source_tag` | One row per catalog record; sector, discipline and region tags; an embedding and a full-text index |
-| `document`, `chunk` | Corpus documents and their passages. `document.body` holds the full text of open-licence documents only (restricted text stays out of the database). `chunk.embedding` is a 384-dimension vector; `chunk.tsv` is the full-text index |
+| `document`, `chunk` | Corpus documents and their passages. `document.body` and `chunk.body` hold every collected document's text (licence and reuse_level are recorded labels). `chunk.embedding` is a 384-dimension vector; `chunk.tsv` is the full-text index |
 | `technology` and its children | Cards: `technology_alias`, `technology_source`, `technology_figure` (performance and cost figures with unit, year, basis, source URL), `technology_supplier`, `technology_gap` (what is missing, why, where to look) |
 | `vendor` | The vendor directory: one row per curated record with aliases, roles, products, the card ids it supplies, an embedding and a full-text index |
 | `equipment` | The equipment catalog: one row per equipment class (boilers first) with `specifications` (range/basis/source jsonb), `vendor_models`, `vendors[]`, `technologies[]`, `gaps`, the record's `sources`, an embedding and a full-text index |
@@ -143,7 +143,7 @@ Two operational rules on `hilir-postgres-1`:
 The schema itself is applied once with `psql -f db/schema.sql` (idempotent — safe to re-run); the
 loader only truncates and refills. Rules the load keeps:
 
-- Only text with an open licence (`reuse_level: full-text-open`) is loaded. Restricted documents get a metadata row and no passages, because a hosted database may be read by others. `--include-restricted` is for a database that nobody else can reach.
+- Every collected document's text is loaded (`reuse_level` is a recorded label, not a serving gate), so search covers all passages. A human decides what is published or redistributed outside the library; the old `--include-restricted` flag is accepted as a no-op for compatibility.
 - Embeddings come from the local index `build/library.db` when it has them — run `python agent/library.py build && python agent/embed.py` **before** the load (on the Mini PC, where fastembed is installed). `--embeddings fastembed` computes them during the load instead. Without either, the database still works with keyword search and the graph; load again once embeddings exist. At serving time the container embeds queries with one persistent local `fastembed` model (warmed at startup; `/app/.cache/fastembed`) and caches recent query vectors in-process; no external embedding API is called. If the query embedder is unavailable, `hybrid_search_kind` still runs with `qvec = NULL` (keyword + rare-term pools) and `search` marks rows `search_mode: "keyword-only"`.
 - No secrets in the repository: the connection string stays in `DATABASE_URL` or a password manager.
 

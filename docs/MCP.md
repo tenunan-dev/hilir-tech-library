@@ -6,7 +6,7 @@ page is the instruction sheet for an AI agent: what each tool answers, when to r
 rules that keep an answer honest. `tools/list` is the live count — this number tracks it.
 
 Read [AUTH.md](AUTH.md) before connecting to the hosted endpoint — HTTP mode needs a hilir Access
-bearer token, and by default it does not serve text from full-text-restricted sources.
+bearer token. All collected document text is served; `licence` and `reuse_level` are recorded labels.
 
 ---
 
@@ -14,9 +14,10 @@ bearer token, and by default it does not serve text from full-text-restricted so
 
 1. **Cite the url.** Every source, card, vendor, project and figure carries `url` / `source_url` /
    `source.url`. An answer with no url is not using this library, it is guessing near it.
-2. **Respect `reuse_level`.** `full-text-open` may be quoted; `full-text-restricted` is a private
-   reference copy — paraphrase, do not reproduce, never redistribute; `summary-only` and
-   `catalog-only` have no stored text, so cite the source and say what it covers.
+2. **`licence` and `reuse_level` are labels, not a serving gate.** Every stored text may be read and
+   used to answer; the agent decides whether it is useful, and a human decides what is published or
+   redistributed outside the library. `summary-only` and `catalog-only` sources have no stored text,
+   so cite the source and say what it covers. Always carry the labels and cite the url.
 3. **A figure without its basis is not usable.** `find_figures` returns `basis` for a reason
    (installed vs overnight vs LCOE, per kW vs per kWh, feed conditions, dollar year). Carry the
    basis into the answer.
@@ -98,14 +99,14 @@ inventory rather than passages.
 
 **`list_documents(source_id=None, sector=None, limit=50) → [documents]`**
 The collected-documents index: `path` (the handle `get_document` takes), `title`, `source_id`,
-`source_name`, `source_url`, `reuse_level`, `sectors`, and `text_included` — false for
-full-text-restricted documents, whose stored text is never served (the metadata is). One row per
-source document: the corpus holds **one document per source url** (decision 40 — scheme, case,
-`www.`, a trailing slash, the fragment and an arXiv version suffix are the same document), so a url
-never appears twice and a `path` is a stable handle.
+`source_name`, `source_url`, `reuse_level`, `sectors`, and `text_included` (true for every loaded
+collected document). One row per source document: the corpus holds **one document per source url**
+(decision 40 — scheme, case, `www.`, a trailing slash, the fragment and an arXiv version suffix are
+the same document), so a url never appears twice and a `path` is a stable handle.
 
 **`get_document(path, offset=0, limit=20000) → {meta, text, total_chars, ...}`**
-Front matter and text of one document. `offset`/`limit` page through the text in characters
+Front matter and full text of one document — every collected document's stored text is served, with
+its licence and reuse level in the metadata. `offset`/`limit` page through the text in characters
 (default 20,000, hard cap 100,000); the corpus holds documents over 2M characters, so check
 `total_chars` and page rather than asking for everything. A metadata-only record is not kept beside
 the full text of the same source (an arXiv abstract record was removed where the paper itself is
