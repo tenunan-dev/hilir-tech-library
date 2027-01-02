@@ -107,9 +107,9 @@ CSS = """
 :root { color-scheme: light dark;
   --bg:light-dark(#f2f4f5,#0f1115); --panel:light-dark(#e9edef,#131519); --card:light-dark(#ffffff,#1b1e24);
   --inset:light-dark(#f7f9fa,#0f1115); --border:light-dark(#d9dfe3,#2a2e36); --border2:light-dark(#c3ccd2,#34383f);
-  --text:light-dark(#16283a,#e8e6e3); --muted:light-dark(#5e6b74,#8f959d); --action:#c2410c;
+  --text:light-dark(#16283a,#e8e6e3); --muted:light-dark(#4f5d66,#8f959d); --action:#c2410c;
   --action-line:light-dark(#b23a0a,#e5672f); --action-ink:#ffffff; --client:light-dark(#a16207,#e3b341);
-  --info:light-dark(#0e7f96,#2dd4bf); --info-bg:light-dark(rgba(14,127,150,.10),rgba(45,212,191,.10)); --machine:light-dark(#6d4fc4,#a78bfa);
+  --info:light-dark(#0b6d82,#2dd4bf); --info-bg:light-dark(rgba(11,109,130,.10),rgba(45,212,191,.10)); --machine:light-dark(#6d4fc4,#a78bfa);
   --machine-bg:light-dark(rgba(109,79,196,.10),rgba(167,139,250,.12)); --machine-line:light-dark(rgba(109,79,196,.35),rgba(167,139,250,.35)); --warn:light-dark(#a16207,#e3b341);
   --warn-bg:light-dark(rgba(161,98,7,.10),rgba(227,179,65,.12)); --ok:light-dark(#15803d,#4ade80); --danger:light-dark(#dc2626,#f87171);
 }
@@ -118,12 +118,22 @@ CSS = """
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 @media print { :root, :root[data-theme] { color-scheme: light; } .theme { display: none; } }
-.theme { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border2); border-radius: 999px; }
-.theme button { height: auto; padding: 3px 10px; border-radius: 999px; background: transparent; color: var(--muted);
-                font-size: 11.5px; font-weight: 600; line-height: 1.3; }
-.theme button:hover { color: var(--text); filter: none; }
-.theme button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 0 0 1px var(--border2); }
-.rail .theme { margin: 6px 8px 0; }
+.theme { display: inline-flex; align-items: center; gap: 2px; padding: 2px; height: 32px;
+         background: color-mix(in srgb, var(--border2) 38%, var(--bg));
+         border: 1px solid var(--border2); border-radius: 9px; flex: none; }
+.theme button { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px;
+                border: 0; border-radius: 6px; background: transparent; color: var(--muted);
+                font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer;
+                transition: color .14s ease, background-color .14s ease, box-shadow .14s ease; }
+.theme button svg { flex: none; opacity: .82; }
+.theme button:hover { color: var(--text); background: color-mix(in srgb, var(--card) 55%, transparent); filter: none; }
+.theme button[aria-pressed="true"] { background: var(--card); color: var(--text);
+                                      box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 0 0 1px var(--border2); }
+.theme button[aria-pressed="true"] svg { color: var(--info); opacity: 1; }
+.rail .theme { margin: 6px 6px 0; max-width: calc(100% - 12px); }
+.rail .theme button { padding: 0 5px; gap: 3px; font-size: 11px; flex: 1 1 0; justify-content: center; }
+.rail .theme button svg { width: 11px; height: 11px; }
+@media (max-width: 720px) { .theme button span { display: none; } .theme button { padding: 0 7px; } }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -1225,9 +1235,15 @@ RAIL_GROUPS = (
 THEME_HEAD = ('<script>(function(){try{var m=document.cookie.match(/(?:^|;\\s*)hilir\\.theme=(light|dark)/);'
               'if(m)document.documentElement.setAttribute("data-theme",m[1]);}catch(e){}})();</script>')
 THEME_SELECT = ('<div class="theme" role="group" aria-label="Colour theme">'
-                '<button type="button" data-theme-set="auto" aria-pressed="false">Auto</button>'
-                '<button type="button" data-theme-set="light" aria-pressed="false">Light</button>'
-                '<button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div>')
+                '<button type="button" data-theme-set="auto" aria-pressed="false" title="System theme">'
+                '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="8.5" rx="1.5"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>'
+                '<span>Auto</span></button>'
+                '<button type="button" data-theme-set="light" aria-pressed="false" title="Light theme">'
+                '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>'
+                '<span>Light</span></button>'
+                '<button type="button" data-theme-set="dark" aria-pressed="false" title="Dark theme">'
+                '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.5 5.5 0 0 1 5.9 2.8a5.5 5.5 0 1 0 7.3 7.3Z"/></svg>'
+                '<span>Dark</span></button></div>')
 THEME_JS = """
 (function () {
   var root = document.documentElement;
